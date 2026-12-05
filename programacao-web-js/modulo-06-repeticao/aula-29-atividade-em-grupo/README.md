@@ -13,9 +13,9 @@ Uma loja de informática de Horizonte quer uma página que simule a compra de um
 1. **Parte 1 · À vista (variáveis e operadores):** crie `produto` (`"Notebook"`), `preco` (2400) e `numeroParcelas` (6). À vista, a loja dá 10% de desconto. Caixa `aVista`, formato `Notebook à vista: R$ ...`
 2. **Parte 2 · Condição (condicionais):** até 3 parcelas, sem juros; de 4 a 10 parcelas, 5% de juros sobre o preço; mais de 10, não é permitido. Calcule o total parcelado. Caixa `condicao`, formato `6x com 5% de juros: total R$ ...` (ou `3x sem juros: total R$ ...`). Com mais de 10 parcelas, mostre `Parcelamento máximo: 10 vezes`.
 3. **Parte 3 · Parcelas (repetição):** com um laço, liste cada parcela, uma por linha, no formato `Parcela 1: R$ ...`. Caixa `parcelas`.
-4. **Parte 4 · Diferença:** mostre quanto o cliente paga a mais parcelando, em relação ao preço à vista. Caixa `diferenca`, formato `Parcelando, você paga R$ ... a mais`.
+4. **Parte 4 · Diferença:** mostre quanto o cliente paga a mais parcelando, em relação ao preço à vista. Caixa `diferencaPrecos`, formato `Parcelando, você paga R$ ... a mais`.
 
-Com mais de 10 parcelas, as caixas `parcelas` e `diferenca` ficam **vazias**.
+Com mais de 10 parcelas, as caixas `parcelas` e `diferencaPrecos` ficam **vazias**.
 
 ### Testes obrigatórios
 

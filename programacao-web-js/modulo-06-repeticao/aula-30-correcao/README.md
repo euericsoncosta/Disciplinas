@@ -17,7 +17,7 @@ Esta aula é a correção da **[Aula 29 – Atividade em dupla ou trio: simulado
 - [ ] O desconto e os juros são calculados com as variáveis, não com valores escritos à mão.
 - [ ] As faixas da parte 2 estão certas nas fronteiras: teste 3, 4, 10 e 11 parcelas.
 - [ ] O laço lista exatamente `numeroParcelas` linhas.
-- [ ] Com mais de 10 parcelas, as caixas `parcelas` e `diferenca` ficam vazias.
+- [ ] Com mais de 10 parcelas, as caixas `parcelas` e `diferencaPrecos` ficam vazias.
 - [ ] A tabela de testes do caderno bate com o que a página mostrou.
 
 ## Erros mais comuns

@@ -23,12 +23,12 @@
 //    Se nenhuma estiver marcada, mostre "Escolha um turno".
 
 
-// 2. Crie a função mostrarDataHora(): leia "data" e "hora".
+// 2. Crie a função mostrarDataHora(): leia "dataAula" e "horaAula".
 //    Se uma delas estiver vazia, mostre "Escolha a data e a hora" na caixa "agendamento".
 //    Senão: "Agendado para 2026-03-10 às 14:30". Repare no formato da data.
 
 
-// 3. Crie a função mostrarArquivo(): leia o .value do campo "arquivo".
+// 3. Crie a função mostrarArquivo(): leia o .value do campo "arquivoPlano".
 //    Vazio: "Nenhum arquivo escolhido". Senão: "Arquivo escolhido: " + o valor.
 //    Caixa "arquivoEscolhido". Repare no "fakepath" (veja a explicação na página).
 

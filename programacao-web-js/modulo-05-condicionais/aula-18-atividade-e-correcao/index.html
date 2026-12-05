@@ -18,8 +18,8 @@
       <h2>Enunciado</h2>
       <p>Use só <code>if</code> (sem <code>else</code>). Resolva cada questão no <code>script.js</code> e mostre o resultado na caixa indicada.</p>
       <ol>
-        <li><strong>Frequência:</strong> o aluno tem 70% de frequência. Comece <code>situacao</code> com <code>"Frequência suficiente"</code> e use um <code>if</code>: frequência abaixo de 75 é <code>"Reprovado por falta"</code>. Caixa <code>situacao</code>, formato <code>Frequência ...%: ...</code></li>
-        <li><strong>Desconto por faixa:</strong> a compra foi de 230 reais. Comece o desconto em 0. Use dois <code>if</code>: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa <code>desconto</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code></li>
+        <li><strong>Frequência:</strong> o aluno tem 70% de frequência. Comece <code>situacao</code> com <code>"Frequência suficiente"</code> e use um <code>if</code>: frequência abaixo de 75 é <code>"Reprovado por falta"</code>. Caixa <code>situacaoAluno</code>, formato <code>Frequência ...%: ...</code></li>
+        <li><strong>Desconto por faixa:</strong> a compra foi de 230 reais. Comece o desconto em 0. Use dois <code>if</code>: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa <code>descontoCompra</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code></li>
         <li><strong>Dia de laboratório:</strong> crie <code>dia</code> com o texto <code>"terça"</code>. Comece a mensagem com <code>"Hoje a aula é na sala"</code>. Use um <code>if</code>: se o dia for <code>"terça"</code>, a mensagem passa a ser <code>"Hoje tem aula no laboratório"</code>. Caixa <code>laboratorio</code>.</li>
       </ol>
       <p><strong>Teste:</strong> frequência 80 e 75; compras de 150 e de 80 reais; dia <code>"quarta"</code>.</p>
@@ -29,11 +29,11 @@
       <h2>Resultados</h2>
       <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
 
-      <p><strong>1 · Frequência</strong> (id: <code>situacao</code>)</p>
-      <p id="situacao" class="saida"></p>
+      <p><strong>1 · Frequência</strong> (id: <code>situacaoAluno</code>)</p>
+      <p id="situacaoAluno" class="saida"></p>
 
-      <p><strong>2 · Desconto</strong> (id: <code>desconto</code>)</p>
-      <p id="desconto" class="saida"></p>
+      <p><strong>2 · Desconto</strong> (id: <code>descontoCompra</code>)</p>
+      <p id="descontoCompra" class="saida"></p>
 
       <p><strong>3 · Laboratório</strong> (id: <code>laboratorio</code>)</p>
       <p id="laboratorio" class="saida"></p>

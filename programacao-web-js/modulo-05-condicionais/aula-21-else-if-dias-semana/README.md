@@ -33,7 +33,7 @@ if (nota >= 9) {
 
 ## Resultado esperado na página
 
-| dia | `nomeDia` | `tipoDia` |
+| dia | `diaDaSemana` | `classificacaoDia` |
 |:---:|---|---|
 | 1 | Domingo | Fim de semana |
 | 3 | Terça-feira | Dia de aula |

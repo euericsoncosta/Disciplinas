@@ -43,10 +43,10 @@ O **Índice de Massa Corporal** é o peso dividido pela altura ao quadrado: `pes
 
 ```js
 let nome = "Maria";
-document.getElementById("nome").textContent = nome;
+document.getElementById("seuNome").textContent = nome;
 
 let imc = 25;
-document.getElementById("imc").textContent = `IMC: ${imc}`;
+document.getElementById("resultadoImc").textContent = `IMC: ${imc}`;
 ```
 
 O `console.log` continua valendo para conferir valores enquanto você programa, mas a partir desta aula o resultado que vale é o que aparece na página.
@@ -62,12 +62,12 @@ O `console.log` continua valendo para conferir valores enquanto você programa, 
 
 | Caixa (id) | Aparece |
 |---|---|
-| `nome` | o seu nome, ex.: `Maria Eduarda da Silva` |
+| `seuNome` | o seu nome, ex.: `Maria Eduarda da Silva` |
 | `semParenteses` | `14` |
 | `comParenteses` | `20` |
 | `mediaErrada` | `Média: 18` |
 | `mediaCerta` | `Média: 8` |
-| `imc` | `IMC: 25` |
+| `resultadoImc` | `IMC: 25` |
 
 Com outro peso e outra altura, o IMC pode aparecer com muitas casas decimais (ex.: `IMC: 22.857142857142858`). Isso é normal.
 

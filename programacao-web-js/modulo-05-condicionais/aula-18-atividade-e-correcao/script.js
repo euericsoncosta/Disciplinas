@@ -12,12 +12,12 @@
 
 
 // 1. Frequência: 70%. situacao começa "Frequência suficiente"; if frequência < 75 → "Reprovado por falta".
-//    Caixa "situacao", formato "Frequência ...%: ..."
+//    Caixa "situacaoAluno", formato "Frequência ...%: ..."
 
 
 // 2. Desconto por faixa: compra de 230. Desconto começa em 0.
 //    if compra >= 100 → 10%; if compra >= 200 → 20%. Calcule o valor final.
-//    Caixa "desconto", formato "Desconto: ...% | Valor final: R$ ..."
+//    Caixa "descontoCompra", formato "Desconto: ...% | Valor final: R$ ..."
 
 
 // 3. Dia de laboratório: dia = "terça". Mensagem começa "Hoje a aula é na sala".

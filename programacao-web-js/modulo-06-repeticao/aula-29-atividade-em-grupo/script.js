@@ -29,7 +29,7 @@
 
 
 // PARTE 4 · Diferença: quanto paga a mais parcelando, em relação ao preço à vista.
-//   Caixa "diferenca", formato "Parcelando, você paga R$ ... a mais"
+//   Caixa "diferencaPrecos", formato "Parcelando, você paga R$ ... a mais"
 //   (Com mais de 10 parcelas, esta caixa fica vazia.)
 
 

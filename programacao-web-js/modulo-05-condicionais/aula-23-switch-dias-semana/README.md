@@ -41,7 +41,7 @@ if (dia === 1) {                        switch (dia) {
 
 ## Resultado esperado na página
 
-| dia | `nomeDia` | `tipoDia` | `laboratorio` |
+| dia | `diaDaSemana` | `classificacaoDia` | `laboratorio` |
 |:---:|---|---|---|
 | 1 | Domingo | Fim de semana | Sem aula |
 | 3 | Terça-feira | Dia de aula | Aula no laboratório |
@@ -50,7 +50,7 @@ if (dia === 1) {                        switch (dia) {
 | 7 | Sábado | Fim de semana | Sem aula |
 | 0 | Dia inválido | Dia inválido | Dia inválido |
 
-No passo 2 (dia 4 **sem** o `break` do `case 4`), a caixa `nomeDia` mostra **Quinta-feira**: o código entrou no `case 4`, não parou e seguiu para o `case 5`.
+No passo 2 (dia 4 **sem** o `break` do `case 4`), a caixa `diaDaSemana` mostra **Quinta-feira**: o código entrou no `case 4`, não parou e seguiu para o `case 5`.
 
 ## Erros mais comuns
 

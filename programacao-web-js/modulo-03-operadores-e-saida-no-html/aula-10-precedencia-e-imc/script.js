@@ -11,7 +11,7 @@
 
 
 // 1. Crie let nome com o seu nome.
-//    Mostre o nome na caixa de id "nome" usando a receita.
+//    Mostre o nome na caixa de id "seuNome" usando a receita.
 
 
 // 2. Precedência: crie let semParenteses = 2 + 3 * 4;
@@ -30,7 +30,7 @@
 // 4. IMC (Índice de Massa Corporal) = peso / altura²
 //    Crie let peso = 81; e let altura = 1.8;
 //    Crie let imc = peso / altura ** 2;
-//    Mostre na caixa "imc" no formato: "IMC: ..."
+//    Mostre na caixa "resultadoImc" no formato: "IMC: ..."
 //    Depois troque peso e altura pelos de outra pessoa e veja o resultado mudar.
 
 

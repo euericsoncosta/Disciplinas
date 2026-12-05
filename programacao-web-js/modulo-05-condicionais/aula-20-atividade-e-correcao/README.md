@@ -11,7 +11,7 @@ Atividade curta (metade da aula) sobre a [aula 19](../aula-19-if-e-else/). Na ou
 
 ### Enunciado
 
-1. **Situação:** notas 6 e 7. Calcule a média. Com `if`/`else`: média 7 ou mais é `"Aprovado"`, senão `"Recuperação"`. Caixa `situacao`, formato `Média ...: ...`
+1. **Situação:** notas 6 e 7. Calcule a média. Com `if`/`else`: média 7 ou mais é `"Aprovado"`, senão `"Recuperação"`. Caixa `situacaoAluno`, formato `Média ...: ...`
 2. **Par ou ímpar:** `numero` com o valor 38. Com `if`/`else` e o resto da divisão. Caixa `parImpar`, formato `... é par` ou `... é ímpar`
 3. **Pagamento na cantina:** o lanche custou 13.5 e o aluno deu 10. Se o valor pago cobre o lanche, mostre `Troco: R$ ...`; senão, `Faltam R$ ...`. Caixa `pagamento`.
 4. **Acesso ao sistema da escola:** `senhaCorreta` é `"horizonte2026"` e `senhaDigitada` é `"horizonte2025"`. Mostre `"Acesso liberado"` ou `"Senha incorreta"` na caixa `acesso`.

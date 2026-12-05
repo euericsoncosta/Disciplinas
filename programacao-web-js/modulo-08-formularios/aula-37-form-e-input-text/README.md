@@ -34,13 +34,13 @@ O `fieldset` desenha uma moldura em volta de campos do mesmo assunto; o `legend`
 ### `label` e `input type="text"`: um campo de texto
 
 ```html
-<label for="nome">Nome</label>
-<input type="text" id="nome">
+<label for="nomeAluno">Nome</label>
+<input type="text" id="nomeAluno">
 ```
 
 - `input type="text"`: caixa para digitar **uma linha** de texto.
-- `id="nome"`: o nome do campo para o JavaScript achar.
-- `label`: o texto que explica o campo. O `for="nome"` liga o texto ao campo de `id="nome"`: clicar no texto põe o cursor no campo.
+- `id="nomeAluno"`: o nome do campo para o JavaScript achar.
+- `label`: o texto que explica o campo. O `for="nomeAluno"` liga o texto ao campo de `id="nomeAluno"`: clicar no texto põe o cursor no campo.
 
 ### O botão (receita)
 
@@ -59,7 +59,7 @@ O `fieldset` desenha uma moldura em volta de campos do mesmo assunto; o `legend`
 
 ```js
 function mostrarInscricao() {
-  let nome = document.getElementById("nome").value;   // lê na hora do clique
+  let nome = document.getElementById("nomeAluno").value;   // lê na hora do clique
   // ...
 }
 ```
@@ -90,4 +90,4 @@ function mostrarInscricao() {
 | Console: `Uncaught TypeError: Cannot read properties of null (reading 'value')` | O id dentro de `getElementById` não existe na página. Confira no `index.html`. |
 | Aparece sempre vazio, mesmo depois de digitar | O `.value` foi lido **fora** da função, no começo do `script.js`: isso acontece quando a página abre, com os campos ainda vazios. Leia dentro da função. |
 | Ao apertar Enter num campo, nada acontece | Correto: o formulário foi feito para não enviar nem recarregar a página. Use os botões. |
-| Aparece `[object HTMLInputElement]` | Faltou o `.value`: `getElementById("nome")` sozinho é o **campo**, não o texto digitado. |
+| Aparece `[object HTMLInputElement]` | Faltou o `.value`: `getElementById("nomeAluno")` sozinho é o **campo**, não o texto digitado. |

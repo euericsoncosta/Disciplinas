@@ -13,8 +13,8 @@ Os campos já estão prontos no `index.html`. Os trechos abaixo são só para le
 ### `input type="email"`
 
 ```html
-<label for="email">E-mail</label>
-<input type="email" id="email">
+<label for="emailAluno">E-mail</label>
+<input type="email" id="emailAluno">
 ```
 
 Campo para e-mail. No celular, o teclado já mostra o `@`.
@@ -22,8 +22,8 @@ Campo para e-mail. No celular, o teclado já mostra o `@`.
 ### `input type="password"`
 
 ```html
-<label for="senha">Senha</label>
-<input type="password" id="senha">
+<label for="senhaAluno">Senha</label>
+<input type="password" id="senhaAluno">
 ```
 
 Esconde o que é digitado com bolinhas. **Nesta aula a senha é só um exemplo didático:** vamos contar quantos caracteres ela tem, **nunca** mostrar a senha na página. Login de verdade é feito no servidor, com cuidados de segurança que não fazem parte desta disciplina. Não digite uma senha que você usa de verdade.
@@ -31,8 +31,8 @@ Esconde o que é digitado com bolinhas. **Nesta aula a senha é só um exemplo d
 ### `input type="number"`
 
 ```html
-<label for="nota1">Nota 1</label>
-<input type="number" id="nota1" min="0" max="10" step="0.1">
+<label for="primeiraNota">Nota 1</label>
+<input type="number" id="primeiraNota" min="0" max="10" step="0.1">
 ```
 
 Só aceita número e mostra setinhas. `min` e `max` são o menor e o maior valor das setinhas; `step` é de quanto em quanto elas andam.
@@ -70,7 +70,7 @@ Number("2") + Number("3")    // 5     (converteu e somou)
 | `emailCadastrado` | `E-mail cadastrado: ana@escola.com` (vazio: `Preencha o e-mail`) |
 | `senhaConferida` | com `abc12`: `Senha fraca: 5 caracteres (use pelo menos 8)`; com `horizonte1`: `Senha com 10 caracteres` |
 | `soma` | notas 7 e 3: sem `Number()`, `Soma: 73`; com `Number()`, `Soma: 10` |
-| `media` | notas 7 e 3: `Média: 5`; notas 6.5 e 8: `Média: 7.25`; uma vazia: `Preencha as duas notas` |
+| `mediaNotas` | notas 7 e 3: `Média: 5`; notas 6.5 e 8: `Média: 7.25`; uma vazia: `Preencha as duas notas` |
 
 ## Erros mais comuns
 

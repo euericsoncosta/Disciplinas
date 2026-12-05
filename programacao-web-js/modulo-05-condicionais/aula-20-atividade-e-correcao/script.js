@@ -12,7 +12,7 @@
 
 
 // 1. Situação: notas 6 e 7, média. if/else: média >= 7 "Aprovado", senão "Recuperação".
-//    Caixa "situacao", formato "Média ...: ..."
+//    Caixa "situacaoAluno", formato "Média ...: ..."
 
 
 // 2. Par ou ímpar: numero = 38. if/else com o resto da divisão.

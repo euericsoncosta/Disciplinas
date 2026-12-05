@@ -20,7 +20,7 @@ let situacaoVoto = "Ainda não pode votar";
 if (idade >= 16) {
   situacaoVoto = "Pode votar";
 }
-document.getElementById("situacaoVoto").textContent = situacaoVoto;
+document.getElementById("situacaoEleitor").textContent = situacaoVoto;
 
 let tipoVoto = "";
 if (idade < 16) {
@@ -35,7 +35,7 @@ if (idade >= 18 && idade <= 70) {
 if (idade > 70) {
   tipoVoto = "Voto facultativo";
 }
-document.getElementById("tipoVoto").textContent = tipoVoto;
+document.getElementById("tipoEleitor").textContent = tipoVoto;
 
 let votosChapaA = 14;
 let votosChapaB = 11;

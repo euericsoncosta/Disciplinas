@@ -13,7 +13,7 @@
 // 1. Pode votar? Crie let idade = 16;
 //    Crie let situacaoVoto = "Ainda não pode votar";
 //    Use um if: se idade for 16 ou mais, situacaoVoto passa a ser "Pode votar".
-//    Mostre situacaoVoto na caixa "situacaoVoto".
+//    Mostre situacaoVoto na caixa "situacaoEleitor".
 
 
 // 2. Tipo de voto: crie let tipoVoto = "";
@@ -22,7 +22,7 @@
 //      16 ou 17              → "Voto facultativo"
 //      de 18 até 70          → "Voto obrigatório"
 //      mais de 70            → "Voto facultativo"
-//    Mostre tipoVoto na caixa "tipoVoto".
+//    Mostre tipoVoto na caixa "tipoEleitor".
 
 
 // 3. Eleição do grêmio: crie let votosChapaA = 14; e let votosChapaB = 11;

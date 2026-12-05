@@ -37,8 +37,8 @@ while (i <= 10) {                        texto = texto + i + "\n";
 | Caixa (id) | Aparece |
 |---|---|
 | `contagem` | os números de 1 a 10, um por linha |
-| `pares` | `2 4 6 8 10 12 14 16 18 20` |
-| `tabuada` | `8 x 1 = 8` até `8 x 10 = 80`, uma por linha (com 5: `5 x 1 = 5` até `5 x 10 = 50`) |
+| `numerosPares` | `2 4 6 8 10 12 14 16 18 20` |
+| `tabuadaDoNumero` | `8 x 1 = 8` até `8 x 10 = 80`, uma por linha (com 5: `5 x 1 = 5` até `5 x 10 = 50`) |
 
 ## Erros mais comuns
 

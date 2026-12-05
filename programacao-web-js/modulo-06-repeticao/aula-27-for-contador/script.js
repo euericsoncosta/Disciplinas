@@ -18,12 +18,12 @@
 
 // 2. Números pares de 1 a 20: use for de 1 a 20 e, dentro dele, um if:
 //    se i for par (resto da divisão por 2 igual a 0), junte i e um espaço " " no texto.
-//    Mostre na caixa "pares" (todos na mesma linha, separados por espaço).
+//    Mostre na caixa "numerosPares" (todos na mesma linha, separados por espaço).
 
 
 // 3. Tabuada: crie let numero = 8;
 //    Com for de 1 a 10, monte a tabuada no formato "8 x 1 = 8", uma por linha.
-//    Mostre na caixa "tabuada". Teste com numero 5.
+//    Mostre na caixa "tabuadaDoNumero". Teste com numero 5.
 
 
 // 4. Para pensar: no passo 2, como fazer o mesmo SEM o if, mudando só o passo do for?

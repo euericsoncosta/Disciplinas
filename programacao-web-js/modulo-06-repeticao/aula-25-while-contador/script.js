@@ -19,12 +19,12 @@
 
 // 2. Contagem regressiva do intervalo: crie let segundos = 10; e let regressiva = "";
 //    Use while para juntar 10, 9, 8, ... 1 (um por linha), diminuindo segundos em 1.
-//    Depois do laço, junte a frase "Fim do intervalo!" e mostre na caixa "regressiva".
+//    Depois do laço, junte a frase "Fim do intervalo!" e mostre na caixa "contagemRegressiva".
 
 
 // 3. Soma de 1 até um limite: crie let limite = 100; let numero = 1; e let soma = 0;
 //    Enquanto numero for menor ou igual a limite: some numero em soma e aumente numero em 1.
-//    Caixa "soma", formato: Soma de 1 a 100: ...
+//    Caixa "somaNumeros", formato: Soma de 1 a 100: ...
 //    Teste com limite 10.
 
 

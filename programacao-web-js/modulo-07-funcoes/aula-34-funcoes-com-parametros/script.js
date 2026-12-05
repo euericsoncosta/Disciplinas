@@ -11,7 +11,7 @@
 
 
 // 1. Sem parâmetros: crie a função mostrarNome(), que escreve "Meu nome é ..."
-//    (com o SEU nome) na caixa "nome". Chame a função.
+//    (com o SEU nome) na caixa "seuNome". Chame a função.
 
 
 // 2. Com parâmetros: crie a função mostrarDados(nome, idade), que escreve
@@ -30,7 +30,7 @@
 // 4. return: crie a função calcularIMC(peso, altura), que DEVOLVE (return) o IMC,
 //    sem escrever na página. Depois, fora da função:
 //      let imc = calcularIMC(73.5, 1.75);
-//    e mostre na caixa "imc" no formato "IMC: ...".
+//    e mostre na caixa "resultadoImc" no formato "IMC: ...".
 
 
 // 5. return: crie a função calcularValorFinal(valor, porcentagem), que devolve o valor

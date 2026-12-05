@@ -33,8 +33,8 @@ document.getElementById("resultado").textContent = mensagem;   // Pode votar
 |---|---|---|
 | `voto` | `Pode votar` | idade 15: `Ainda não pode votar` |
 | `parImpar` | `47 é ímpar` | numero 48: `48 é par` |
-| `situacao` | `Aprovado` | nota 5: `Reprovado` |
-| `desconto` | `Desconto: 10%` | 50 sem cupom: `Desconto: 0%`; 50 com cupom: `Desconto: 10%` |
+| `situacaoAluno` | `Aprovado` | nota 5: `Reprovado` |
+| `descontoCompra` | `Desconto: 10%` | 50 sem cupom: `Desconto: 0%`; 50 com cupom: `Desconto: 10%` |
 
 ## Erros mais comuns
 

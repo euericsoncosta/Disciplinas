@@ -35,8 +35,8 @@ Com os valores do roteiro (idade 16, votos 14 x 11, votou `true`):
 
 | Caixa (id) | Aparece |
 |---|---|
-| `situacaoVoto` | Pode votar |
-| `tipoVoto` | Voto facultativo |
+| `situacaoEleitor` | Pode votar |
+| `tipoEleitor` | Voto facultativo |
 | `resultadoGremio` | Chapa A venceu |
 | `presenca` | Presença registrada |
 | `maioria` | Chapa A tem maioria |
@@ -45,7 +45,7 @@ Testes:
 
 | Troca | Caixa | Aparece |
 |---|---|---|
-| idade 15 | `situacaoVoto` | Ainda não pode votar |
+| idade 15 | `situacaoEleitor` | Ainda não pode votar |
 | votou `false` | `presenca` | Ausência: justifique em até 60 dias |
 | votos 11 x 14 | `maioria` | Chapa A não tem maioria |
 | votos 11 x 14 | `resultadoGremio` | Chapa B venceu |

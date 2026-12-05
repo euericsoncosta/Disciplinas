@@ -11,8 +11,8 @@ Atividade curta (metade da aula) sobre a [aula 17](../aula-17-if-algoritmo-de-vo
 
 ### Enunciado
 
-1. **Frequência:** o aluno tem 70% de frequência. Comece `situacao` com `"Frequência suficiente"` e use um `if`: frequência abaixo de 75 é `"Reprovado por falta"`. Caixa `situacao`, formato `Frequência ...%: ...`
-2. **Desconto por faixa:** a compra foi de 230 reais. Comece o desconto em 0. Use dois `if`: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa `desconto`, formato `Desconto: ...% | Valor final: R$ ...`
+1. **Frequência:** o aluno tem 70% de frequência. Comece `situacao` com `"Frequência suficiente"` e use um `if`: frequência abaixo de 75 é `"Reprovado por falta"`. Caixa `situacaoAluno`, formato `Frequência ...%: ...`
+2. **Desconto por faixa:** a compra foi de 230 reais. Comece o desconto em 0. Use dois `if`: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa `descontoCompra`, formato `Desconto: ...% | Valor final: R$ ...`
 3. **Dia de laboratório:** crie `dia` com o texto `"terça"`. Comece a mensagem com `"Hoje a aula é na sala"`. Use um `if`: se o dia for `"terça"`, a mensagem passa a ser `"Hoje tem aula no laboratório"`. Caixa `laboratorio`.
 
 **Teste** cada questão trocando o valor da variável, salvando e atualizando: frequência 80 e 75; compras de 150 e de 80 reais; dia `"quarta"`.

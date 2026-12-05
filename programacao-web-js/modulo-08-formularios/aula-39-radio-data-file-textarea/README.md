@@ -35,8 +35,8 @@ if (document.getElementById("manha").checked) {
 ### `input type="date"` e `input type="time"`
 
 ```html
-<input type="date" id="data">
-<input type="time" id="hora">
+<input type="date" id="dataAula">
+<input type="time" id="horaAula">
 ```
 
 O navegador mostra um calendário e um relógio. O `.value` vem em um formato fixo: data como `"2026-03-10"` (**ano-mês-dia**, mesmo que a tela mostre 10/03/2026) e hora como `"14:30"`. Sem nada escolhido, vem `""`.
@@ -44,7 +44,7 @@ O navegador mostra um calendário e um relógio. O `.value` vem em um formato fi
 ### `input type="file"`: escolher um arquivo
 
 ```html
-<input type="file" id="arquivo">
+<input type="file" id="arquivoPlano">
 ```
 
 Nesta aula, só vamos mostrar o **nome** do arquivo escolhido, sem abrir o conteúdo. O `.value` vem assim:

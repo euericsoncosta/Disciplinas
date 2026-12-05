@@ -20,7 +20,7 @@
 
 // 3. Poupança da formatura: 50 por mês, meta 600, começando do zero.
 //    Quantos meses até alcançar a meta? Use while.
-//    Caixa "meses", formato "Meses para juntar R$ ...: ..."
+//    Caixa "mesesParaMeta", formato "Meses para juntar R$ ...: ..."
 
 
 // Teste: tabuada do 3; meta de 625; guardando 80 por mês com meta de 600.

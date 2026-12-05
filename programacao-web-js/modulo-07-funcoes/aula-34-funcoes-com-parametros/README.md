@@ -16,7 +16,7 @@ Criar funções sem parâmetros e com parâmetros, reaproveitar uma regra de aul
 
 ```js
 function mostrarNome() {
-  document.getElementById("nome").textContent = "Meu nome é Ana";
+  document.getElementById("seuNome").textContent = "Meu nome é Ana";
 }
 
 function mostrarDados(nome, idade) {
@@ -54,10 +54,10 @@ let resultado = dobro(21);   // resultado recebe 42
 
 | Caixa (id) | Aparece |
 |---|---|
-| `nome` | `Meu nome é ...` (o seu nome) |
+| `seuNome` | `Meu nome é ...` (o seu nome) |
 | `dados` | `... tem ... anos` (o seu nome e a sua idade) |
 | `voto` | com `("Ana", 16)`: `Ana, 16 anos: voto facultativo`. Com 15: `não vota`; 18 e 70: `voto obrigatório`; 71: `voto facultativo` |
-| `imc` | `IMC: 24` |
+| `resultadoImc` | `IMC: 24` |
 | `desconto` | `Valor final: R$ 184` (com 150 e 10%: `Valor final: R$ 135`) |
 
 ## Erros mais comuns

@@ -12,8 +12,8 @@ Atividade curta (metade da aula) sobre a [aula 27](../aula-27-for-contador/). Na
 ### Enunciado
 
 1. **Lançamento do foguete da Mostra Científica:** com `for`, mostre a contagem de 10 até 1, um número por linha, e depois `Lançamento!`. Caixa `regressiva`.
-2. **Números ímpares:** com `for`, mostre os ímpares de 1 a 30 na mesma linha, separados por espaço. Caixa `impares`.
-3. **Múltiplos de 3:** crie `limite` com o valor 30. Com `for` e `if`, some os números de 1 até o limite que são múltiplos de 3. Caixa `soma`, formato `Soma dos múltiplos de 3 até ...: ...`
+2. **Números ímpares:** com `for`, mostre os ímpares de 1 a 30 na mesma linha, separados por espaço. Caixa `numerosImpares`.
+3. **Múltiplos de 3:** crie `limite` com o valor 30. Com `for` e `if`, some os números de 1 até o limite que são múltiplos de 3. Caixa `somaNumeros`, formato `Soma dos múltiplos de 3 até ...: ...`
 
 **Teste:** na questão 3, troque o limite para 15.
 

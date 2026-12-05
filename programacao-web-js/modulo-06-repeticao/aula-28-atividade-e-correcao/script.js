@@ -16,11 +16,11 @@
 
 
 // 2. Números ímpares de 1 a 30 com for, na mesma linha, separados por espaço.
-//    Caixa "impares".
+//    Caixa "numerosImpares".
 
 
 // 3. Múltiplos de 3: limite = 30. Com for e if, some os múltiplos de 3 de 1 até o limite.
-//    Caixa "soma", formato "Soma dos múltiplos de 3 até ...: ..."
+//    Caixa "somaNumeros", formato "Soma dos múltiplos de 3 até ...: ..."
 
 
 // Teste: na questão 3, troque o limite para 15.

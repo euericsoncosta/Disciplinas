@@ -23,13 +23,13 @@
 
 // 3. Situação do aluno (ternário com &&): crie let nota = 7; e let frequencia = 80;
 //    Aprovado se nota >= 6 E frequência >= 75. Senão, reprovado.
-//    Mostre "Aprovado" ou "Reprovado" na caixa "situacao".
+//    Mostre "Aprovado" ou "Reprovado" na caixa "situacaoAluno".
 
 
 // 4. Desconto na loja (ternário com ||): crie let valorCompra = 150; e let temCupom = false;
 //    Ganha 10% de desconto quem comprar 100 reais ou mais OU tiver cupom. Senão, 0%.
 //    Guarde 10 ou 0 em let desconto.
-//    Caixa "desconto", formato: Desconto: 10%
+//    Caixa "descontoCompra", formato: Desconto: 10%
 
 
 // 5. Teste: idade 15; numero 48; nota 5; valorCompra 50 sem cupom; valorCompra 50 com cupom.

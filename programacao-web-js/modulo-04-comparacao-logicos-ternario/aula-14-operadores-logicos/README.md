@@ -47,18 +47,18 @@ let aprovado = nota >= 6 && frequencia >= 75;   // true && true → true
 | `eLogico` | `true && false = false` |
 | `ouLogico` | `true \|\| false = true` |
 | `naoLogico` | `!true = false` |
-| `aprovado` | `Aprovado: true` |
-| `meiaEntrada` | `Meia-entrada: true` |
+| `resultadoAprovacao` | `Aprovado: true` |
+| `direitoMeiaEntrada` | `Meia-entrada: true` |
 | `laboratorio` | `Pode usar o laboratório: false` |
 
 Testes do passo 5:
 
 | Valores | Caixa | Resultado |
 |---|---|---|
-| nota 5, frequência 80 | `aprovado` | `Aprovado: false` |
-| nota 7, frequência 60 | `aprovado` | `Aprovado: false` |
-| idade 20, estudante `true` | `meiaEntrada` | `Meia-entrada: true` |
-| idade 20, estudante `false` | `meiaEntrada` | `Meia-entrada: false` |
+| nota 5, frequência 80 | `resultadoAprovacao` | `Aprovado: false` |
+| nota 7, frequência 60 | `resultadoAprovacao` | `Aprovado: false` |
+| idade 20, estudante `true` | `direitoMeiaEntrada` | `Meia-entrada: true` |
+| idade 20, estudante `false` | `direitoMeiaEntrada` | `Meia-entrada: false` |
 | laboratorioOcupado `false` | `laboratorio` | `Pode usar o laboratório: true` |
 
 ## Erros mais comuns

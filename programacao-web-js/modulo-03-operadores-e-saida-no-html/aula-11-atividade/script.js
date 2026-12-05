@@ -12,20 +12,20 @@
 
 
 // 1. Média do bimestre: notas 6, 7.5 e 9.
-//    Caixa "media", formato "Média do bimestre: ..."
+//    Caixa "mediaBimestre", formato "Média do bimestre: ..."
 
 
 // 2. Troco na cantina: pastel 6, suco 4.5, pagou com 20.
-//    Caixa "troco", formato "Troco: R$ ..."
+//    Caixa "trocoLanche", formato "Troco: R$ ..."
 
 
 // 3. Desconto na loja: fone de 120 reais com 15% de desconto.
 //    Caixa "desconto", formato "Desconto: R$ ..."
-//    Caixa "precoFinal", formato "Preço final: R$ ..."
+//    Caixa "precoComDesconto", formato "Preço final: R$ ..."
 
 
 // 4. Divisão da conta: 150 de pizza + 15 de entrega, dividido por 5 amigos.
-//    Caixa "porPessoa", formato "Cada um paga: R$ ..."
+//    Caixa "valorPorPessoa", formato "Cada um paga: R$ ..."
 
 
 // 5. Par ou ímpar (só o cálculo): numero = 47, resto da divisão por 2.
@@ -33,11 +33,11 @@
 
 
 // 6. Interclasse: 38 alunos, times de 5. Quantos ficam sem time?
-//    Caixa "semTime", formato "Alunos sem time: ..."
+//    Caixa "alunosSemTime", formato "Alunos sem time: ..."
 
 
 // 7. IMC: peso 73.5 kg e altura 1.75 m.
-//    Caixa "imc", formato "IMC: ..."
+//    Caixa "resultadoImc", formato "IMC: ..."
 
 
 // 8. Média que não deu certo: o código abaixo mostra um resultado errado.

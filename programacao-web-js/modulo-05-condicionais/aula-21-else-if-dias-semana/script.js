@@ -14,14 +14,14 @@
 //    Use if / else if / else para guardar em let nomeDia:
 //      1 "Domingo", 2 "Segunda-feira", 3 "Terça-feira", 4 "Quarta-feira",
 //      5 "Quinta-feira", 6 "Sexta-feira", 7 "Sábado", qualquer outro "Dia inválido".
-//    Mostre na caixa "nomeDia".
+//    Mostre na caixa "diaDaSemana".
 
 
 // 2. Tipo de dia: com o mesmo dia, use if / else if / else:
 //      1 ou 7          → "Fim de semana"
 //      de 2 até 6      → "Dia de aula"
 //      qualquer outro  → "Dia inválido"
-//    Mostre na caixa "tipoDia".
+//    Mostre na caixa "classificacaoDia".
 
 
 // 3. Eleição do grêmio, agora completa: crie let votosChapaA = 14; e let votosChapaB = 11;

@@ -11,9 +11,9 @@ Atividade curta (metade da aula) sobre a [aula 23](../aula-23-switch-dias-semana
 
 ### Enunciado
 
-1. **Pedido na cantina:** `codigo` com o valor 2. Código 1: `"Pastel - R$ 6"`; 2: `"Suco - R$ 4.5"`; 3: `"Tapioca - R$ 7"`; outro: `"Código inválido"`. Caixa `pedido`.
+1. **Pedido na cantina:** `codigo` com o valor 2. Código 1: `"Pastel - R$ 6"`; 2: `"Suco - R$ 4.5"`; 3: `"Tapioca - R$ 7"`; outro: `"Código inválido"`. Caixa `pedidoLanchonete`.
 2. **Calculadora:** `a` = 10, `b` = 4 e `operacao` = `"*"`. Com `switch (operacao)`, faça a conta para `"+"`, `"-"`, `"*"` e `"/"`. Caixa `calculadora`, formato `10 * 4 = ...`. Operação desconhecida: `"Operação inválida"`.
-3. **Bimestre:** `mes` com o valor 5. Meses 2, 3 e 4: `"1º bimestre"`; 5, 6 e 7: `"2º bimestre"`; 8 e 9: `"3º bimestre"`; 10, 11 e 12: `"4º bimestre"`; 1: `"Férias"`; outro: `"Mês inválido"`. Use cases juntos. Caixa `bimestre`.
+3. **Bimestre:** `mes` com o valor 5. Meses 2, 3 e 4: `"1º bimestre"`; 5, 6 e 7: `"2º bimestre"`; 8 e 9: `"3º bimestre"`; 10, 11 e 12: `"4º bimestre"`; 1: `"Férias"`; outro: `"Mês inválido"`. Use cases juntos. Caixa `bimestreDoMes`.
 
 **Teste** trocando os valores, salvando e atualizando: códigos 1, 3 e 9; operações `"+"`, `"-"`, `"/"` e `"x"`; meses 1, 3, 8, 11 e 13.
 

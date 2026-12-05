@@ -17,26 +17,26 @@
 // =============================================================
 
 
-// 1. Crie a função mostrarEmail(): leia o campo "email".
+// 1. Crie a função mostrarEmail(): leia o campo "emailAluno".
 //    Se estiver vazio, mostre "Preencha o e-mail" na caixa "emailCadastrado".
 //    Senão, mostre "E-mail cadastrado: ana@escola.com" (com o e-mail digitado).
 
 
-// 2. Crie a função conferirSenha(): leia o campo "senha" e use .length para saber
+// 2. Crie a função conferirSenha(): leia o campo "senhaAluno" e use .length para saber
 //    quantos caracteres ela tem. NUNCA mostre a senha na página.
 //    Menos de 8 caracteres: "Senha fraca: 5 caracteres (use pelo menos 8)"
 //    8 ou mais:            "Senha com 10 caracteres"
 //    Caixa "senhaConferida". (Exemplo didático: não é um login de verdade.)
 
 
-// 3. Crie a função somarNotas(): leia "nota1" e "nota2" e mostre na caixa "soma"
+// 3. Crie a função somarNotas(): leia "primeiraNota" e "segundaNota" e mostre na caixa "soma"
 //    o texto "Soma: " seguido de nota1 + nota2.
 //    PRIMEIRO faça SEM Number(). Digite 7 e 3 e clique: o que aparece? Por quê?
 //    DEPOIS converta cada nota com Number() e teste de novo.
 
 
 // 4. Crie a função calcularMedia(): se nota1 OU nota2 estiver vazia (=== ""),
-//    mostre "Preencha as duas notas" na caixa "media".
+//    mostre "Preencha as duas notas" na caixa "mediaNotas".
 //    Senão, converta com Number(), calcule a média e mostre "Média: 5".
 //    Por que conferir o vazio ANTES de converter? (Dica: Number("") dá 0.)
 

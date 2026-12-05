@@ -18,7 +18,7 @@
 
 
 // 1. Crie a função mostrarInscricao(). Dentro dela:
-//      - leia os campos "nome", "turma" e "projeto" com .value e guarde em variáveis;
+//      - leia os campos "nomeAluno", "turmaAluno" e "nomeProjeto" com .value e guarde em variáveis;
 //      - mostre na caixa "inscricao" no formato:
 //        "Inscrição: Ana | Turma: 2º ano de Informática | Projeto: Horta automática"
 //    Antes de escrever a função, clique no botão "Mostrar inscrição" com o console
@@ -30,7 +30,7 @@
 
 
 // 3. Crie a função conferirNome(), para o botão "Conferir nome".
-//    Se o campo "nome" estiver vazio (=== ""), mostre "Preencha o nome" na caixa "mensagem".
+//    Se o campo "nomeAluno" estiver vazio (=== ""), mostre "Preencha o nome" na caixa "mensagem".
 //    Senão, mostre "Olá, Ana! Sua inscrição foi recebida." (com o nome digitado).
 
 

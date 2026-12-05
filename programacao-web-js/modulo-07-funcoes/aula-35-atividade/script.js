@@ -20,7 +20,7 @@
 // 2. Classificação do IMC: copie calcularIMC da aula 34.
 //    Crie classificarIMC(imc), que DEVOLVE o texto:
 //    < 18.5 "Abaixo do peso" | < 25 "Peso normal" | < 30 "Sobrepeso" | senão "Obesidade".
-//    Caixa "imc": "IMC 24: Peso normal" (peso 73.5, altura 1.75).
+//    Caixa "resultadoImc": "IMC 24: Peso normal" (peso 73.5, altura 1.75).
 
 
 // 3. Desconto por faixa: calcularPrecoFinal(valor) DEVOLVE o preço com desconto:

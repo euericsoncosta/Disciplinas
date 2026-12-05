@@ -17,7 +17,7 @@
       <span class="etiqueta">Aula</span>
       <h2>Sem parâmetros e com parâmetros</h2>
 <pre><code>function mostrarNome() {            // sem parâmetros: faz sempre a mesma coisa
-  document.getElementById("nome").textContent = "Meu nome é Ana";
+  document.getElementById("seuNome").textContent = "Meu nome é Ana";
 }
 
 function mostrarDados(nome, idade) { // com parâmetros: muda conforme os valores
@@ -57,8 +57,8 @@ let resultado = dobro(21);   // resultado recebe 42</code></pre>
       <h2>Resultados</h2>
       <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
 
-      <p><strong>Passo 1 · Sem parâmetros</strong> (id: <code>nome</code>)</p>
-      <p id="nome" class="saida"></p>
+      <p><strong>Passo 1 · Sem parâmetros</strong> (id: <code>seuNome</code>)</p>
+      <p id="seuNome" class="saida"></p>
 
       <p><strong>Passo 2 · Com parâmetros</strong> (id: <code>dados</code>)</p>
       <p id="dados" class="saida"></p>
@@ -66,8 +66,8 @@ let resultado = dobro(21);   // resultado recebe 42</code></pre>
       <p><strong>Passo 3 · Voto</strong> (id: <code>voto</code>)</p>
       <p id="voto" class="saida"></p>
 
-      <p><strong>Passo 4 · return: IMC</strong> (id: <code>imc</code>)</p>
-      <p id="imc" class="saida"></p>
+      <p><strong>Passo 4 · return: IMC</strong> (id: <code>resultadoImc</code>)</p>
+      <p id="resultadoImc" class="saida"></p>
 
       <p><strong>Passo 5 · return: desconto</strong> (id: <code>desconto</code>)</p>
       <p id="desconto" class="saida"></p>

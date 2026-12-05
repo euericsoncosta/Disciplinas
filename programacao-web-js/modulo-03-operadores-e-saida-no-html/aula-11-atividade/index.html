@@ -19,13 +19,13 @@
       <p>Resolva cada questão no <code>script.js</code>, logo abaixo do comentário com o mesmo número. Guarde os dados em variáveis, faça as contas com elas e mostre cada resultado na caixa indicada, usando a receita:</p>
       <pre><code>document.getElementById("id-da-caixa").textContent = valor;</code></pre>
       <ol>
-        <li><strong>Média do bimestre:</strong> as notas foram 6, 7.5 e 9. Calcule a média. Caixa <code>media</code>, formato <code>Média do bimestre: ...</code></li>
-        <li><strong>Troco na cantina:</strong> um pastel custa 6 reais e um suco 4.5. O aluno pagou com 20. Calcule o troco. Caixa <code>troco</code>, formato <code>Troco: R$ ...</code></li>
-        <li><strong>Desconto na loja:</strong> um fone custa 120 reais e está com 15% de desconto. Calcule o valor do desconto e o preço final. Caixa <code>desconto</code>, formato <code>Desconto: R$ ...</code>; caixa <code>precoFinal</code>, formato <code>Preço final: R$ ...</code></li>
-        <li><strong>Divisão da conta:</strong> uma pizzaria em Horizonte cobrou 150 reais de pizza mais 15 de entrega. A conta foi dividida igualmente entre 5 amigos. Caixa <code>porPessoa</code>, formato <code>Cada um paga: R$ ...</code></li>
+        <li><strong>Média do bimestre:</strong> as notas foram 6, 7.5 e 9. Calcule a média. Caixa <code>mediaBimestre</code>, formato <code>Média do bimestre: ...</code></li>
+        <li><strong>Troco na cantina:</strong> um pastel custa 6 reais e um suco 4.5. O aluno pagou com 20. Calcule o troco. Caixa <code>trocoLanche</code>, formato <code>Troco: R$ ...</code></li>
+        <li><strong>Desconto na loja:</strong> um fone custa 120 reais e está com 15% de desconto. Calcule o valor do desconto e o preço final. Caixa <code>desconto</code>, formato <code>Desconto: R$ ...</code>; caixa <code>precoComDesconto</code>, formato <code>Preço final: R$ ...</code></li>
+        <li><strong>Divisão da conta:</strong> uma pizzaria em Horizonte cobrou 150 reais de pizza mais 15 de entrega. A conta foi dividida igualmente entre 5 amigos. Caixa <code>valorPorPessoa</code>, formato <code>Cada um paga: R$ ...</code></li>
         <li><strong>Par ou ímpar (só o cálculo):</strong> crie a variável <code>numero</code> com o valor 47 e calcule o resto da divisão dele por 2. Caixa <code>resto</code>, formato <code>Resto de 47 por 2: ...</code> (o 47 deve vir da variável).</li>
-        <li><strong>Interclasse:</strong> a turma tem 38 alunos e cada time de futsal tem 5. Calcule quantos alunos ficam sem time. Caixa <code>semTime</code>, formato <code>Alunos sem time: ...</code></li>
-        <li><strong>IMC:</strong> peso 73.5 kg e altura 1.75 m. Calcule o IMC. Caixa <code>imc</code>, formato <code>IMC: ...</code></li>
+        <li><strong>Interclasse:</strong> a turma tem 38 alunos e cada time de futsal tem 5. Calcule quantos alunos ficam sem time. Caixa <code>alunosSemTime</code>, formato <code>Alunos sem time: ...</code></li>
+        <li><strong>IMC:</strong> peso 73.5 kg e altura 1.75 m. Calcule o IMC. Caixa <code>resultadoImc</code>, formato <code>IMC: ...</code></li>
         <li><strong>Média que não deu certo:</strong> no <code>script.js</code> já existe um código que calcula a média de três simulados e mostra na caixa <code>mediaCorrigida</code>, mas o resultado está errado. Explique o motivo em um comentário e corrija.</li>
         <li><strong>Caixa errada:</strong> no <code>script.js</code> há uma linha desativada com <code>//</code>. Ative a linha, salve, leia o erro no console e corrija, sem mexer no <code>index.html</code>. A mensagem deve aparecer na caixa <code>mensagemFinal</code>.</li>
       </ol>
@@ -34,29 +34,29 @@
     <section class="cartao">
       <h2>Resultados</h2>
 
-      <p><strong>1 · Média do bimestre</strong> (id: <code>media</code>)</p>
-      <p id="media" class="saida"></p>
+      <p><strong>1 · Média do bimestre</strong> (id: <code>mediaBimestre</code>)</p>
+      <p id="mediaBimestre" class="saida"></p>
 
-      <p><strong>2 · Troco</strong> (id: <code>troco</code>)</p>
-      <p id="troco" class="saida"></p>
+      <p><strong>2 · Troco</strong> (id: <code>trocoLanche</code>)</p>
+      <p id="trocoLanche" class="saida"></p>
 
       <p><strong>3 · Desconto</strong> (id: <code>desconto</code>)</p>
       <p id="desconto" class="saida"></p>
 
-      <p><strong>3 · Preço final</strong> (id: <code>precoFinal</code>)</p>
-      <p id="precoFinal" class="saida"></p>
+      <p><strong>3 · Preço final</strong> (id: <code>precoComDesconto</code>)</p>
+      <p id="precoComDesconto" class="saida"></p>
 
-      <p><strong>4 · Divisão da conta</strong> (id: <code>porPessoa</code>)</p>
-      <p id="porPessoa" class="saida"></p>
+      <p><strong>4 · Divisão da conta</strong> (id: <code>valorPorPessoa</code>)</p>
+      <p id="valorPorPessoa" class="saida"></p>
 
       <p><strong>5 · Resto da divisão por 2</strong> (id: <code>resto</code>)</p>
       <p id="resto" class="saida"></p>
 
-      <p><strong>6 · Interclasse</strong> (id: <code>semTime</code>)</p>
-      <p id="semTime" class="saida"></p>
+      <p><strong>6 · Interclasse</strong> (id: <code>alunosSemTime</code>)</p>
+      <p id="alunosSemTime" class="saida"></p>
 
-      <p><strong>7 · IMC</strong> (id: <code>imc</code>)</p>
-      <p id="imc" class="saida"></p>
+      <p><strong>7 · IMC</strong> (id: <code>resultadoImc</code>)</p>
+      <p id="resultadoImc" class="saida"></p>
 
       <p><strong>8 · Média dos simulados</strong> (id: <code>mediaCorrigida</code>)</p>
       <p id="mediaCorrigida" class="saida"></p>

@@ -31,7 +31,7 @@ if (nota >= 6) {
 
 ## Resultado esperado na página
 
-| idade | `situacaoVoto` | `tipoVoto` |
+| idade | `situacaoEleitor` | `tipoEleitor` |
 |:---:|---|---|
 | 15 | Ainda não pode votar | Não vota |
 | 16 | Pode votar | Voto facultativo |
@@ -53,4 +53,4 @@ if (nota >= 6) {
 | Console: `Uncaught SyntaxError: Unexpected end of input` | Faltou fechar uma chave `}`. Cada `{` precisa do seu `}`. |
 | A caixa mostra sempre o mesmo texto, para qualquer idade | A condição usa `=` (guardar) no lugar de `===` ou `>=`. |
 | Com 17 anos aparece "Voto obrigatório" | As faixas se sobrepõem ou o limite está errado (`>` no lugar de `>=`). Confira os limites de cada `if`. |
-| A caixa `tipoVoto` fica vazia | Nenhum `if` foi verdadeiro para aquela idade: falta uma faixa. |
+| A caixa `tipoEleitor` fica vazia | Nenhum `if` foi verdadeiro para aquela idade: falta uma faixa. |

@@ -14,19 +14,19 @@
 //    Use switch (dia) com um case para cada dia de 1 a 7 e default "Dia inválido".
 //      1 "Domingo", 2 "Segunda-feira", 3 "Terça-feira", 4 "Quarta-feira",
 //      5 "Quinta-feira", 6 "Sexta-feira", 7 "Sábado"
-//    Não esqueça o break no fim de cada case. Mostre na caixa "nomeDia".
+//    Não esqueça o break no fim de cada case. Mostre na caixa "diaDaSemana".
 //    Compare com a aula 21: é o mesmo problema, escrito com else if.
 
 
 // 2. Experimente: troque dia para 4, apague o break do case 4, salve e atualize.
-//    O que aparece na caixa "nomeDia"? Por quê? Depois coloque o break de volta.
+//    O que aparece na caixa "diaDaSemana"? Por quê? Depois coloque o break de volta.
 
 
 // 3. Tipo de dia com switch, juntando cases:
 //      case 1 e case 7         → "Fim de semana"
 //      case 2, 3, 4, 5 e 6     → "Dia de aula"
 //      default                 → "Dia inválido"
-//    Mostre na caixa "tipoDia".
+//    Mostre na caixa "classificacaoDia".
 
 
 // 4. Onde é a aula: as aulas de laboratório são na terça (3) e na quinta (5).

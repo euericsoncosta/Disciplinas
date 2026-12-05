@@ -18,9 +18,9 @@
       <h2>Enunciado</h2>
       <p>Use <code>switch</code> em todas as questões, com <code>break</code> e <code>default</code>.</p>
       <ol>
-        <li><strong>Pedido na cantina:</strong> <code>codigo</code> com o valor 2. Código 1: <code>"Pastel - R$ 6"</code>; 2: <code>"Suco - R$ 4.5"</code>; 3: <code>"Tapioca - R$ 7"</code>; outro: <code>"Código inválido"</code>. Caixa <code>pedido</code>.</li>
+        <li><strong>Pedido na cantina:</strong> <code>codigo</code> com o valor 2. Código 1: <code>"Pastel - R$ 6"</code>; 2: <code>"Suco - R$ 4.5"</code>; 3: <code>"Tapioca - R$ 7"</code>; outro: <code>"Código inválido"</code>. Caixa <code>pedidoLanchonete</code>.</li>
         <li><strong>Calculadora:</strong> <code>a</code> = 10, <code>b</code> = 4 e <code>operacao</code> = <code>"*"</code>. Com <code>switch (operacao)</code>, faça a conta para <code>"+"</code>, <code>"-"</code>, <code>"*"</code> e <code>"/"</code>. Caixa <code>calculadora</code>, formato <code>10 * 4 = ...</code>. Operação desconhecida: <code>"Operação inválida"</code>.</li>
-        <li><strong>Bimestre:</strong> <code>mes</code> com o valor 5. Meses 2, 3 e 4: <code>"1º bimestre"</code>; 5, 6 e 7: <code>"2º bimestre"</code>; 8 e 9: <code>"3º bimestre"</code>; 10, 11 e 12: <code>"4º bimestre"</code>; 1: <code>"Férias"</code>; outro: <code>"Mês inválido"</code>. Use cases juntos. Caixa <code>bimestre</code>.</li>
+        <li><strong>Bimestre:</strong> <code>mes</code> com o valor 5. Meses 2, 3 e 4: <code>"1º bimestre"</code>; 5, 6 e 7: <code>"2º bimestre"</code>; 8 e 9: <code>"3º bimestre"</code>; 10, 11 e 12: <code>"4º bimestre"</code>; 1: <code>"Férias"</code>; outro: <code>"Mês inválido"</code>. Use cases juntos. Caixa <code>bimestreDoMes</code>.</li>
       </ol>
       <p><strong>Teste:</strong> códigos 1, 3 e 9; operações <code>"+"</code>, <code>"-"</code>, <code>"/"</code> e <code>"x"</code>; meses 1, 3, 8, 11 e 13.</p>
     </section>
@@ -29,14 +29,14 @@
       <h2>Resultados</h2>
       <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
 
-      <p><strong>1 · Pedido na cantina</strong> (id: <code>pedido</code>)</p>
-      <p id="pedido" class="saida"></p>
+      <p><strong>1 · Pedido na cantina</strong> (id: <code>pedidoLanchonete</code>)</p>
+      <p id="pedidoLanchonete" class="saida"></p>
 
       <p><strong>2 · Calculadora</strong> (id: <code>calculadora</code>)</p>
       <p id="calculadora" class="saida"></p>
 
-      <p><strong>3 · Bimestre</strong> (id: <code>bimestre</code>)</p>
-      <p id="bimestre" class="saida"></p>
+      <p><strong>3 · Bimestre</strong> (id: <code>bimestreDoMes</code>)</p>
+      <p id="bimestreDoMes" class="saida"></p>
     </section>
   </main>
 

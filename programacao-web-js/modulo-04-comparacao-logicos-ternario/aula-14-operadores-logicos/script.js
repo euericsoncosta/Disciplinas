@@ -21,13 +21,13 @@
 // 2. Aprovação: o aluno é aprovado se tiver nota maior ou igual a 6 E frequência maior ou igual a 75.
 //    Crie let nota = 7; e let frequencia = 80;
 //    Crie let aprovado com a comparação completa (use &&).
-//    Caixa "aprovado", formato: Aprovado: true
+//    Caixa "resultadoAprovacao", formato: Aprovado: true
 
 
 // 3. Meia-entrada no cinema: tem direito quem tem menos de 18 anos OU é estudante.
 //    Crie let idade = 17; e let estudante = false;
 //    Crie let meiaEntrada com a comparação completa (use ||).
-//    Caixa "meiaEntrada", formato: Meia-entrada: true
+//    Caixa "direitoMeiaEntrada", formato: Meia-entrada: true
 
 
 // 4. Laboratório: só pode usar se ele NÃO estiver ocupado.

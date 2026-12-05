@@ -44,8 +44,8 @@ document.getElementById("contagem").textContent = texto;   // 1, 2 e 3, um por l
 | Caixa (id) | Aparece |
 |---|---|
 | `contagem` | os números de 1 a 10, um por linha |
-| `regressiva` | os números de 10 a 1, um por linha, e depois `Fim do intervalo!` |
-| `soma` | `Soma de 1 a 100: 5050` (com limite 10: `Soma de 1 a 10: 55`) |
+| `contagemRegressiva` | os números de 10 a 1, um por linha, e depois `Fim do intervalo!` |
+| `somaNumeros` | `Soma de 1 a 100: 5050` (com limite 10: `Soma de 1 a 10: 55`) |
 
 ## Erros mais comuns
 

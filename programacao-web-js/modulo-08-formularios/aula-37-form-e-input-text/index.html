@@ -20,8 +20,8 @@
         <li><code>&lt;form&gt;</code>: agrupa todos os campos do formulário.</li>
         <li><code>&lt;fieldset&gt;</code>: uma moldura que junta campos do mesmo assunto.</li>
         <li><code>&lt;legend&gt;</code>: o título da moldura.</li>
-        <li><code>&lt;label for="nome"&gt;</code>: o texto que explica o campo. O <code>for</code> liga o texto ao campo de mesmo <code>id</code>: clicar no texto põe o cursor no campo.</li>
-        <li><code>&lt;input type="text" id="nome"&gt;</code>: caixa para digitar uma linha de texto.</li>
+        <li><code>&lt;label for="nomeAluno"&gt;</code>: o texto que explica o campo. O <code>for</code> liga o texto ao campo de mesmo <code>id</code>: clicar no texto põe o cursor no campo.</li>
+        <li><code>&lt;input type="text" id="nomeAluno"&gt;</code>: caixa para digitar uma linha de texto.</li>
       </ul>
       <p>O formulário desta página já está pronto. Você <strong>não escreve HTML</strong>: só lê os campos no <code>script.js</code>.</p>
     </section>
@@ -44,19 +44,19 @@
       <fieldset>
         <legend>Dados do aluno</legend>
         <div class="campo">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome">
+          <label for="nomeAluno">Nome</label>
+          <input type="text" id="nomeAluno">
         </div>
         <div class="campo">
-          <label for="turma">Turma</label>
-          <input type="text" id="turma">
+          <label for="turmaAluno">Turma</label>
+          <input type="text" id="turmaAluno">
         </div>
       </fieldset>
       <fieldset>
         <legend>Projeto</legend>
         <div class="campo">
-          <label for="projeto">Nome do projeto</label>
-          <input type="text" id="projeto">
+          <label for="nomeProjeto">Nome do projeto</label>
+          <input type="text" id="nomeProjeto">
         </div>
       </fieldset>
       <button type="button" id="botaoInscricao" onclick="mostrarInscricao()">Mostrar inscrição</button>

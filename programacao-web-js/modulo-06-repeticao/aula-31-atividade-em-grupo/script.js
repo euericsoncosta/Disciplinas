@@ -21,7 +21,7 @@
 
 // PARTE 2 · Situação: frequência < 75 → "Reprovado por falta" (mesmo com média alta);
 //   senão: média >= 7 "Aprovado"; média >= 4 "Recuperação"; abaixo de 4 "Reprovado".
-//   Caixa "situacao".
+//   Caixa "situacaoAluno".
 
 
 // PARTE 3 · Plano de recuperação (while): só para quem está em recuperação.
@@ -31,7 +31,7 @@
 
 
 // PARTE 4 · Cronograma (for): uma linha por atividade extra, "Semana 1: atividade extra 1".
-//   Caixa "cronograma". Sem atividades extras: "Sem atividades extras".
+//   Caixa "cronogramaEstudos". Sem atividades extras: "Sem atividades extras".
 
 
 // TESTES: notas 5, 6, 4 (12 faltas); 8, 7, 9; 8, 7, 9 com 30 faltas; 2, 3, 4; 6, 7, 6.5; outro aluno.
