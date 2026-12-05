@@ -53,7 +53,7 @@ Aulas sem JavaScript:
 | Módulo | Tema | Aulas | Pasta |
 |:---:|---|:---:|---|
 | 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) |
-| 02 | Variáveis e tipos primitivos | 05 a 08 | `modulo-02-variaveis-e-tipos` |
+| 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |
 | 03 | Operadores matemáticos e saída no HTML | 09 a 12 | `modulo-03-operadores-e-saida-no-html` |
 | 04 | Comparação, lógicos e ternário | 13 a 16 | `modulo-04-comparacao-logicos-ternario` |
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | `modulo-05-condicionais` |
@@ -80,10 +80,10 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [02](modulo-01-introducao/aula-02/) | 01 | Criando um projeto, script interno e externo, hello world com console.log | entregue |
 | [03](modulo-01-introducao/aula-03/) | 01 | Atividade | entregue |
 | [04](modulo-01-introducao/aula-04/) | 01 | Correção (da aula 03) | entregue |
-| 05 | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | pendente |
-| 06 | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | pendente |
-| 07 | 02 | Atividade | pendente |
-| 08 | 02 | Correção | pendente |
+| [05](modulo-02-variaveis-e-tipos/aula-05/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | entregue |
+| [06](modulo-02-variaveis-e-tipos/aula-06/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | entregue |
+| [07](modulo-02-variaveis-e-tipos/aula-07/) | 02 | Atividade | entregue |
+| [08](modulo-02-variaveis-e-tipos/aula-08/) | 02 | Correção (da aula 07) | entregue |
 | 09 | 03 | Operadores matemáticos (+, -, *, /, %, **) | pendente |
 | 10 | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | pendente |
 | 11 | 03 | Atividade | pendente |

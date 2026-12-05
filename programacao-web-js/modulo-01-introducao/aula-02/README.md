@@ -40,7 +40,7 @@ Maria Eduarda da Silva
 2º ano A
 Técnico em Informática
 Idade: 16
-Fortaleza 2026
+Horizonte 2026
 ```
 
 - A mensagem do **interno** aparece primeiro, porque ele vem antes no HTML.

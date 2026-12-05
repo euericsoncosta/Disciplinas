@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 05 – Variáveis, let e const</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 05 · Variáveis, let e const</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>O que é uma variável</h2>
+      <p>Uma variável é uma <strong>caixa com nome</strong> que guarda um valor. Você cria a caixa uma vez e usa o nome dela quantas vezes quiser.</p>
+      <pre><code>let nome = "Maria";
+console.log(nome);   // mostra: Maria</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>let e const</h2>
+      <ul>
+        <li><code>let</code>: o valor <strong>pode mudar</strong> depois (pontos, idade, saldo).</li>
+        <li><code>const</code>: o valor <strong>não muda</strong> (nome da escola, ano de fundação).</li>
+      </ul>
+      <pre><code>let pontos = 10;
+pontos = 15;          // pode: pontos é let
+
+const escola = "EEEP";
+escola = "Outra";     // ERRO: escola é const</code></pre>
+      <p>A variável é <strong>dinâmica</strong>: a mesma variável <code>let</code> pode guardar um número agora e um texto depois.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 7.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+      </ol>
+    </section>
+
+    <section class="aviso-console">
+      <h2>Abra o console</h2>
+      <p>Pressione <kbd>F12</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd>) e clique na aba <strong>Console</strong>.</p>
+      <p>É lá que aparecem as mensagens do seu <code>script.js</code>.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

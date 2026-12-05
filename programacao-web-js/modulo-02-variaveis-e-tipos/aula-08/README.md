@@ -1,0 +1,35 @@
+# Aula 08 – Correção da atividade
+
+**Módulo 02 · Variáveis e tipos primitivos**
+
+Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../aula-07/)**. Não há arquivos novos: use a pasta da aula 07.
+
+## Como vai ser a correção
+
+1. Abra a sua pasta `aula-07` no VS Code e o `index.html` no navegador, com o console aberto.
+2. Vamos resolver cada questão juntos, no projetor.
+3. Compare com o seu `script.js` e corrija o que for preciso.
+4. Salve e atualize a página: o console deve mostrar todas as respostas e nenhuma mensagem vermelha.
+
+## Confira no seu código
+
+- [ ] Cada questão está logo abaixo do comentário com o mesmo número.
+- [ ] Cada variável foi criada **uma vez só** com `let` ou `const`. Para mudar o valor, usa-se só o nome.
+- [ ] Os nomes das variáveis não têm espaço nem acento.
+- [ ] O nome da variável está escrito igual em todo o código, com as mesmas maiúsculas e minúsculas.
+- [ ] Na concatenação, os espaços estão dentro das aspas.
+- [ ] Na interpolação, o texto está entre **crases**, e cada variável dentro de `${ }`.
+- [ ] Nas contas, foram usados os nomes das variáveis, não os números.
+- [ ] O arquivo foi salvo antes de atualizar a página.
+
+## Erros mais comuns
+
+| No console aparece | O que costuma ser |
+|---|---|
+| `Uncaught SyntaxError: Identifier 'nome' has already been declared` | A mesma variável foi criada duas vezes com `let` ou `const`. |
+| `Uncaught ReferenceError: nome is not defined` | O nome foi digitado diferente de onde a variável foi criada, ou a variável foi usada antes de ser criada. |
+| `${nome}` aparece escrito no console | Foram usadas aspas no lugar das crases. |
+| `Aluno:Maria` sem espaço | Faltou o espaço dentro das aspas na concatenação. |
+| Nada mudou na tela | O arquivo não foi salvo ou a página não foi atualizada. |
+
+Próximo módulo: operadores matemáticos e saída no HTML.
