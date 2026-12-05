@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Projeto Currículo (aulas 73 a 76) – Programação Web com JavaScript.
+    Esta página está pronta: você não edita o HTML nem o CSS.
+    As áreas vazias (com id) são preenchidas pelo script.js, a partir do objeto "curriculo".
+  -->
+
+  <!-- Barra de botões: ganham função na aula 75 -->
+  <nav class="barra">
+    <button type="button" id="botaoTema">Tema escuro</button>
+    <button type="button" id="botaoResumo">Mostrar só o resumo</button>
+    <button type="button" id="botaoDestaque">Destacar próxima habilidade</button>
+  </nav>
+
+  <main class="folha">
+    <!-- Cabeçalho: o nome da pessoa -->
+    <header class="cabecalho">
+      <p class="rotulo">Currículo</p>
+      <h1 id="nomePessoa"></h1>
+    </header>
+
+    <section id="secaoObjetivo" class="secao">
+      <h2>Objetivo</h2>
+      <p id="textoObjetivo"></p>
+    </section>
+
+    <!-- As seções com a classe "secao-detalhe" somem no modo resumo (aula 75) -->
+    <section id="secaoFormacao" class="secao secao-detalhe">
+      <h2>Formação</h2>
+      <p id="listaFormacao" class="linhas"></p>
+    </section>
+
+    <section id="secaoCursos" class="secao secao-detalhe">
+      <h2>Cursos</h2>
+      <p id="listaCursos" class="linhas"></p>
+    </section>
+
+    <section id="secaoHabilidades" class="secao">
+      <h2>Habilidades</h2>
+      <!-- Até 8 habilidades: um item para cada. Item vazio não aparece. -->
+      <ul id="listaHabilidades">
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+        <li class="habilidade"></li>
+      </ul>
+      <p id="habilidadeEmDestaque" class="nota"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Página feita com HTML, CSS e JavaScript.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

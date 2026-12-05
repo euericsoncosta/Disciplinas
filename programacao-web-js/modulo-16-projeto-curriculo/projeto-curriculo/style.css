@@ -1,0 +1,184 @@
+/*
+  Projeto Currículo (aulas 73 a 76) – visual próprio do projeto.
+  Você não precisa mexer neste arquivo.
+
+  Classes que o JavaScript liga e desliga (aula 75):
+    tema-escuro  → no body: troca as cores da página
+    escondido    → em qualquer elemento: esconde
+    destaque     → num item de habilidade: destaca
+*/
+
+:root {
+  --fundo: #eef1f5;
+  --folha: #ffffff;
+  --texto: #1f2933;
+  --texto-suave: #52606d;
+  --cor: #1f3a5f;
+  --realce: #f2c230;
+  --borda: #d9e0e8;
+  --etiqueta: #e4ecf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* ---------- Barra de botões ---------- */
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: var(--cor);
+}
+
+.barra button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.barra button:hover {
+  background: #ffffff;
+  color: var(--cor);
+}
+
+/* ---------- Folha do currículo ---------- */
+
+.folha {
+  max-width: 44rem;
+  margin: 1.5rem auto;
+  padding: 2rem 2.2rem;
+  background: var(--folha);
+  border-top: 0.5rem solid var(--realce);
+  border-radius: 0.4rem;
+  box-shadow: 0 0.3rem 1.2rem rgba(0, 0, 0, 0.08);
+}
+
+.cabecalho {
+  border-bottom: 2px solid var(--borda);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.rotulo {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+h1 {
+  margin: 0.2rem 0 0;
+  font-size: 2rem;
+  color: var(--cor);
+}
+
+.secao {
+  margin-top: 1.3rem;
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor);
+}
+
+.secao p {
+  margin: 0;
+}
+
+/* "\n" no texto vira quebra de linha */
+.linhas {
+  white-space: pre-line;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--borda);
+}
+
+/* ---------- Habilidades ---------- */
+
+#listaHabilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habilidade {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--etiqueta);
+  color: var(--cor);
+  font-weight: 600;
+}
+
+/* item sem texto não aparece */
+.habilidade:empty {
+  display: none;
+}
+
+.habilidade.destaque {
+  background: var(--realce);
+  color: #1f2933;
+  box-shadow: 0 0 0 3px var(--cor);
+}
+
+.nota {
+  margin-top: 0.6rem !important;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  padding: 0 1rem 1.5rem;
+}
+
+/* ---------- Classes ligadas pelo JavaScript ---------- */
+
+.escondido {
+  display: none;
+}
+
+.tema-escuro {
+  --fundo: #10161e;
+  --folha: #1b2531;
+  --texto: #e6ebf1;
+  --texto-suave: #a9b6c4;
+  --cor: #8fb8e8;
+  --borda: #34465c;
+  --etiqueta: #2a3a4f;
+}
+
+.tema-escuro .barra {
+  background: #1b2531;
+}
+
+.tema-escuro .barra button:hover {
+  color: #1b2531;
+}
