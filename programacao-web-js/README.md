@@ -1,0 +1,158 @@
+# Programação Web com JavaScript
+
+Curso Técnico em Informática · EEEP · 80 aulas
+
+## Visão geral
+
+Nesta disciplina o aluno aprende JavaScript **manipulando uma página que já existe**.
+
+> **Princípio da disciplina:** o aluno nunca escreve HTML nem CSS. Cada aula entrega o `index.html` e o `style.css` prontos, e o aluno trabalha **apenas no `script.js`**.
+
+Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir o `index.html` no navegador.
+
+## Como usar
+
+**Aluno**
+
+1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com o Git.
+2. Abra a pasta da aula no VS Code (**Arquivo → Abrir Pasta**).
+3. Abra o `index.html` no navegador (dois cliques no arquivo).
+4. Leia o `README.md` da aula e siga os comentários numerados do `script.js`.
+5. A cada passo: salve (`Ctrl + S`) e atualize a página no navegador (`F5`).
+
+**Professor**
+
+- O visual da disciplina inteira está em [`_modelo/style.css`](_modelo/style.css). Esse arquivo é a **fonte única**: cada aula tem uma cópia idêntica dele. Para mudar o visual, edite o arquivo do `_modelo/` e copie para todas as aulas. Nunca edite a cópia de uma aula só.
+- [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base, usados como ponto de partida para cada aula nova.
+- Os gabaritos **não ficam neste repositório**: estão em um repositório privado do professor, com a mesma estrutura de pastas.
+
+## Onde aparece o resultado
+
+O cronograma só apresenta a DOM formalmente na aula 65. Até lá:
+
+| Aulas | Onde o aluno vê o resultado |
+|---|---|
+| 01 a 09 | Só no **console** (`console.log`). A página mostra o enunciado e pede para abrir o console (`F12`). |
+| 10 a 64 | Na **página**, em elementos com `id` (ex.: `<p id="resultado">`), usando sempre a mesma receita, sem teoria: `document.getElementById("resultado").textContent = valor;` |
+| 65 a 67 | Explicação formal da DOM e do `querySelector`, retomando a receita que já vinham usando. |
+
+Aulas sem JavaScript:
+
+- **37 a 40 (formulários):** o formulário vem pronto no HTML; o aluno lê os valores dos campos com JS e mostra o resultado na página.
+- **41 a 48 (Git e GitHub) e 77 a 78 (GitHub Pages):** só `README.md` com roteiro passo a passo.
+- **79 e 80 (tira-dúvidas):** `README.md` com revisão e desafios opcionais.
+
+## Tipos de aula
+
+- **Aula:** conceito + prática guiada. O `README.md` traz objetivo, conceito, passo a passo e resultado esperado.
+- **Atividade:** só o enunciado e os arquivos de partida.
+- **Correção:** só um `README.md` que aponta para a atividade correspondente.
+
+## Módulos
+
+| Módulo | Tema | Aulas | Pasta |
+|:---:|---|:---:|---|
+| 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) |
+| 02 | Variáveis e tipos primitivos | 05 a 08 | `modulo-02-variaveis-e-tipos` |
+| 03 | Operadores matemáticos e saída no HTML | 09 a 12 | `modulo-03-operadores-e-saida-no-html` |
+| 04 | Comparação, lógicos e ternário | 13 a 16 | `modulo-04-comparacao-logicos-ternario` |
+| 05 | Condicionais (if, else, else if, switch) | 17 a 24 | `modulo-05-condicionais` |
+| 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | `modulo-06-repeticao` |
+| 07 | Funções | 33 a 36 | `modulo-07-funcoes` |
+| 08 | Formulários | 37 a 40 | `modulo-08-formularios` |
+| 09 | Git e GitHub | 41 a 48 | `modulo-09-git-e-github` |
+| 10 | Vetores | 49 a 52 | `modulo-10-vetores` |
+| 11 | Objetos | 53 a 56 | `modulo-11-objetos` |
+| 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | `modulo-12-percorrendo-vetores-e-objetos` |
+| 13 | Eventos | 61 a 64 | `modulo-13-eventos` |
+| 14 | DOM | 65 a 68 | `modulo-14-dom` |
+| 15 | Projeto Cadastro | 69 a 72 | `modulo-15-projeto-cadastro` |
+| 16 | Projeto Currículo | 73 a 76 | `modulo-16-projeto-curriculo` |
+| 17 | Hospedagem e GitHub Pages | 77 a 80 | `modulo-17-hospedagem-github-pages` |
+
+## As 80 aulas
+
+Só as aulas entregues têm link. As pendentes ainda não têm pasta.
+
+| Aula | Módulo | Tema | Status |
+|:---:|:---:|---|---|
+| [01](modulo-01-introducao/aula-01/) | 01 | Introdução ao JavaScript, breve história, conhecendo o JavaScript | entregue |
+| [02](modulo-01-introducao/aula-02/) | 01 | Criando um projeto, script interno e externo, hello world com console.log | entregue |
+| [03](modulo-01-introducao/aula-03/) | 01 | Atividade | entregue |
+| [04](modulo-01-introducao/aula-04/) | 01 | Correção (da aula 03) | entregue |
+| 05 | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | pendente |
+| 06 | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | pendente |
+| 07 | 02 | Atividade | pendente |
+| 08 | 02 | Correção | pendente |
+| 09 | 03 | Operadores matemáticos (+, -, *, /, %, **) | pendente |
+| 10 | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | pendente |
+| 11 | 03 | Atividade | pendente |
+| 12 | 03 | Correção | pendente |
+| 13 | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | pendente |
+| 14 | 04 | Operadores lógicos e tabela verdade | pendente |
+| 15 | 04 | Ternário, com comparação e com lógicos | pendente |
+| 16 | 04 | Atividade e correção | pendente |
+| 17 | 05 | Condição if, algoritmo de votos | pendente |
+| 18 | 05 | Atividade e correção | pendente |
+| 19 | 05 | if e else, melhorando o algoritmo de votos | pendente |
+| 20 | 05 | Atividade e correção | pendente |
+| 21 | 05 | if, else if e else, exemplo dos dias da semana | pendente |
+| 22 | 05 | Atividade e correção | pendente |
+| 23 | 05 | switch, dias da semana com switch | pendente |
+| 24 | 05 | Atividade e correção | pendente |
+| 25 | 06 | while, criando um contador | pendente |
+| 26 | 06 | Atividade e correção | pendente |
+| 27 | 06 | for, criando um contador | pendente |
+| 28 | 06 | Atividade e correção | pendente |
+| 29 | 06 | Atividade em dupla ou trio | pendente |
+| 30 | 06 | Correção | pendente |
+| 31 | 06 | Atividade em dupla ou trio | pendente |
+| 32 | 06 | Correção | pendente |
+| 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | pendente |
+| 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | pendente |
+| 35 | 07 | Atividade | pendente |
+| 36 | 07 | Correção | pendente |
+| 37 | 08 | form, fieldset, legend, label, input text | pendente |
+| 38 | 08 | input email, password, number | pendente |
+| 39 | 08 | input radio, data e hora, file, textarea | pendente |
+| 40 | 08 | Atividade e correção | pendente |
+| 41 | 09 | Sistemas de versionamento, GitHub, Git Bash | pendente |
+| 42 | 09 | Criando conta no GitHub | pendente |
+| 43 | 09 | Instalando o Git Bash, criando um projeto no GitHub | pendente |
+| 44 | 09 | Git no VS Code | pendente |
+| 45 | 09 | git init, git status, git add . | pendente |
+| 46 | 09 | git commit, git remote, git push | pendente |
+| 47 | 09 | Atividade | pendente |
+| 48 | 09 | Correção | pendente |
+| 49 | 10 | O que é um vetor, sintaxe, elementos e índices | pendente |
+| 50 | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos | pendente |
+| 51 | 10 | Imprimir concatenado, alterar elemento, remover elemento | pendente |
+| 52 | 10 | Atividade e correção | pendente |
+| 53 | 11 | O que é um objeto, sintaxe, atributos e valores | pendente |
+| 54 | 11 | Objeto com nome e idade, imprimir o objeto, imprimir um atributo | pendente |
+| 55 | 11 | Imprimir concatenado, alterar atributo, tira-dúvidas | pendente |
+| 56 | 11 | Atividade e correção | pendente |
+| 57 | 12 | for of percorrendo vetor | pendente |
+| 58 | 12 | for in percorrendo objeto | pendente |
+| 59 | 12 | Objetos dentro de vetor, percorrendo e imprimindo | pendente |
+| 60 | 12 | Atividade e correção | pendente |
+| 61 | 13 | O que é um evento, exemplos, sites com eventos | pendente |
+| 62 | 13 | Página HTML, alert, concatenando no alert | pendente |
+| 63 | 13 | Botão no HTML, onclick, chamando alert pelo onclick | pendente |
+| 64 | 13 | Atividade e correção | pendente |
+| 65 | 14 | O que é a DOM, onde é usada, exemplos | pendente |
+| 66 | 14 | Selecionando elemento, sintaxe e uso do querySelector | pendente |
+| 67 | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console | pendente |
+| 68 | 14 | Atividade e correção | pendente |
+| 69 | 15 | Projeto Cadastro: explicação e entrega do HTML | pendente |
+| 70 | 15 | Atividade | pendente |
+| 71 | 15 | Atividade | pendente |
+| 72 | 15 | Correção | pendente |
+| 73 | 16 | Projeto Currículo: explicação, abrir no VS Code | pendente |
+| 74 | 16 | Atividade | pendente |
+| 75 | 16 | Atividade | pendente |
+| 76 | 16 | Correção | pendente |
+| 77 | 17 | Servidor, hospedagem, GitHub Pages | pendente |
+| 78 | 17 | Configurando o GitHub Pages, hospedando e acessando | pendente |
+| 79 | 17 | Tira-dúvidas | pendente |
+| 80 | 17 | Tira-dúvidas | pendente |

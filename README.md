@@ -1,39 +1,15 @@
 # Disciplinas
 
-Repositório para organizar as aulas das minhas disciplinas, com os materiais de **pré-aula** e **pós-aula** de cada encontro.
+Aulas pré-prontas para os alunos do **Curso Técnico em Informática** (EEEP, ensino médio).
 
-## Estrutura
+Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lista de aulas.
 
-```
-disciplinas/
-└── <nome-da-disciplina>/
-    ├── README.md                 # ementa, cronograma, avaliação
-    └── aulas/
-        └── aula-01-<tema>/
-            ├── README.md         # plano da aula (objetivos, roteiro)
-            ├── pre-aula/         # o que o aluno faz ANTES (leituras, vídeos, aquecimento)
-            ├── material/         # o que é usado DURANTE a aula (slides, códigos, exemplos)
-            └── pos-aula/         # o que o aluno faz DEPOIS (exercícios, gabaritos, revisão)
-_modelo/                          # modelos copiados ao criar uma nova aula
-nova-aula.sh                      # script para criar uma aula a partir do modelo
-```
+| Disciplina | Pasta | Aulas | Situação |
+|---|---|:---:|---|
+| Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | Em construção: módulo 01 entregue |
 
-## Criar uma nova aula
+## Para o aluno
 
-```bash
-./nova-aula.sh <disciplina> <numero> "<tema>"
-```
-
-Exemplo:
-
-```bash
-./nova-aula.sh logica-de-programacao 3 "Estruturas condicionais"
-```
-
-Isso cria `disciplinas/logica-de-programacao/aulas/aula-03-estruturas-condicionais/` com os arquivos-modelo já preenchidos com o número e o tema. Se a disciplina ainda não existir, o `README.md` dela também é criado.
-
-## Convenções
-
-- Nomes de pastas em minúsculas, sem acento, com hífens (`logica-de-programacao`).
-- Aulas numeradas com dois dígitos (`aula-01`, `aula-02`, …) para manter a ordem.
-- Gabaritos ficam em `pos-aula/`, em arquivo separado da lista de exercícios.
+1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com o Git.
+2. Entre na pasta da sua disciplina e abra o `README.md` dela.
+3. Cada aula fica em uma pasta própria e funciona sozinha: basta abrir o `index.html` no navegador.
