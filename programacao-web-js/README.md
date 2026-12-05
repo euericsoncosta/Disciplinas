@@ -76,7 +76,7 @@ Pesos e datas: definidos pelo professor.
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |
-| 14 | DOM | 65 a 68 | `modulo-14-dom` |
+| 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |
 | 15 | Projeto Cadastro | 69 a 72 | `modulo-15-projeto-cadastro` |
 | 16 | Projeto Currículo | 73 a 76 | `modulo-16-projeto-curriculo` |
 | 17 | Hospedagem e GitHub Pages | 77 a 80 | `modulo-17-hospedagem-github-pages` |
@@ -151,10 +151,10 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [62](modulo-13-eventos/aula-62-alert-e-concatenacao/) | 13 | Página HTML, alert, concatenando no alert |  | entregue |
 | [63](modulo-13-eventos/aula-63-botao-onclick-alert/) | 13 | Botão no HTML, onclick, chamando alert pelo onclick |  | entregue |
 | [64](modulo-13-eventos/aula-64-atividade-e-correcao/) | 13 | Atividade e correção |  | entregue |
-| 65 | 14 | O que é a DOM, onde é usada, exemplos |  | pendente |
-| 66 | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | pendente |
-| 67 | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | pendente |
-| 68 | 14 | Atividade e correção |  | pendente |
+| [65](modulo-14-dom/aula-65-o-que-e-dom/) | 14 | O que é a DOM, onde é usada, exemplos |  | entregue |
+| [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
+| [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
+| [68](modulo-14-dom/aula-68-atividade-e-correcao/) | 14 | Atividade e correção |  | entregue |
 | 69 | 15 | Projeto Cadastro: explicação e entrega do HTML |  | pendente |
 | 70 | 15 | Atividade |  | pendente |
 | 71 | 15 | Atividade |  | pendente |

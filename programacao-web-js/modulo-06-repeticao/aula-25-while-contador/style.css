@@ -295,6 +295,52 @@ button:hover {
   border-style: solid;
 }
 
+/* ---------- Classes prontas para o JavaScript (DOM, aula 67 em diante) ---------- */
+/* O script.js liga e desliga estas classes com classList; o aluno não escreve CSS. */
+
+/* destaca um elemento (fundo amarelo e letra forte) */
+.destaque {
+  background: #fff3b0;
+  border-left: 0.35rem solid var(--destaque);
+  font-weight: 700;
+  padding-left: 0.5rem;
+}
+
+/* esconde um elemento (ele continua no HTML, só não aparece) */
+.escondido {
+  display: none;
+}
+
+/* tema escuro: usar no body */
+.tema-escuro {
+  --fundo: #121a24;
+  --cartao: #1c2735;
+  --texto: #e8edf3;
+  --texto-suave: #b5c0cc;
+  --borda: #34445a;
+  --saida-fundo: #22344a;
+}
+
+.tema-escuro .cartao h2,
+.tema-escuro legend {
+  color: #8fb8e8;
+}
+
+.tema-escuro code,
+.tema-escuro .cartao th {
+  background: #2a3a4f;
+}
+
+.tema-escuro .campo input,
+.tema-escuro .campo textarea {
+  background: #121a24;
+  color: var(--texto);
+}
+
+.tema-escuro .destaque {
+  background: #4a3f12;
+}
+
 /* ---------- Rodapé ---------- */
 
 .rodape {

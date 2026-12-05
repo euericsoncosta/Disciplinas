@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 65 – O que é a DOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 65 · O que é a DOM</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>O que é a DOM</h2>
+      <p>Quando o navegador abre o <code>index.html</code>, ele monta na memória uma <strong>árvore</strong> com todos os elementos da página. Essa árvore se chama <strong>DOM</strong> (<em>Document Object Model</em>, modelo de objetos do documento). O JavaScript não mexe no arquivo <code>index.html</code>: mexe na DOM, e a página na tela muda na hora.</p>
+      <p>A raiz da árvore é o <code>document</code>. Cada elemento é um <strong>nó</strong>: o <code>body</code> é <strong>filho</strong> do <code>html</code> e <strong>pai</strong> do <code>header</code>, do <code>main</code> e do <code>footer</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>A árvore desta página</h2>
+      <p>É a árvore desta própria página, como o navegador montou (os cartões aparecem resumidos):</p>
+<pre><code>document
+└── html
+    ├── head
+    │   ├── meta
+    │   ├── meta
+    │   ├── title  "Aula 65 – O que é a DOM"
+    │   └── link (style.css)
+    └── body
+        ├── header class="topo"
+        │   ├── p class="disciplina"  "Programação Web com JavaScript"
+        │   └── h1  "Aula 65 · O que é a DOM"
+        ├── main class="conteudo"
+        │   ├── section class="cartao"  (cartão "O que é a DOM")
+        │   ├── section class="cartao"  (cartão "A árvore desta página")
+        │   ├── section class="cartao"  (cartão "O que você usa desde a aula 10, agora com n…")
+        │   ├── section class="cartao"  (cartão "Onde a DOM é usada")
+        │   ├── section id="exemploDom" class="cartao"
+        │   │   ├── span class="etiqueta"
+        │   │   ├── h2  "Página de exemplo"
+        │   │   ├── p id="frase"  "A DOM é a página vista pelo JavaScript."
+        │   │   └── div class="campo"
+        │   │       ├── label for="campoCurso"
+        │   │       └── input type="text" id="campoCurso"
+        │   ├── section class="cartao"  (cartão "O que fazer")
+        │   └── section class="cartao"  (cartão "Resultados")
+        │       ├── p id="tituloDaAba" class="saida"
+        │       ├── p id="fraseLida" class="saida"
+        │       ├── p id="cursoLido" class="saida"
+        │       ├── p id="textoDoCampo" class="saida"
+        │       └── p id="elementoInexistente" class="saida"
+        ├── footer class="rodape"
+        │   ├── strong
+        │   └── kbd
+        └── script (script.js)</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>O que você usa desde a aula 10, agora com nome</h2>
+      <ul>
+        <li><code>document.getElementById("frase")</code>: procura, na árvore inteira, o elemento com esse <code>id</code> e devolve o <strong>elemento</strong>. Se não encontrar, devolve <code>null</code> (nada).</li>
+        <li><code>.textContent</code>: o <strong>texto</strong> dentro do elemento. Dá para ler e para trocar (aula 10).</li>
+        <li><code>.value</code>: o que está <strong>digitado no campo</strong> (aula 37). Campo não tem texto dentro: o <code>textContent</code> de um <code>input</code> é vazio.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Onde a DOM é usada</h2>
+      <ul>
+        <li>No número do carrinho que aumenta ao comprar.</li>
+        <li>Na mensagem de erro que aparece embaixo do campo do formulário.</li>
+        <li>No tema escuro que muda as cores da página.</li>
+        <li>No menu que abre e fecha no celular.</li>
+        <li>Em todo site que muda sem recarregar a página.</li>
+      </ul>
+    </section>
+
+    <section class="cartao" id="exemploDom">
+      <span class="etiqueta">Página de exemplo</span>
+      <h2>Página de exemplo</h2>
+      <p id="frase">A DOM é a página vista pelo JavaScript.</p>
+      <div class="campo">
+        <label for="campoCurso">Curso</label>
+        <input type="text" id="campoCurso" value="Informática">
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> troque o id no passo 4 por um que existe; erre o id do passo 2 e leia a mensagem do console.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Título da aba</strong> (id: <code>tituloDaAba</code>)</p>
+      <p id="tituloDaAba" class="saida"></p>
+
+      <p><strong>Passo 2 · Frase lida</strong> (id: <code>fraseLida</code>)</p>
+      <p id="fraseLida" class="saida"></p>
+
+      <p><strong>Passo 3 · .value do campo</strong> (id: <code>cursoLido</code>)</p>
+      <p id="cursoLido" class="saida"></p>
+
+      <p><strong>Passo 3 · textContent do campo</strong> (id: <code>textoDoCampo</code>)</p>
+      <p id="textoDoCampo" class="saida"></p>
+
+      <p><strong>Passo 4 · Elemento que não existe</strong> (id: <code>elementoInexistente</code>)</p>
+      <p id="elementoInexistente" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

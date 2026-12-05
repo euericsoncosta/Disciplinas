@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 66 – Selecionando um elemento com querySelector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 66 · Selecionando um elemento com querySelector</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>querySelector: selecionar como no CSS</h2>
+<pre><code>document.querySelector("#manchete")   // pelo id: com #
+document.querySelector(".resumo")     // pela classe: com ponto
+document.querySelector("h1")          // pela tag: só o nome</code></pre>
+      <p><code>querySelector</code> recebe um <strong>seletor</strong>, escrito como no CSS, e devolve o <strong>primeiro</strong> elemento da página que combina com ele. Se nenhum combinar, devolve <code>null</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>querySelector x getElementById</h2>
+<pre><code>document.getElementById("manchete")     // só id, sem #
+document.querySelector("#manchete")     // o mesmo elemento, com #</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Erro clássico: esquecer o # ou o ponto</h2>
+      <p><code>document.querySelector("manchete")</code> procura uma <strong>tag</strong> chamada <code>manchete</code>, que não existe: devolve <code>null</code>. Usar <code>.textContent</code> em <code>null</code> dá erro no console.</p>
+    </section>
+
+    <section class="cartao" id="noticia">
+      <span class="etiqueta">Página de exemplo</span>
+      <h2 id="manchete">Interclasse começa na segunda-feira</h2>
+      <p class="resumo">Os jogos de futsal acontecem no ginásio da escola.</p>
+      <p class="autor">Por: grêmio estudantil</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> tire o ponto do passo 2 e leia a mensagem do console; depois volte ao certo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Por id (#)</strong> (id: <code>textoManchete</code>)</p>
+      <p id="textoManchete" class="saida"></p>
+
+      <p><strong>Passo 2 · Por classe (.)</strong> (id: <code>textoResumo</code>)</p>
+      <p id="textoResumo" class="saida"></p>
+
+      <p><strong>Passo 3 · Por tag: h1</strong> (id: <code>tituloDaAula</code>)</p>
+      <p id="tituloDaAula" class="saida"></p>
+
+      <p><strong>Passo 3 · Por tag: p</strong> (id: <code>primeiroParagrafo</code>)</p>
+      <p id="primeiroParagrafo" class="saida"></p>
+
+      <p><strong>Passo 4 · Mesmo elemento?</strong> (id: <code>mesmoElemento</code>)</p>
+      <p id="mesmoElemento" class="saida"></p>
+
+      <p><strong>Passo 5 · Sem o #</strong> (id: <code>semCerquilha</code>)</p>
+      <p id="semCerquilha" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

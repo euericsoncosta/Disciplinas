@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 68 – Atividade e correção: eventos e DOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 68 · Atividade e correção: eventos e DOM</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado: painel de tarefas</h2>
+      <p>Junte eventos (módulo 13) e DOM (módulo 14). <strong>Ligue todos os botões pelo JavaScript</strong>, sem parênteses: <code>document.getElementById("idDoBotao").onclick = nomeDaFuncao;</code>.</p>
+      <ol>
+        <li><strong>Tema:</strong> crie <code>alternarTema()</code>, que alterna a classe <code>tema-escuro</code> no <code>body</code> (selecione com <code>querySelector("body")</code>). O texto do botão <code>botaoTema</code> passa a ser <code>Tema claro</code> quando o tema escuro está ligado, e volta a <code>Tema escuro</code> quando desliga. Dica: <code>elemento.classList.contains("tema-escuro")</code> dá <code>true</code> ou <code>false</code>.</li>
+        <li><strong>Dicas:</strong> crie <code>alternarDicas()</code>, que mostra e esconde o bloco <code>#blocoDicas</code> alternando a classe <code>escondido</code>. O botão <code>botaoDicas</code> mostra <code>Esconder dicas</code> quando as dicas estão aparecendo e <code>Mostrar dicas</code> quando estão escondidas.</li>
+        <li><strong>Pendentes:</strong> crie <code>destacarPendentes()</code>, que percorre com <code>for of</code> os itens com a classe <code>pendente</code> e alterna a classe <code>destaque</code> em cada um. Na caixa <code>resumoTarefas</code>: <code>Pendentes: 2 de 4 tarefas</code> (use <code>.length</code> das listas de <code>.pendente</code> e de <code>.tarefa</code>).</li>
+        <li><strong>Letra:</strong> crie <code>aumentarLetra()</code>, que muda o tamanho da letra da lista <code>#listaTarefas</code> para <code>"26px"</code> com <code>.style.fontSize</code>, e <code>voltarLetra()</code>, que volta ao normal com <code>.style.fontSize = ""</code>.</li>
+      </ol>
+      <p><strong>Teste:</strong> clique duas vezes em cada botão e confira se volta ao estado de antes; use o tema escuro junto com o destaque e as dicas.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Lembrete</h2>
+      <ul>
+        <li><code>querySelector("#id")</code>, <code>querySelector(".classe")</code>, <code>querySelector("tag")</code>: o primeiro que combina.</li>
+        <li><code>querySelectorAll(".classe")</code>: todos, para percorrer com <code>for of</code>.</li>
+        <li><code>classList.add</code>, <code>remove</code>, <code>toggle</code> e <code>contains</code>: classe <strong>sem</strong> ponto.</li>
+      </ul>
+    </section>
+
+    <section class="cartao" id="painelTarefas">
+      <span class="etiqueta">Página</span>
+      <h2>Minhas tarefas da semana</h2>
+      <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter -->
+      <form onsubmit="return false">
+        <button type="button" id="botaoTema">Tema escuro</button>
+        <button type="button" id="botaoDicas">Mostrar dicas</button>
+        <button type="button" id="botaoPendentes">Destacar pendentes</button>
+        <button type="button" id="botaoLetraGrande">Letra grande</button>
+        <button type="button" id="botaoLetraNormal">Letra normal</button>
+      </form>
+      <ul id="listaTarefas">
+        <li class="tarefa">Instalar o VS Code</li>
+        <li class="tarefa pendente">Criar a conta no GitHub</li>
+        <li class="tarefa pendente">Fazer o commit da atividade</li>
+        <li class="tarefa">Revisar o for of</li>
+      </ul>
+      <div id="blocoDicas" class="escondido">
+        <p>Dica 1: no classList, o nome da classe vai sem ponto.</p>
+        <p>Dica 2: na ligação pelo JavaScript, a função vai sem parênteses.</p>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>3 · Resumo das tarefas</strong> (id: <code>resumoTarefas</code>)</p>
+      <p id="resumoTarefas" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

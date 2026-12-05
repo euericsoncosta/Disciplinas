@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 67 – Título por id, parágrafo por classe, console e alterações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 67 · Título por id, parágrafo por classe, console e alterações</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Selecionar e imprimir no console</h2>
+<pre><code>let titulo = document.querySelector("#tituloLaboratorio");
+console.log(titulo.textContent);
+
+let primeiro = document.querySelector(".paragrafo");   // só o PRIMEIRO com a classe
+console.log(primeiro.textContent);</code></pre>
+      <p>Dois parágrafos têm a classe <code>paragrafo</code>, mas o <code>querySelector</code> devolve só o primeiro. Para pegar <strong>todos</strong>, use <code>querySelectorAll</code> e percorra com <code>for of</code> (aula 57):</p>
+<pre><code>let paragrafos = document.querySelectorAll(".paragrafo");
+for (let paragrafo of paragrafos) {
+  console.log(paragrafo.textContent);
+}
+console.log(paragrafos.length);   // 2</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Alterar o elemento selecionado</h2>
+      <ul>
+        <li><strong>Texto:</strong> <code>titulo.textContent = "Novo título";</code></li>
+        <li><strong>Estilo:</strong> <code>titulo.style.color = "darkblue";</code> e <code>titulo.style.fontSize = "28px";</code> (no CSS é <code>font-size</code>; no JavaScript, <code>fontSize</code>).</li>
+        <li><strong>Classes</strong> prontas no <code>style.css</code>: <code>elemento.classList.add("destaque")</code> liga, <code>classList.remove("destaque")</code> desliga, <code>classList.toggle("destaque")</code> alterna (liga se está desligada, desliga se está ligada).</li>
+      </ul>
+      <p>Classes prontas: <code>destaque</code> (fundo amarelo), <code>escondido</code> (some da página) e <code>tema-escuro</code> (cores escuras, para o <code>body</code>). Você não escreve CSS: só liga e desliga.</p>
+    </section>
+
+    <section class="cartao" id="laboratorio">
+      <span class="etiqueta">Página de exemplo</span>
+      <h2 id="tituloLaboratorio">Laboratório de Informática</h2>
+      <p class="paragrafo">O laboratório tem 20 computadores.</p>
+      <p class="paragrafo">Ele abre das 7h às 17h.</p>
+      <button type="button" id="botaoDestacar">Destacar parágrafos</button>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 7.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> clique no botão várias vezes; faça o passo 6 sem o <code>remove</code> e veja o parágrafo sumir.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 3 · Quantos parágrafos</strong> (id: <code>quantidadeParagrafos</code>)</p>
+      <p id="quantidadeParagrafos" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
