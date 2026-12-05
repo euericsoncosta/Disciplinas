@@ -65,7 +65,7 @@ Pesos e datas: definidos pelo professor.
 | 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) |
 | 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |
 | 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |
-| 04 | Comparação, lógicos e ternário | 13 a 16 | `modulo-04-comparacao-logicos-ternario` |
+| 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | `modulo-05-condicionais` |
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | `modulo-06-repeticao` |
 | 07 | Funções | 33 a 36 | `modulo-07-funcoes` |
@@ -98,10 +98,10 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [10](modulo-03-operadores-e-saida-no-html/aula-10-precedencia-e-imc/) | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | A1 | entregue |
 | [11](modulo-03-operadores-e-saida-no-html/aula-11-atividade/) | 03 | Atividade | A1 | entregue |
 | [12](modulo-03-operadores-e-saida-no-html/aula-12-correcao/) | 03 | Correção (da aula 11) |  | entregue |
-| 13 | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | A1 | pendente |
-| 14 | 04 | Operadores lógicos e tabela verdade | A1 | pendente |
-| 15 | 04 | Ternário, com comparação e com lógicos |  | pendente |
-| 16 | 04 | Atividade e correção | A1 | pendente |
+| [13](modulo-04-comparacao-logicos-ternario/aula-13-operadores-de-comparacao/) | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | A1 | entregue |
+| [14](modulo-04-comparacao-logicos-ternario/aula-14-operadores-logicos/) | 04 | Operadores lógicos e tabela verdade | A1 | entregue |
+| [15](modulo-04-comparacao-logicos-ternario/aula-15-ternario/) | 04 | Ternário, com comparação e com lógicos |  | entregue |
+| [16](modulo-04-comparacao-logicos-ternario/aula-16-atividade-e-correcao/) | 04 | Atividade e correção | A1 | entregue |
 | 17 | 05 | Condição if, algoritmo de votos |  | pendente |
 | 18 | 05 | Atividade e correção |  | pendente |
 | 19 | 05 | if e else, melhorando o algoritmo de votos |  | pendente |
@@ -115,9 +115,9 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | 27 | 06 | for, criando um contador |  | pendente |
 | 28 | 06 | Atividade e correção |  | pendente |
 | 29 | 06 | Atividade em dupla ou trio |  | pendente |
-| 30 | 06 | Correção |  | pendente |
+| 30 | 06 | Correção (da aula 29) |  | pendente |
 | 31 | 06 | Atividade em dupla ou trio |  | pendente |
-| 32 | 06 | Correção |  | pendente |
+| 32 | 06 | Correção (da aula 31) |  | pendente |
 | 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | A2 | pendente |
 | 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | pendente |
 | 35 | 07 | Atividade |  | pendente |

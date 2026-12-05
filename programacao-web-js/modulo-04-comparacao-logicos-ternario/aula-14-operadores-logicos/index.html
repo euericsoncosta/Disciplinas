@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 14 – Operadores lógicos e tabela verdade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 14 · Operadores lógicos e tabela verdade</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Juntando comparações</h2>
+      <ul>
+        <li><code>&amp;&amp;</code> (E): é <code>true</code> só quando <strong>os dois</strong> lados são <code>true</code>.</li>
+        <li><code>||</code> (OU): é <code>true</code> quando <strong>pelo menos um</strong> lado é <code>true</code>.</li>
+        <li><code>!</code> (NÃO): inverte: <code>!true</code> é <code>false</code> e <code>!false</code> é <code>true</code>.</li>
+      </ul>
+<pre><code>let aprovado = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75;</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Tabela verdade</h2>
+      <table>
+        <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th></tr>
+        <tr><td>true</td><td>true</td><td>true</td><td>true</td></tr>
+        <tr><td>true</td><td>false</td><td>false</td><td>true</td></tr>
+        <tr><td>false</td><td>true</td><td>false</td><td>true</td></tr>
+        <tr><td>false</td><td>false</td><td>false</td><td>false</td></tr>
+      </table>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · E (&&)</strong> (id: <code>eLogico</code>)</p>
+      <p id="eLogico" class="saida"></p>
+
+      <p><strong>Passo 1 · OU (||)</strong> (id: <code>ouLogico</code>)</p>
+      <p id="ouLogico" class="saida"></p>
+
+      <p><strong>Passo 1 · NÃO (!)</strong> (id: <code>naoLogico</code>)</p>
+      <p id="naoLogico" class="saida"></p>
+
+      <p><strong>Passo 2 · Aprovação</strong> (id: <code>aprovado</code>)</p>
+      <p id="aprovado" class="saida"></p>
+
+      <p><strong>Passo 3 · Meia-entrada</strong> (id: <code>meiaEntrada</code>)</p>
+      <p id="meiaEntrada" class="saida"></p>
+
+      <p><strong>Passo 4 · Laboratório</strong> (id: <code>laboratorio</code>)</p>
+      <p id="laboratorio" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

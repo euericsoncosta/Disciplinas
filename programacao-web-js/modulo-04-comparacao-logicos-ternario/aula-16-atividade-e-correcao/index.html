@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 16 – Atividade e correção: comparação, lógicos e ternário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 16 · Atividade e correção: comparação, lógicos e ternário</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado</h2>
+      <p>Resolva cada questão no <code>script.js</code>, logo abaixo do comentário com o mesmo número. Use variáveis, operadores de comparação, lógicos e o ternário (aulas 13 a 15).</p>
+      <ol>
+        <li><strong>Senha:</strong> crie <code>senhaDigitada</code> e <code>senhaCorreta</code>, as duas com <code>"horizonte2026"</code>. Mostre se são iguais (use <code>===</code>). Caixa <code>senha</code>, formato <code>Senha correta: ...</code></li>
+        <li><strong>== e ===:</strong> crie <code>idadeTexto</code> com <code>"16"</code> (texto) e <code>idadeNumero</code> com <code>16</code> (número). Compare as duas com <code>==</code> e com <code>===</code>. Caixa <code>comparacao</code>, formato <code>Com ==: ... | Com ===: ...</code></li>
+        <li><strong>Estágio:</strong> pode fazer estágio quem tem 16 anos ou mais <strong>e</strong> está cursando Informática. Crie <code>idade</code> (17) e <code>cursandoInformatica</code> (<code>true</code>). Caixa <code>estagio</code>, formato <code>Pode fazer estágio: ...</code></li>
+        <li><strong>Resultado da média:</strong> notas 6 e 7. Calcule a média e use o <strong>ternário</strong>: média 7 ou mais é <code>"Aprovado"</code>; abaixo de 7, <code>"Em recuperação"</code>. Caixa <code>resultado</code>, formato <code>Média ...: ...</code></li>
+        <li><strong>Entrada no laboratório:</strong> entra quem tem crachá <strong>ou</strong> está acompanhado de um professor. Crie <code>temCracha</code> (<code>false</code>) e <code>acompanhadoProfessor</code> (<code>true</code>). Use o <strong>ternário</strong> para mostrar <code>"Entrada liberada"</code> ou <code>"Entrada negada"</code> na caixa <code>laboratorio</code>.</li>
+      </ol>
+      <p>Depois de terminar, <strong>teste</strong>: troque os valores das variáveis e veja se as caixas mudam corretamente.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Senha</strong> (id: <code>senha</code>)</p>
+      <p id="senha" class="saida"></p>
+
+      <p><strong>2 · == e ===</strong> (id: <code>comparacao</code>)</p>
+      <p id="comparacao" class="saida"></p>
+
+      <p><strong>3 · Estágio</strong> (id: <code>estagio</code>)</p>
+      <p id="estagio" class="saida"></p>
+
+      <p><strong>4 · Resultado da média</strong> (id: <code>resultado</code>)</p>
+      <p id="resultado" class="saida"></p>
+
+      <p><strong>5 · Entrada no laboratório</strong> (id: <code>laboratorio</code>)</p>
+      <p id="laboratorio" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 13 – Operadores de comparação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 13 · Operadores de comparação</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Comparar sempre dá true ou false</h2>
+      <p>Um operador de comparação compara dois valores e responde com um <strong>Boolean</strong>: <code>true</code> (verdadeiro) ou <code>false</code> (falso).</p>
+      <ul>
+        <li><code>&gt;</code> maior que</li>
+        <li><code>&lt;</code> menor que</li>
+        <li><code>&gt;=</code> maior ou igual</li>
+        <li><code>&lt;=</code> menor ou igual</li>
+        <li><code>==</code> igual (só o valor)</li>
+        <li><code>===</code> estritamente igual (valor <strong>e</strong> tipo)</li>
+        <li><code>!=</code> diferente (só o valor)</li>
+        <li><code>!==</code> estritamente diferente (valor <strong>ou</strong> tipo)</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>== ou ===?</h2>
+<pre><code>"5" == 5    // true : o == converte o texto "5" em número antes de comparar
+"5" === 5   // false: um é String e o outro é Number</code></pre>
+      <p>Use sempre <strong><code>===</code></strong> e <strong><code>!==</code></strong>. Eles não fazem conversão escondida, por isso erram menos.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Maior que</strong> (id: <code>maior</code>)</p>
+      <p id="maior" class="saida"></p>
+
+      <p><strong>Passo 1 · Menor que</strong> (id: <code>menor</code>)</p>
+      <p id="menor" class="saida"></p>
+
+      <p><strong>Passo 2 · Maior ou igual</strong> (id: <code>maiorIgual</code>)</p>
+      <p id="maiorIgual" class="saida"></p>
+
+      <p><strong>Passo 2 · Menor ou igual</strong> (id: <code>menorIgual</code>)</p>
+      <p id="menorIgual" class="saida"></p>
+
+      <p><strong>Passo 3 · Igual (==)</strong> (id: <code>igualDuplo</code>)</p>
+      <p id="igualDuplo" class="saida"></p>
+
+      <p><strong>Passo 3 · Estritamente igual (===)</strong> (id: <code>igualTriplo</code>)</p>
+      <p id="igualTriplo" class="saida"></p>
+
+      <p><strong>Passo 4 · Diferente (!=)</strong> (id: <code>diferente</code>)</p>
+      <p id="diferente" class="saida"></p>
+
+      <p><strong>Passo 4 · Estritamente diferente (!==)</strong> (id: <code>diferenteEstrito</code>)</p>
+      <p id="diferenteEstrito" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

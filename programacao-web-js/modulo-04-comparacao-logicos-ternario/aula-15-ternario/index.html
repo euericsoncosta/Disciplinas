@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 15 – Operador ternário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 15 · Operador ternário</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Ternário: escolher entre dois valores</h2>
+      <p>O operador ternário faz uma pergunta e escolhe um de dois valores:</p>
+<pre><code>condição ? valorSeVerdadeiro : valorSeFalso</code></pre>
+<pre><code>let idade = 16;
+let mensagem = idade &gt;= 16 ? "Pode votar" : "Ainda não pode votar";</code></pre>
+      <p>Lê-se assim: "idade é maior ou igual a 16? Se sim, <code>"Pode votar"</code>; se não, <code>"Ainda não pode votar"</code>".</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Com operadores lógicos</h2>
+<pre><code>let situacao = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75 ? "Aprovado" : "Reprovado";</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Voto</strong> (id: <code>voto</code>)</p>
+      <p id="voto" class="saida"></p>
+
+      <p><strong>Passo 2 · Par ou ímpar</strong> (id: <code>parImpar</code>)</p>
+      <p id="parImpar" class="saida"></p>
+
+      <p><strong>Passo 3 · Situação do aluno</strong> (id: <code>situacao</code>)</p>
+      <p id="situacao" class="saida"></p>
+
+      <p><strong>Passo 4 · Desconto</strong> (id: <code>desconto</code>)</p>
+      <p id="desconto" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

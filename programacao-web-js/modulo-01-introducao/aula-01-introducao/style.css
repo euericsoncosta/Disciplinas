@@ -143,6 +143,25 @@ body {
   min-height: 2.6rem;
   font-size: 1.1rem;
   font-weight: 600;
+  white-space: pre-line; /* "\n" no texto vira quebra de linha (aulas de repetição) */
+}
+
+/* Tabelas (ex.: tabela verdade) */
+.cartao table {
+  border-collapse: collapse;
+  margin: 0.6rem 0;
+}
+
+.cartao th,
+.cartao td {
+  border: 1px solid var(--borda);
+  padding: 0.3rem 0.9rem;
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.cartao th {
+  background: #e9edf2;
 }
 
 /* ---------- Código ---------- */
