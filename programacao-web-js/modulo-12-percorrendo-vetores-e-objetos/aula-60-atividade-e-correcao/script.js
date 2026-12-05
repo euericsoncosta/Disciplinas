@@ -36,7 +36,8 @@ let equipamentos = [
 //    Caixa "avisoCadastro":
 //      algum campo vazio                         → "Preencha todos os campos"
 //      funcionando maior que quantidade (Number) → "Funcionando não pode ser maior que a quantidade"
-//      tudo certo → push de um objeto { nome, quantidade, funcionando } (números convertidos),
+//      tudo certo → push de um objeto { nome: nome, quantidade: quantidade, funcionando: funcionando }
+//                   (números convertidos),
 //                   "Cadastrado: Webcam" e atualizarTela().
 
 

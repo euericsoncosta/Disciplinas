@@ -21,7 +21,7 @@ Atividade sobre o módulo 12, juntando **vetor de objetos**, **`for of`**, **`if
 3. **Cadastrar (formulário):** crie a função `cadastrarEquipamento()`, do botão **Cadastrar equipamento**. Ela lê os campos `nomeEquipamento`, `quantidadeEquipamento` e `funcionandoEquipamento` e escreve na caixa `avisoCadastro`:
    - algum campo vazio: `Preencha todos os campos`;
    - funcionando maior que a quantidade (converta com `Number()`): `Funcionando não pode ser maior que a quantidade`;
-   - tudo certo: adiciona um objeto `{ nome, quantidade, funcionando }` ao vetor com `push` (com os números convertidos), escreve `Cadastrado: Webcam` e chama `atualizarTela()`.
+   - tudo certo: adiciona um objeto `{ nome: nome, quantidade: quantidade, funcionando: funcionando }` ao vetor com `push` (com os números convertidos), escreve `Cadastrado: Webcam` e chama `atualizarTela()`.
 
 **Teste:** cadastrar com um campo vazio; cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.
 

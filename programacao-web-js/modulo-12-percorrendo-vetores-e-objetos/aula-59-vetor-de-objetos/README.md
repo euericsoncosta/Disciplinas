@@ -54,6 +54,8 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });
 (4) [{…}, {…}, {…}, {…}]
 ```
 
+Foi assim no Chrome usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir no laboratório)**.
+
 São 4 elementos, e cada `{…}` é um objeto "fechado". Clique na setinha ▸ do vetor para ver os índices (`0`, `1`, …) e depois na setinha de cada objeto para ver os atributos.
 
 ### Na página: `[object Object]` de novo

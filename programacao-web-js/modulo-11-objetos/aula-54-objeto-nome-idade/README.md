@@ -24,6 +24,8 @@ No console (`F12`, aba **Console**), aparece:
 {nome: 'Ana', idade: 16}
 ```
 
+Foi assim no Chrome usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir no laboratório)**.
+
 Como ler:
 
 - entre **chaves**, cada atributo com o seu valor, separados por vírgula;

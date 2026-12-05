@@ -27,7 +27,7 @@
         <li><strong>Cadastrar (formulário):</strong> crie a função <code>cadastrarEquipamento()</code>, do botão. Ela lê os três campos e escreve na caixa <code>avisoCadastro</code>:      <ul>
         <li>algum campo vazio: <code>Preencha todos os campos</code>;</li>
         <li>funcionando maior que a quantidade (converta com <code>Number()</code>): <code>Funcionando não pode ser maior que a quantidade</code>;</li>
-        <li>tudo certo: adiciona um objeto <code>{ nome, quantidade, funcionando }</code> ao vetor com <code>push</code> (com os números convertidos), escreve <code>Cadastrado: Webcam</code> e chama <code>atualizarTela()</code>.</li>
+        <li>tudo certo: adiciona um objeto <code>{ nome: nome, quantidade: quantidade, funcionando: funcionando }</code> ao vetor com <code>push</code> (com os números convertidos), escreve <code>Cadastrado: Webcam</code> e chama <code>atualizarTela()</code>.</li>
       </ul></li>
       </ol>
       <p><strong>Teste:</strong> cadastrar com um campo vazio; cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.</p>

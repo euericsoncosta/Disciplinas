@@ -44,6 +44,8 @@ Com 4 elementos, os índices vão de **0 a 3**. É o erro mais comum com vetores
 (4) ['Mouse', 'Teclado', 'Monitor', 'Headset']
 ```
 
+Foi assim no Chrome usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir no laboratório)**.
+
 - `(4)`: a quantidade de elementos.
 - Entre `[ ]`: os elementos, na ordem. Textos aparecem entre aspas simples.
 - Clicando na setinha ▸ à esquerda, o console abre o vetor e mostra o **índice** de cada elemento (`0: 'Mouse'`, `1: 'Teclado'`, …) e o `length: 4`.
