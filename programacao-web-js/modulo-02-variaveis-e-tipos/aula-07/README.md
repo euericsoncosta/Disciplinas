@@ -14,7 +14,7 @@ Atividade sobre as aulas [05](../aula-05/) e [06](../aula-06/). A correção é 
 ## Enunciado
 
 1. **Cadastro:** crie as variáveis `nome`, `idade`, `turma`, `cidade` e `matriculado` com os seus dados. Mostre uma ficha de cinco linhas usando **concatenação**, no formato `Nome: Maria`.
-2. **Ficha em uma linha:** com as mesmas variáveis, mostre uma única frase usando **interpolação**, no formato `Maria, 16 anos, 2º ano A, Horizonte`.
+2. **Ficha em uma linha:** com as mesmas variáveis, mostre uma única frase usando **interpolação**, no formato `Maria, 16 anos, 2º ano de Informática, Horizonte`.
 3. **Tipos:** mostre o tipo de cada variável da questão 1 com `typeof`.
 4. **Loja:** crie variáveis para o produto `"Mouse"`, o preço `35` e a quantidade `2`. Crie uma variável `total` com a conta. Mostre, com interpolação: `2 x Mouse = R$ 70`.
 5. **Estágio:** crie `horasPorDia` (6), `diasPorSemana` (5) e `horasSemana` com a conta. Mostre `Horas por semana: 30`. Na mesma semana o estagiário fez 4 horas extras: atualize `horasSemana` e mostre `Com horas extras: 34`.

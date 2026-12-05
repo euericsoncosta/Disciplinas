@@ -37,7 +37,7 @@ Mensagem do script INTERNO (escrito dentro do index.html)
 Olá, mundo!
 Mensagem do script EXTERNO (escrito no script.js)
 Maria Eduarda da Silva
-2º ano A
+2º ano de Informática
 Técnico em Informática
 Idade: 16
 Horizonte 2026

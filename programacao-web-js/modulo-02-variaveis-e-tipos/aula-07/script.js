@@ -12,7 +12,7 @@
 //    Mostre uma ficha de cinco linhas com CONCATENAÇÃO (formato "Nome: Maria").
 
 
-// 2. Ficha em uma linha com INTERPOLAÇÃO (formato "Maria, 16 anos, 2º ano A, Horizonte").
+// 2. Ficha em uma linha com INTERPOLAÇÃO (formato "Maria, 16 anos, 2º ano de Informática, Horizonte").
 
 
 // 3. Mostre o tipo de cada variável da questão 1 com typeof.
