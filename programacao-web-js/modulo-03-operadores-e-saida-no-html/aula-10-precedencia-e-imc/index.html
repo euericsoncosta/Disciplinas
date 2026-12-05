@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 10 – Precedência, IMC e resultado na página</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 10 · Precedência, IMC e resultado na página</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Receita: mostrar um valor na página</h2>
+      <p>A partir de hoje o resultado aparece <strong>aqui na página</strong>, nas caixas azuis. Cada caixa tem um nome (<code>id</code>). Para escrever em uma caixa, use sempre esta linha:</p>
+      <pre><code>document.getElementById("resultado").textContent = valor;</code></pre>
+      <p>Troque <code>"resultado"</code> pelo <code>id</code> da caixa e <code>valor</code> pelo que quer mostrar. O <code>id</code> de cada caixa está escrito ao lado do nome dela, logo abaixo.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Precedência: quem é calculado primeiro</h2>
+      <ol>
+        <li><code>( )</code> parênteses</li>
+        <li><code>**</code> potência</li>
+        <li><code>*</code> <code>/</code> <code>%</code> multiplicação, divisão e resto</li>
+        <li><code>+</code> <code>-</code> soma e subtração</li>
+      </ol>
+      <p>No mesmo nível, a conta vai da esquerda para a direita.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+
+      <p><strong>Passo 1 · Seu nome</strong> (id: <code>nome</code>)</p>
+      <p id="nome" class="saida"></p>
+
+      <p><strong>Passo 2 · 2 + 3 * 4</strong> (id: <code>semParenteses</code>)</p>
+      <p id="semParenteses" class="saida"></p>
+
+      <p><strong>Passo 2 · (2 + 3) * 4</strong> (id: <code>comParenteses</code>)</p>
+      <p id="comParenteses" class="saida"></p>
+
+      <p><strong>Passo 3 · Média sem parênteses</strong> (id: <code>mediaErrada</code>)</p>
+      <p id="mediaErrada" class="saida"></p>
+
+      <p><strong>Passo 3 · Média com parênteses</strong> (id: <code>mediaCerta</code>)</p>
+      <p id="mediaCerta" class="saida"></p>
+
+      <p><strong>Passo 4 · IMC</strong> (id: <code>imc</code>)</p>
+      <p id="imc" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
