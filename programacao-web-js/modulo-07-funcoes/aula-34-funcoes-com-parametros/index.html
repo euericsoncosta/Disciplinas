@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 34 – Funções sem parâmetros e com parâmetros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 34 · Funções sem parâmetros e com parâmetros</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Sem parâmetros e com parâmetros</h2>
+<pre><code>function mostrarNome() {            // sem parâmetros: faz sempre a mesma coisa
+  document.getElementById("nome").textContent = "Meu nome é Ana";
+}
+
+function mostrarDados(nome, idade) { // com parâmetros: muda conforme os valores
+  document.getElementById("dados").textContent = `${nome} tem ${idade} anos`;
+}
+
+mostrarNome();
+mostrarDados("Bruno", 17);</code></pre>
+      <ul>
+        <li><strong>Parâmetro:</strong> o nome que aparece na declaração (<code>nome</code>, <code>idade</code>).</li>
+        <li><strong>Argumento:</strong> o valor passado na chamada (<code>"Bruno"</code>, <code>17</code>).</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Complemento: return</h2>
+      <p>Até aqui, as funções escreviam direto na página. Com <code>return</code>, a função <strong>devolve</strong> um valor para quem chamou, e quem chamou decide o que fazer com ele: mostrar, guardar numa variável ou usar em outra conta.</p>
+<pre><code>function dobro(numero) {
+  return numero * 2;
+}
+
+let resultado = dobro(21);   // resultado recebe 42</code></pre>
+      <p>O <code>return</code> também encerra a função: o que vier depois dele, dentro da função, não é executado.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores passados para as funções, salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Sem parâmetros</strong> (id: <code>nome</code>)</p>
+      <p id="nome" class="saida"></p>
+
+      <p><strong>Passo 2 · Com parâmetros</strong> (id: <code>dados</code>)</p>
+      <p id="dados" class="saida"></p>
+
+      <p><strong>Passo 3 · Voto</strong> (id: <code>voto</code>)</p>
+      <p id="voto" class="saida"></p>
+
+      <p><strong>Passo 4 · return: IMC</strong> (id: <code>imc</code>)</p>
+      <p id="imc" class="saida"></p>
+
+      <p><strong>Passo 5 · return: desconto</strong> (id: <code>desconto</code>)</p>
+      <p id="desconto" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

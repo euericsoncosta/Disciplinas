@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 35 – Atividade: funções</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 35 · Atividade: funções</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade</span>
+      <h2>Enunciado</h2>
+      <p>Todas as questões usam <strong>funções declaradas com <code>function</code></strong>. As questões 2, 3 e 4 usam <code>return</code>: a função devolve o valor e quem mostra na página é o código de fora.</p>
+      <ol>
+        <li><strong>Situação do aluno (função que escreve na página):</strong> crie <code>mostrarSituacao(nome, nota1, nota2, nota3, idCaixa)</code>. Ela calcula a média das três notas e escreve na caixa <code>idCaixa</code> no formato <code>Carla: média 7 (Aprovado)</code>. Regra: média 7 ou mais, <code>Aprovado</code>; 4 ou mais, <code>Recuperação</code>; abaixo de 4, <code>Reprovado</code>. Chame para Carla (8, 7 e 6) na caixa <code>aluno1</code> e para Diego (4, 5 e 6) na caixa <code>aluno2</code>.</li>
+        <li><strong>Classificação do IMC (return):</strong> copie a função <code>calcularIMC</code> da aula 34. Crie <code>classificarIMC(imc)</code>, que <strong>devolve</strong> o texto: abaixo de 18.5, <code>Abaixo do peso</code>; abaixo de 25, <code>Peso normal</code>; abaixo de 30, <code>Sobrepeso</code>; 30 ou mais, <code>Obesidade</code>. Use as duas funções para mostrar na caixa <code>imc</code> o texto <code>IMC 24: Peso normal</code> (peso 73.5, altura 1.75).</li>
+        <li><strong>Desconto por faixa (return):</strong> crie <code>calcularPrecoFinal(valor)</code>, que devolve o preço com desconto: 200 ou mais, 20%; de 100 a 199.99, 10%; abaixo de 100, sem desconto. Na caixa <code>compras</code>, mostre duas compras e o total: <code>Compra 1: R$ 184 | Compra 2: R$ 135 | Total: R$ 319</code> (compras de 230 e 150).</li>
+        <li><strong>Tabuada (return com laço):</strong> crie <code>montarTabuada(numero)</code>, que devolve o texto da tabuada de 1 a 10, uma linha por conta (<code>9 x 1 = 9</code>). Mostre a tabuada do 9 na caixa <code>tabuada</code>.</li>
+      </ol>
+      <p><strong>Teste:</strong> troque os valores nas chamadas: notas 2, 3 e 4; peso 50 e altura 1.80; compras de 80 e 100; tabuada do 4.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Aluno 1</strong> (id: <code>aluno1</code>)</p>
+      <p id="aluno1" class="saida"></p>
+
+      <p><strong>1 · Aluno 2</strong> (id: <code>aluno2</code>)</p>
+      <p id="aluno2" class="saida"></p>
+
+      <p><strong>2 · IMC</strong> (id: <code>imc</code>)</p>
+      <p id="imc" class="saida"></p>
+
+      <p><strong>3 · Compras</strong> (id: <code>compras</code>)</p>
+      <p id="compras" class="saida"></p>
+
+      <p><strong>4 · Tabuada</strong> (id: <code>tabuada</code>)</p>
+      <p id="tabuada" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
