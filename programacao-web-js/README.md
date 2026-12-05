@@ -1,6 +1,6 @@
 # Programação Web com JavaScript
 
-Curso Técnico em Informática · EEEP · 80 aulas
+Curso Técnico em Informática · EEEP · 80 aulas · **disciplina concluída: as 80 aulas estão entregues**
 
 ## Visão geral
 
@@ -12,20 +12,76 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 
 ## Como usar
 
-**Aluno**
+### Aluno
 
-1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com o Git.
-2. Abra a pasta da aula no VS Code (**Arquivo → Abrir Pasta**).
-3. Abra o `index.html` no navegador (dois cliques no arquivo).
-4. Leia o `README.md` da aula e siga os comentários numerados do `script.js`.
-5. A cada passo: salve (`Ctrl + S`) e atualize a página no navegador (`F5`).
+1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair tudo**. (Quem já sabe Git, do módulo 09, pode clonar.)
+2. Na tabela [As 80 aulas](#as-80-aulas), clique no número da aula e leia o `README.md` dela.
+3. Abra a **pasta da aula** no VS Code (**Arquivo → Abrir Pasta**). Nos projetos, abra a pasta do projeto (veja abaixo).
+4. Abra o `index.html` no navegador (dois cliques no arquivo) e o console (`F12`).
+5. Escreva **só no `script.js`**, seguindo os comentários numerados. Não mexa no `index.html` nem no `style.css`.
+6. A cada passo: salve (`Ctrl + S`) e atualize a página no navegador (`F5`). Erro em vermelho no console? Leia a mensagem: o README da correção de cada módulo explica os mais comuns.
+7. No fim da aula, guarde o seu `script.js` (no seu GitHub, a partir do módulo 09, ou num pendrive): os computadores do laboratório são compartilhados.
 
-**Professor**
+**Projetos:**
 
-- O visual da disciplina inteira está em [`_modelo/style.css`](_modelo/style.css). Esse arquivo é a **fonte única**: cada aula tem uma cópia idêntica dele. Para mudar o visual, edite o arquivo do `_modelo/` e copie para todas as aulas. Nunca edite a cópia de uma aula só.
-- [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base, usados como ponto de partida para cada aula nova.
-- Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/` (sem acento, minúsculas, com hífen, até 4 palavras depois do número), com `index.html`, `style.css`, `script.js` e `README.md` direto na pasta. Aulas sem página têm só o `README.md`.
-- Os gabaritos **não ficam neste repositório**: estão em um repositório privado do professor, com a mesma estrutura de pastas.
+- **Cadastro (módulo 15):** uma pasta única, `modulo-15-projeto-cadastro/projeto-cadastro`, usada nas aulas 69 a 72. As pastas das aulas têm só o roteiro. Você continua o mesmo `script.js` de uma aula para a outra, sem copiar nada.
+- **Currículo (módulos 16 e 17):** na aula 73 você copia `modulo-16-projeto-curriculo/projeto-curriculo` **uma vez** para fora da pasta da disciplina, com o nome `meu-curriculo`, e trabalha sempre nessa cópia. No módulo 17 ela é publicada no GitHub Pages.
+
+**Dados pessoais:** nas atividades, use sempre dados **fictícios**. No currículo, que vai para a internet, siga as regras da [aula 73](modulo-16-projeto-curriculo/aula-73-explicando-o-projeto/): nada de telefone, endereço, documento, data de nascimento completa ou foto.
+
+## Professor
+
+### Arquivos e pastas
+
+- Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/`: sem acento, minúsculas, com hífen, até 4 palavras depois do número. Uma aula com página tem exatamente `index.html`, `style.css`, `script.js` e `README.md`; aulas sem página têm só o `README.md` (correções, módulo 09, roteiros dos projetos e aulas 77 a 79).
+- Os projetos ficam em `modulo-NN-tema/projeto-nome/`, com os mesmos quatro arquivos; as pastas das aulas do projeto têm só o roteiro.
+- [`_modelo/style.css`](_modelo/style.css) é a **fonte única** do visual: cada aula (e o projeto de cadastro) tem uma cópia idêntica. Para mudar o visual, edite o `_modelo/` e copie para todas as aulas; nunca edite a cópia de uma aula só. O **projeto Currículo** é a exceção: tem `style.css` próprio, porque vira a página pessoal do aluno.
+- [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base de uma aula nova.
+- O aluno **nunca** escreve HTML nem CSS. O `script.js` de partida tem comentários-guia numerados e **nenhuma resposta**.
+- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas foram conferidas no Chromium).
+- **Gabaritos e soluções não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
+- **Ids:** nenhum `id` de elemento pode ter o mesmo nome de uma variável, parâmetro ou função usados na aula.
+- **Dados:** todos os exemplos usam pessoas e dados fictícios.
+
+### Receitas de saída e de leitura
+
+| Desde a aula | Receita |
+|:---:|---|
+| 02 | Saída no console: `console.log(valor);` |
+| 10 | Saída na página: `document.getElementById("id").textContent = valor;` (caixas com a classe `saida`) |
+| 25 | Várias linhas numa caixa: acumular num texto com `"\n"` e escrever uma vez (a classe `saida` tem `white-space: pre-line`) |
+| 37 | Leitura de campo: `document.getElementById("id").value` (sempre texto); botão com `onclick="funcao()"` no HTML |
+| 38 | Número: `Number(...)`; tamanho: `.length` |
+| 39 | Opção marcada: `.checked` |
+| 61 | Outros atributos de evento no HTML (`onchange`, `oninput`, ...), sempre só chamando uma função |
+| 63 | Evento ligado pelo JavaScript: `elemento.onclick = funcao;` (sem parênteses) |
+| 66 | `document.querySelector("#id")` |
+| 67 | `querySelectorAll`, `.style` e `classList` (`add`, `remove`, `toggle`; `contains` na aula 68) |
+
+Formulários sempre com `onsubmit="return false"` e botões com `type="button"`, para a página não recarregar.
+
+### O que cada módulo pode usar
+
+Cada aula usa só o que já foi ensinado até ela:
+
+| Desde a aula | Recurso |
+|:---:|---|
+| 13 | comparação (`===`, `!==`, `>`, ...) |
+| 14 | lógicos (`&&`, `\|\|`, `!`) |
+| 15 | ternário |
+| 17 / 19 / 21 / 23 | `if` / `else` / `else if` / `switch` |
+| 25 / 27 | `while` / `for` |
+| 33 / 34 | `function` / parâmetros e `return` |
+| 49 / 51 | vetores / `push`, `pop`, `shift` |
+| 53 | objetos |
+| 57 / 58 | `for of` / `for in` (e acesso com colchetes) |
+| 62 | `alert` |
+
+**Nunca usados** (fora do programa): `innerHTML`, `prompt`, `confirm`, arrow functions (`=>`), funções anônimas, `addEventListener`, `new`, `Math`, `toFixed`, `parseInt`, `parseFloat`, `localStorage`, `JSON`, métodos de vetor além de `push`, `pop` e `shift`, `this`, `class`. A única exceção é o **extra opcional** da aula 71 (`createElement` e `appendChild`), marcado como fora do conteúdo cobrado.
+
+### Para conferir
+
+Trechos que dependem da tela do GitHub, do navegador ou do laboratório estão marcados no texto como **(conferir na tela)** ou **(conferir no laboratório)**. A lista completa está no repositório privado do professor.
 
 ## Onde aparece o resultado
 
@@ -35,20 +91,22 @@ O cronograma só apresenta a DOM formalmente na aula 65. Até lá:
 |---|---|
 | 01 a 09 | Só no **console** (`console.log`). A página mostra o enunciado e pede para abrir o console (`F12`). |
 | 10 a 64 | Na **página**, em elementos com `id` (ex.: `<p id="resultado">`), usando sempre a mesma receita, sem teoria: `document.getElementById("resultado").textContent = valor;` |
-| 65 a 67 | Explicação formal da DOM e do `querySelector`, retomando a receita que já vinham usando. |
+| 65 a 68 | Explicação formal da DOM, do `querySelector` e do `classList`, retomando a receita que já vinham usando. |
+| 69 a 80 | Projetos e desafios: na página, com tudo o que foi visto. |
 
-Aulas sem JavaScript:
+Aulas sem página (só `README.md`):
 
-- **37 a 40 (formulários):** o formulário vem pronto no HTML; o aluno lê os valores dos campos com JS e mostra o resultado na página.
-- **41 a 48 (Git e GitHub) e 77 a 78 (GitHub Pages):** só `README.md` com roteiro passo a passo.
-- **79 e 80 (tira-dúvidas):** `README.md` com revisão e desafios opcionais.
+- **Correções** e **apresentação/roteiro dos projetos** (aulas 69 a 76, exceto as pastas de projeto).
+- **41 a 48 (Git e GitHub) e 77 e 78 (servidor, hospedagem e GitHub Pages):** roteiro passo a passo, com os comandos e a saída esperada.
+- **79 (tira-dúvidas):** revisão guiada por módulo. A **aula 80** tem página com desafios opcionais em três níveis.
 
 ## Tipos de aula
 
 - **Aula:** conceito + prática guiada. O `README.md` traz objetivo, conceito, passo a passo e resultado esperado.
 - **Atividade:** só o enunciado e os arquivos de partida.
 - **Correção:** só um `README.md` que aponta para a atividade correspondente.
-- **Aulas sem página (módulo 09, Git e GitHub):** só o `README.md`, com o roteiro passo a passo, os comandos e a saída esperada de cada um.
+- **Projeto (módulos 15 e 16):** uma pasta de projeto com a página pronta, e uma pasta de roteiro (`README.md`) para cada aula: apresentação, parte 1, parte 2 e correção.
+- **Aulas sem página (módulos 09 e 17):** só o `README.md`, com o roteiro passo a passo, os comandos e a saída esperada de cada um.
 
 ## Avaliação
 
