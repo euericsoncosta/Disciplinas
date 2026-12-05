@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 22 – Atividade e correção: else if</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 22 · Atividade e correção: else if</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado</h2>
+      <p>Use <code>if</code>, <code>else if</code> e <code>else</code> em todas as questões. Mostre cada resultado na caixa indicada.</p>
+      <ol>
+        <li><strong>Conceito do bimestre:</strong> notas 8 e 9. Calcule a média. Média 9 ou mais é conceito A; 7 ou mais, B; 5 ou mais, C; abaixo de 5, D. Caixa <code>conceito</code>, formato <code>Média ...: conceito ...</code></li>
+        <li><strong>Faixa de desconto:</strong> compra de 150 reais. Abaixo de 100: 0%; de 100 até menos de 200: 10%; 200 ou mais: 20%. Calcule o valor final. Caixa <code>desconto</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code></li>
+        <li><strong>Classificação do IMC:</strong> peso 73.5 e altura 1.75. Calcule o IMC. Abaixo de 18.5: <code>"Abaixo do peso"</code>; abaixo de 25: <code>"Peso normal"</code>; abaixo de 30: <code>"Sobrepeso"</code>; 30 ou mais: <code>"Obesidade"</code>. Caixa <code>imc</code>, formato <code>IMC ...: ...</code></li>
+      </ol>
+      <p><strong>Teste:</strong> notas 10 e 9, 5 e 6, 3 e 4; compras de 80 e 250; peso 40.5, 63 e 72 com altura 1.5.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Conceito</strong> (id: <code>conceito</code>)</p>
+      <p id="conceito" class="saida"></p>
+
+      <p><strong>2 · Desconto</strong> (id: <code>desconto</code>)</p>
+      <p id="desconto" class="saida"></p>
+
+      <p><strong>3 · IMC</strong> (id: <code>imc</code>)</p>
+      <p id="imc" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

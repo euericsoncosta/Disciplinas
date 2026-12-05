@@ -66,7 +66,7 @@ Pesos e datas: definidos pelo professor.
 | 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |
 | 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |
 | 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |
-| 05 | Condicionais (if, else, else if, switch) | 17 a 24 | `modulo-05-condicionais` |
+| 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | `modulo-06-repeticao` |
 | 07 | Funções | 33 a 36 | `modulo-07-funcoes` |
 | 08 | Formulários | 37 a 40 | `modulo-08-formularios` |
@@ -102,14 +102,14 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [14](modulo-04-comparacao-logicos-ternario/aula-14-operadores-logicos/) | 04 | Operadores lógicos e tabela verdade | A1 | entregue |
 | [15](modulo-04-comparacao-logicos-ternario/aula-15-ternario/) | 04 | Ternário, com comparação e com lógicos |  | entregue |
 | [16](modulo-04-comparacao-logicos-ternario/aula-16-atividade-e-correcao/) | 04 | Atividade e correção | A1 | entregue |
-| 17 | 05 | Condição if, algoritmo de votos |  | pendente |
-| 18 | 05 | Atividade e correção |  | pendente |
-| 19 | 05 | if e else, melhorando o algoritmo de votos |  | pendente |
-| 20 | 05 | Atividade e correção |  | pendente |
-| 21 | 05 | if, else if e else, exemplo dos dias da semana |  | pendente |
-| 22 | 05 | Atividade e correção |  | pendente |
-| 23 | 05 | switch, dias da semana com switch |  | pendente |
-| 24 | 05 | Atividade e correção |  | pendente |
+| [17](modulo-05-condicionais/aula-17-if-algoritmo-de-votos/) | 05 | Condição if, algoritmo de votos |  | entregue |
+| [18](modulo-05-condicionais/aula-18-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
+| [19](modulo-05-condicionais/aula-19-if-e-else/) | 05 | if e else, melhorando o algoritmo de votos |  | entregue |
+| [20](modulo-05-condicionais/aula-20-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
+| [21](modulo-05-condicionais/aula-21-else-if-dias-semana/) | 05 | if, else if e else, exemplo dos dias da semana |  | entregue |
+| [22](modulo-05-condicionais/aula-22-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
+| [23](modulo-05-condicionais/aula-23-switch-dias-semana/) | 05 | switch, dias da semana com switch |  | entregue |
+| [24](modulo-05-condicionais/aula-24-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
 | 25 | 06 | while, criando um contador | A1 | pendente |
 | 26 | 06 | Atividade e correção |  | pendente |
 | 27 | 06 | for, criando um contador |  | pendente |

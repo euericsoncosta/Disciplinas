@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 19 – if e else: melhorando o algoritmo de votos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 19 · if e else: melhorando o algoritmo de votos</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>if e else: um caminho ou o outro</h2>
+<pre><code>if (condição) {
+  // roda se a condição for true
+} else {
+  // roda se a condição for false
+}</code></pre>
+      <p>Com <code>else</code> não é preciso começar a variável com um valor padrão: sempre um dos dois blocos roda.</p>
+<pre><code>let situacao = "";
+if (nota &gt;= 6) {
+  situacao = "Aprovado";
+} else {
+  situacao = "Reprovado";
+}</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Melhorando o algoritmo de votos</h2>
+      <p>O <code>script.js</code> desta aula já vem com o algoritmo de votos da aula 17 funcionando. Você vai melhorá-lo com <code>else</code> e acrescentar duas novidades.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores das variáveis no <code>script.js</code>, salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Pode votar?</strong> (id: <code>situacaoVoto</code>)</p>
+      <p id="situacaoVoto" class="saida"></p>
+
+      <p><strong>Tipo de voto (da aula 17)</strong> (id: <code>tipoVoto</code>)</p>
+      <p id="tipoVoto" class="saida"></p>
+
+      <p><strong>Eleição do grêmio (da aula 17)</strong> (id: <code>resultadoGremio</code>)</p>
+      <p id="resultadoGremio" class="saida"></p>
+
+      <p><strong>Passo 2 · Presença na eleição</strong> (id: <code>presenca</code>)</p>
+      <p id="presenca" class="saida"></p>
+
+      <p><strong>Passo 3 · Maioria</strong> (id: <code>maioria</code>)</p>
+      <p id="maioria" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

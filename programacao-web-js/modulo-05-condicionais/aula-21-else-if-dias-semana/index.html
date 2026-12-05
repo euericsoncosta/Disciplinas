@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 21 – if, else if e else: dias da semana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 21 · if, else if e else: dias da semana</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>else if: mais de dois caminhos</h2>
+<pre><code>if (condição1) {
+  // condição1 é true
+} else if (condição2) {
+  // condição1 é false e condição2 é true
+} else {
+  // nenhuma das anteriores
+}</code></pre>
+      <p>O JavaScript testa de cima para baixo e para na <strong>primeira</strong> condição verdadeira. Só um bloco roda.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Dias da semana</h2>
+      <p>Os dias são numerados de 1 a 7: 1 é domingo, 2 é segunda-feira, … 7 é sábado. Qualquer outro número é inválido.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores das variáveis no <code>script.js</code>, salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Nome do dia</strong> (id: <code>nomeDia</code>)</p>
+      <p id="nomeDia" class="saida"></p>
+
+      <p><strong>Passo 2 · Tipo de dia</strong> (id: <code>tipoDia</code>)</p>
+      <p id="tipoDia" class="saida"></p>
+
+      <p><strong>Passo 3 · Eleição do grêmio</strong> (id: <code>resultadoGremio</code>)</p>
+      <p id="resultadoGremio" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
