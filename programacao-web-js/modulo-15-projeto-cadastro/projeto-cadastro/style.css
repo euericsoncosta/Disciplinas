@@ -1,0 +1,368 @@
+/*
+  Programação Web com JavaScript – visual único da disciplina.
+
+  FONTE ÚNICA: este arquivo (_modelo/style.css) é o original.
+  Cada aula tem uma cópia idêntica. Para mudar o visual, edite AQUI
+  e copie para todas as aulas. Nunca edite a cópia de uma aula só.
+
+  O aluno não precisa mexer neste arquivo.
+*/
+
+:root {
+  --fundo: #f4f6f9;
+  --cartao: #ffffff;
+  --texto: #1c2530;
+  --texto-suave: #4a5868;
+  --primaria: #1f3a5f;
+  --destaque: #f2c230;
+  --borda: #d5dce5;
+  --codigo-fundo: #1c2530;
+  --codigo-texto: #f4f6f9;
+  --aviso-fundo: #fff6d6;
+  --aviso-borda: #e0a800;
+  --saida-fundo: #e8f1fb;
+  --saida-borda: #2f6db5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 20px; /* letra grande para leitura no projetor */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.topo {
+  background: var(--primaria);
+  color: #ffffff;
+  padding: 1.2rem 1.5rem 1.4rem;
+  border-bottom: 0.4rem solid var(--destaque);
+}
+
+.topo .disciplina {
+  margin: 0 auto;
+  max-width: 46rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.topo h1 {
+  margin: 0.2rem auto 0;
+  max-width: 46rem;
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 0.6rem;
+  padding: 1rem 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.cartao h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  color: var(--primaria);
+}
+
+.cartao p {
+  margin: 0.5rem 0;
+}
+
+.cartao ol,
+.cartao ul {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+}
+
+.cartao li {
+  margin: 0.35rem 0;
+}
+
+/* Etiqueta do tipo de aula: Aula, Atividade, Correção */
+.etiqueta {
+  display: inline-block;
+  background: var(--destaque);
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Caixa "abra o console" (aulas 01 a 09) */
+.aviso-console {
+  background: var(--aviso-fundo);
+  border: 2px solid var(--aviso-borda);
+  border-radius: 0.6rem;
+  padding: 1rem 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.aviso-console h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.aviso-console p {
+  margin: 0.4rem 0;
+}
+
+/* Elementos de saída preenchidos pelo script.js (aula 10 em diante) */
+.saida {
+  background: var(--saida-fundo);
+  border-left: 0.35rem solid var(--saida-borda);
+  border-radius: 0.3rem;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  min-height: 2.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: pre-line; /* "\n" no texto vira quebra de linha (aulas de repetição) */
+}
+
+/* Tabelas (ex.: tabela verdade) */
+.cartao table {
+  border-collapse: collapse;
+  margin: 0.6rem 0;
+}
+
+.cartao th,
+.cartao td {
+  border: 1px solid var(--borda);
+  padding: 0.3rem 0.9rem;
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.cartao th {
+  background: #e9edf2;
+}
+
+/* ---------- Código ---------- */
+
+code,
+kbd,
+pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+code {
+  background: #e9edf2;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.95em;
+  white-space: nowrap; /* não quebra "Idade: 16" no meio */
+}
+
+pre {
+  background: var(--codigo-fundo);
+  color: var(--codigo-texto);
+  padding: 0.8rem 1rem;
+  border-radius: 0.4rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  white-space: pre;
+  color: inherit;
+}
+
+kbd {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #9aa6b4;
+  border-bottom-width: 3px;
+  border-radius: 0.3rem;
+  padding: 0 0.4rem;
+  font-size: 0.9em;
+}
+
+/* ---------- Formulários (aula 37 em diante) ---------- */
+
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem 0.9rem;
+  margin: 0.6rem 0 1rem;
+}
+
+legend {
+  font-weight: 700;
+  color: var(--primaria);
+  padding: 0 0.4rem;
+}
+
+.campo {
+  margin: 0.6rem 0;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.campo input,
+.campo textarea {
+  font: inherit;
+  font-size: 1rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #9aa6b4;
+  border-radius: 0.3rem;
+}
+
+.campo textarea {
+  min-height: 5rem;
+}
+
+/* campos de opção (radio): o texto fica ao lado da bolinha */
+.opcao {
+  margin: 0.3rem 0;
+}
+
+.opcao input {
+  width: auto;
+  margin-right: 0.4rem;
+}
+
+.opcao label {
+  display: inline;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--primaria);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2f6db5;
+}
+
+/* ---------- Eventos (aula 61 em diante) ---------- */
+
+/* área para testar o evento de passar o mouse (mouseover) */
+.area-evento {
+  border: 2px dashed var(--saida-borda);
+  border-radius: 0.4rem;
+  background: var(--saida-fundo);
+  padding: 1.2rem;
+  margin: 0.6rem 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primaria);
+}
+
+.area-evento:hover {
+  border-style: solid;
+}
+
+/* ---------- Classes prontas para o JavaScript (DOM, aula 67 em diante) ---------- */
+/* O script.js liga e desliga estas classes com classList; o aluno não escreve CSS. */
+
+/* destaca um elemento (fundo amarelo e letra forte) */
+.destaque {
+  background: #fff3b0;
+  border-left: 0.35rem solid var(--destaque);
+  font-weight: 700;
+  padding-left: 0.5rem;
+}
+
+/* esconde um elemento (ele continua no HTML, só não aparece) */
+.escondido {
+  display: none;
+}
+
+/* tema escuro: usar no body */
+.tema-escuro {
+  --fundo: #121a24;
+  --cartao: #1c2735;
+  --texto: #e8edf3;
+  --texto-suave: #b5c0cc;
+  --borda: #34445a;
+  --saida-fundo: #22344a;
+}
+
+.tema-escuro .cartao h2,
+.tema-escuro legend {
+  color: #8fb8e8;
+}
+
+.tema-escuro code,
+.tema-escuro .cartao th {
+  background: #2a3a4f;
+}
+
+.tema-escuro .campo input,
+.tema-escuro .campo textarea {
+  background: #121a24;
+  color: var(--texto);
+}
+
+.tema-escuro .destaque {
+  background: #4a3f12;
+}
+
+/* mensagens do projeto de cadastro (aula 71): usar junto com .saida */
+.mensagem-erro {
+  background: #fde8e8;
+  border-left-color: #c0392b;
+  color: #8e1f14;
+}
+
+.mensagem-sucesso {
+  background: #e6f6ea;
+  border-left-color: #2e8b57;
+  color: #1d5e39;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  padding: 0 1rem 2rem;
+}
+
+.rodape strong {
+  color: var(--texto);
+}

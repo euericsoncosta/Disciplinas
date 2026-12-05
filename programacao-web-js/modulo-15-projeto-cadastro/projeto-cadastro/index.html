@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto – Cadastro de alunos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Projeto · Cadastro de alunos</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Projeto</span>
+      <h2>Sobre o projeto</h2>
+      <p>Um cadastro de alunos: o formulário lê nome, idade e curso, e cada aluno vira um <strong>objeto</strong> guardado num <strong>vetor</strong>, a mesma estrutura da aula 59.</p>
+      <p>Você só escreve o <code>script.js</code>. O roteiro está nos README das aulas 69, 70 e 71.</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Projeto</span>
+      <h2>Cadastro de alunos</h2>
+      <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+      <form onsubmit="return false">
+        <fieldset>
+          <legend>Novo aluno</legend>
+          <div class="campo">
+            <label for="campoNome">Nome</label>
+            <input type="text" id="campoNome">
+          </div>
+          <div class="campo">
+            <label for="campoIdade">Idade</label>
+            <input type="text" id="campoIdade">
+          </div>
+          <div class="campo">
+            <label for="campoCurso">Curso</label>
+            <input type="text" id="campoCurso">
+          </div>
+        </fieldset>
+        <button type="button" id="botaoCadastrar">Cadastrar</button>
+        <button type="button" id="botaoRemover">Remover o último</button>
+      </form>
+      <p id="mensagemCadastro" class="saida"></p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Extra</span>
+      <h2>Lista com itens (desafio opcional da aula 71)</h2>
+      <ul id="listaExtra"></ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Alunos cadastrados</strong> (id: <code>listaAlunos</code>)</p>
+      <p id="listaAlunos" class="saida"></p>
+
+      <p><strong>Total</strong> (id: <code>totalAlunos</code>)</p>
+      <p id="totalAlunos" class="saida"></p>
+
+      <p><strong>Estatísticas (parte 2)</strong> (id: <code>estatisticasTurma</code>)</p>
+      <p id="estatisticasTurma" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

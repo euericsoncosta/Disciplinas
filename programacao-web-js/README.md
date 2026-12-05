@@ -77,7 +77,7 @@ Pesos e datas: definidos pelo professor.
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |
 | 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |
-| 15 | Projeto Cadastro | 69 a 72 | `modulo-15-projeto-cadastro` |
+| 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |
 | 16 | Projeto Currículo | 73 a 76 | `modulo-16-projeto-curriculo` |
 | 17 | Hospedagem e GitHub Pages | 77 a 80 | `modulo-17-hospedagem-github-pages` |
 
@@ -155,14 +155,14 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
 | [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
 | [68](modulo-14-dom/aula-68-atividade-e-correcao/) | 14 | Atividade e correção |  | entregue |
-| 69 | 15 | Projeto Cadastro: explicação e entrega do HTML |  | pendente |
-| 70 | 15 | Atividade |  | pendente |
-| 71 | 15 | Atividade |  | pendente |
-| 72 | 15 | Correção |  | pendente |
+| [69](modulo-15-projeto-cadastro/aula-69-explicando-o-projeto/) | 15 | Projeto Cadastro: explicação e entrega do HTML |  | entregue |
+| [70](modulo-15-projeto-cadastro/aula-70-atividade-parte-1/) | 15 | Atividade (parte 1) |  | entregue |
+| [71](modulo-15-projeto-cadastro/aula-71-atividade-parte-2/) | 15 | Atividade (parte 2) |  | entregue |
+| [72](modulo-15-projeto-cadastro/aula-72-correcao/) | 15 | Correção (das aulas 70 e 71) |  | entregue |
 | 73 | 16 | Projeto Currículo: explicação, abrir no VS Code |  | pendente |
-| 74 | 16 | Atividade |  | pendente |
-| 75 | 16 | Atividade |  | pendente |
-| 76 | 16 | Correção |  | pendente |
+| 74 | 16 | Atividade (parte 1) |  | pendente |
+| 75 | 16 | Atividade (parte 2) |  | pendente |
+| 76 | 16 | Correção (das aulas 74 e 75) |  | pendente |
 | 77 | 17 | Servidor, hospedagem, GitHub Pages |  | pendente |
 | 78 | 17 | Configurando o GitHub Pages, hospedando e acessando |  | pendente |
 | 79 | 17 | Tira-dúvidas |  | pendente |
