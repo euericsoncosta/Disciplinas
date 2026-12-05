@@ -2,11 +2,11 @@
 
 **Módulo 02 · Variáveis e tipos primitivos**
 
-Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../aula-07/)**. Não há arquivos novos: use a pasta da aula 07.
+Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../aula-07-atividade/)**. Não há arquivos novos: use a pasta da aula 07.
 
 ## Como vai ser a correção
 
-1. Abra a sua pasta `aula-07` no VS Code e o `index.html` no navegador, com o console aberto.
+1. Abra a sua pasta `aula-07-atividade` no VS Code e o `index.html` no navegador, com o console aberto.
 2. Vamos resolver cada questão juntos, no projetor.
 3. Compare com o seu `script.js` e corrija o que for preciso.
 4. Salve e atualize a página: o console deve mostrar todas as respostas e nenhuma mensagem vermelha.

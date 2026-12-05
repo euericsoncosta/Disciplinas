@@ -24,6 +24,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 
 - O visual da disciplina inteira está em [`_modelo/style.css`](_modelo/style.css). Esse arquivo é a **fonte única**: cada aula tem uma cópia idêntica dele. Para mudar o visual, edite o arquivo do `_modelo/` e copie para todas as aulas. Nunca edite a cópia de uma aula só.
 - [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base, usados como ponto de partida para cada aula nova.
+- Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/` (sem acento, minúsculas, com hífen, até 4 palavras depois do número), com `index.html`, `style.css`, `script.js` e `README.md` direto na pasta. Aulas sem página têm só o `README.md`.
 - Os gabaritos **não ficam neste repositório**: estão em um repositório privado do professor, com a mesma estrutura de pastas.
 
 ## Onde aparece o resultado
@@ -47,6 +48,15 @@ Aulas sem JavaScript:
 - **Aula:** conceito + prática guiada. O `README.md` traz objetivo, conceito, passo a passo e resultado esperado.
 - **Atividade:** só o enunciado e os arquivos de partida.
 - **Correção:** só um `README.md` que aponta para a atividade correspondente.
+
+## Avaliação
+
+A disciplina tem duas avaliações: **A1** e **A2**. A coluna **Avaliação** da tabela [As 80 aulas](#as-80-aulas) indica as aulas ligadas a cada uma.
+
+- **A1:** aulas 05, 06, 07, 08, 10, 11, 13, 14, 16 e 25.
+- **A2:** aulas 33, 34, 36, 37, 39, 40, 45, 46 e 48.
+
+Pesos e datas: definidos pelo professor.
 
 ## Módulos
 
@@ -74,85 +84,85 @@ Aulas sem JavaScript:
 
 Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 
-| Aula | Módulo | Tema | Status |
-|:---:|:---:|---|---|
-| [01](modulo-01-introducao/aula-01/) | 01 | Introdução ao JavaScript, breve história, conhecendo o JavaScript | entregue |
-| [02](modulo-01-introducao/aula-02/) | 01 | Criando um projeto, script interno e externo, hello world com console.log | entregue |
-| [03](modulo-01-introducao/aula-03/) | 01 | Atividade | entregue |
-| [04](modulo-01-introducao/aula-04/) | 01 | Correção (da aula 03) | entregue |
-| [05](modulo-02-variaveis-e-tipos/aula-05/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | entregue |
-| [06](modulo-02-variaveis-e-tipos/aula-06/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | entregue |
-| [07](modulo-02-variaveis-e-tipos/aula-07/) | 02 | Atividade | entregue |
-| [08](modulo-02-variaveis-e-tipos/aula-08/) | 02 | Correção (da aula 07) | entregue |
-| 09 | 03 | Operadores matemáticos (+, -, *, /, %, **) | pendente |
-| 10 | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | pendente |
-| 11 | 03 | Atividade | pendente |
-| 12 | 03 | Correção | pendente |
-| 13 | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | pendente |
-| 14 | 04 | Operadores lógicos e tabela verdade | pendente |
-| 15 | 04 | Ternário, com comparação e com lógicos | pendente |
-| 16 | 04 | Atividade e correção | pendente |
-| 17 | 05 | Condição if, algoritmo de votos | pendente |
-| 18 | 05 | Atividade e correção | pendente |
-| 19 | 05 | if e else, melhorando o algoritmo de votos | pendente |
-| 20 | 05 | Atividade e correção | pendente |
-| 21 | 05 | if, else if e else, exemplo dos dias da semana | pendente |
-| 22 | 05 | Atividade e correção | pendente |
-| 23 | 05 | switch, dias da semana com switch | pendente |
-| 24 | 05 | Atividade e correção | pendente |
-| 25 | 06 | while, criando um contador | pendente |
-| 26 | 06 | Atividade e correção | pendente |
-| 27 | 06 | for, criando um contador | pendente |
-| 28 | 06 | Atividade e correção | pendente |
-| 29 | 06 | Atividade em dupla ou trio | pendente |
-| 30 | 06 | Correção | pendente |
-| 31 | 06 | Atividade em dupla ou trio | pendente |
-| 32 | 06 | Correção | pendente |
-| 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | pendente |
-| 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | pendente |
-| 35 | 07 | Atividade | pendente |
-| 36 | 07 | Correção | pendente |
-| 37 | 08 | form, fieldset, legend, label, input text | pendente |
-| 38 | 08 | input email, password, number | pendente |
-| 39 | 08 | input radio, data e hora, file, textarea | pendente |
-| 40 | 08 | Atividade e correção | pendente |
-| 41 | 09 | Sistemas de versionamento, GitHub, Git Bash | pendente |
-| 42 | 09 | Criando conta no GitHub | pendente |
-| 43 | 09 | Instalando o Git Bash, criando um projeto no GitHub | pendente |
-| 44 | 09 | Git no VS Code | pendente |
-| 45 | 09 | git init, git status, git add . | pendente |
-| 46 | 09 | git commit, git remote, git push | pendente |
-| 47 | 09 | Atividade | pendente |
-| 48 | 09 | Correção | pendente |
-| 49 | 10 | O que é um vetor, sintaxe, elementos e índices | pendente |
-| 50 | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos | pendente |
-| 51 | 10 | Imprimir concatenado, alterar elemento, remover elemento | pendente |
-| 52 | 10 | Atividade e correção | pendente |
-| 53 | 11 | O que é um objeto, sintaxe, atributos e valores | pendente |
-| 54 | 11 | Objeto com nome e idade, imprimir o objeto, imprimir um atributo | pendente |
-| 55 | 11 | Imprimir concatenado, alterar atributo, tira-dúvidas | pendente |
-| 56 | 11 | Atividade e correção | pendente |
-| 57 | 12 | for of percorrendo vetor | pendente |
-| 58 | 12 | for in percorrendo objeto | pendente |
-| 59 | 12 | Objetos dentro de vetor, percorrendo e imprimindo | pendente |
-| 60 | 12 | Atividade e correção | pendente |
-| 61 | 13 | O que é um evento, exemplos, sites com eventos | pendente |
-| 62 | 13 | Página HTML, alert, concatenando no alert | pendente |
-| 63 | 13 | Botão no HTML, onclick, chamando alert pelo onclick | pendente |
-| 64 | 13 | Atividade e correção | pendente |
-| 65 | 14 | O que é a DOM, onde é usada, exemplos | pendente |
-| 66 | 14 | Selecionando elemento, sintaxe e uso do querySelector | pendente |
-| 67 | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console | pendente |
-| 68 | 14 | Atividade e correção | pendente |
-| 69 | 15 | Projeto Cadastro: explicação e entrega do HTML | pendente |
-| 70 | 15 | Atividade | pendente |
-| 71 | 15 | Atividade | pendente |
-| 72 | 15 | Correção | pendente |
-| 73 | 16 | Projeto Currículo: explicação, abrir no VS Code | pendente |
-| 74 | 16 | Atividade | pendente |
-| 75 | 16 | Atividade | pendente |
-| 76 | 16 | Correção | pendente |
-| 77 | 17 | Servidor, hospedagem, GitHub Pages | pendente |
-| 78 | 17 | Configurando o GitHub Pages, hospedando e acessando | pendente |
-| 79 | 17 | Tira-dúvidas | pendente |
-| 80 | 17 | Tira-dúvidas | pendente |
+| Aula | Módulo | Tema | Avaliação | Status |
+|:---:|:---:|---|:---:|---|
+| [01](modulo-01-introducao/aula-01-introducao/) | 01 | Introdução ao JavaScript, breve história, conhecendo o JavaScript |  | entregue |
+| [02](modulo-01-introducao/aula-02-primeiro-script/) | 01 | Criando um projeto, script interno e externo, hello world com console.log |  | entregue |
+| [03](modulo-01-introducao/aula-03-atividade/) | 01 | Atividade |  | entregue |
+| [04](modulo-01-introducao/aula-04-correcao/) | 01 | Correção (da aula 03) |  | entregue |
+| [05](modulo-02-variaveis-e-tipos/aula-05-variaveis/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | A1 | entregue |
+| [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | A1 | entregue |
+| [07](modulo-02-variaveis-e-tipos/aula-07-atividade/) | 02 | Atividade | A1 | entregue |
+| [08](modulo-02-variaveis-e-tipos/aula-08-correcao/) | 02 | Correção (da aula 07) | A1 | entregue |
+| 09 | 03 | Operadores matemáticos (+, -, *, /, %, **) |  | pendente |
+| 10 | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | A1 | pendente |
+| 11 | 03 | Atividade | A1 | pendente |
+| 12 | 03 | Correção (da aula 11) |  | pendente |
+| 13 | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | A1 | pendente |
+| 14 | 04 | Operadores lógicos e tabela verdade | A1 | pendente |
+| 15 | 04 | Ternário, com comparação e com lógicos |  | pendente |
+| 16 | 04 | Atividade e correção | A1 | pendente |
+| 17 | 05 | Condição if, algoritmo de votos |  | pendente |
+| 18 | 05 | Atividade e correção |  | pendente |
+| 19 | 05 | if e else, melhorando o algoritmo de votos |  | pendente |
+| 20 | 05 | Atividade e correção |  | pendente |
+| 21 | 05 | if, else if e else, exemplo dos dias da semana |  | pendente |
+| 22 | 05 | Atividade e correção |  | pendente |
+| 23 | 05 | switch, dias da semana com switch |  | pendente |
+| 24 | 05 | Atividade e correção |  | pendente |
+| 25 | 06 | while, criando um contador | A1 | pendente |
+| 26 | 06 | Atividade e correção |  | pendente |
+| 27 | 06 | for, criando um contador |  | pendente |
+| 28 | 06 | Atividade e correção |  | pendente |
+| 29 | 06 | Atividade em dupla ou trio |  | pendente |
+| 30 | 06 | Correção |  | pendente |
+| 31 | 06 | Atividade em dupla ou trio |  | pendente |
+| 32 | 06 | Correção |  | pendente |
+| 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | A2 | pendente |
+| 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | pendente |
+| 35 | 07 | Atividade |  | pendente |
+| 36 | 07 | Correção | A2 | pendente |
+| 37 | 08 | form, fieldset, legend, label, input text | A2 | pendente |
+| 38 | 08 | input email, password, number |  | pendente |
+| 39 | 08 | input radio, data e hora, file, textarea | A2 | pendente |
+| 40 | 08 | Atividade e correção | A2 | pendente |
+| 41 | 09 | Sistemas de versionamento, GitHub, Git Bash |  | pendente |
+| 42 | 09 | Criando conta no GitHub |  | pendente |
+| 43 | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | pendente |
+| 44 | 09 | Git no VS Code |  | pendente |
+| 45 | 09 | git init, git status, git add . | A2 | pendente |
+| 46 | 09 | git commit, git remote, git push | A2 | pendente |
+| 47 | 09 | Atividade |  | pendente |
+| 48 | 09 | Correção | A2 | pendente |
+| 49 | 10 | O que é um vetor, sintaxe, elementos e índices |  | pendente |
+| 50 | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | pendente |
+| 51 | 10 | Imprimir concatenado, alterar elemento, remover elemento |  | pendente |
+| 52 | 10 | Atividade e correção |  | pendente |
+| 53 | 11 | O que é um objeto, sintaxe, atributos e valores |  | pendente |
+| 54 | 11 | Objeto com nome e idade, imprimir o objeto, imprimir um atributo |  | pendente |
+| 55 | 11 | Imprimir concatenado, alterar atributo, tira-dúvidas |  | pendente |
+| 56 | 11 | Atividade e correção |  | pendente |
+| 57 | 12 | for of percorrendo vetor |  | pendente |
+| 58 | 12 | for in percorrendo objeto |  | pendente |
+| 59 | 12 | Objetos dentro de vetor, percorrendo e imprimindo |  | pendente |
+| 60 | 12 | Atividade e correção |  | pendente |
+| 61 | 13 | O que é um evento, exemplos, sites com eventos |  | pendente |
+| 62 | 13 | Página HTML, alert, concatenando no alert |  | pendente |
+| 63 | 13 | Botão no HTML, onclick, chamando alert pelo onclick |  | pendente |
+| 64 | 13 | Atividade e correção |  | pendente |
+| 65 | 14 | O que é a DOM, onde é usada, exemplos |  | pendente |
+| 66 | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | pendente |
+| 67 | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | pendente |
+| 68 | 14 | Atividade e correção |  | pendente |
+| 69 | 15 | Projeto Cadastro: explicação e entrega do HTML |  | pendente |
+| 70 | 15 | Atividade |  | pendente |
+| 71 | 15 | Atividade |  | pendente |
+| 72 | 15 | Correção |  | pendente |
+| 73 | 16 | Projeto Currículo: explicação, abrir no VS Code |  | pendente |
+| 74 | 16 | Atividade |  | pendente |
+| 75 | 16 | Atividade |  | pendente |
+| 76 | 16 | Correção |  | pendente |
+| 77 | 17 | Servidor, hospedagem, GitHub Pages |  | pendente |
+| 78 | 17 | Configurando o GitHub Pages, hospedando e acessando |  | pendente |
+| 79 | 17 | Tira-dúvidas |  | pendente |
+| 80 | 17 | Tira-dúvidas |  | pendente |

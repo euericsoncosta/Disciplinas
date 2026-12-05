@@ -2,11 +2,11 @@
 
 **Módulo 01 · Introdução e primeiro script**
 
-Esta aula é a correção da **[Aula 03 – Atividade: primeiro script](../aula-03/)**. Não há arquivos novos: use a pasta da aula 03.
+Esta aula é a correção da **[Aula 03 – Atividade: primeiro script](../aula-03-atividade/)**. Não há arquivos novos: use a pasta da aula 03.
 
 ## Como vai ser a correção
 
-1. Abra a sua pasta `aula-03` no VS Code e o `index.html` no navegador, com o console aberto.
+1. Abra a sua pasta `aula-03-atividade` no VS Code e o `index.html` no navegador, com o console aberto.
 2. Vamos resolver cada questão juntos, no projetor.
 3. Compare com o seu `script.js` e corrija o que for preciso.
 4. Salve e atualize a página: o console deve mostrar todas as respostas e nenhuma mensagem vermelha.

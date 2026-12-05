@@ -21,7 +21,7 @@ console.log(2 + 3);
 
 ## Passo a passo
 
-1. Abra a pasta `aula-01` no VS Code.
+1. Abra a pasta `aula-01-introducao` no VS Code.
 2. Abra o `index.html` no navegador (dois cliques no arquivo).
 3. Pressione `F12` e clique na aba **Console**.
 4. No VS Code, abra o `script.js` e escreva o código do **passo 1** logo abaixo do comentário.

@@ -28,7 +28,7 @@ console.log(escola);              // EEEP
 
 ## Passo a passo
 
-1. Abra a pasta `aula-05` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
+1. Abra a pasta `aula-05-variaveis` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
 2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo.
 3. No passo 5 o erro é **de propósito**: leia a mensagem e depois desative a linha com `//`.
 

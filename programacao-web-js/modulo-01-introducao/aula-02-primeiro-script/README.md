@@ -23,7 +23,7 @@ console.log("Ano:", 2026);
 
 ## Passo a passo
 
-1. Abra a pasta `aula-02` no VS Code e veja os três arquivos do projeto.
+1. Abra a pasta `aula-02-primeiro-script` no VS Code e veja os três arquivos do projeto.
 2. Abra o `index.html` no navegador e o console (`F12` → aba **Console**). A mensagem do script interno já aparece.
 3. No VS Code, olhe o final do `index.html` (só olhe, não altere): o `<script>` interno vem antes do `<script src="script.js">`.
 4. No `script.js`, faça os passos 1 a 6, salvando (`Ctrl + S`) e atualizando a página (`F5`) a cada passo.
