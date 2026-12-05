@@ -19,7 +19,7 @@
 
 // 1. Crie a função mostrarEmail(): leia o campo "emailAluno".
 //    Se estiver vazio, mostre "Preencha o e-mail" na caixa "emailCadastrado".
-//    Senão, mostre "E-mail cadastrado: ana@escola.com" (com o e-mail digitado).
+//    Senão, mostre "E-mail cadastrado: ana@exemplo.com" (com o e-mail digitado).
 
 
 // 2. Crie a função conferirSenha(): leia o campo "senhaAluno" e use .length para saber

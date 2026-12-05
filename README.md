@@ -8,6 +8,8 @@ Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lis
 |---|---|:---:|---|
 | Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | **Concluída:** as 80 aulas (módulos 01 a 17) estão entregues |
 
+Outras disciplinas serão adicionadas a este repositório.
+
 ## Para o aluno
 
 1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com o Git.

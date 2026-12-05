@@ -67,7 +67,7 @@ Number("2") + Number("3")    // 5     (converteu e somou)
 
 | Caixa (id) | Aparece |
 |---|---|
-| `emailCadastrado` | `E-mail cadastrado: ana@escola.com` (vazio: `Preencha o e-mail`) |
+| `emailCadastrado` | `E-mail cadastrado: ana@exemplo.com` (vazio: `Preencha o e-mail`) |
 | `senhaConferida` | com `abc12`: `Senha fraca: 5 caracteres (use pelo menos 8)`; com `horizonte1`: `Senha com 10 caracteres` |
 | `soma` | notas 7 e 3: sem `Number()`, `Soma: 73`; com `Number()`, `Soma: 10` |
 | `mediaNotas` | notas 7 e 3: `Média: 5`; notas 6.5 e 8: `Média: 7.25`; uma vazia: `Preencha as duas notas` |
