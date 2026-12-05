@@ -39,6 +39,8 @@ Por isso o `alert` é **pouco usado em site de verdade**: interrompe a pessoa, t
 
 Dica: depois de testar um passo, comente o `alert` dele com `//`. Assim você não precisa clicar em OK em todos a cada `F5`.
 
+Quando aparecem várias caixas seguidas, o Chrome pode mostrar, dentro da própria caixa, uma opção para **impedir que a página crie mais caixas de diálogo** **(conferir no laboratório)**. Não marque essa opção. Se marcar sem querer, os próximos `alert` da página deixam de aparecer: feche a aba e abra o `index.html` de novo.
+
 ## Passo a passo
 
 1. Abra a pasta `aula-62-alert-e-concatenacao` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
