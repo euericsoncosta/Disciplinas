@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 27 – for: criando um contador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 27 · for: criando um contador</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>for: o contador em uma linha</h2>
+<pre><code>for (let i = 1; i &lt;= 10; i = i + 1) {
+  // repete 10 vezes, com i valendo 1, 2, ..., 10
+}</code></pre>
+      <ul>
+        <li><strong>Início</strong> (<code>let i = 1</code>): roda uma vez, antes de tudo.</li>
+        <li><strong>Condição</strong> (<code>i &lt;= 10</code>): testada antes de cada volta.</li>
+        <li><strong>Passo</strong> (<code>i = i + 1</code>): roda no fim de cada volta.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>while x for</h2>
+<pre><code>let i = 1;                     for (let i = 1; i &lt;= 10; i = i + 1) {
+while (i &lt;= 10) {                // ...
+  // ...                       }
+  i = i + 1;
+}</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores das variáveis, salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Contador de 1 a 10</strong> (id: <code>contagem</code>)</p>
+      <p id="contagem" class="saida"></p>
+
+      <p><strong>Passo 2 · Números pares</strong> (id: <code>pares</code>)</p>
+      <p id="pares" class="saida"></p>
+
+      <p><strong>Passo 3 · Tabuada</strong> (id: <code>tabuada</code>)</p>
+      <p id="tabuada" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

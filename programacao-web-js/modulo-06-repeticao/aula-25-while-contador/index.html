@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 25 – while: criando um contador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 25 · while: criando um contador</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>while: repetir enquanto a condição for verdadeira</h2>
+<pre><code>let contador = 1;
+while (contador &lt;= 3) {
+  // repete este bloco
+  contador = contador + 1;
+}</code></pre>
+      <ul>
+        <li>O <code>while</code> testa a condição. Se for <code>true</code>, executa o bloco e volta a testar.</li>
+        <li>Quando a condição fica <code>false</code>, o laço termina e o programa segue.</li>
+        <li>O <strong>contador</strong> precisa mudar dentro do laço, senão ele nunca termina.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Mostrar várias linhas em uma caixa</h2>
+      <p>Junte tudo em uma variável de texto e escreva na caixa <strong>uma vez só</strong>, depois do laço. O <code>"\n"</code> é uma quebra de linha.</p>
+<pre><code>let texto = "";
+let contador = 1;
+while (contador &lt;= 3) {
+  texto = texto + contador + "\n";
+  contador = contador + 1;
+}
+document.getElementById("contagem").textContent = texto;</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Cuidado: laço infinito</h2>
+      <p>Se a condição do <code>while</code> <strong>nunca</strong> ficar <code>false</code>, o laço não termina. Isso é um <strong>laço infinito</strong>.</p>
+      <ul>
+        <li><strong>Como reconhecer:</strong> a página fica em branco ou "carregando", não responde a cliques e o navegador pode avisar que a página está lenta.</li>
+        <li><strong>Como sair:</strong> feche a aba (<kbd>Ctrl</kbd> + <kbd>W</kbd>). Antes de abrir de novo, <strong>conserte o código</strong> no VS Code e salve.</li>
+        <li><strong>Causa mais comum:</strong> esquecer de mudar o contador dentro do laço.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores das variáveis, salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Contador de 1 a 10</strong> (id: <code>contagem</code>)</p>
+      <p id="contagem" class="saida"></p>
+
+      <p><strong>Passo 2 · Contagem regressiva</strong> (id: <code>regressiva</code>)</p>
+      <p id="regressiva" class="saida"></p>
+
+      <p><strong>Passo 3 · Soma</strong> (id: <code>soma</code>)</p>
+      <p id="soma" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

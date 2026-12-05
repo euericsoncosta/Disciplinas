@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 31 – Atividade em grupo: boletim e plano de recuperação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 31 · Atividade em grupo: boletim e plano de recuperação</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade em grupo</span>
+      <h2>Miniproblema: boletim e plano de recuperação</h2>
+      <p>A coordenação da escola quer uma página que monte o boletim de um aluno do 2º ano de Informática: média, frequência, situação final e, para quem ficou em recuperação, um plano de atividades extras com cronograma.</p>
+      <p>Vocês vão juntar tudo o que viram até aqui: variáveis, operadores, condicionais e repetição.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Enunciado</h2>
+      <ol>
+        <li><strong>Parte 1 · Resumo (variáveis e operadores):</strong> crie <code>nome</code> (<code>"Ana"</code>), <code>nota1</code> (5), <code>nota2</code> (6), <code>nota3</code> (4), <code>totalAulas</code> (80) e <code>faltas</code> (12). Calcule a média e a frequência em porcentagem (aulas assistidas sobre o total, vezes 100). Caixa <code>resumo</code>, formato <code>Ana: média ... | frequência ...%</code></li>
+        <li><strong>Parte 2 · Situação (condicionais):</strong> frequência abaixo de 75%: <code>"Reprovado por falta"</code> (vale mesmo com média alta); senão, média 7 ou mais: <code>"Aprovado"</code>; média 4 ou mais: <code>"Recuperação"</code>; abaixo de 4: <code>"Reprovado"</code>. Caixa <code>situacao</code>.</li>
+        <li><strong>Parte 3 · Plano de recuperação (while):</strong> só para quem está em recuperação. Cada atividade extra soma 0.5 na média. Descubra quantas atividades são necessárias para a média chegar a 7. Caixa <code>plano</code>, formato <code>Ana precisa de ... atividades extras para chegar a 7</code>. Para as outras situações: <code>Sem plano de recuperação</code>.</li>
+        <li><strong>Parte 4 · Cronograma (for):</strong> para cada atividade extra da parte 3, uma linha no formato <code>Semana 1: atividade extra 1</code>. Caixa <code>cronograma</code>. Sem atividades extras: <code>Sem atividades extras</code>.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Testes obrigatórios</h2>
+      <ul>
+        <li>os valores do enunciado (notas 5, 6 e 4; 12 faltas);</li>
+        <li>notas 8, 7 e 9;</li>
+        <li>notas 8, 7 e 9 com 30 faltas;</li>
+        <li>notas 2, 3 e 4;</li>
+        <li>notas 6, 7 e 6.5;</li>
+        <li>outro aluno, com nome e notas à escolha do grupo.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Papéis sugeridos</h2>
+      <ul>
+        <li><strong>Piloto:</strong> é quem digita no VS Code. Só digita o que o grupo combinou.</li>
+        <li><strong>Navegador:</strong> lê o enunciado em voz alta, confere nomes de variáveis, ids e formatos, e aponta erros.</li>
+        <li><strong>Testador:</strong> prepara a tabela de testes no caderno, troca os valores das variáveis e anota se cada caixa mostrou o esperado.</li>
+        <li><strong>Em dupla:</strong> uma pessoa é piloto e a outra é navegadora e testadora. <strong>Troquem de papel a cada parte.</strong></li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Parte 1 · Resumo</strong> (id: <code>resumo</code>)</p>
+      <p id="resumo" class="saida"></p>
+
+      <p><strong>Parte 2 · Situação</strong> (id: <code>situacao</code>)</p>
+      <p id="situacao" class="saida"></p>
+
+      <p><strong>Parte 3 · Plano de recuperação</strong> (id: <code>plano</code>)</p>
+      <p id="plano" class="saida"></p>
+
+      <p><strong>Parte 4 · Cronograma</strong> (id: <code>cronograma</code>)</p>
+      <p id="cronograma" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

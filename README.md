@@ -6,7 +6,7 @@ Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lis
 
 | Disciplina | Pasta | Aulas | Situação |
 |---|---|:---:|---|
-| Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | Em construção: módulos 01 a 05 entregues |
+| Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | Em construção: módulos 01 a 06 entregues |
 
 ## Para o aluno
 

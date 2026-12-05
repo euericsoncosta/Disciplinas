@@ -67,7 +67,7 @@ Pesos e datas: definidos pelo professor.
 | 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |
 | 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |
-| 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | `modulo-06-repeticao` |
+| 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) |
 | 07 | Funções | 33 a 36 | `modulo-07-funcoes` |
 | 08 | Formulários | 37 a 40 | `modulo-08-formularios` |
 | 09 | Git e GitHub | 41 a 48 | `modulo-09-git-e-github` |
@@ -110,14 +110,14 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [22](modulo-05-condicionais/aula-22-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
 | [23](modulo-05-condicionais/aula-23-switch-dias-semana/) | 05 | switch, dias da semana com switch |  | entregue |
 | [24](modulo-05-condicionais/aula-24-atividade-e-correcao/) | 05 | Atividade e correção |  | entregue |
-| 25 | 06 | while, criando um contador | A1 | pendente |
-| 26 | 06 | Atividade e correção |  | pendente |
-| 27 | 06 | for, criando um contador |  | pendente |
-| 28 | 06 | Atividade e correção |  | pendente |
-| 29 | 06 | Atividade em dupla ou trio |  | pendente |
-| 30 | 06 | Correção (da aula 29) |  | pendente |
-| 31 | 06 | Atividade em dupla ou trio |  | pendente |
-| 32 | 06 | Correção (da aula 31) |  | pendente |
+| [25](modulo-06-repeticao/aula-25-while-contador/) | 06 | while, criando um contador | A1 | entregue |
+| [26](modulo-06-repeticao/aula-26-atividade-e-correcao/) | 06 | Atividade e correção |  | entregue |
+| [27](modulo-06-repeticao/aula-27-for-contador/) | 06 | for, criando um contador |  | entregue |
+| [28](modulo-06-repeticao/aula-28-atividade-e-correcao/) | 06 | Atividade e correção |  | entregue |
+| [29](modulo-06-repeticao/aula-29-atividade-em-grupo/) | 06 | Atividade em dupla ou trio |  | entregue |
+| [30](modulo-06-repeticao/aula-30-correcao/) | 06 | Correção (da aula 29) |  | entregue |
+| [31](modulo-06-repeticao/aula-31-atividade-em-grupo/) | 06 | Atividade em dupla ou trio |  | entregue |
+| [32](modulo-06-repeticao/aula-32-correcao/) | 06 | Correção (da aula 31) |  | entregue |
 | 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | A2 | pendente |
 | 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | pendente |
 | 35 | 07 | Atividade |  | pendente |

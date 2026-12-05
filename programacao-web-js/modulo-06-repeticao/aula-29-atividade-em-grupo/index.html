@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 29 – Atividade em grupo: simulador de parcelamento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 29 · Atividade em grupo: simulador de parcelamento</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade em grupo</span>
+      <h2>Miniproblema: simulador de parcelamento</h2>
+      <p>Uma loja de informática de Horizonte quer uma página que simule a compra de um notebook: preço à vista, total parcelado, valor de cada parcela e quanto o cliente paga a mais ao parcelar.</p>
+      <p>Vocês vão juntar tudo o que viram até aqui: variáveis, operadores, condicionais e repetição.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Enunciado</h2>
+      <ol>
+        <li><strong>Parte 1 · À vista (variáveis e operadores):</strong> crie <code>produto</code> (<code>"Notebook"</code>), <code>preco</code> (2400) e <code>numeroParcelas</code> (6). À vista, a loja dá 10% de desconto. Caixa <code>aVista</code>, formato <code>Notebook à vista: R$ ...</code></li>
+        <li><strong>Parte 2 · Condição (condicionais):</strong> até 3 parcelas, sem juros; de 4 a 10 parcelas, 5% de juros sobre o preço; mais de 10, não é permitido. Calcule o total parcelado. Caixa <code>condicao</code>, formato <code>6x com 5% de juros: total R$ ...</code> (ou <code>3x sem juros: total R$ ...</code>). Com mais de 10 parcelas, mostre <code>Parcelamento máximo: 10 vezes</code>.</li>
+        <li><strong>Parte 3 · Parcelas (repetição):</strong> com um laço, liste cada parcela, uma por linha, no formato <code>Parcela 1: R$ ...</code>. Caixa <code>parcelas</code>.</li>
+        <li><strong>Parte 4 · Diferença:</strong> mostre quanto o cliente paga a mais parcelando, em relação ao preço à vista. Caixa <code>diferenca</code>, formato <code>Parcelando, você paga R$ ... a mais</code>.</li>
+      </ol>
+      <p>Com mais de 10 parcelas, as caixas <code>parcelas</code> e <code>diferenca</code> ficam <strong>vazias</strong>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Testes obrigatórios</h2>
+      <ul>
+        <li>6 parcelas (os valores do enunciado);</li>
+        <li>3 parcelas;</li>
+        <li>10 parcelas;</li>
+        <li>12 parcelas;</li>
+        <li>outro produto e outro preço, à escolha do grupo.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Papéis sugeridos</h2>
+      <ul>
+        <li><strong>Piloto:</strong> é quem digita no VS Code. Só digita o que o grupo combinou.</li>
+        <li><strong>Navegador:</strong> lê o enunciado em voz alta, confere nomes de variáveis, ids e formatos, e aponta erros.</li>
+        <li><strong>Testador:</strong> prepara a tabela de testes no caderno, troca os valores das variáveis e anota se cada caixa mostrou o esperado.</li>
+        <li><strong>Em dupla:</strong> uma pessoa é piloto e a outra é navegadora e testadora. <strong>Troquem de papel a cada parte.</strong></li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Parte 1 · À vista</strong> (id: <code>aVista</code>)</p>
+      <p id="aVista" class="saida"></p>
+
+      <p><strong>Parte 2 · Condição de parcelamento</strong> (id: <code>condicao</code>)</p>
+      <p id="condicao" class="saida"></p>
+
+      <p><strong>Parte 3 · Parcelas</strong> (id: <code>parcelas</code>)</p>
+      <p id="parcelas" class="saida"></p>
+
+      <p><strong>Parte 4 · Diferença</strong> (id: <code>diferenca</code>)</p>
+      <p id="diferenca" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
