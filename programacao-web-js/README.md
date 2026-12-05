@@ -48,6 +48,7 @@ Aulas sem JavaScript:
 - **Aula:** conceito + prática guiada. O `README.md` traz objetivo, conceito, passo a passo e resultado esperado.
 - **Atividade:** só o enunciado e os arquivos de partida.
 - **Correção:** só um `README.md` que aponta para a atividade correspondente.
+- **Aulas sem página (módulo 09, Git e GitHub):** só o `README.md`, com o roteiro passo a passo, os comandos e a saída esperada de cada um.
 
 ## Avaliação
 
@@ -70,7 +71,7 @@ Pesos e datas: definidos pelo professor.
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) |
 | 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) |
 | 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |
-| 09 | Git e GitHub | 41 a 48 | `modulo-09-git-e-github` |
+| 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |
 | 10 | Vetores | 49 a 52 | `modulo-10-vetores` |
 | 11 | Objetos | 53 a 56 | `modulo-11-objetos` |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | `modulo-12-percorrendo-vetores-e-objetos` |
@@ -126,14 +127,14 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [38](modulo-08-formularios/aula-38-email-password-number/) | 08 | input email, password, number |  | entregue |
 | [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | 08 | input radio, data e hora, file, textarea | A2 | entregue |
 | [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | 08 | Atividade e correção | A2 | entregue |
-| 41 | 09 | Sistemas de versionamento, GitHub, Git Bash |  | pendente |
-| 42 | 09 | Criando conta no GitHub |  | pendente |
-| 43 | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | pendente |
-| 44 | 09 | Git no VS Code |  | pendente |
-| 45 | 09 | git init, git status, git add . | A2 | pendente |
-| 46 | 09 | git commit, git remote, git push | A2 | pendente |
-| 47 | 09 | Atividade |  | pendente |
-| 48 | 09 | Correção (da aula 47) | A2 | pendente |
+| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | 09 | Sistemas de versionamento, GitHub, Git Bash |  | entregue |
+| [42](modulo-09-git-e-github/aula-42-conta-no-github/) | 09 | Criando conta no GitHub |  | entregue |
+| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | entregue |
+| [44](modulo-09-git-e-github/aula-44-git-no-vscode/) | 09 | Git no VS Code |  | entregue |
+| [45](modulo-09-git-e-github/aula-45-init-status-add/) | 09 | git init, git status, git add . | A2 | entregue |
+| [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | 09 | git commit, git remote, git push | A2 | entregue |
+| [47](modulo-09-git-e-github/aula-47-atividade/) | 09 | Atividade |  | entregue |
+| [48](modulo-09-git-e-github/aula-48-correcao/) | 09 | Correção (da aula 47) | A2 | entregue |
 | 49 | 10 | O que é um vetor, sintaxe, elementos e índices |  | pendente |
 | 50 | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | pendente |
 | 51 | 10 | Imprimir concatenado, alterar elemento, remover elemento |  | pendente |
