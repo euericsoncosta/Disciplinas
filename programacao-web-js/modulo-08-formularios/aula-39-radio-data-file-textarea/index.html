@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 39 – Formulário: radio, data e hora, file e textarea</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 39 · Formulário: radio, data e hora, file e textarea</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Novos tipos de campo</h2>
+      <ul>
+        <li><code>type="radio"</code>: opções em que só uma pode ser marcada. As opções do mesmo grupo têm o mesmo <code>name</code>.</li>
+        <li><code>type="date"</code> e <code>type="time"</code>: escolher data e hora. O <code>.value</code> vem como <code>"2026-03-10"</code> (ano-mês-dia) e <code>"14:30"</code>.</li>
+        <li><code>type="file"</code>: escolher um arquivo do computador.</li>
+        <li><code>&lt;textarea&gt;</code>: caixa de texto com <strong>várias linhas</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Radio: qual opção está marcada?</h2>
+      <p><code>document.getElementById("manha").checked</code> é <code>true</code> se a opção estiver marcada e <code>false</code> se não estiver. Use um <code>if</code> para cada opção:</p>
+<pre><code>if (document.getElementById("manha").checked) {
+  turno = "manhã";
+} else if (document.getElementById("tarde").checked) {
+  turno = "tarde";
+}</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Arquivo: o "fakepath"</h2>
+      <p>O <code>.value</code> do campo de arquivo mostra <code>C:\fakepath\nome-do-arquivo</code>. O caminho é <strong>falso de propósito</strong>: por segurança, o navegador não conta para a página em que pasta do seu computador o arquivo está. Só o nome é verdadeiro.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Receitas desta aula</h2>
+      <ul>
+        <li><strong>Ler</strong> o que foi digitado em um campo: <code>document.getElementById("id").value</code></li>
+        <li><strong>Mostrar</strong> na página (como antes): <code>document.getElementById("id").textContent = valor;</code></li>
+        <li><strong>Botão:</strong> no HTML, <code>onclick="mostrarInscricao()"</code> quer dizer "quando este botão for clicado, chame a função <code>mostrarInscricao</code>". Você escreve essa função no <code>script.js</code>. Eventos como o <code>onclick</code> são explicados no módulo 13.</li>
+      </ul>
+      <p>Leia os campos <strong>dentro</strong> da função: assim o valor é lido na hora do clique, depois que a pessoa digitou.</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Formulário</span>
+      <h2>Agendamento do laboratório</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Turno</legend>
+        <div class="opcao">
+          <input type="radio" id="manha" name="turno" value="manha">
+          <label for="manha">Manhã</label>
+        </div>
+        <div class="opcao">
+          <input type="radio" id="tarde" name="turno" value="tarde">
+          <label for="tarde">Tarde</label>
+        </div>
+        <div class="opcao">
+          <input type="radio" id="noite" name="turno" value="noite">
+          <label for="noite">Noite</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Data e hora</legend>
+        <div class="campo">
+          <label for="data">Data</label>
+          <input type="date" id="data">
+        </div>
+        <div class="campo">
+          <label for="hora">Hora</label>
+          <input type="time" id="hora">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Material</legend>
+        <div class="campo">
+          <label for="arquivo">Plano de aula (arquivo)</label>
+          <input type="file" id="arquivo">
+        </div>
+        <div class="campo">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes"></textarea>
+        </div>
+      </fieldset>
+      <button type="button" id="botaoTurno" onclick="mostrarTurno()">Mostrar turno</button>
+      <button type="button" id="botaoDataHora" onclick="mostrarDataHora()">Mostrar data e hora</button>
+      <button type="button" id="botaoArquivo" onclick="mostrarArquivo()">Mostrar arquivo</button>
+      <button type="button" id="botaoObservacoes" onclick="mostrarObservacoes()">Mostrar observações</button>
+    </form>
+      <ul>
+        <li>O botão <strong>Mostrar turno</strong> chama a função <code>mostrarTurno()</code> quando é clicado.</li>
+        <li>O botão <strong>Mostrar data e hora</strong> chama a função <code>mostrarDataHora()</code> quando é clicado.</li>
+        <li>O botão <strong>Mostrar arquivo</strong> chama a função <code>mostrarArquivo()</code> quando é clicado.</li>
+        <li>O botão <strong>Mostrar observações</strong> chama a função <code>mostrarObservacoes()</code> quando é clicado.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code e siga os comentários de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>), atualize (<kbd>F5</kbd>), preencha os campos e clique nos botões.</li>
+        <li><strong>Teste:</strong> cada turno; sem turno; sem data; sem arquivo; observações com mais de uma linha.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Turno</strong> (id: <code>turnoEscolhido</code>)</p>
+      <p id="turnoEscolhido" class="saida"></p>
+
+      <p><strong>Passo 2 · Data e hora</strong> (id: <code>agendamento</code>)</p>
+      <p id="agendamento" class="saida"></p>
+
+      <p><strong>Passo 3 · Arquivo</strong> (id: <code>arquivoEscolhido</code>)</p>
+      <p id="arquivoEscolhido" class="saida"></p>
+
+      <p><strong>Passo 4 · Observações</strong> (id: <code>observacoesDigitadas</code>)</p>
+      <p id="observacoesDigitadas" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

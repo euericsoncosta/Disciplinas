@@ -69,7 +69,7 @@ Pesos e datas: definidos pelo professor.
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) |
 | 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) |
-| 08 | Formulários | 37 a 40 | `modulo-08-formularios` |
+| 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |
 | 09 | Git e GitHub | 41 a 48 | `modulo-09-git-e-github` |
 | 10 | Vetores | 49 a 52 | `modulo-10-vetores` |
 | 11 | Objetos | 53 a 56 | `modulo-11-objetos` |
@@ -122,10 +122,10 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [34](modulo-07-funcoes/aula-34-funcoes-com-parametros/) | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | entregue |
 | [35](modulo-07-funcoes/aula-35-atividade/) | 07 | Atividade |  | entregue |
 | [36](modulo-07-funcoes/aula-36-correcao/) | 07 | Correção (da aula 35) | A2 | entregue |
-| 37 | 08 | form, fieldset, legend, label, input text | A2 | pendente |
-| 38 | 08 | input email, password, number |  | pendente |
-| 39 | 08 | input radio, data e hora, file, textarea | A2 | pendente |
-| 40 | 08 | Atividade e correção | A2 | pendente |
+| [37](modulo-08-formularios/aula-37-form-e-input-text/) | 08 | form, fieldset, legend, label, input text | A2 | entregue |
+| [38](modulo-08-formularios/aula-38-email-password-number/) | 08 | input email, password, number |  | entregue |
+| [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | 08 | input radio, data e hora, file, textarea | A2 | entregue |
+| [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | 08 | Atividade e correção | A2 | entregue |
 | 41 | 09 | Sistemas de versionamento, GitHub, Git Bash |  | pendente |
 | 42 | 09 | Criando conta no GitHub |  | pendente |
 | 43 | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | pendente |

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 40 – Atividade e correção: formulários</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 40 · Atividade e correção: formulários</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado</h2>
+      <p>O formulário está pronto. Escreva no <code>script.js</code> as duas funções chamadas pelos botões.</p>
+      <ol>
+        <li><strong>Conferir inscrição:</strong> crie a função <code>conferirInscricao()</code>. Confira, <strong>nesta ordem</strong>, e mostre na caixa <code>resultado</code> a primeira mensagem que valer:      <ul>
+        <li>nome <strong>ou</strong> e-mail vazio: <code>Preencha nome e e-mail</code>;</li>
+        <li>idade vazia: <code>Preencha a idade</code>;</li>
+        <li>idade menor que 14 (converta com <code>Number()</code>): <code>Idade mínima: 14 anos</code>;</li>
+        <li>nenhum turno marcado: <code>Escolha um turno</code>;</li>
+        <li>tudo certo: <code>Inscrição confirmada: Ana, 16 anos, turno da manhã</code> (ou <code>da tarde</code>).</li>
+      </ul></li>
+        <li><strong>Contar caracteres:</strong> crie a função <code>contarObservacao()</code>. Na caixa <code>contagem</code>, mostre <code>Observação: 35 de 200 caracteres</code>. Se passar de 200, mostre <code>Observação muito longa: 230 de 200 caracteres</code>.</li>
+      </ol>
+      <p><strong>Teste:</strong> tudo vazio; só o nome; idade 13 e 14; sem turno; cada turno; observação curta e uma com mais de 200 caracteres.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Receitas desta aula</h2>
+      <ul>
+        <li><strong>Ler</strong> o que foi digitado em um campo: <code>document.getElementById("id").value</code></li>
+        <li><strong>Mostrar</strong> na página (como antes): <code>document.getElementById("id").textContent = valor;</code></li>
+        <li><strong>Botão:</strong> no HTML, <code>onclick="mostrarInscricao()"</code> quer dizer "quando este botão for clicado, chame a função <code>mostrarInscricao</code>". Você escreve essa função no <code>script.js</code>. Eventos como o <code>onclick</code> são explicados no módulo 13.</li>
+      </ul>
+      <p>Leia os campos <strong>dentro</strong> da função: assim o valor é lido na hora do clique, depois que a pessoa digitou.</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Formulário</span>
+      <h2>Inscrição no curso de férias de programação</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Dados</legend>
+        <div class="campo">
+          <label for="nomeInscrito">Nome</label>
+          <input type="text" id="nomeInscrito">
+        </div>
+        <div class="campo">
+          <label for="emailInscrito">E-mail</label>
+          <input type="email" id="emailInscrito">
+        </div>
+        <div class="campo">
+          <label for="idadeInscrito">Idade</label>
+          <input type="number" id="idadeInscrito" min="0">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Turno</legend>
+        <div class="opcao">
+          <input type="radio" id="turnoManha" name="turnoCurso" value="turnoManha">
+          <label for="turnoManha">Manhã</label>
+        </div>
+        <div class="opcao">
+          <input type="radio" id="turnoTarde" name="turnoCurso" value="turnoTarde">
+          <label for="turnoTarde">Tarde</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Observação</legend>
+        <div class="campo">
+          <label for="motivo">Por que você quer fazer o curso? (até 200 caracteres)</label>
+          <textarea id="motivo"></textarea>
+        </div>
+      </fieldset>
+      <button type="button" id="botaoConferir" onclick="conferirInscricao()">Conferir inscrição</button>
+      <button type="button" id="botaoContar" onclick="contarObservacao()">Contar caracteres</button>
+    </form>
+      <ul>
+        <li>O botão <strong>Conferir inscrição</strong> chama a função <code>conferirInscricao()</code> quando é clicado.</li>
+        <li>O botão <strong>Contar caracteres</strong> chama a função <code>contarObservacao()</code> quando é clicado.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Resultado da inscrição</strong> (id: <code>resultado</code>)</p>
+      <p id="resultado" class="saida"></p>
+
+      <p><strong>2 · Observação</strong> (id: <code>contagem</code>)</p>
+      <p id="contagem" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

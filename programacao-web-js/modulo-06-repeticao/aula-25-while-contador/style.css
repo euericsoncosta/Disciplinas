@@ -207,6 +207,76 @@ kbd {
   font-size: 0.9em;
 }
 
+/* ---------- Formulários (aula 37 em diante) ---------- */
+
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem 0.9rem;
+  margin: 0.6rem 0 1rem;
+}
+
+legend {
+  font-weight: 700;
+  color: var(--primaria);
+  padding: 0 0.4rem;
+}
+
+.campo {
+  margin: 0.6rem 0;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.campo input,
+.campo textarea {
+  font: inherit;
+  font-size: 1rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #9aa6b4;
+  border-radius: 0.3rem;
+}
+
+.campo textarea {
+  min-height: 5rem;
+}
+
+/* campos de opção (radio): o texto fica ao lado da bolinha */
+.opcao {
+  margin: 0.3rem 0;
+}
+
+.opcao input {
+  width: auto;
+  margin-right: 0.4rem;
+}
+
+.opcao label {
+  display: inline;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--primaria);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2f6db5;
+}
+
 /* ---------- Rodapé ---------- */
 
 .rodape {

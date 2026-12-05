@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 37 – Formulário: form, fieldset, legend, label e input text</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 37 · Formulário: form, fieldset, legend, label e input text</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Formulário: as partes</h2>
+      <ul>
+        <li><code>&lt;form&gt;</code>: agrupa todos os campos do formulário.</li>
+        <li><code>&lt;fieldset&gt;</code>: uma moldura que junta campos do mesmo assunto.</li>
+        <li><code>&lt;legend&gt;</code>: o título da moldura.</li>
+        <li><code>&lt;label for="nome"&gt;</code>: o texto que explica o campo. O <code>for</code> liga o texto ao campo de mesmo <code>id</code>: clicar no texto põe o cursor no campo.</li>
+        <li><code>&lt;input type="text" id="nome"&gt;</code>: caixa para digitar uma linha de texto.</li>
+      </ul>
+      <p>O formulário desta página já está pronto. Você <strong>não escreve HTML</strong>: só lê os campos no <code>script.js</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Receitas desta aula</h2>
+      <ul>
+        <li><strong>Ler</strong> o que foi digitado em um campo: <code>document.getElementById("id").value</code></li>
+        <li><strong>Mostrar</strong> na página (como antes): <code>document.getElementById("id").textContent = valor;</code></li>
+        <li><strong>Botão:</strong> no HTML, <code>onclick="mostrarInscricao()"</code> quer dizer "quando este botão for clicado, chame a função <code>mostrarInscricao</code>". Você escreve essa função no <code>script.js</code>. Eventos como o <code>onclick</code> são explicados no módulo 13.</li>
+      </ul>
+      <p>Leia os campos <strong>dentro</strong> da função: assim o valor é lido na hora do clique, depois que a pessoa digitou.</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Formulário</span>
+      <h2>Inscrição na Mostra Científica</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Dados do aluno</legend>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome">
+        </div>
+        <div class="campo">
+          <label for="turma">Turma</label>
+          <input type="text" id="turma">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Projeto</legend>
+        <div class="campo">
+          <label for="projeto">Nome do projeto</label>
+          <input type="text" id="projeto">
+        </div>
+      </fieldset>
+      <button type="button" id="botaoInscricao" onclick="mostrarInscricao()">Mostrar inscrição</button>
+      <button type="button" id="botaoNome" onclick="conferirNome()">Conferir nome</button>
+    </form>
+      <ul>
+        <li>O botão <strong>Mostrar inscrição</strong> chama a função <code>mostrarInscricao()</code> quando é clicado.</li>
+        <li>O botão <strong>Conferir nome</strong> chama a função <code>conferirNome()</code> quando é clicado.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code e siga os comentários de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>), atualize (<kbd>F5</kbd>), preencha os campos e clique no botão.</li>
+        <li><strong>Teste:</strong> clique também com os campos vazios.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Inscrição</strong> (id: <code>inscricao</code>)</p>
+      <p id="inscricao" class="saida"></p>
+
+      <p><strong>Passo 3 · Mensagem</strong> (id: <code>mensagem</code>)</p>
+      <p id="mensagem" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

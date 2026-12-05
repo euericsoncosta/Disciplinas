@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 38 – Formulário: email, password e number</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 38 · Formulário: email, password e number</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Novos tipos de campo</h2>
+      <ul>
+        <li><code>type="email"</code>: campo para e-mail. No celular, o teclado já mostra o @.</li>
+        <li><code>type="password"</code>: esconde o que é digitado com bolinhas.</li>
+        <li><code>type="number"</code>: só aceita número e mostra setinhas para aumentar e diminuir.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Atenção: .value sempre devolve texto</h2>
+      <p>Mesmo num campo <code>type="number"</code>, o <code>.value</code> devolve <strong>texto</strong>. E <code>+</code> com texto <strong>junta</strong> em vez de somar:</p>
+<pre><code>"2" + "3"            // "23"  (juntou os textos)
+Number("2") + Number("3")   // 5  (converteu e somou)</code></pre>
+      <p>Para fazer conta, converta com <code>Number()</code>. Cuidado: <code>Number("")</code> dá <code>0</code>. Por isso, confira se o campo está vazio antes de converter.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Quantidade de caracteres: .length</h2>
+      <p><code>texto.length</code> devolve quantos caracteres o texto tem. <code>"Horizonte".length</code> é <code>9</code>.</p>
+      <p>Nesta aula, a senha é só um <strong>exemplo didático</strong>: vamos contar os caracteres, nunca mostrar a senha na página. Login de verdade é feito no servidor, com cuidados de segurança que não fazem parte desta disciplina.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Receitas desta aula</h2>
+      <ul>
+        <li><strong>Ler</strong> o que foi digitado em um campo: <code>document.getElementById("id").value</code></li>
+        <li><strong>Mostrar</strong> na página (como antes): <code>document.getElementById("id").textContent = valor;</code></li>
+        <li><strong>Botão:</strong> no HTML, <code>onclick="mostrarInscricao()"</code> quer dizer "quando este botão for clicado, chame a função <code>mostrarInscricao</code>". Você escreve essa função no <code>script.js</code>. Eventos como o <code>onclick</code> são explicados no módulo 13.</li>
+      </ul>
+      <p>Leia os campos <strong>dentro</strong> da função: assim o valor é lido na hora do clique, depois que a pessoa digitou.</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Formulário</span>
+      <h2>Cadastro no laboratório</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Acesso</legend>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha (exemplo didático: não use uma senha real)</label>
+          <input type="password" id="senha">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Notas do bimestre</legend>
+        <div class="campo">
+          <label for="nota1">Nota 1</label>
+          <input type="number" id="nota1" min="0" max="10" step="0.1">
+        </div>
+        <div class="campo">
+          <label for="nota2">Nota 2</label>
+          <input type="number" id="nota2" min="0" max="10" step="0.1">
+        </div>
+      </fieldset>
+      <button type="button" id="botaoEmail" onclick="mostrarEmail()">Mostrar e-mail</button>
+      <button type="button" id="botaoSenha" onclick="conferirSenha()">Conferir senha</button>
+      <button type="button" id="botaoSoma" onclick="somarNotas()">Somar notas</button>
+      <button type="button" id="botaoMedia" onclick="calcularMedia()">Calcular média</button>
+    </form>
+      <ul>
+        <li>O botão <strong>Mostrar e-mail</strong> chama a função <code>mostrarEmail()</code> quando é clicado.</li>
+        <li>O botão <strong>Conferir senha</strong> chama a função <code>conferirSenha()</code> quando é clicado.</li>
+        <li>O botão <strong>Somar notas</strong> chama a função <code>somarNotas()</code> quando é clicado.</li>
+        <li>O botão <strong>Calcular média</strong> chama a função <code>calcularMedia()</code> quando é clicado.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code e siga os comentários de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>), atualize (<kbd>F5</kbd>), preencha os campos e clique nos botões.</li>
+        <li><strong>Teste:</strong> notas 7 e 3; notas 6.5 e 8; uma nota vazia; senha com 5 e com 10 caracteres.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · E-mail</strong> (id: <code>emailCadastrado</code>)</p>
+      <p id="emailCadastrado" class="saida"></p>
+
+      <p><strong>Passo 2 · Senha</strong> (id: <code>senhaConferida</code>)</p>
+      <p id="senhaConferida" class="saida"></p>
+
+      <p><strong>Passo 3 · Soma</strong> (id: <code>soma</code>)</p>
+      <p id="soma" class="saida"></p>
+
+      <p><strong>Passo 4 · Média</strong> (id: <code>media</code>)</p>
+      <p id="media" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
