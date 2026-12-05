@@ -74,7 +74,7 @@ Pesos e datas: definidos pelo professor.
 | 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |
 | 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |
-| 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | `modulo-12-percorrendo-vetores-e-objetos` |
+| 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |
 | 13 | Eventos | 61 a 64 | `modulo-13-eventos` |
 | 14 | DOM | 65 a 68 | `modulo-14-dom` |
 | 15 | Projeto Cadastro | 69 a 72 | `modulo-15-projeto-cadastro` |
@@ -143,10 +143,10 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [54](modulo-11-objetos/aula-54-objeto-nome-idade/) | 11 | Objeto com nome e idade, imprimir o objeto, imprimir um atributo |  | entregue |
 | [55](modulo-11-objetos/aula-55-objeto-concatenar-alterar/) | 11 | Imprimir concatenado, alterar atributo, tira-dúvidas |  | entregue |
 | [56](modulo-11-objetos/aula-56-atividade-e-correcao/) | 11 | Atividade e correção |  | entregue |
-| 57 | 12 | for of percorrendo vetor |  | pendente |
-| 58 | 12 | for in percorrendo objeto |  | pendente |
-| 59 | 12 | Objetos dentro de vetor, percorrendo e imprimindo |  | pendente |
-| 60 | 12 | Atividade e correção |  | pendente |
+| [57](modulo-12-percorrendo-vetores-e-objetos/aula-57-for-of-vetor/) | 12 | for of percorrendo vetor |  | entregue |
+| [58](modulo-12-percorrendo-vetores-e-objetos/aula-58-for-in-objeto/) | 12 | for in percorrendo objeto |  | entregue |
+| [59](modulo-12-percorrendo-vetores-e-objetos/aula-59-vetor-de-objetos/) | 12 | Objetos dentro de vetor, percorrendo e imprimindo |  | entregue |
+| [60](modulo-12-percorrendo-vetores-e-objetos/aula-60-atividade-e-correcao/) | 12 | Atividade e correção |  | entregue |
 | 61 | 13 | O que é um evento, exemplos, sites com eventos |  | pendente |
 | 62 | 13 | Página HTML, alert, concatenando no alert |  | pendente |
 | 63 | 13 | Botão no HTML, onclick, chamando alert pelo onclick |  | pendente |

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 57 – for of: percorrendo um vetor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 57 · for of: percorrendo um vetor</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>for of: percorrer os valores do vetor</h2>
+<pre><code>for (let nome of nomes) {
+  // a cada volta, nome recebe o próximo elemento: "Ana", "Bruno", "Carla"
+}</code></pre>
+      <ul>
+        <li>Leia como "para cada <code>nome</code> do vetor <code>nomes</code>".</li>
+        <li>Não tem índice, nem condição, nem <code>i = i + 1</code>: o laço passa por todos os elementos, do primeiro ao último, e para sozinho.</li>
+        <li>O nome da variável (<code>nome</code>) é você quem escolhe. Costuma ser o singular do nome do vetor.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>for clássico x for of</h2>
+<pre><code>// for clássico (aula 50): anda pelos ÍNDICES
+for (let i = 0; i &lt; nomes.length; i = i + 1) {
+  texto = texto + nomes[i] + "\n";
+}
+
+// for of: anda pelos VALORES
+for (let nome of nomes) {
+  texto = texto + nome + "\n";
+}</code></pre>
+      <ul>
+        <li>Use <strong>for of</strong> quando só precisa dos <strong>valores</strong>: é mais curto e não tem como errar o índice.</li>
+        <li>Use o <strong>for clássico</strong> quando precisa da <strong>posição</strong> (o índice) ou de mudar elementos do vetor.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 3.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> acrescente um nome e um preço; deixe os vetores vazios.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Pronto · for clássico (aula 50)</strong> (id: <code>comForClassico</code>)</p>
+      <p id="comForClassico" class="saida"></p>
+
+      <p><strong>Passo 1 · for of</strong> (id: <code>comForOf</code>)</p>
+      <p id="comForOf" class="saida"></p>
+
+      <p><strong>Passo 2 · for of numerado</strong> (id: <code>numeradoComForOf</code>)</p>
+      <p id="numeradoComForOf" class="saida"></p>
+
+      <p><strong>Passo 3 · Total do carrinho</strong> (id: <code>totalCarrinho</code>)</p>
+      <p id="totalCarrinho" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

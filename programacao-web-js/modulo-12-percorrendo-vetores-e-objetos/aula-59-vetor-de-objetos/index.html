@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 59 – Objetos dentro de um vetor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 59 · Objetos dentro de um vetor</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Objetos dentro de um vetor</h2>
+      <p>Uma <strong>lista</strong> (vetor) em que cada elemento é a <strong>descrição</strong> de uma coisa (objeto). É a estrutura mais usada para guardar cadastros, e é a do projeto de cadastro do módulo 15.</p>
+<pre><code>let alunos = [
+  { nome: "Ana", idade: 16, curso: "Informática" },
+  { nome: "Bruno", idade: 17, curso: "Informática" }
+];
+
+alunos[1]        // o objeto do Bruno
+alunos[1].nome   // "Bruno"</code></pre>
+      <p>Leia <code>alunos[1].nome</code> da esquerda para a direita: no vetor <code>alunos</code>, o elemento <code>[1]</code> (um objeto); nesse objeto, o atributo <code>.nome</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Percorrendo com for of</h2>
+<pre><code>for (let aluno of alunos) {
+  // a cada volta, aluno é UM objeto: aluno.nome, aluno.idade, aluno.curso
+}</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Lendo o console</h2>
+      <p><code>console.log(alunos);</code> mostra:</p>
+<pre><code>(4) [{…}, {…}, {…}, {…}]</code></pre>
+      <p>São 4 elementos, e cada <code>{…}</code> é um objeto fechado. Clique na setinha ▸ do vetor e depois na de cada objeto para ver os atributos.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> deixe o vetor com um aluno só; depois, vazio.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 2 · O vetor direto na caixa</strong> (id: <code>vetorDeObjetosDireto</code>)</p>
+      <p id="vetorDeObjetosDireto" class="saida"></p>
+
+      <p><strong>Passo 3 · Um aluno</strong> (id: <code>segundoAluno</code>)</p>
+      <p id="segundoAluno" class="saida"></p>
+
+      <p><strong>Passo 4 · Todos os alunos</strong> (id: <code>listaAlunos</code>)</p>
+      <p id="listaAlunos" class="saida"></p>
+
+      <p><strong>Passo 5 · Depois do push</strong> (id: <code>listaAtualizada</code>)</p>
+      <p id="listaAtualizada" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

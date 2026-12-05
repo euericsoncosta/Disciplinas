@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 58 – for in: percorrendo um objeto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 58 · for in: percorrendo um objeto</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>for in: percorrer os atributos de um objeto</h2>
+<pre><code>for (let chave in aluno) {
+  // a cada volta, chave recebe o NOME de um atributo: "nome", "idade", ...
+  // aluno[chave] é o VALOR desse atributo
+}</code></pre>
+      <ul>
+        <li>A variável (<code>chave</code>) recebe o <strong>nome</strong> do atributo, como texto.</li>
+        <li>Para pegar o <strong>valor</strong>, use colchetes: <code>aluno[chave]</code>. Com a chave <code>"nome"</code>, <code>aluno[chave]</code> é o mesmo que <code>aluno.nome</code>.</li>
+        <li><code>aluno.chave</code> <strong>não funciona</strong>: procura um atributo chamado literalmente "chave", que não existe (<code>undefined</code>).</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Atenção: não use for in em vetor</h2>
+      <p>Num vetor, o <code>for in</code> devolve as <strong>posições</strong> como texto (<code>"0"</code>, <code>"1"</code>, <code>"2"</code>), não os valores. Para vetor, use <code>for of</code> (aula 57). Resumo:</p>
+      <ul>
+        <li><code>for of</code> → <strong>vetor</strong> (valores).</li>
+        <li><code>for in</code> → <strong>objeto</strong> (chaves).</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> acrescente um atributo no objeto (por exemplo, <code>cidade: "Horizonte"</code>) e veja todas as caixas mudarem sem mudar o laço.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Só as chaves</strong> (id: <code>chaves</code>)</p>
+      <p id="chaves" class="saida"></p>
+
+      <p><strong>Passo 2 · Chave e valor</strong> (id: <code>chavesEValores</code>)</p>
+      <p id="chavesEValores" class="saida"></p>
+
+      <p><strong>Passo 3 · O erro com ponto</strong> (id: <code>tentativaComPonto</code>)</p>
+      <p id="tentativaComPonto" class="saida"></p>
+
+      <p><strong>Passo 4 · Função genérica</strong> (id: <code>equipamentoDescrito</code>)</p>
+      <p id="equipamentoDescrito" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
