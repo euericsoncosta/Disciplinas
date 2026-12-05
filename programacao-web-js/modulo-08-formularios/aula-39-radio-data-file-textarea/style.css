@@ -277,6 +277,24 @@ button:hover {
   background: #2f6db5;
 }
 
+/* ---------- Eventos (aula 61 em diante) ---------- */
+
+/* área para testar o evento de passar o mouse (mouseover) */
+.area-evento {
+  border: 2px dashed var(--saida-borda);
+  border-radius: 0.4rem;
+  background: var(--saida-fundo);
+  padding: 1.2rem;
+  margin: 0.6rem 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primaria);
+}
+
+.area-evento:hover {
+  border-style: solid;
+}
+
 /* ---------- Rodapé ---------- */
 
 .rodape {

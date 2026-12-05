@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 61 – Eventos: o que são e os mais comuns</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 61 · Eventos: o que são e os mais comuns</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>O que é um evento</h2>
+      <p><strong>Evento</strong> é algo que acontece na página: um clique, uma tecla, o mouse passando, um campo mudando. Quando o evento acontece, o navegador <strong>chama a função</strong> que você ligou a ele.</p>
+      <p>Você já usa isso desde o módulo 08, como receita: <code>onclick="conferirNome()"</code> quer dizer "quando acontecer o <strong>click</strong> neste botão, chame a função <code>conferirNome</code>". Neste módulo, a receita ganha nome e explicação.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Os eventos mais comuns</h2>
+      <table>
+        <tr><th>Evento</th><th>Atributo no HTML</th><th>Acontece quando…</th></tr>
+        <tr><td><code>click</code></td><td><code>onclick</code></td><td>clica no elemento</td></tr>
+        <tr><td><code>input</code></td><td><code>oninput</code></td><td>o texto do campo muda, a cada letra</td></tr>
+        <tr><td><code>change</code></td><td><code>onchange</code></td><td>o campo mudou e a pessoa saiu dele (ou apertou Enter)</td></tr>
+        <tr><td><code>mouseover</code></td><td><code>onmouseover</code></td><td>o mouse entra em cima do elemento</td></tr>
+        <tr><td><code>keydown</code></td><td><code>onkeydown</code></td><td>uma tecla é apertada (com o cursor no campo)</td></tr>
+      </table>
+    </section>
+
+    <section class="cartao">
+      <h2>Eventos nos sites que você usa</h2>
+      <ul>
+        <li><strong>Curtir</strong> uma foto: <code>click</code> no coração, e o número de curtidas aumenta.</li>
+        <li><strong>Abrir o menu</strong> (☰) no celular: <code>click</code> no ícone, e o menu aparece.</li>
+        <li><strong>Validar um campo</strong> enquanto digita ("a senha precisa de 8 caracteres"): <code>input</code>.</li>
+        <li><strong>Escolher a cidade</strong> e o frete ser recalculado quando você sai do campo: <code>change</code>.</li>
+        <li><strong>Dica</strong> que aparece ao passar o mouse sobre um ícone: <code>mouseover</code>.</li>
+        <li><strong>Atalho de teclado</strong>, como apertar Enter para enviar a mensagem: <code>keydown</code>.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Laboratório</span>
+      <h2>Laboratório de eventos (já ligado no HTML)</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>click</legend>
+        <button type="button" id="botaoCurtir" onclick="curtir()">Curtir</button>
+      </fieldset>
+      <fieldset>
+        <legend>input e change</legend>
+        <div class="campo">
+          <label for="campoApelido">Apelido (input: a cada letra)</label>
+          <input type="text" id="campoApelido" oninput="contarLetras()">
+        </div>
+        <div class="campo">
+          <label for="campoCidade">Cidade (change: ao sair do campo)</label>
+          <input type="text" id="campoCidade" onchange="confirmarCidade()">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>mouseover</legend>
+        <div class="area-evento" id="areaDica" onmouseover="mostrarDica()">Passe o mouse aqui</div>
+      </fieldset>
+      <fieldset>
+        <legend>keydown</legend>
+        <div class="campo">
+          <label for="campoTecla">Aperte teclas aqui (keydown: cada tecla apertada)</label>
+          <input type="text" id="campoTecla" onkeydown="contarTeclas()">
+        </div>
+      </fieldset>
+    </form>
+      <ul>
+        <li>Cada elemento já tem, no HTML, o atributo do evento e a função que ele chama. Você só escreve o que a função faz, no <code>script.js</code>.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 6.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> faça cada evento acontecer várias vezes; deixe os campos vazios; repare quando o <strong>change</strong> acontece.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>click · Curtidas</strong> (id: <code>totalCurtidas</code>)</p>
+      <p id="totalCurtidas" class="saida"></p>
+
+      <p><strong>input · Apelido</strong> (id: <code>contagemLetras</code>)</p>
+      <p id="contagemLetras" class="saida"></p>
+
+      <p><strong>change · Cidade</strong> (id: <code>cidadeConfirmada</code>)</p>
+      <p id="cidadeConfirmada" class="saida"></p>
+
+      <p><strong>mouseover · Passagens do mouse</strong> (id: <code>passagensMouse</code>)</p>
+      <p id="passagensMouse" class="saida"></p>
+
+      <p><strong>keydown · Teclas</strong> (id: <code>teclasApertadas</code>)</p>
+      <p id="teclasApertadas" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

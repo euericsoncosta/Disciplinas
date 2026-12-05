@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 63 – Botão com onclick chamando o alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 63 · Botão com onclick chamando o alert</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Duas formas de ligar o clique</h2>
+      <p><strong>1. No HTML</strong> (só para ler; você não edita o HTML):</p>
+<pre><code>&lt;button type="button" id="botaoBoasVindas" onclick="darBoasVindas()"&gt;Boas-vindas&lt;/button&gt;</code></pre>
+      <p><strong>2. No JavaScript</strong> (você escreve no <code>script.js</code>):</p>
+<pre><code>document.getElementById("botaoHorario").onclick = mostrarHorario;</code></pre>
+      <p>Leia: "o <strong>onclick</strong> do botão <code>botaoHorario</code> passa a ser a função <code>mostrarHorario</code>". O resultado é o mesmo da forma 1. A vantagem: o HTML fica só com a estrutura, e o comportamento fica todo no <code>script.js</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Sem parênteses!</h2>
+<pre><code>document.getElementById("botaoHorario").onclick = mostrarHorario;    // certo: entrega a função
+document.getElementById("botaoHorario").onclick = mostrarHorario();  // errado: chama agora</code></pre>
+      <ul>
+        <li><code>mostrarHorario</code> (sem parênteses) é a <strong>função</strong>: "guarde para chamar no clique".</li>
+        <li><code>mostrarHorario()</code> (com parênteses) <strong>chama a função na hora</strong>: o alert aparece ao abrir a página, e o clique não faz nada.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Outros eventos pelo JavaScript</h2>
+<pre><code>document.getElementById("campoNome").oninput = atualizarSaudacao;
+document.getElementById("campoNome").onchange = outraFuncao;</code></pre>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Página</span>
+      <h2>Botões e campo</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Botões</legend>
+        <button type="button" id="botaoBoasVindas" onclick="darBoasVindas()">Boas-vindas</button>
+        <button type="button" id="botaoHorario">Horário do laboratório</button>
+        <button type="button" id="botaoContarClique">Contar clique</button>
+      </fieldset>
+      <fieldset>
+        <legend>Campo</legend>
+        <div class="campo">
+          <label for="campoNome">Seu nome</label>
+          <input type="text" id="campoNome">
+        </div>
+      </fieldset>
+    </form>
+      <ul>
+        <li>O botão <strong>Boas-vindas</strong> já vem ligado no HTML: <code>onclick="darBoasVindas()"</code>.</li>
+        <li>Os botões <strong>Horário do laboratório</strong> e <strong>Contar clique</strong> e o campo <strong>Seu nome</strong> <strong>não</strong> têm evento no HTML: você liga pelo JavaScript.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> clique várias vezes em cada botão; apague o nome; faça o experimento dos parênteses do passo 3.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 4 · Cliques</strong> (id: <code>totalCliques</code>)</p>
+      <p id="totalCliques" class="saida"></p>
+
+      <p><strong>Passo 5 · Saudação</strong> (id: <code>saudacao</code>)</p>
+      <p id="saudacao" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

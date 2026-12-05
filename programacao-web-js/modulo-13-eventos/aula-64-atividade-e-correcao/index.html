@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 64 – Atividade e correção: eventos e alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 64 · Atividade e correção: eventos e alert</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado: placar do interclasse</h2>
+      <p>As variáveis <code>timeA</code>, <code>timeB</code>, <code>golsA</code> e <code>golsB</code> já estão no <code>script.js</code>. Esta atividade junta funções, eventos (no HTML e pelo JavaScript), <code>alert</code> e <code>if</code>.</p>
+      <ol>
+        <li><strong>Regras (onclick do HTML e alert):</strong> crie <code>mostrarRegras()</code>. Ela mostra um alert com duas linhas, usando as variáveis <code>timeA</code> e <code>timeB</code>: <code>Jogo de hoje: Bits FC x Byte United</code> e <code>Dois tempos de 10 minutos</code>.</li>
+        <li><strong>Placar (ligar pelo JavaScript):</strong> crie <code>atualizarPlacar()</code>, que escreve <code>Bits FC 0 x 0 Byte United</code> na caixa <code>placar</code>, e chame-a no fim do arquivo. Crie <code>golTimeA()</code> e <code>golTimeB()</code>, que somam 1 gol no time e chamam <code>atualizarPlacar()</code>. Ligue-as aos botões <code>botaoGolA</code> e <code>botaoGolB</code> pelo JavaScript.</li>
+        <li><strong>Encerrar (alert com interpolação e if):</strong> crie <code>encerrarJogo()</code>, ligada ao botão <code>botaoEncerrar</code>. Alert: <code>Fim de jogo! Bits FC venceu: 2 x 1</code> (o placar sempre na ordem Bits FC x Byte United), <code>Fim de jogo! Byte United venceu: 0 x 1</code> ou <code>Fim de jogo! Empate: 1 x 1</code>.</li>
+        <li><strong>Artilheiro (evento input):</strong> crie <code>mostrarArtilheiro()</code>, ligada ao evento <code>input</code> do campo <code>campoArtilheiro</code>. Caixa <code>artilheiro</code>: <code>Artilheiro: Ana</code>; campo vazio: <code>Artilheiro: não informado</code>.</li>
+      </ol>
+      <p><strong>Teste:</strong> abrir a página (nenhum alert, placar 0 x 0); Regras; gols dos dois times; encerrar com vitória de cada time e com empate; digitar e apagar o artilheiro.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Lembrete</h2>
+      <ul>
+        <li>No HTML, com parênteses: <code>onclick="mostrarRegras()"</code>.</li>
+        <li>No JavaScript, sem parênteses: <code>document.getElementById("idDoBotao").onclick = nomeDaFuncao;</code></li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Página</span>
+      <h2>Placar do interclasse</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Jogo</legend>
+        <button type="button" id="botaoRegras" onclick="mostrarRegras()">Regras do jogo</button>
+        <button type="button" id="botaoGolA">Gol do Bits FC</button>
+        <button type="button" id="botaoGolB">Gol do Byte United</button>
+        <button type="button" id="botaoEncerrar">Encerrar jogo</button>
+      </fieldset>
+      <fieldset>
+        <legend>Destaque</legend>
+        <div class="campo">
+          <label for="campoArtilheiro">Artilheiro do jogo</label>
+          <input type="text" id="campoArtilheiro">
+        </div>
+      </fieldset>
+    </form>
+      <ul>
+        <li>Só o botão <strong>Regras do jogo</strong> vem ligado no HTML: <code>onclick="mostrarRegras()"</code>.</li>
+        <li>Os outros botões e o campo <strong>Artilheiro</strong> você liga pelo JavaScript.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>2 · Placar</strong> (id: <code>placar</code>)</p>
+      <p id="placar" class="saida"></p>
+
+      <p><strong>4 · Artilheiro</strong> (id: <code>artilheiro</code>)</p>
+      <p id="artilheiro" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
