@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 52 – Atividade e correção: vetores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 52 · Atividade e correção: vetores</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado</h2>
+      <p>Os vetores <code>notas</code> e <code>chamada</code> já estão no <code>script.js</code>.</p>
+      <ol>
+        <li><strong>Notas numeradas:</strong> com o vetor <code>notas</code> e um <code>for</code>, mostre uma nota por linha: <code>Nota 1: 7</code>, <code>Nota 2: 5.5</code>, … Caixa <code>notasNumeradas</code>.</li>
+        <li><strong>Média da turma:</strong> some as notas com o <code>for</code> e divida pela quantidade. Caixa <code>mediaTurma</code>, formato <code>Média da turma: 6.7</code>. Se o vetor estiver vazio, mostre <code>Nenhuma nota cadastrada</code>.</li>
+        <li><strong>Notas 7 ou mais:</strong> conte quantas notas são 7 ou mais. Caixa <code>acimaDaMedia</code>, formato <code>Notas 7 ou mais: 3</code>.</li>
+        <li><strong>Chamada (formulário):</strong> o vetor <code>chamada</code> começa com Ana, Bruno e Carla. Crie a função <code>mostrarChamada()</code>, que escreve na caixa <code>listaChamada</code> o texto <code>Chamada (3 alunos):</code> e, embaixo, um nome por linha, numerado (<code>1. Ana</code>). Com a chamada vazia: <code>A chamada está vazia</code>. Chame essa função no fim do <code>script.js</code> e dentro das duas funções dos botões:      <ul>
+        <li><code>adicionarAluno()</code>: lê o campo <code>novoAluno</code>. Se estiver vazio, escreve <code>Digite um nome</code> na caixa <code>avisoChamada</code>. Senão, adiciona com <code>push()</code> e escreve <code>Elisa entrou na chamada</code>.</li>
+        <li><code>removerPrimeiro()</code>: se a chamada estiver vazia, escreve <code>Ninguém para remover</code>. Senão, remove com <code>shift()</code> e escreve <code>Ana saiu da chamada</code>.</li>
+      </ul></li>
+      </ol>
+      <p><strong>Teste:</strong> vetor de notas vazio e com uma nota só; adicionar com o campo vazio; adicionar dois nomes; remover até esvaziar e tentar remover de novo.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Receitas do formulário (módulo 08)</h2>
+      <ul>
+        <li><strong>Ler</strong> um campo: <code>document.getElementById("id").value</code> (sempre devolve texto).</li>
+        <li><strong>Botão:</strong> <code>onclick="nomeDaFuncao()"</code> chama a função com esse nome quando o botão é clicado.</li>
+        <li>Enquanto a função não existir, clicar no botão dá erro no console. Abrir a página sem clicar não dá erro.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Formulário</span>
+      <h2>Lista de chamada</h2>
+    <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+    <form onsubmit="return false">
+      <fieldset>
+        <legend>Aluno novo</legend>
+        <div class="campo">
+          <label for="novoAluno">Nome</label>
+          <input type="text" id="novoAluno">
+        </div>
+      </fieldset>
+      <button type="button" id="botaoAdicionar" onclick="adicionarAluno()">Adicionar à chamada</button>
+      <button type="button" id="botaoRemover" onclick="removerPrimeiro()">Remover o primeiro</button>
+    </form>
+      <ul>
+        <li>O botão <strong>Adicionar à chamada</strong> chama a função <code>adicionarAluno()</code> quando é clicado.</li>
+        <li>O botão <strong>Remover o primeiro</strong> chama a função <code>removerPrimeiro()</code> quando é clicado.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Notas numeradas</strong> (id: <code>notasNumeradas</code>)</p>
+      <p id="notasNumeradas" class="saida"></p>
+
+      <p><strong>2 · Média da turma</strong> (id: <code>mediaTurma</code>)</p>
+      <p id="mediaTurma" class="saida"></p>
+
+      <p><strong>3 · Notas 7 ou mais</strong> (id: <code>acimaDaMedia</code>)</p>
+      <p id="acimaDaMedia" class="saida"></p>
+
+      <p><strong>4 · Chamada</strong> (id: <code>listaChamada</code>)</p>
+      <p id="listaChamada" class="saida"></p>
+
+      <p><strong>4 · Aviso</strong> (id: <code>avisoChamada</code>)</p>
+      <p id="avisoChamada" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

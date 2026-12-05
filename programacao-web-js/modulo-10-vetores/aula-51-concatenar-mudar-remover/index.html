@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 51 – Vetores: concatenar, mudar e remover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 51 · Vetores: concatenar, mudar e remover</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Mudar, remover e adicionar</h2>
+<pre><code>let produtos = ["Mouse", "Teclado", "Pendrive"];
+
+produtos[1] = "Teclado sem fio";   // muda o elemento do índice 1
+let ultimo = produtos.pop();       // remove o ÚLTIMO e devolve ele
+let primeiro = produtos.shift();   // remove o PRIMEIRO e devolve ele
+produtos.push("Webcam");           // adiciona no FIM</code></pre>
+      <ul>
+        <li><code>pop()</code> e <code>shift()</code> <strong>mudam o vetor</strong>: o elemento sai da lista. Eles também <strong>devolvem</strong> o elemento que saiu, que você pode guardar numa variável.</li>
+        <li>Depois do <code>shift()</code>, todos andam uma posição: o que era o índice 1 vira o índice 0.</li>
+        <li><code>push()</code> adiciona no fim. Vamos precisar dele nas atividades.</li>
+        <li>Num vetor vazio, <code>pop()</code> e <code>shift()</code> devolvem <code>undefined</code>, sem erro.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Lendo o console</h2>
+      <p>Use <code>console.log(produtos);</code> depois de cada mudança e compare: a quantidade entre parênteses e os elementos mudam a cada passo.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> deixe o vetor vazio, salve e atualize.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Lista concatenada</strong> (id: <code>listaInicial</code>)</p>
+      <p id="listaInicial" class="saida"></p>
+
+      <p><strong>Passo 2 · Mudando um elemento</strong> (id: <code>listaAlterada</code>)</p>
+      <p id="listaAlterada" class="saida"></p>
+
+      <p><strong>Passo 3 · pop: remover do fim</strong> (id: <code>removidoDoFim</code>)</p>
+      <p id="removidoDoFim" class="saida"></p>
+
+      <p><strong>Passo 4 · shift: remover do início</strong> (id: <code>removidoDoInicio</code>)</p>
+      <p id="removidoDoInicio" class="saida"></p>
+
+      <p><strong>Passo 5 · push: adicionar no fim</strong> (id: <code>listaComPush</code>)</p>
+      <p id="listaComPush" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

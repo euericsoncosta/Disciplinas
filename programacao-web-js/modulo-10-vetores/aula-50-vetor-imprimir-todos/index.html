@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 50 – Vetor com 3 nomes: imprimir um e imprimir todos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 50 · Vetor com 3 nomes: imprimir um e imprimir todos</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Imprimir um elemento e imprimir todos</h2>
+<pre><code>let nomes = ["Ana", "Bruno", "Carla"];
+
+nomes[1]                     // um elemento: "Bruno"
+nomes[0] + "\n" + nomes[1]   // um por um, pelo índice</code></pre>
+      <p>Escrever o vetor inteiro direto na caixa (<code>textContent = nomes;</code>) mostra <code>Ana,Bruno,Carla</code>: tudo grudado, separado por vírgula, sem espaço. Funciona, mas não é o formato que queremos.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Todos, com o for que você já conhece</h2>
+<pre><code>let texto = "";
+for (let i = 0; i &lt; nomes.length; i = i + 1) {
+  texto = texto + nomes[i] + "\n";
+}</code></pre>
+      <ul>
+        <li>O <code>i</code> começa em <strong>0</strong>, porque o primeiro índice é 0.</li>
+        <li>A condição é <code>i &lt; nomes.length</code> (menor, não menor ou igual): o último índice é a quantidade menos 1.</li>
+        <li>Com o <code>for</code>, o código funciona para qualquer quantidade de nomes.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 6.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores do vetor (acrescente, tire ou deixe vazio), salve e atualize de novo.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 2 · Um elemento</strong> (id: <code>segundoNome</code>)</p>
+      <p id="segundoNome" class="saida"></p>
+
+      <p><strong>Passo 3 · O vetor direto na caixa</strong> (id: <code>vetorDireto</code>)</p>
+      <p id="vetorDireto" class="saida"></p>
+
+      <p><strong>Passo 4 · Todos, um por um</strong> (id: <code>umPorUm</code>)</p>
+      <p id="umPorUm" class="saida"></p>
+
+      <p><strong>Passo 5 · Todos, com for</strong> (id: <code>todosComFor</code>)</p>
+      <p id="todosComFor" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
