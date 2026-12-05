@@ -54,7 +54,7 @@ Aulas sem JavaScript:
 
 A disciplina tem duas avaliações: **A1** e **A2**. A coluna **Avaliação** da tabela [As 80 aulas](#as-80-aulas) indica as aulas ligadas a cada uma.
 
-- **A1:** aulas 05, 06, 07, 08, 10, 11, 13, 14, 16 e 25.
+- **A1:** aulas 05, 07, 08, 10, 11, 13, 14, 16 e 25.
 - **A2:** aulas 33, 34, 36, 37, 39, 40, 45, 46 e 48.
 
 Pesos e datas: definidos pelo professor.
@@ -92,7 +92,7 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [03](modulo-01-introducao/aula-03-atividade/) | 01 | Atividade |  | entregue |
 | [04](modulo-01-introducao/aula-04-correcao/) | 01 | Correção (da aula 03) |  | entregue |
 | [05](modulo-02-variaveis-e-tipos/aula-05-variaveis/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | A1 | entregue |
-| [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação | A1 | entregue |
+| [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação |  | entregue |
 | [07](modulo-02-variaveis-e-tipos/aula-07-atividade/) | 02 | Atividade | A1 | entregue |
 | [08](modulo-02-variaveis-e-tipos/aula-08-correcao/) | 02 | Correção (da aula 07) | A1 | entregue |
 | [09](modulo-03-operadores-e-saida-no-html/aula-09-operadores-matematicos/) | 03 | Operadores matemáticos (+, -, *, /, %, **) |  | entregue |
