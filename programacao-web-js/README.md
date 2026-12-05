@@ -79,7 +79,7 @@ Pesos e datas: definidos pelo professor.
 | 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |
 | 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |
 | 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |
-| 17 | Hospedagem e GitHub Pages | 77 a 80 | `modulo-17-hospedagem-github-pages` |
+| 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |
 
 ## As 80 aulas
 
@@ -163,7 +163,7 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [74](modulo-16-projeto-curriculo/aula-74-atividade-parte-1/) | 16 | Atividade (parte 1) |  | entregue |
 | [75](modulo-16-projeto-curriculo/aula-75-atividade-parte-2/) | 16 | Atividade (parte 2) |  | entregue |
 | [76](modulo-16-projeto-curriculo/aula-76-correcao/) | 16 | Correção (das aulas 74 e 75) |  | entregue |
-| 77 | 17 | Servidor, hospedagem, GitHub Pages |  | pendente |
-| 78 | 17 | Configurando o GitHub Pages, hospedando e acessando |  | pendente |
-| 79 | 17 | Tira-dúvidas |  | pendente |
-| 80 | 17 | Tira-dúvidas |  | pendente |
+| [77](modulo-17-hospedagem-github-pages/aula-77-servidor-hospedagem-pages/) | 17 | Servidor, hospedagem, GitHub Pages |  | entregue |
+| [78](modulo-17-hospedagem-github-pages/aula-78-configurando-o-github-pages/) | 17 | Configurando o GitHub Pages, hospedando e acessando |  | entregue |
+| [79](modulo-17-hospedagem-github-pages/aula-79-tira-duvidas-revisao/) | 17 | Tira-dúvidas: revisão guiada |  | entregue |
+| [80](modulo-17-hospedagem-github-pages/aula-80-desafios-opcionais/) | 17 | Tira-dúvidas: desafios opcionais |  | entregue |

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 80 – Desafios opcionais</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 80 · Desafios opcionais</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula 80</span>
+      <h2>Desafios opcionais</h2>
+      <p>Três desafios, do mais fácil ao mais difícil. Todos usam só o que vimos na disciplina. Faça na ordem, e só passe para o próximo nível quando o anterior funcionar.</p>
+      <p>Os botões ainda não fazem nada: você liga cada um pelo JavaScript (<code>.onclick = funcao;</code>, sem parênteses).</p>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Nível 1 · básico</span>
+      <h2>Tabuada</h2>
+      <p>Digite um número e mostre a tabuada dele, de 1 a 10, na caixa <code>resultadoTabuada</code>.</p>
+      <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+      <form onsubmit="return false">
+        <div class="campo">
+          <label for="campoTabuada">Número (de 1 a 10)</label>
+          <input type="text" id="campoTabuada">
+        </div>
+        <button type="button" id="botaoTabuada">Mostrar tabuada</button>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Nível 2 · intermediário</span>
+      <h2>Boletim da turma</h2>
+      <p>O vetor <code>boletim</code>, no <code>script.js</code>, já tem as notas de quatro alunos fictícios. Mostre a situação de cada um e o resumo da turma.</p>
+      <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+      <form onsubmit="return false">
+        <button type="button" id="botaoBoletim">Calcular boletim</button>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta">Nível 3 · desafio</span>
+      <h2>Votação da turma</h2>
+      <p>Qual a parte da disciplina de que a turma mais gostou? Conte os votos num objeto e destaque a mais votada na lista abaixo.</p>
+      <ul id="listaOpcoes">
+        <li class="opcao">HTML</li>
+        <li class="opcao">CSS</li>
+        <li class="opcao">JavaScript</li>
+      </ul>
+      <!-- onsubmit="return false": impede que a página recarregue se alguém apertar Enter num campo -->
+      <form onsubmit="return false">
+        <button type="button" id="botaoVotoHtml">Votar em HTML</button>
+        <button type="button" id="botaoVotoCss">Votar em CSS</button>
+        <button type="button" id="botaoVotoJavaScript">Votar em JavaScript</button>
+        <button type="button" id="botaoZerar">Zerar votação</button>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Nível 1 · Tabuada</strong> (id: <code>resultadoTabuada</code>)</p>
+      <p id="resultadoTabuada" class="saida"></p>
+
+      <p><strong>Nível 2 · Boletim</strong> (id: <code>resultadoBoletim</code>)</p>
+      <p id="resultadoBoletim" class="saida"></p>
+
+      <p><strong>Nível 2 · Resumo da turma</strong> (id: <code>resumoBoletim</code>)</p>
+      <p id="resumoBoletim" class="saida"></p>
+
+      <p><strong>Nível 3 · Votos</strong> (id: <code>resultadoVotacao</code>)</p>
+      <p id="resultadoVotacao" class="saida"></p>
+
+      <p><strong>Nível 3 · Mais votada</strong> (id: <code>vencedorVotacao</code>)</p>
+      <p id="vencedorVotacao" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
