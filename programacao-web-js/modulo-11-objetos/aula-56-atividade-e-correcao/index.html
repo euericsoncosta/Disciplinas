@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 56 – Atividade e correção: objetos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 56 · Atividade e correção: objetos</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Atividade e correção</span>
+      <h2>Enunciado</h2>
+      <p>Os objetos <code>produto</code> e <code>time</code> e a variável <code>quantidadeVendida</code> já estão no <code>script.js</code>. Use o ponto para ler e para mudar os atributos.</p>
+      <ol>
+        <li><strong>Produto:</strong> mostre os dados do objeto <code>produto</code> na caixa <code>dadosProduto</code>, no formato <code>Notebook: R$ 2400 | Estoque: 5</code>.</li>
+        <li><strong>Venda:</strong> se houver estoque para a <code>quantidadeVendida</code>, diminua o estoque do objeto e mostre <code>Venda de 2: estoque agora é 3</code>. Senão, mostre <code>Estoque insuficiente: só há 5</code>. Caixa <code>resultadoVenda</code>.</li>
+        <li><strong>Promoção:</strong> mude o atributo <code>preco</code> do objeto para o preço com 10% de desconto e mostre <code>Preço com 10% de desconto: R$ 2160</code>. Caixa <code>precoPromocional</code>.</li>
+        <li><strong>Interclasse:</strong> com o objeto <code>time</code>, calcule os pontos (vitória vale 3, empate vale 1, derrota vale 0) e o total de jogos. Caixa <code>classificacao</code>, formato <code>Bits FC (2º ano de Informática): 10 pontos em 5 jogos</code>.</li>
+      </ol>
+      <p><strong>Teste:</strong> venda de 5 e de 6 unidades; um time com 0 vitórias.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>1 · Produto</strong> (id: <code>dadosProduto</code>)</p>
+      <p id="dadosProduto" class="saida"></p>
+
+      <p><strong>2 · Venda</strong> (id: <code>resultadoVenda</code>)</p>
+      <p id="resultadoVenda" class="saida"></p>
+
+      <p><strong>3 · Promoção</strong> (id: <code>precoPromocional</code>)</p>
+      <p id="precoPromocional" class="saida"></p>
+
+      <p><strong>4 · Interclasse</strong> (id: <code>classificacao</code>)</p>
+      <p id="classificacao" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

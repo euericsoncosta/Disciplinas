@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 55 – Objetos: concatenar, mudar atributo e tira-dúvidas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 55 · Objetos: concatenar, mudar atributo e tira-dúvidas</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Concatenar e mudar um atributo</h2>
+<pre><code>let aluno = { nome: "Ana", idade: 16 };
+
+`${aluno.nome} tem ${aluno.idade} anos`   // "Ana tem 16 anos"
+
+aluno.idade = 17;                     // muda o valor do atributo
+aluno.idade = aluno.idade + 1;        // ou: soma 1 ao valor atual</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Função que recebe um objeto</h2>
+      <p>Um objeto pode ser passado para uma função (módulo 07). Dentro dela, o parâmetro dá acesso a todos os atributos:</p>
+<pre><code>function apresentar(pessoa) {
+  return `${pessoa.nome} tem ${pessoa.idade} anos`;
+}</code></pre>
+    </section>
+
+    <section class="cartao">
+      <h2>Tira-dúvidas</h2>
+      <ul>
+        <li><strong>aluno.nome e nome são a mesma coisa?</strong> Não. aluno.nome é o atributo nome do objeto aluno. Uma variável nome, solta, é outra coisa.</li>
+        <li><strong>Por que aparece [object Object]?</strong> Porque o objeto inteiro foi escrito na página. Escreva os atributos (aula 54).</li>
+        <li><strong>Posso mudar um objeto declarado com const?</strong> Pode mudar os atributos (aluno.idade = 17; funciona). O que não pode é trocar o objeto inteiro (aluno = { ... }; dá Uncaught TypeError: Assignment to constant variable.).</li>
+        <li><strong>E se eu fizer aluno.curso = &quot;Informática&quot;; e o atributo curso não existir?</strong> O atributo é criado. Cuidado com nomes errados: aluno.idadee = 17; cria um atributo novo e não muda a idade.</li>
+        <li><strong>Maiúsculas importam?</strong> Sim. aluno.Nome é undefined se o atributo se chama nome.</li>
+        <li><strong>Quando usar vetor e quando usar objeto?</strong> Vetor para uma lista de coisas do mesmo tipo; objeto para a descrição de uma coisa só (aula 53).</li>
+        <li><strong>Dá para ter objeto dentro de vetor?</strong> Dá, e é muito usado: uma lista de alunos em que cada aluno é um objeto. É a aula 59.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 4.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> troque a idade inicial e crie o objeto de um colega.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 1 · Concatenado</strong> (id: <code>apresentacao</code>)</p>
+      <p id="apresentacao" class="saida"></p>
+
+      <p><strong>Passo 2 · Depois do aniversário</strong> (id: <code>depoisAniversario</code>)</p>
+      <p id="depoisAniversario" class="saida"></p>
+
+      <p><strong>Passo 3 · Dois alunos com uma função</strong> (id: <code>doisAlunos</code>)</p>
+      <p id="doisAlunos" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

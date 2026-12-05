@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 54 – Objeto com nome e idade: imprimir o objeto e um atributo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 54 · Objeto com nome e idade: imprimir o objeto e um atributo</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>Imprimir o objeto</h2>
+<pre><code>let aluno = { nome: "Ana", idade: 16 };
+console.log(aluno);</code></pre>
+      <p>No console (<kbd>F12</kbd>, aba Console), aparece:</p>
+<pre><code>{nome: 'Ana', idade: 16}</code></pre>
+      <ul>
+        <li>Entre chaves: cada atributo com o seu valor. Textos aparecem entre aspas simples.</li>
+        <li>Clicando na setinha ▸ à esquerda, o console mostra um atributo por linha (<code>idade: 16</code>, <code>nome: 'Ana'</code>).</li>
+        <li>O <code>console.log</code> é o jeito certo de <strong>ver a estrutura</strong> do objeto enquanto programa.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>O erro clássico: [object Object]</h2>
+      <p>Escrever o objeto inteiro na caixa (<code>textContent = aluno;</code>) mostra <code>[object Object]</code>: o navegador só sabe dizer que "é um objeto". Ele não escolhe quais atributos mostrar nem em que formato.</p>
+      <p><strong>Solução:</strong> escreva os <strong>atributos</strong>, com o ponto: <code>aluno.nome</code>, <code>aluno.idade</code>.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> troque o nome e a idade no objeto, salve e atualize.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 3 · O objeto direto na caixa</strong> (id: <code>objetoDireto</code>)</p>
+      <p id="objetoDireto" class="saida"></p>
+
+      <p><strong>Passo 4 · Só o nome</strong> (id: <code>atributoNome</code>)</p>
+      <p id="atributoNome" class="saida"></p>
+
+      <p><strong>Passo 5 · Só a idade</strong> (id: <code>atributoIdade</code>)</p>
+      <p id="atributoIdade" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

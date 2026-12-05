@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 53 – Objetos: atributos e valores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="disciplina">Programação Web com JavaScript</p>
+    <h1>Aula 53 · Objetos: atributos e valores</h1>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <span class="etiqueta">Aula</span>
+      <h2>O que é um objeto</h2>
+      <p>Um <strong>objeto</strong> guarda vários dados sobre <strong>uma coisa só</strong>. Cada dado tem um <strong>nome</strong> (o atributo) e um <strong>valor</strong>.</p>
+<pre><code>let aluno = {
+  nome: "Ana",
+  idade: 16,
+  curso: "Informática"
+};</code></pre>
+      <ul>
+        <li>Os dados ficam entre chaves <code>{ }</code>.</li>
+        <li>Cada par é <code>atributo: valor</code>, com <strong>dois-pontos</strong>, e os pares são separados por <strong>vírgula</strong>.</li>
+        <li>Os valores podem ser texto, número ou <code>true</code>/<code>false</code>.</li>
+        <li>Para pegar um valor, use o <strong>ponto</strong>: <code>aluno.nome</code> é <code>"Ana"</code>.</li>
+        <li>Um atributo que não existe vale <code>undefined</code>, sem erro.</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Vetor ou objeto?</h2>
+      <table>
+        <tr><th></th><th>Vetor</th><th>Objeto</th></tr>
+        <tr><th>Serve para</th><td>lista de coisas do mesmo tipo</td><td>descrição de uma coisa só</td></tr>
+        <tr><th>Exemplo</th><td>os nomes da turma</td><td>um aluno: nome, idade, curso</td></tr>
+        <tr><th>Escrito com</th><td>[ ]</td><td>{ }</td></tr>
+        <tr><th>Cada valor é achado</th><td>pela posição: nomes[0]</td><td>pelo nome: aluno.nome</td></tr>
+      </table>
+    </section>
+
+    <section class="cartao">
+      <h2>O que fazer</h2>
+      <ol>
+        <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>), com o console aberto (<kbd>F12</kbd>).</li>
+        <li><strong>Teste:</strong> troque os valores do objeto (outra marca, 16 de memória, <code>funcionando: false</code>), salve e atualize.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Resultados</h2>
+      <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
+
+      <p><strong>Passo 2 · Marca</strong> (id: <code>marcaComputador</code>)</p>
+      <p id="marcaComputador" class="saida"></p>
+
+      <p><strong>Passo 3 · Memória</strong> (id: <code>memoriaComputador</code>)</p>
+      <p id="memoriaComputador" class="saida"></p>
+
+      <p><strong>Passo 4 · Situação</strong> (id: <code>situacaoComputador</code>)</p>
+      <p id="situacaoComputador" class="saida"></p>
+
+      <p><strong>Passo 5 · Atributo que não existe</strong> (id: <code>atributoInexistente</code>)</p>
+      <p id="atributoInexistente" class="saida"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
