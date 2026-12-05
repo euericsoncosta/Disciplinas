@@ -12,7 +12,7 @@ A coordenação da escola quer uma página que monte o boletim de um aluno do 2�
 
 1. **Parte 1 · Resumo (variáveis e operadores):** crie `nome` (`"Ana"`), `nota1` (5), `nota2` (6), `nota3` (4), `totalAulas` (80) e `faltas` (12). Calcule a média e a frequência em porcentagem (aulas assistidas sobre o total, vezes 100). Caixa `resumo`, formato `Ana: média ... | frequência ...%`
 2. **Parte 2 · Situação (condicionais):** frequência abaixo de 75%: `"Reprovado por falta"` (vale mesmo com média alta); senão, média 7 ou mais: `"Aprovado"`; média 4 ou mais: `"Recuperação"`; abaixo de 4: `"Reprovado"`. Caixa `situacao`.
-3. **Parte 3 · Plano de recuperação (while):** só para quem está em recuperação. Cada atividade extra soma 0.5 na média. Descubra quantas atividades são necessárias para a média chegar a 7. Caixa `plano`, formato `Ana precisa de ... atividades extras para chegar a 7`. Para as outras situações: `Sem plano de recuperação`.
+3. **Parte 3 · Plano de recuperação (while):** só para quem está em recuperação. Cada atividade extra soma 0.5 na média. Descubra quantas atividades são necessárias para a média chegar a 7. Caixa `plano`, formato `Atividades extras necessárias: ...`. Para as outras situações: `Sem plano de recuperação`.
 4. **Parte 4 · Cronograma (for):** para cada atividade extra da parte 3, uma linha no formato `Semana 1: atividade extra 1`. Caixa `cronograma`. Sem atividades extras: `Sem atividades extras`.
 
 ### Testes obrigatórios

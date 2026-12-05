@@ -26,7 +26,7 @@
 
 // PARTE 3 · Plano de recuperação (while): só para quem está em recuperação.
 //   Cada atividade extra soma 0.5 na média. Quantas para a média chegar a 7?
-//   Caixa "plano", formato "Ana precisa de ... atividades extras para chegar a 7"
+//   Caixa "plano", formato "Atividades extras necessárias: ..."
 //   Outras situações: "Sem plano de recuperação"
 
 

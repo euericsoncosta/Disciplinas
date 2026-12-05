@@ -98,7 +98,7 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | [10](modulo-03-operadores-e-saida-no-html/aula-10-precedencia-e-imc/) | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | A1 | entregue |
 | [11](modulo-03-operadores-e-saida-no-html/aula-11-atividade/) | 03 | Atividade | A1 | entregue |
 | [12](modulo-03-operadores-e-saida-no-html/aula-12-correcao/) | 03 | Correção (da aula 11) |  | entregue |
-| [13](modulo-04-comparacao-logicos-ternario/aula-13-operadores-de-comparacao/) | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), teste de cada um no console | A1 | entregue |
+| [13](modulo-04-comparacao-logicos-ternario/aula-13-operadores-de-comparacao/) | 04 | Operadores de comparação (>, <, >=, <=, ==, ===, !=, !==), testando cada um na página | A1 | entregue |
 | [14](modulo-04-comparacao-logicos-ternario/aula-14-operadores-logicos/) | 04 | Operadores lógicos e tabela verdade | A1 | entregue |
 | [15](modulo-04-comparacao-logicos-ternario/aula-15-ternario/) | 04 | Ternário, com comparação e com lógicos |  | entregue |
 | [16](modulo-04-comparacao-logicos-ternario/aula-16-atividade-e-correcao/) | 04 | Atividade e correção | A1 | entregue |
@@ -121,7 +121,7 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | 33 | 07 | Funções: o que são, por que usar, declaração, exemplo | A2 | pendente |
 | 34 | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | pendente |
 | 35 | 07 | Atividade |  | pendente |
-| 36 | 07 | Correção | A2 | pendente |
+| 36 | 07 | Correção (da aula 35) | A2 | pendente |
 | 37 | 08 | form, fieldset, legend, label, input text | A2 | pendente |
 | 38 | 08 | input email, password, number |  | pendente |
 | 39 | 08 | input radio, data e hora, file, textarea | A2 | pendente |
@@ -133,7 +133,7 @@ Só as aulas entregues têm link. As pendentes ainda não têm pasta.
 | 45 | 09 | git init, git status, git add . | A2 | pendente |
 | 46 | 09 | git commit, git remote, git push | A2 | pendente |
 | 47 | 09 | Atividade |  | pendente |
-| 48 | 09 | Correção | A2 | pendente |
+| 48 | 09 | Correção (da aula 47) | A2 | pendente |
 | 49 | 10 | O que é um vetor, sintaxe, elementos e índices |  | pendente |
 | 50 | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | pendente |
 | 51 | 10 | Imprimir concatenado, alterar elemento, remover elemento |  | pendente |
