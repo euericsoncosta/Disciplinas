@@ -142,7 +142,7 @@ Pesos e datas: definidos pelo professor.
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) | [abrir](modulo-11-objetos/slides/index.html) |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) | [abrir](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) |
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) | [abrir](modulo-13-eventos/slides/index.html) |
-| 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |  |
+| 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) | [abrir](modulo-14-dom/slides/index.html) |
 | 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |  |
 | 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |  |
 | 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |  |
@@ -217,10 +217,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [62](modulo-13-eventos/aula-62-alert-e-concatenacao/) | [13](modulo-13-eventos/slides/index.html) | Página HTML, alert, concatenando no alert |  | entregue |
 | [63](modulo-13-eventos/aula-63-botao-onclick-alert/) | [13](modulo-13-eventos/slides/index.html) | Botão no HTML, onclick, chamando alert pelo onclick |  | entregue |
 | [64](modulo-13-eventos/aula-64-atividade-e-correcao/) | [13](modulo-13-eventos/slides/index.html) | Atividade e correção |  | entregue |
-| [65](modulo-14-dom/aula-65-o-que-e-dom/) | 14 | O que é a DOM, onde é usada, exemplos |  | entregue |
-| [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
-| [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
-| [68](modulo-14-dom/aula-68-atividade-e-correcao/) | 14 | Atividade e correção |  | entregue |
+| [65](modulo-14-dom/aula-65-o-que-e-dom/) | [14](modulo-14-dom/slides/index.html) | O que é a DOM, onde é usada, exemplos |  | entregue |
+| [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | [14](modulo-14-dom/slides/index.html) | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
+| [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | [14](modulo-14-dom/slides/index.html) | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
+| [68](modulo-14-dom/aula-68-atividade-e-correcao/) | [14](modulo-14-dom/slides/index.html) | Atividade e correção |  | entregue |
 | [69](modulo-15-projeto-cadastro/aula-69-explicando-o-projeto/) | 15 | Projeto Cadastro: explicação e entrega do HTML |  | entregue |
 | [70](modulo-15-projeto-cadastro/aula-70-atividade-parte-1/) | 15 | Atividade (parte 1) |  | entregue |
 | [71](modulo-15-projeto-cadastro/aula-71-atividade-parte-2/) | 15 | Atividade (parte 2) |  | entregue |

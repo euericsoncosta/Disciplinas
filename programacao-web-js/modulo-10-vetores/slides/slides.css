@@ -570,3 +570,41 @@ body {
     display: none !important;
   }
 }
+
+/* árvore da DOM */
+.arvore-dom,
+.arvore-dom ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arvore-dom ul {
+  margin-left: 12px;
+  padding-left: 20px;
+  border-left: 2px solid var(--borda);
+}
+
+.arvore-dom li {
+  position: relative;
+  padding: 2px 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.arvore-dom ul > li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 15px;
+  width: 14px;
+  border-top: 2px solid var(--borda);
+}
+
+.arvore-dom span {
+  background: var(--folha);
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  padding: 0 6px;
+}

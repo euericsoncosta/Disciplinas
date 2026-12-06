@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 14 · DOM</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 14 · DOM</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 65 a 68</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>o que é a <strong>DOM</strong>: a árvore da página na memória do navegador;</li>
+        <li>a explicação completa do <code>getElementById</code>, do <code>textContent</code> e do <code>.value</code>;</li>
+        <li>selecionar elementos com <code>querySelector</code> e <code>querySelectorAll</code>;</li>
+        <li>mudar texto, estilo (<code>.style</code>) e classes (<code>classList</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>O que é a DOM</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender a DOM como a árvore da página, ver a árvore da própria página da aula e explicar formalmente o <code>document.getElementById</code>, o <code>textContent</code> (desde a aula 10) e o <code>.value</code> (desde a aula 37).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>A página vira uma árvore</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <ul class="arvore-dom"><li><span><strong>document</strong></span><ul><li><span>html</span><ul><li><span>head</span><ul><li><span>title</span></li></ul></li><li><span>body</span><ul><li><span>header</span><ul><li><span>h1</span></li></ul></li><li><span>main</span><ul><li><span>section id="exemploDom"</span><ul><li><span>h2</span></li><li><span>p id="frase"</span></li><li><span>input id="campoCurso"</span></li></ul></li></ul></li><li><span>footer</span></li><li><span>script (script.js)</span></li></ul></li></ul></li></ul></li></ul>
+  </div>
+  <div>
+      <ul>
+        <li>Ao abrir o <code>index.html</code>, o navegador monta na memória a <strong>DOM</strong> (<em>Document Object Model</em>).</li>
+        <li>A raiz é o <code>document</code>. Cada elemento é um <strong>nó</strong>.</li>
+        <li>Quem está dentro é <strong>filho</strong>; quem está por fora é <strong>pai</strong>.</li>
+        <li>Árvore resumida da página da aula 65; a inteira está no README.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>O JavaScript mexe na DOM, não no arquivo</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3><code>index.html</code></h3>o arquivo, no computador</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>DOM</h3>a árvore, na memória do navegador</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>A tela</h3>muda na hora</div>
+      </div>
+      <ul>
+        <li>O JavaScript muda a <strong>DOM</strong>, e a página na tela muda. O arquivo continua igual.</li>
+        <li>Deu <code>F5</code>, a página volta a ser o que está no arquivo.</li>
+        <li>O <code>&lt;script&gt;</code> é o <strong>último</strong> filho do <code>body</code>: quando o <code>script.js</code> roda, todos os elementos de cima já estão na árvore.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>As receitas, agora com nome</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="65" data-lingua="js"><code>document.getElementById("frase").textContent = "Novo texto";</code></pre>
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que é</th></tr>
+        <tr><td><code>document</code></td><td>a raiz da árvore: a página inteira</td></tr>
+        <tr><td><code>.getElementById("frase")</code></td><td>devolve o elemento com <code>id="frase"</code>, ou <code>null</code></td></tr>
+        <tr><td><code>.textContent</code></td><td>o <strong>texto</strong> dentro do elemento: dá para ler e para trocar</td></tr>
+        <tr><td><code>.value</code></td><td>o que está <strong>digitado no campo</strong> (<code>input</code>)</td></tr>
+      </table>
+      <div class="receita"><strong>Ciclo fechado:</strong> <code>getElementById</code> e <code>textContent</code> (receita do módulo 03), <code>.value</code> (módulo 08) e <code>onclick</code> (explicado no módulo 13): toda receita agora tem explicação.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>Onde a DOM é usada</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Em todo site que muda sem recarregar a página:</p>
+      <ul>
+        <li>o número do carrinho que aumenta ao comprar;</li>
+        <li>a mensagem de erro que aparece embaixo de um campo do formulário;</li>
+        <li>o tema escuro que muda as cores da página;</li>
+        <li>o menu que abre e fecha no celular;</li>
+        <li>as curtidas da aula 61.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">O id está errado ao <strong>ler</strong>: o elemento não foi achado<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'textContent')</span></div>
+        <div class="erro-item">O id está errado ao <strong>escrever</strong> numa caixa<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+        <div class="erro-item">Aparece <code>[object HTMLParagraphElement]</code>: faltou o <code>.textContent</code>.</div>
+        <div class="erro-item"><code>Curso:</code> vazio: campo se lê com <code>.value</code>, não com <code>.textContent</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 65</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-14-dom/aula-65-o-que-e-dom</div>
+      <ol>
+        <li>Compare a árvore do cartão <strong>A árvore desta página</strong> com o <code>index.html</code> aberto no VS Code.</li>
+        <li>Faça os <strong>passos 1 a 5</strong> do <code>script.js</code>.</li>
+        <li>Teste: no passo 2, erre o id (<code>"Frase"</code>) e leia a mensagem do console.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 66</p>
+      <h2>Selecionando com querySelector</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> selecionar elementos da página com <code>querySelector</code>, pelo <strong>id</strong> (<code>#</code>), pela <strong>classe</strong> (<code>.</code>) e pela <strong>tag</strong>, e comparar com o <code>getElementById</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 66</p>
+      <h2>Um seletor, como no CSS</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="66" data-lingua="js"><code>document.querySelector("#manchete")   // pelo id: com #
+document.querySelector(".resumo")     // pela classe: com ponto
+document.querySelector("h1")          // pela tag: só o nome</code></pre>
+      <table class="tabela">
+        <tr><th>Seletor</th><th>Quer dizer</th><th>No HTML</th></tr>
+        <tr><td><code>"#manchete"</code></td><td>o elemento com <code>id="manchete"</code></td><td><code>&lt;h2 id="manchete"&gt;</code></td></tr>
+        <tr><td><code>".resumo"</code></td><td>o <strong>primeiro</strong> com <code>class="resumo"</code></td><td><code>&lt;p class="resumo"&gt;</code></td></tr>
+        <tr><td><code>"h1"</code></td><td>a <strong>primeira</strong> tag <code>h1</code></td><td><code>&lt;h1&gt;</code></td></tr>
+      </table>
+      <p class="suave">Devolve o <strong>primeiro</strong> elemento que combina, ou <code>null</code>. Com ele na mão: <code>.textContent</code>, <code>.value</code>, <code>.onclick</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 66</p>
+      <h2>querySelector x getElementById</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="66" data-lingua="js"><code>document.getElementById("manchete")   // id SEM #
+document.querySelector("#manchete")   // o mesmo, COM #</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>getElementById</h3>só procura por id; o id vai <strong>sem</strong> <code>#</code></div>
+        <div class="caixa forte"><h3>querySelector</h3>id, classe, tag…; o id vai <strong>com</strong> <code>#</code></div>
+      </div>
+      <p class="suave">Sem <code>#</code> nem ponto, o <code>querySelector</code> procura uma <strong>tag</strong>: <code>"manchete"</code> procura <code>&lt;manchete&gt;</code> e devolve <code>null</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 66</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">O seletor não achou nada: faltou o <code>#</code> ou o ponto<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'textContent')</span></div>
+        <div class="erro-item"><code>getElementById("#manchete")</code> devolve <code>null</code>: aí o id vai sem <code>#</code>.</div>
+        <div class="erro-item">Aparece outro texto: pela tag ou pela classe, vem só o <strong>primeiro</strong>.</div>
+        <div class="erro-item">Nome do método escrito errado<span class="mensagem">Uncaught TypeError: document.querySelecter is not a function</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 66</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-14-dom/aula-66-selecionando-com-queryselector</div>
+      <ol>
+        <li>O cartão <strong>Página de exemplo</strong> tem um <code>h2</code> com id e dois parágrafos com classe.</li>
+        <li>Faça os <strong>passos 1 a 5</strong> do <code>script.js</code>.</li>
+        <li>Teste: tire o ponto de <code>".resumo"</code>, leia o erro e volte ao certo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Título por id, parágrafo por classe</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> selecionar o título pelo id e o parágrafo pela classe, ver que o <code>querySelector</code> devolve só o primeiro, pegar todos com <code>querySelectorAll</code> e alterar texto, estilo e classes.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Todos: querySelectorAll com for of</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="67" data-lingua="js"><code>let paragrafos = document.querySelectorAll(".paragrafo");
+for (let paragrafo of paragrafos) {
+  console.log(paragrafo.textContent);
+}
+console.log(paragrafos.length);   // 2</code></pre>
+      <table class="tabela">
+        <tr><th>Método</th><th>Devolve</th></tr>
+        <tr><td><code>querySelector</code></td><td>o <strong>primeiro</strong> elemento, ou <code>null</code></td></tr>
+        <tr><td><code>querySelectorAll</code></td><td>uma <strong>lista</strong> com todos: <code>for of</code>, <code>.length</code>, índice</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Alterar o estilo: .style</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="67" data-lingua="js"><code>titulo.style.color = "darkblue";
+titulo.style.fontSize = "28px";</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>No CSS</h3><code>font-size</code></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>No JavaScript</h3><code>fontSize</code></div>
+      </div>
+      <p class="suave">Tira o hífen e a letra seguinte fica maiúscula. Tamanho sempre com unidade: <code>"28px"</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Ligar e desligar classes: classList</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="67" data-lingua="js"><code>titulo.classList.add("destaque");        // liga a classe
+titulo.classList.remove("destaque");     // desliga
+titulo.classList.toggle("destaque");     // alterna</code></pre>
+      <table class="tabela">
+        <tr><th>Classe pronta</th><th>Efeito</th></tr>
+        <tr><td><code>destaque</code></td><td>fundo amarelo e letra forte</td></tr>
+        <tr><td><code>escondido</code></td><td>o elemento some da página (continua no HTML)</td></tr>
+        <tr><td><code>tema-escuro</code></td><td>cores escuras; usar no <code>body</code></td></tr>
+      </table>
+      <p class="suave">As classes já estão no <code>style.css</code>: você não escreve CSS. No <code>classList</code>, a classe vai <strong>sem</strong> ponto.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Aparece <code>undefined</code>: <code>.textContent</code> direto na lista do <code>querySelectorAll</code>.</div>
+        <div class="erro-item">Usou <code>querySelector</code> (um elemento só) onde o <code>for of</code> precisa de uma lista<span class="mensagem">Uncaught TypeError: paragrafos is not iterable</span></div>
+        <div class="erro-item">Escreveu <code>style.font-size</code> com hífen<span class="mensagem">Uncaught SyntaxError: Invalid left-hand side in assignment</span></div>
+        <div class="erro-item">A classe não faz efeito: <code>classList.add(".destaque")</code>, com ponto.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 67</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-14-dom/aula-67-titulo-id-paragrafo-classe</div>
+      <ol>
+        <li>Passos 1 a 3: confira o <strong>console</strong>.</li>
+        <li>Passos 4 a 7: confira a <strong>página de exemplo</strong>.</li>
+        <li>Teste: clique em <strong>Destacar parágrafos</strong> várias vezes.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 68</p>
+      <h2>Atividade: DOM</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-14-dom/aula-68-atividade-e-correcao</div>
+      <ul>
+        <li>Botões que mudam a página: tema, dicas, destaque e tamanho da letra.</li>
+        <li>Selecionar com <code>querySelector</code> e <code>querySelectorAll</code>.</li>
+        <li>Alternar classes prontas e mudar o estilo.</li>
+        <li>Teste: clique duas vezes em cada botão e confira se a página volta ao estado de antes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Aula 68</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>ao abrir a página, nada muda;</li>
+        <li>botões ligados pelo JavaScript e <strong>sem parênteses</strong>;</li>
+        <li>classes <strong>sem ponto</strong> no <code>classList</code>; seletores <strong>com</strong> <code>#</code> ou ponto;</li>
+        <li>tamanho com unidade;</li>
+        <li>nenhum <code>id</code> com o mesmo nome de uma variável ou função.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 14 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>DOM: a árvore da página na memória; o JavaScript muda a DOM, não o arquivo.</li>
+        <li><code>getElementById("id")</code> e <code>querySelector("#id")</code>: o mesmo elemento.</li>
+        <li><code>querySelectorAll</code>: todos, numa lista para o <code>for of</code>.</li>
+        <li><code>.textContent</code>, <code>.value</code>, <code>.style</code> e <code>classList</code>.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> o projeto de cadastro, que junta tudo o que vimos até aqui.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
