@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 16 · Projeto Currículo</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 16 · Projeto Currículo</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 73 a 76</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>montar uma página de currículo a partir de um <strong>objeto</strong> com textos e vetores;</li>
+        <li>escrever os dados na página com <code>querySelector</code>, <code>textContent</code> e <code>for of</code>;</li>
+        <li>dar vida aos botões com eventos e classes;</li>
+        <li>decidir o que <strong>não</strong> publicar: a página vai para a internet no módulo 17.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Apresentação, obter o projeto e abrir no VS Code</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer o projeto Currículo, baixar a pasta do projeto, guardar uma cópia sua e abri-la no VS Code; ver como a página é montada e o plano das duas atividades (aulas 74 e 75).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>O projeto: uma página de currículo</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="73" data-lingua="js"><code>let curriculo = {
+  nome: "",
+  objetivo: "",
+  formacao: [],
+  cursos: [],
+  habilidades: []
+};</code></pre>
+      <ul>
+        <li>HTML e CSS prontos, com as áreas de conteúdo <strong>vazias</strong>, cada uma com um <code>id</code> ou uma classe.</li>
+        <li><code>nome</code> e <code>objetivo</code> são textos; <code>formacao</code>, <code>cursos</code> e <code>habilidades</code> são <strong>vetores</strong>.</li>
+        <li>No módulo 17, a página vai para a internet: será o seu currículo on-line.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Privacidade: o que não publicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Esta página vai para a <strong>internet</strong> no módulo 17: qualquer pessoa com o link vê.</p>
+      <div class="colunas">
+  <div>
+      <h3>Não coloque</h3>
+      <ul>
+        <li>telefone;</li>
+        <li>endereço;</li>
+        <li>CPF ou outro documento;</li>
+        <li>data de nascimento completa;</li>
+        <li>foto.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Bastam</h3>
+      <ul>
+        <li>nome e sobrenome;</li>
+        <li>cidade;</li>
+        <li>curso e escola;</li>
+        <li><strong>e-mail</strong>: só se for de uso escolar ou profissional, nunca o pessoal.</li>
+      </ul>
+  </div>
+      </div>
+      <p class="suave">O exemplo deste material usa uma <strong>pessoa fictícia</strong>, Lia Nogueira Campos.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Do objeto para a página</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>O objeto</h3><code>curriculo</code>: textos e vetores</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>As funções</h3>selecionam e escrevem: <code>querySelector</code>, <code>textContent</code>, <code>for of</code></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>A página</h3>cada dado na sua área</div>
+      </div>
+      <ul>
+        <li>Os dados ficam <strong>só no objeto</strong>; o HTML tem as áreas vazias.</li>
+        <li>Trocou um dado no objeto? Salve, F5, e a página mostra o novo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Onde cada dado aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>No objeto</th><th>Na página</th><th>Como aparece</th></tr>
+        <tr><td><code>curriculo.nome</code></td><td><code>#nomePessoa</code></td><td>no topo, em letra grande</td></tr>
+        <tr><td><code>curriculo.objetivo</code></td><td><code>#textoObjetivo</code></td><td>o texto do objetivo</td></tr>
+        <tr><td><code>curriculo.formacao</code>, <code>curriculo.cursos</code></td><td><code>#listaFormacao</code>, <code>#listaCursos</code></td><td>um item por linha</td></tr>
+        <tr><td><code>curriculo.habilidades</code></td><td>itens com a classe <code>habilidade</code> (8)</td><td>uma etiqueta por habilidade</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Obter o projeto: uma cópia só sua</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">Baixe o repositório da disciplina em <code>.zip</code>, pela página dele no GitHub, e extraia</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Entre em <code>programacao-web-js/modulo-16-projeto-curriculo</code> e <strong>copie</strong> a pasta <code>projeto-curriculo</code> para a sua pasta de trabalho</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Renomeie a cópia para <code>meu-curriculo</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">Abra <code>meu-curriculo</code> no VS Code e o <code>index.html</code> no navegador</div>
+      </div>
+      <p class="suave">O passo a passo completo está no README da aula 73. Trabalhe <strong>só</strong> em <code>meu-curriculo</code>, nas aulas 74 e 75 e no módulo 17, e guarde-a no fim de cada aula.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>O plano: duas partes</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <h3>Parte 1 (aula 74): os dados</h3>
+      <ol>
+        <li>preencher o objeto com os seus dados;</li>
+        <li>escrever o nome e o objetivo;</li>
+        <li>formação e cursos, um por linha;</li>
+        <li>cada habilidade no seu item.</li>
+      </ol>
+  </div>
+  <div>
+      <h3>Parte 2 (aula 75): os botões</h3>
+      <ol>
+        <li>tema claro e escuro;</li>
+        <li>mostrar e esconder os detalhes;</li>
+        <li>destacar uma habilidade por vez.</li>
+      </ol>
+  </div>
+      </div>
+      <p class="suave">O <code>style.css</code> já tem as classes <code>tema-escuro</code>, <code>escondido</code> e <code>destaque</code>. Os botões ainda não fazem nada.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 73</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-16-projeto-curriculo/projeto-curriculo</div>
+      <ol>
+        <li>Crie a sua pasta <code>meu-curriculo</code> e abra no VS Code: a página abre <strong>sem erro</strong>, só com os títulos.</li>
+        <li>Leia os comentários do <code>script.js</code> e ache no <code>index.html</code> cada <code>id</code> e classe.</li>
+        <li>Anote num papel o que vai em cada campo, seguindo as regras de <strong>privacidade</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 74</p>
+      <h2>Atividade, parte 1: os dados na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Pasta: <code>meu-curriculo</code>, a sua cópia de <code>projeto-curriculo</code> (aula 73).</p>
+      <ul>
+        <li>Questões 1 a 5, logo abaixo dos comentários com o mesmo número no <code>script.js</code>.</li>
+        <li>Preencha o objeto com os <strong>seus</strong> dados, de 2 a 8 habilidades, seguindo as regras de privacidade.</li>
+        <li>O exemplo da pessoa fictícia está no README: compare vírgulas e aspas.</li>
+        <li>No fim da aula, guarde o seu <code>script.js</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 74</p>
+      <h2>Privacidade: o que não publicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Esta página vai para a <strong>internet</strong> no módulo 17: qualquer pessoa com o link vê.</p>
+      <div class="colunas">
+  <div>
+      <h3>Não coloque</h3>
+      <ul>
+        <li>telefone;</li>
+        <li>endereço;</li>
+        <li>CPF ou outro documento;</li>
+        <li>data de nascimento completa;</li>
+        <li>foto.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Bastam</h3>
+      <ul>
+        <li>nome e sobrenome;</li>
+        <li>cidade;</li>
+        <li>curso e escola;</li>
+        <li><strong>e-mail</strong>: só se for de uso escolar ou profissional, nunca o pessoal.</li>
+      </ul>
+  </div>
+      </div>
+      <p class="suave">O exemplo deste material usa uma <strong>pessoa fictícia</strong>, Lia Nogueira Campos.</p>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 74</p>
+      <h2>Parte 1: o que precisa funcionar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que conferir</th><th>Resultado esperado</th></tr>
+        <tr><td>Nome</td><td>no topo, em letra grande; o título da aba fica <code>Currículo – Seu Nome</code></td></tr>
+        <tr><td>Objetivo</td><td>o texto do objetivo</td></tr>
+        <tr><td>Formação e cursos</td><td>um item por linha</td></tr>
+        <tr><td>Habilidades</td><td>uma etiqueta para cada habilidade, sem etiquetas vazias</td></tr>
+        <tr><td>Console</td><td>nenhum erro</td></tr>
+      </table>
+      <p class="suave">Com o exemplo da Lia: 2 linhas na formação, 3 nos cursos e 5 etiquetas de habilidade.</p>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 75</p>
+      <h2>Atividade, parte 2: eventos e classes</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Pasta: <code>meu-curriculo</code>.</p>
+      <ul>
+        <li>Continue no <strong>mesmo</strong> <code>script.js</code>, com a parte 1 feita. Questões 6 a 8.</li>
+        <li>Cada função ligada ao seu botão pelo JavaScript, <strong>sem parênteses</strong>, no fim do arquivo.</li>
+        <li>As dicas do README lembram as aulas 63, 67 e 68.</li>
+        <li>Depois de testar, revise os seus dados com as regras de privacidade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 75</p>
+      <h2>Parte 2: o que precisa funcionar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Resultado esperado</th></tr>
+        <tr><td><strong>Tema escuro</strong>, 2 cliques</td><td>página escura e <code>Tema claro</code>; depois, o contrário</td></tr>
+        <tr><td><strong>Mostrar só o resumo</strong>, 2 cliques</td><td>formação e cursos somem, <code>Mostrar tudo</code>; depois, voltam</td></tr>
+        <tr><td><strong>Destacar próxima habilidade</strong></td><td><code>HTML</code> destacada; <code>Em destaque: HTML</code></td></tr>
+        <tr><td>Mais 2 cliques</td><td>só <code>JavaScript</code> destacada</td></tr>
+        <tr><td>6 cliques no total</td><td>volta para <code>HTML</code></td></tr>
+        <tr><td>Console</td><td>nenhum erro em nenhum clique</td></tr>
+      </table>
+      <p class="suave">Com o exemplo da Lia (5 habilidades). A tabela completa está no README da aula 75.</p>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 76</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <h3>Parte 1</h3>
+      <ul>
+        <li>vírgulas e aspas certas no objeto;</li>
+        <li>seletores de id com <code>#</code>;</li>
+        <li>a função de lista com dois parâmetros, chamada duas vezes;</li>
+        <li>nenhuma etiqueta vazia nem <code>undefined</code>;</li>
+        <li>funções chamadas no <strong>fim</strong> do arquivo.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Parte 2</h3>
+      <ul>
+        <li>o texto de cada botão confere com a página;</li>
+        <li>o resumo esconde <strong>as duas</strong> seções;</li>
+        <li>uma habilidade destacada por vez, voltando à primeira;</li>
+        <li>botões ligados <strong>sem parênteses</strong>;</li>
+        <li>nenhum <code>id</code> igual a uma variável ou função.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Aula 76</p>
+      <h2>Correção: revise antes de publicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">Corrigimos juntos, com os dados da pessoa fictícia do exemplo</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Compare com o seu código e corrija</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Refaça as tabelas de teste das aulas 74 e 75</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Revise os <strong>seus</strong> dados com a lista de privacidade: no módulo 17, a página vai para a internet</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 16 · Resumo</p>
+      <h2>O que o projeto juntou</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Um objeto com textos e vetores guarda todos os dados.</li>
+        <li>As funções levam cada dado do objeto para a sua área da página.</li>
+        <li>Botões ligados pelo JavaScript ligam e desligam classes prontas.</li>
+        <li>Antes de publicar: nada de dado pessoal sensível.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> hospedagem: a pasta <code>meu-curriculo</code> vira um endereço na internet, com o GitHub Pages.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

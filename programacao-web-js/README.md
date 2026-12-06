@@ -144,7 +144,7 @@ Pesos e datas: definidos pelo professor.
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) | [abrir](modulo-13-eventos/slides/index.html) |
 | 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) | [abrir](modulo-14-dom/slides/index.html) |
 | 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) | [abrir](modulo-15-projeto-cadastro/slides/index.html) |
-| 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |  |
+| 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) | [abrir](modulo-16-projeto-curriculo/slides/index.html) |
 | 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |  |
 
 ## As 80 aulas
@@ -225,10 +225,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [70](modulo-15-projeto-cadastro/aula-70-atividade-parte-1/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Atividade (parte 1) |  | entregue |
 | [71](modulo-15-projeto-cadastro/aula-71-atividade-parte-2/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Atividade (parte 2) |  | entregue |
 | [72](modulo-15-projeto-cadastro/aula-72-correcao/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Correção (das aulas 70 e 71) |  | entregue |
-| [73](modulo-16-projeto-curriculo/aula-73-explicando-o-projeto/) | 16 | Projeto Currículo: explicação, abrir no VS Code |  | entregue |
-| [74](modulo-16-projeto-curriculo/aula-74-atividade-parte-1/) | 16 | Atividade (parte 1) |  | entregue |
-| [75](modulo-16-projeto-curriculo/aula-75-atividade-parte-2/) | 16 | Atividade (parte 2) |  | entregue |
-| [76](modulo-16-projeto-curriculo/aula-76-correcao/) | 16 | Correção (das aulas 74 e 75) |  | entregue |
+| [73](modulo-16-projeto-curriculo/aula-73-explicando-o-projeto/) | [16](modulo-16-projeto-curriculo/slides/index.html) | Projeto Currículo: explicação, abrir no VS Code |  | entregue |
+| [74](modulo-16-projeto-curriculo/aula-74-atividade-parte-1/) | [16](modulo-16-projeto-curriculo/slides/index.html) | Atividade (parte 1) |  | entregue |
+| [75](modulo-16-projeto-curriculo/aula-75-atividade-parte-2/) | [16](modulo-16-projeto-curriculo/slides/index.html) | Atividade (parte 2) |  | entregue |
+| [76](modulo-16-projeto-curriculo/aula-76-correcao/) | [16](modulo-16-projeto-curriculo/slides/index.html) | Correção (das aulas 74 e 75) |  | entregue |
 | [77](modulo-17-hospedagem-github-pages/aula-77-servidor-hospedagem-pages/) | 17 | Servidor, hospedagem, GitHub Pages |  | entregue |
 | [78](modulo-17-hospedagem-github-pages/aula-78-configurando-o-github-pages/) | 17 | Configurando o GitHub Pages, hospedando e acessando |  | entregue |
 | [79](modulo-17-hospedagem-github-pages/aula-79-tira-duvidas-revisao/) | 17 | Tira-dúvidas: revisão guiada |  | entregue |
