@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 13 · Eventos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 13 · Eventos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 61 a 64</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>o que é um <strong>evento</strong> e quais são os mais comuns;</li>
+        <li>a explicação da receita do <code>onclick</code>, usada desde o módulo 08;</li>
+        <li>mostrar mensagens com <code>alert</code>;</li>
+        <li>ligar um evento a uma função pelo JavaScript, <strong>sem parênteses</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Eventos: o que são e os mais comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um evento, conhecer os mais comuns (<code>click</code>, <code>input</code>, <code>change</code>, <code>mouseover</code>, <code>keydown</code>) e escrever as funções que eles chamam.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Evento: algo que acontece na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Evento</h3>algo acontece: um <strong>clique</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Elemento</h3>em quem aconteceu: o <strong>botão</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Função</h3>o navegador <strong>chama</strong> a função ligada a ele</div>
+      </div>
+      <p>Um clique, uma tecla, o mouse passando, um campo mudando: quando o evento acontece, o navegador chama a função que foi ligada a ele.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>A receita do módulo 08, agora explicada</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="61" data-lingua="html"><code>&lt;button type="button" id="botaoNome" onclick="conferirNome()"&gt;Conferir nome&lt;/button&gt;</code></pre>
+      <table class="tabela">
+        <tr><th>Parte</th><th>Quer dizer</th></tr>
+        <tr><td><code>click</code></td><td>o <strong>evento</strong>: clicar no botão</td></tr>
+        <tr><td><code>onclick</code></td><td>o atributo: "<strong>quando</strong> acontecer o click…"</td></tr>
+        <tr><td><code>conferirNome()</code></td><td><strong>o que fazer</strong>: chamar a função, escrita no <code>script.js</code></td></tr>
+      </table>
+      <div class="receita"><strong>Ciclo fechado:</strong> no módulo 08, o <code>onclick</code> entrou como receita. Agora ele tem nome e explicação: <strong>quando</strong> clicar neste botão, <strong>chame</strong> a função <code>conferirNome</code>.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Os eventos mais comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Evento</th><th>Atributo no HTML</th><th>Acontece quando…</th></tr>
+        <tr><td><code>click</code></td><td><code>onclick</code></td><td>clica no elemento</td></tr>
+        <tr><td><code>input</code></td><td><code>oninput</code></td><td>o texto do campo muda, a cada letra</td></tr>
+        <tr><td><code>change</code></td><td><code>onchange</code></td><td>o campo mudou <strong>e</strong> a pessoa saiu dele</td></tr>
+        <tr><td><code>mouseover</code></td><td><code>onmouseover</code></td><td>o mouse entra em cima do elemento</td></tr>
+        <tr><td><code>keydown</code></td><td><code>onkeydown</code></td><td>uma tecla é apertada, com o cursor no campo</td></tr>
+      </table>
+      <p class="suave">O nome do atributo é sempre <strong><code>on</code> + nome do evento</strong>. O <code>input</code> acontece a cada letra; o <code>change</code>, uma vez só, ao sair do campo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Eventos nos sites que você usa</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Situação</th><th>Evento</th></tr>
+        <tr><td>Curtir uma foto: o número de curtidas aumenta</td><td><code>click</code></td></tr>
+        <tr><td>Abrir o menu (☰) no celular</td><td><code>click</code></td></tr>
+        <tr><td>Validar um campo enquanto digita</td><td><code>input</code></td></tr>
+        <tr><td>Escolher a cidade e o frete ser recalculado ao sair do campo</td><td><code>change</code></td></tr>
+        <tr><td>Uma dica aparece ao passar o mouse sobre um ícone</td><td><code>mouseover</code></td></tr>
+        <tr><td>Apertar Enter para enviar a mensagem</td><td><code>keydown</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Guardar valor entre um evento e outro</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="61" data-lingua="js"><code>let curtidas = 0;          // criada uma vez, quando a página abre
+function curtir() {
+  curtidas = curtidas + 1; // a cada clique, aumenta
+}</code></pre>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Fora da função</h3>a variável é criada <strong>uma vez</strong> e guarda a contagem</div>
+        <div class="caixa"><h3>Dentro da função</h3>volta a <code>0</code> a cada clique: fica sempre em 1</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A contagem fica sempre em <code>1</code>: a variável foi criada <strong>dentro</strong> da função.</div>
+        <div class="erro-item">A caixa da Cidade não muda enquanto digita: correto, o <code>change</code> só acontece ao sair do campo.</div>
+        <div class="erro-item">A função foi apagada ou o nome mudou<span class="mensagem">Uncaught ReferenceError: curtir is not defined</span></div>
+        <div class="erro-item">Aparece <code>[object HTMLInputElement]</code>: faltou o <code>.value</code> ao ler o campo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 61</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-13-eventos/aula-61-o-que-e-evento</div>
+      <ol>
+        <li>Passo 1: no <strong>Laboratório de eventos</strong>, faça cada evento acontecer e veja <strong>qual</strong> caixa muda e <strong>quando</strong>.</li>
+        <li>Passos 2 a 6: complete cada função, como pede o comentário.</li>
+        <li>Teste: cada evento várias vezes; campos vazios.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>alert: texto, variável, concatenação e interpolação</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> mostrar mensagens com <code>alert</code>: texto, variável, concatenação, interpolação e várias linhas; e entender por que o <code>alert</code> trava a página.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>Um valor dentro dos parênteses</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="62" data-lingua="js"><code>alert("Bem-vindo!");                              // texto
+alert(nome);                                      // variável
+alert("Aluno: " + nome + " | Turma: " + turma);   // concatenação
+alert(`Média de ${nome}: ${(nota1 + nota2) / 2}`);  // interpolação
+alert("Material da aula:\n- Caderno\n- Caneta");   // \n quebra a linha</code></pre>
+      <p>O <code>alert</code> abre uma caixa do navegador com a mensagem e um botão <strong>OK</strong>. Ele mostra só <strong>um</strong> valor: o que vem depois de uma vírgula é ignorado.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>O alert trava a página</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa"><code>alert(...)</code>: a caixa abre</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">A página fica <strong>parada</strong>: nada responde, o resto do <code>script.js</code> espera</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Depois do <strong>OK</strong>, o código continua</div>
+      </div>
+      <ul>
+        <li>Por isso o <code>alert</code> é pouco usado em site de verdade: sites mostram mensagens na própria página, como fazemos com <code>textContent</code>.</li>
+        <li>Em aula, ele é ótimo para testar e ver o valor de uma variável.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>Nesta aula, o alert aparece ao abrir a página</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>De propósito:</strong> os <code>alert</code> desta aula ficam soltos no <code>script.js</code> e aparecem a cada <code>F5</code>, um depois do outro.</li>
+        <li>É a única aula em que isso acontece. Na aula 63, eles passam para dentro de funções.</li>
+        <li>Dica: depois de testar um passo, comente o <code>alert</code> dele com <code>//</code>.</li>
+        <li>Se o navegador oferecer para impedir novas caixas de diálogo, não aceite. Se aceitar sem querer, feche a aba e abra o <code>index.html</code> de novo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Com <code>alert("Nota:", nota1)</code>, a caixa mostra só <code>Nota:</code>: junte com <code>+</code> ou <code>${ }</code>.</div>
+        <div class="erro-item"><code>Alert</code> com A maiúsculo<span class="mensagem">Uncaught ReferenceError: Alert is not defined</span></div>
+        <div class="erro-item">Faltou fechar as aspas do texto<span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item">A conta aparece como texto: ficou fora do <code>${ }</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 62</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-13-eventos/aula-62-alert-e-concatenacao</div>
+      <ol>
+        <li>Faça os <strong>passos 1 a 6</strong>. Depois de cada um: salve, <code>F5</code> e OK nas caixas.</li>
+        <li>No passo 6, observe quando a caixa <code>depoisDoAlert</code> é preenchida.</li>
+        <li>Teste: troque o nome e as notas; experimente <code>alert("Nota:", nota1)</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 63</p>
+      <h2>Botão com onclick chamando o alert</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> mostrar um <code>alert</code> ao clicar num botão, das duas formas: com o <code>onclick</code> que já vem no HTML e ligando o evento pelo JavaScript.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 63</p>
+      <h2>Duas formas de ligar o evento</h2>
+    </header>
+    <div class="slide-corpo">
+      <h3>Forma 1: já vem no HTML (você só escreve a função)</h3>
+      <pre class="miudo" data-aula="63" data-lingua="html"><code>&lt;button type="button" id="botaoBoasVindas"
+        onclick="darBoasVindas()"&gt;Boas-vindas&lt;/button&gt;</code></pre>
+      <h3>Forma 2: pelo JavaScript (o botão não tem <code>onclick</code> no HTML)</h3>
+      <pre class="miudo" data-aula="63" data-lingua="js"><code>function mostrarHorario() {
+  alert("Laboratório aberto das 7h às 17h");
+}
+document.getElementById("botaoHorario").onclick = mostrarHorario;</code></pre>
+      <p class="suave">Leia: "o <strong>onclick</strong> do botão <code>botaoHorario</code> passa a ser a função <code>mostrarHorario</code>". O mesmo vale para <code>.oninput</code> e <code>.onchange</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 63</p>
+      <h2>O erro clássico: parênteses na ligação</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="63" data-lingua="js"><code>document.getElementById("botaoHorario").onclick = mostrarHorario;    // CERTO
+document.getElementById("botaoHorario").onclick = mostrarHorario();  // ERRADO</code></pre>
+      <table class="tabela">
+        <tr><th>Escrito</th><th>Quer dizer</th><th>Resultado</th></tr>
+        <tr><td><code>mostrarHorario</code></td><td>a <strong>função</strong>: guarde para chamar no clique</td><td class="sim">o alert aparece ao clicar</td></tr>
+        <tr><td><code>mostrarHorario()</code></td><td><strong>chame agora</strong>, ao abrir a página</td><td class="nao">alert ao abrir; o clique não faz nada, sem erro</td></tr>
+      </table>
+      <p class="suave">No HTML é o contrário: lá vai <strong>com</strong> parênteses (<code>onclick="darBoasVindas()"</code>).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 63</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">O id está errado em <code>getElementById</code>: o botão não foi encontrado<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'onclick')</span></div>
+        <div class="erro-item">O nome da função na ligação é diferente da declaração<span class="mensagem">Uncaught ReferenceError: mostrarHorarios is not defined</span></div>
+        <div class="erro-item">Clica e nada acontece, sem erro: <code>.onClick</code> (C maiúsculo) ou o nome entre aspas.</div>
+        <div class="erro-item"><code>Cliques</code> fica sempre em 1: o <code>let</code> ficou dentro da função.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 63</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-13-eventos/aula-63-botao-onclick-alert</div>
+      <ol>
+        <li>Faça os <strong>passos 1 a 5</strong> do <code>script.js</code>. Você não edita o HTML.</li>
+        <li>No passo 3, faça o experimento dos parênteses e depois volte ao certo.</li>
+        <li>Teste: clique várias vezes em cada botão; digite e apague o nome.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 64</p>
+      <h2>Atividade: eventos e alert</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-13-eventos/aula-64-atividade-e-correcao</div>
+      <ul>
+        <li>Um placar de jogo: eventos no HTML e pelo JavaScript, <code>alert</code> e <code>if</code>.</li>
+        <li>Um botão já vem com <code>onclick</code> no HTML; os outros você liga pelo JavaScript.</li>
+        <li>Um campo com o evento <code>input</code>.</li>
+        <li>Faça todos os testes do enunciado: ao abrir a página, nenhum alert.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Aula 64</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>ao abrir a página, <strong>nenhum</strong> alert aparece;</li>
+        <li>ligações pelo JavaScript <strong>sem parênteses</strong>;</li>
+        <li>variáveis de contagem <strong>fora</strong> das funções;</li>
+        <li>a página atualizada ao abrir <strong>e</strong> depois de cada mudança;</li>
+        <li>nenhum <code>id</code> com o mesmo nome de uma variável ou função.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 13 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Evento: algo acontece num elemento, e o navegador chama a função ligada a ele.</li>
+        <li>Atributo no HTML: <code>on</code> + evento, <strong>com</strong> parênteses: <code>onclick="funcao()"</code>.</li>
+        <li>Pelo JavaScript: <code>.onclick = funcao;</code>, <strong>sem</strong> parênteses.</li>
+        <li><code>alert</code>: uma caixa com um valor; trava a página até o OK.</li>
+        <li>Contagem entre eventos: variável <strong>fora</strong> da função.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> a DOM, onde a receita do <code>getElementById</code> e do <code>textContent</code> ganha a explicação completa.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

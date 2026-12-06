@@ -141,7 +141,7 @@ Pesos e datas: definidos pelo professor.
 | 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) | [abrir](modulo-10-vetores/slides/index.html) |
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) | [abrir](modulo-11-objetos/slides/index.html) |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) | [abrir](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) |
-| 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |  |
+| 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) | [abrir](modulo-13-eventos/slides/index.html) |
 | 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |  |
 | 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |  |
 | 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |  |
@@ -213,10 +213,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [58](modulo-12-percorrendo-vetores-e-objetos/aula-58-for-in-objeto/) | [12](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) | for in percorrendo objeto |  | entregue |
 | [59](modulo-12-percorrendo-vetores-e-objetos/aula-59-vetor-de-objetos/) | [12](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) | Objetos dentro de vetor, percorrendo e imprimindo |  | entregue |
 | [60](modulo-12-percorrendo-vetores-e-objetos/aula-60-atividade-e-correcao/) | [12](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) | Atividade e correção |  | entregue |
-| [61](modulo-13-eventos/aula-61-o-que-e-evento/) | 13 | O que é um evento, exemplos, sites com eventos |  | entregue |
-| [62](modulo-13-eventos/aula-62-alert-e-concatenacao/) | 13 | Página HTML, alert, concatenando no alert |  | entregue |
-| [63](modulo-13-eventos/aula-63-botao-onclick-alert/) | 13 | Botão no HTML, onclick, chamando alert pelo onclick |  | entregue |
-| [64](modulo-13-eventos/aula-64-atividade-e-correcao/) | 13 | Atividade e correção |  | entregue |
+| [61](modulo-13-eventos/aula-61-o-que-e-evento/) | [13](modulo-13-eventos/slides/index.html) | O que é um evento, exemplos, sites com eventos |  | entregue |
+| [62](modulo-13-eventos/aula-62-alert-e-concatenacao/) | [13](modulo-13-eventos/slides/index.html) | Página HTML, alert, concatenando no alert |  | entregue |
+| [63](modulo-13-eventos/aula-63-botao-onclick-alert/) | [13](modulo-13-eventos/slides/index.html) | Botão no HTML, onclick, chamando alert pelo onclick |  | entregue |
+| [64](modulo-13-eventos/aula-64-atividade-e-correcao/) | [13](modulo-13-eventos/slides/index.html) | Atividade e correção |  | entregue |
 | [65](modulo-14-dom/aula-65-o-que-e-dom/) | 14 | O que é a DOM, onde é usada, exemplos |  | entregue |
 | [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | 14 | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
 | [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | 14 | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
