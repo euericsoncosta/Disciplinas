@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 04 · Comparação, lógicos e ternário</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 04 · Comparação, lógicos e ternário</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 13 a 16</span><span class="capa-aval">Avaliação A1: aulas 13, 14 e 16</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>comparar valores e obter <code>true</code> ou <code>false</code>;</li>
+        <li>explicar a diferença entre <code>==</code> e <code>===</code>;</li>
+        <li>juntar comparações com <code>&amp;&amp;</code>, <code>||</code> e <code>!</code>, usando a tabela verdade;</li>
+        <li>escolher entre dois valores com o operador <strong>ternário</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>Operadores de comparação</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> comparar valores com os oito operadores de comparação, entender que toda comparação responde <code>true</code> ou <code>false</code> e diferenciar <code>==</code> de <code>===</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>Toda comparação responde true ou false</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Operador</th><th>Pergunta</th><th>Exemplo</th><th>Resultado</th></tr>
+        <tr><td><code>&gt;</code></td><td>é maior?</td><td><code>7 &gt; 6</code></td><td class="sim">true</td></tr>
+        <tr><td><code>&lt;</code></td><td>é menor?</td><td><code>7 &lt; 6</code></td><td class="nao">false</td></tr>
+        <tr><td><code>&gt;=</code></td><td>é maior ou igual?</td><td><code>16 &gt;= 16</code></td><td class="sim">true</td></tr>
+        <tr><td><code>&lt;=</code></td><td>é menor ou igual?</td><td><code>16 &lt;= 15</code></td><td class="nao">false</td></tr>
+        <tr><td><code>==</code></td><td>é igual (só o valor)?</td><td><code>"5" == 5</code></td><td class="sim">true</td></tr>
+        <tr><td><code>===</code></td><td>é igual no valor <strong>e</strong> no tipo?</td><td><code>"5" === 5</code></td><td class="nao">false</td></tr>
+        <tr><td><code>!=</code></td><td>é diferente (só o valor)?</td><td><code>"5" != 5</code></td><td class="nao">false</td></tr>
+        <tr><td><code>!==</code></td><td>é diferente no valor <strong>ou</strong> no tipo?</td><td><code>"5" !== 5</code></td><td class="sim">true</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>== ou ===?</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3><code>==</code> e <code>!=</code></h3>convertem o tipo antes de comparar<br><code>"5" == 5</code> dá <code>true</code></div>
+        <div class="caixa forte"><h3><code>===</code> e <code>!==</code></h3>comparam também o tipo<br><code>"5" === 5</code> dá <code>false</code></div>
+      </div>
+      <ul>
+        <li>Use sempre <code>===</code> e <code>!==</code>: não fazem conversão escondida.</li>
+        <li><code>=</code> (um sinal) <strong>guarda</strong>; <code>===</code> (três sinais) <strong>compara</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>Guardar o resultado da comparação</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="13" data-lingua="js"><code>let nota = 7;
+let aprovado = nota &gt;= 6;
+document.getElementById("resultado").textContent = `Aprovado: ${aprovado}`;</code></pre>
+      <div class="saida"><span class="saida-titulo">Caixa resultado, na página</span>Aprovado: true</div>
+      <p class="suave">Troque <code>nota</code> para <code>5</code>, salve e atualize: a caixa muda sozinha para <code>Aprovado: false</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item"><code>=&lt;</code> no lugar de <code>&lt;=</code> (o igual vem <strong>depois</strong>)<span class="mensagem">Uncaught SyntaxError: Unexpected token '&lt;'</span></div>
+        <div class="erro-item"><code>=&gt;</code> no lugar de <code>&gt;=</code>: aparece um texto estranho na caixa, sem erro.</div>
+        <div class="erro-item"><code>=</code> no lugar de <code>===</code>: o resultado não é <code>true</code>/<code>false</code>.</div>
+        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 13</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-13-operadores-de-comparacao</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, com interpolação e as variáveis.</li>
+        <li>No passo 5, <strong>teste</strong>: troque os valores, salve e atualize.</li>
+        <li>Confira cada caixa com a tabela do README.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>Operadores lógicos e tabela verdade</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> juntar duas ou mais comparações com <code>&amp;&amp;</code>, <code>||</code> e <code>!</code> e prever o resultado usando a tabela verdade.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>E, OU e NÃO</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3><code>&amp;&amp;</code> (E)</h3><code>true</code> só quando <strong>os dois lados</strong> são <code>true</code></div>
+        <div class="caixa forte"><h3><code>||</code> (OU)</h3><code>true</code> quando <strong>pelo menos um</strong> lado é <code>true</code></div>
+        <div class="caixa forte"><h3><code>!</code> (NÃO)</h3>inverte: <code>!true</code> é <code>false</code></div>
+      </div>
+      <p>Cada lado do <code>&amp;&amp;</code> e do <code>||</code> é uma comparação <strong>completa</strong>: <code>nota &gt;= 6 &amp;&amp; frequencia &gt;= 75</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>Tabela verdade</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <table class="tabela">
+        <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th></tr>
+        <tr><td class="sim">true</td><td class="sim">true</td><td class="sim">true</td><td class="sim">true</td></tr>
+        <tr><td class="sim">true</td><td class="nao">false</td><td class="nao">false</td><td class="sim">true</td></tr>
+        <tr><td class="nao">false</td><td class="sim">true</td><td class="nao">false</td><td class="sim">true</td></tr>
+        <tr><td class="nao">false</td><td class="nao">false</td><td class="nao">false</td><td class="nao">false</td></tr>
+      </table>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>A</th><th>!A</th></tr>
+        <tr><td class="sim">true</td><td class="nao">false</td></tr>
+        <tr><td class="nao">false</td><td class="sim">true</td></tr>
+      </table>
+  </div>
+      </div>
+      <p class="suave"><code>&amp;&amp;</code>: basta um <code>false</code> para dar <code>false</code>. <code>||</code>: basta um <code>true</code> para dar <code>true</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>Comparações juntas</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="14" data-lingua="js"><code>let nota = 7;
+let frequencia = 80;
+let aprovado = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75;</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3><code>nota &gt;= 6</code></h3><code>true</code></div>
+        <div class="seta">&amp;&amp;</div>
+        <div class="caixa"><h3><code>frequencia &gt;= 75</code></h3><code>true</code></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3><code>aprovado</code></h3><code>true</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Um lado incompleto: <code>nota &gt;= 6 &amp;&amp; &gt;= 75</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '&gt;='</span></div>
+        <div class="erro-item">Aparece <code>0</code> ou <code>1</code>: foi usado um <code>&amp;</code> só (ou um <code>|</code> só).</div>
+        <div class="erro-item">Resultado ao contrário do esperado: troca entre <code>&amp;&amp;</code> e <code>||</code>. Leia em voz alta: "nota boa <strong>E</strong> frequência boa".</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 14</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-14-operadores-logicos</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>No passo 1, troque <code>a</code> e <code>b</code> e confira as quatro linhas da tabela verdade.</li>
+        <li>No passo 5, teste os casos indicados no README.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 15</p>
+      <h2>Operador ternário</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> usar o ternário para escolher entre dois valores a partir de uma condição, com comparação e com operadores lógicos.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 15</p>
+      <h2>condição ? se verdadeiro : se falso</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>condição</h3><code>idade &gt;= 16</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3><code>true</code>: valor depois do <code>?</code></h3><code>"Pode votar"</code></div>
+        <div class="caixa"><h3><code>false</code>: valor depois do <code>:</code></h3><code>"Ainda não pode votar"</code></div>
+      </div>
+      <ul>
+        <li>O ternário <strong>escolhe um valor</strong>: ótimo para decisões curtas, com duas saídas.</li>
+        <li>Decisões maiores ficam para o <code>if</code>, no próximo módulo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 15</p>
+      <h2>Ternário na prática</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="15" data-lingua="js"><code>let idade = 16;
+let mensagem = idade &gt;= 16 ? "Pode votar" : "Ainda não pode votar";
+document.getElementById("resultado").textContent = mensagem;</code></pre>
+      <div class="saida"><span class="saida-titulo">Caixa resultado, na página</span>Pode votar</div>
+      <ul>
+        <li>Com lógicos: <code>nota &gt;= 6 &amp;&amp; frequencia &gt;= 75 ? "Aprovado" : "Reprovado"</code></li>
+        <li>Par ou ímpar: <code>numero % 2 === 0 ? "par" : "ímpar"</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 15</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou a parte do <code>:</code> (o valor para o caso falso)<span class="mensagem">Uncaught SyntaxError: Unexpected token ';'</span></div>
+        <div class="erro-item">Sempre o mesmo texto, para qualquer valor: <code>=</code> no lugar de <code>===</code> na condição.</div>
+        <div class="erro-item"><code>48 é ímpar</code>: condição invertida ou os dois valores trocados de lugar.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 15</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-15-ternario</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>No passo 5, teste cada caso trocando o valor da variável.</li>
+        <li>Confira com a tabela do README: as caixas mudam com os valores.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 16</p>
+      <h2>Atividade: comparação, lógicos e ternário</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-16-atividade-e-correcao</div>
+      <ul>
+        <li>Metade da aula: 5 questões curtas, cada resultado numa caixa da página.</li>
+        <li>Comparações com <code>===</code>, lógicos com comparações completas e ternário com as três partes.</li>
+        <li>Ao terminar, <strong>teste</strong>: troque os valores e confira se as caixas mudam.</li>
+        <li>Na outra metade: correção no projetor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 16</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>===</code> e <code>!==</code> nas comparações (o <code>==</code> só onde a questão pede);</li>
+        <li>cada lado do <code>&amp;&amp;</code> e do <code>||</code> é uma comparação completa;</li>
+        <li>ternário com condição, <code>?</code> valor e <code>:</code> valor;</li>
+        <li>média calculada com parênteses <strong>antes</strong> de comparar;</li>
+        <li>o resultado vem da comparação, não escrito à mão: trocou o valor, a caixa muda.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Comparação sempre responde <code>true</code> ou <code>false</code>.</li>
+        <li>Use <code>===</code> e <code>!==</code>; <code>=</code> guarda, <code>===</code> compara.</li>
+        <li><code>&amp;&amp;</code>: os dois lados <code>true</code>. <code>||</code>: pelo menos um. <code>!</code>: inverte.</li>
+        <li>Ternário: <code>condição ? valorSeVerdadeiro : valorSeFalso</code>.</li>
+        <li>Teste sempre trocando os valores das variáveis.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> condicionais (<code>if</code>, <code>else</code>, <code>else if</code> e <code>switch</code>).</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

@@ -195,6 +195,11 @@ body {
   overflow: hidden;
 }
 
+/* código mais miúdo: só para linhas longas copiadas do README */
+.slide pre.miudo {
+  font-size: 21px;
+}
+
 .slide pre code {
   background: none;
   padding: 0;
@@ -419,6 +424,33 @@ body {
   font-size: 24px;
   padding: 6px 18px;
   border-radius: 999px;
+}
+
+/* terminal (Git Bash): o mesmo console, com fundo escuro; o "$ " dos comandos é só desenho */
+.console.terminal {
+  background: var(--codigo-fundo);
+  border-color: var(--codigo-fundo);
+  font-size: 20px;
+}
+
+.console.terminal .console-barra {
+  background: #2c3a4a;
+  color: var(--borda);
+}
+
+.console.terminal .console-linha {
+  color: var(--codigo-texto);
+  border-top: none;
+  padding: 2px 16px;
+}
+
+.console.terminal .console-linha.comando {
+  color: var(--destaque);
+  padding-top: 8px;
+}
+
+.console.terminal .console-linha.comando::before {
+  content: "$ ";
 }
 
 /* ---------- Atividade e "Agora é com você" ---------- */
