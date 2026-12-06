@@ -323,6 +323,104 @@ body {
   white-space: pre;
 }
 
+/* tabela (tabela verdade, chave e valor, comandos) */
+.tabela {
+  border-collapse: collapse;
+  background: var(--folha);
+  font-size: 26px;
+  align-self: flex-start;
+}
+
+.tabela th,
+.tabela td {
+  border: 2px solid var(--borda);
+  padding: 8px 20px;
+  text-align: left;
+}
+
+.tabela th {
+  background: var(--primaria);
+  color: #ffffff;
+}
+
+.tabela td.sim {
+  background: var(--ok-fundo);
+}
+
+.tabela td.nao {
+  background: var(--erro-fundo);
+}
+
+/* vetor com índices */
+.vetor {
+  display: flex;
+  align-self: flex-start;
+}
+
+.vetor .celula {
+  min-width: 150px;
+  margin-left: -3px;
+  border: 3px solid var(--primaria);
+  background: var(--folha);
+  padding: 8px 16px 12px;
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 26px;
+}
+
+.vetor .celula:first-child {
+  margin-left: 0;
+}
+
+.vetor .indice {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 20px;
+  color: var(--texto-suave);
+}
+
+/* resultado na página (como a caixa de saída das aulas) */
+.saida {
+  background: var(--saida-fundo);
+  border-left: 8px solid var(--saida-borda);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 26px;
+}
+
+.saida .saida-titulo {
+  display: block;
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+
+/* receita: comando usado antes de ser explicado */
+.receita {
+  background: var(--folha);
+  border: 3px dashed var(--saida-borda);
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 24px;
+}
+
+/* etiquetas da capa: aulas e avaliação */
+.capa-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.capa-aval {
+  display: inline-block;
+  background: var(--primaria);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 24px;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
 /* ---------- Atividade e "Agora é com você" ---------- */
 
 .pasta {

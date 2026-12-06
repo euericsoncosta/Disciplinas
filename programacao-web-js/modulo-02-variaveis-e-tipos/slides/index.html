@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 02 · Variáveis e tipos primitivos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 02 · Variáveis e tipos primitivos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 05 a 08</span><span class="capa-aval">Avaliação A1: aulas 05, 07 e 08</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>guardar valores em <strong>variáveis</strong> com <code>let</code> e <code>const</code>;</li>
+        <li>mudar o valor de uma variável <code>let</code>;</li>
+        <li>reconhecer os tipos <strong>String</strong>, <strong>Number</strong> e <strong>Boolean</strong> com <code>typeof</code>;</li>
+        <li>montar frases com <strong>concatenação</strong> (<code>+</code>) e <strong>interpolação</strong> (<code>`${ }`</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Variáveis, let e const</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> criar variáveis para guardar valores, usar o nome delas no <code>console.log</code>, mudar o valor de uma <code>let</code> e entender por que uma <code>const</code> não pode mudar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Variável: uma caixa com nome</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>pontos</h3><code>10</code></div>
+        <div class="caixa forte"><h3>escola</h3><code>"EEEP"</code></div>
+        <div class="caixa forte"><h3>nome</h3><code>"Maria"</code></div>
+      </div>
+      <ul>
+        <li>A variável é criada <strong>uma vez</strong> e o nome é usado quantas vezes quiser.</li>
+        <li>No <code>console.log</code>, o nome vai <strong>sem aspas</strong>: aparece o valor guardado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>let e const</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="05" data-lingua="js"><code>let pontos = 10;
+console.log("Pontos:", pontos);
+pontos = pontos + 5;
+console.log("Pontos:", pontos);
+
+const escola = "EEEP";
+console.log(escola);</code></pre>
+  </div>
+  <div>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Pontos: 10</div>
+        <div class="console-linha">Pontos: 15</div>
+        <div class="console-linha">EEEP</div>
+      </div>
+  </div>
+      </div>
+      <ul>
+        <li><code>let</code>: o valor <strong>pode mudar</strong>. Para mudar, escreva só o nome, sem <code>let</code>.</li>
+        <li><code>const</code>: o valor <strong>não muda</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Mudar o valor de uma let</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Antes</h3><code>pontos</code> guarda <code>10</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><code>pontos = pontos + 5;</code><br>pega o valor atual e soma 5</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Depois</h3><code>pontos</code> guarda <code>15</code></div>
+      </div>
+      <ul>
+        <li>A conta do lado direito é feita primeiro; o resultado vai para a variável.</li>
+        <li>Variável dinâmica: a mesma <code>let</code> pode guardar um número e, depois, um texto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Nomes de variáveis</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Sem espaço, sem acento e não começa com número.</li>
+        <li>Duas palavras: a segunda começa com maiúscula (<em>camelCase</em>): <code>precoSalgado</code>, <code>notaFinal</code>.</li>
+        <li>Maiúsculas importam: <code>nome</code> e <code>Nome</code> são variáveis <strong>diferentes</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Mudar o valor de uma <code>const</code><span class="mensagem">Uncaught TypeError: Assignment to constant variable.</span></div>
+        <div class="erro-item">Criar a mesma variável duas vezes com <code>let</code><span class="mensagem">Uncaught SyntaxError: Identifier 'nome' has already been declared</span></div>
+        <div class="erro-item">Nome escrito diferente, ou variável usada antes de ser criada<span class="mensagem">Uncaught ReferenceError: nome is not defined</span></div>
+      </div>
+      <p class="suave">Depois de um erro, o navegador <strong>para de ler</strong> o <code>script.js</code> naquela linha: o que vem depois não aparece.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-variaveis-e-tipos/aula-05-variaveis</div>
+      <ol>
+        <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 7</strong>, salvando e atualizando a cada passo.</li>
+        <li>No passo 5 o erro é <strong>de propósito</strong>: leia a mensagem e desative a linha com <code>//</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Tipos primitivos, concatenação e interpolação</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> reconhecer os tipos String, Number e Boolean, mostrar o tipo com <code>typeof</code> e montar frases juntando texto e variáveis.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Três tipos primitivos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>String</h3>texto, entre aspas<br><code>"Maria"</code> <code>"16"</code></div>
+        <div class="caixa forte"><h3>Number</h3>número, sem aspas<br><code>16</code> <code>7.5</code></div>
+        <div class="caixa forte"><h3>Boolean</h3>só dois valores<br><code>true</code> <code>false</code></div>
+      </div>
+      <ul>
+        <li><code>"16"</code> entre aspas é <strong>texto</strong>.</li>
+        <li>A casa decimal usa <strong>ponto</strong>: <code>7.5</code>, não <code>7,5</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>typeof: qual é o tipo?</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="06" data-lingua="js"><code>console.log(typeof "Maria");
+console.log(typeof 16);
+console.log(typeof true);</code></pre>
+  </div>
+  <div>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">string</div>
+        <div class="console-linha">number</div>
+        <div class="console-linha">boolean</div>
+      </div>
+  </div>
+      </div>
+      <p class="suave"><code>typeof</code> mostra o tipo do valor que vem logo depois dele.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Concatenação e interpolação</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="06" data-lingua="js"><code>let nome = "Maria";
+let idade = 16;
+<span class="comentario">// concatenação</span>
+console.log("Aluno: " + nome + ", " + idade + " anos");
+<span class="comentario">// interpolação</span>
+console.log(`Aluno: ${nome}, ${idade} anos`);</code></pre>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Aluno: Maria, 16 anos</div>
+        <div class="console-linha">Aluno: Maria, 16 anos</div>
+      </div>
+      <p>Concatenação: espaços <strong>dentro</strong> das aspas. Interpolação: <strong>crases</strong> e cada variável em <code>${ }</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Texto + número: junta ou soma?</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Um lado é texto: junta</h3><pre data-aula="06" data-lingua="js"><code>console.log("10" + 5);</code></pre><p>No console: <code>105</code></p></div>
+        <div class="caixa"><h3>Os dois são números: soma</h3><pre data-aula="06" data-lingua="js"><code>console.log(10 + 5);</code></pre><p>No console: <code>15</code></p></div>
+      </div>
+      <p class="suave">Quando um dos lados do <code>+</code> é texto, o JavaScript <strong>junta</strong> em vez de somar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Aparece <code>${nome}</code> escrito, em vez do nome: foram usadas aspas no lugar das crases.</div>
+        <div class="erro-item">Aparece <code>Aluno:Maria</code> sem espaço: faltou o espaço dentro das aspas.</div>
+        <div class="erro-item">Variável criada de novo com <code>let</code><span class="mensagem">Uncaught SyntaxError: Identifier 'nome' has already been declared</span></div>
+      </div>
+      <p class="suave">Crase no teclado ABNT2: tecla ao lado do <code>P</code>, com <code>Shift</code>, e depois <code>Espaço</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos</div>
+      <ol>
+        <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 8</strong>, salvando e atualizando a cada passo.</li>
+        <li>Nos passos 4 e 5, preste atenção aos <strong>espaços</strong> dentro das aspas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 07</p>
+      <h2>Atividade: variáveis e tipos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-variaveis-e-tipos/aula-07-atividade</div>
+      <ul>
+        <li>8 questões no <code>script.js</code>: fichas com concatenação e interpolação, <code>typeof</code>, contas com variáveis, <code>let</code> ou <code>const</code> e erros para encontrar.</li>
+        <li>Use só o que vimos: <code>console.log</code>, <code>let</code>, <code>const</code>, os três tipos, <code>typeof</code>, <code>+</code>, <code>-</code> e <code>*</code>.</li>
+        <li>Nas contas, escreva a conta com os <strong>nomes</strong> das variáveis, não o resultado.</li>
+        <li>O enunciado completo está na página e no README da aula.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 08</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Use a sua pasta <code>aula-07-atividade</code>. Confira no seu código:</p>
+      <ul>
+        <li>cada variável criada <strong>uma vez só</strong>; para mudar, só o nome;</li>
+        <li>nomes sem espaço e sem acento, escritos sempre do mesmo jeito;</li>
+        <li>espaços dentro das aspas na concatenação;</li>
+        <li>crases e <code>${ }</code> na interpolação;</li>
+        <li>contas com os nomes das variáveis, não com os números.</li>
+      </ul>
+      <p class="suave">No fim: o console mostra todas as respostas e <strong>nenhuma</strong> mensagem vermelha.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Variável é uma caixa com nome: <code>let</code> pode mudar, <code>const</code> não.</li>
+        <li>Para mudar uma <code>let</code>, use só o nome: <code>pontos = pontos + 5;</code></li>
+        <li>String (texto, com aspas), Number (número) e Boolean (<code>true</code>/<code>false</code>); <code>typeof</code> mostra o tipo.</li>
+        <li>Concatenação com <code>+</code>; interpolação com crases e <code>${ }</code>.</li>
+        <li>Texto <code>+</code> número junta: <code>"10" + 5</code> dá <code>105</code>.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> operadores matemáticos e o resultado aparecendo na <strong>página</strong>, não só no console.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

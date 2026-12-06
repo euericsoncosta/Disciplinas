@@ -130,7 +130,7 @@ Pesos e datas: definidos pelo professor.
 | Módulo | Tema | Aulas | Pasta | Slides |
 |:---:|---|:---:|---|:---:|
 | 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) | [abrir](modulo-01-introducao/slides/index.html) |
-| 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |  |
+| 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) | [abrir](modulo-02-variaveis-e-tipos/slides/index.html) |
 | 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |  |
 | 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |  |
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |  |
@@ -157,10 +157,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [02](modulo-01-introducao/aula-02-primeiro-script/) | [01](modulo-01-introducao/slides/index.html) | Criando um projeto, script interno e externo, hello world com console.log |  | entregue |
 | [03](modulo-01-introducao/aula-03-atividade/) | [01](modulo-01-introducao/slides/index.html) | Atividade |  | entregue |
 | [04](modulo-01-introducao/aula-04-correcao/) | [01](modulo-01-introducao/slides/index.html) | Correção (da aula 03) |  | entregue |
-| [05](modulo-02-variaveis-e-tipos/aula-05-variaveis/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | A1 | entregue |
-| [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação |  | entregue |
-| [07](modulo-02-variaveis-e-tipos/aula-07-atividade/) | 02 | Atividade | A1 | entregue |
-| [08](modulo-02-variaveis-e-tipos/aula-08-correcao/) | 02 | Correção (da aula 07) | A1 | entregue |
+| [05](modulo-02-variaveis-e-tipos/aula-05-variaveis/) | [02](modulo-02-variaveis-e-tipos/slides/index.html) | Conceito de variáveis, variáveis dinâmicas, let e const | A1 | entregue |
+| [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | [02](modulo-02-variaveis-e-tipos/slides/index.html) | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação |  | entregue |
+| [07](modulo-02-variaveis-e-tipos/aula-07-atividade/) | [02](modulo-02-variaveis-e-tipos/slides/index.html) | Atividade | A1 | entregue |
+| [08](modulo-02-variaveis-e-tipos/aula-08-correcao/) | [02](modulo-02-variaveis-e-tipos/slides/index.html) | Correção (da aula 07) | A1 | entregue |
 | [09](modulo-03-operadores-e-saida-no-html/aula-09-operadores-matematicos/) | 03 | Operadores matemáticos (+, -, *, /, %, **) |  | entregue |
 | [10](modulo-03-operadores-e-saida-no-html/aula-10-precedencia-e-imc/) | 03 | Precedência, cálculo de IMC, imprimir dados no HTML | A1 | entregue |
 | [11](modulo-03-operadores-e-saida-no-html/aula-11-atividade/) | 03 | Atividade | A1 | entregue |
