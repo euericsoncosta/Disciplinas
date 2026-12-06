@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 01 · Introdução e primeiro script</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 01 · Introdução e primeiro script</h2>
+    </header>
+    <div class="slide-corpo">
+      <span class="capa-aulas">Aulas 01 a 04</span>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>explicar o que é o JavaScript e onde ele roda;</li>
+        <li>abrir o <strong>console</strong> do navegador;</li>
+        <li>mostrar textos, números e contas com <code>console.log</code>;</li>
+        <li>diferenciar script <strong>interno</strong> e <strong>externo</strong>;</li>
+        <li>ler uma mensagem de erro simples no console.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Introdução ao JavaScript</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é o JavaScript e ver as primeiras linhas de código funcionando no console do navegador.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Um pouco de história</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Criado em <strong>1995</strong> por <strong>Brendan Eich</strong>, na empresa Netscape, em cerca de 10 dias.</li>
+        <li>O nome lembra Java só por <strong>marketing</strong>: são linguagens diferentes.</li>
+        <li>Hoje a linguagem é padronizada com o nome <strong>ECMAScript</strong>.</li>
+        <li>Roda em todo <strong>navegador</strong> (Chrome, Edge, Firefox…) e também em servidores (Node.js) e aplicativos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>HTML, CSS e JavaScript</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>HTML</h3>a <strong>estrutura</strong>: títulos, parágrafos, botões</div>
+        <div class="caixa forte"><h3>CSS</h3>a <strong>aparência</strong>: cores, tamanhos, posições</div>
+        <div class="caixa forte"><h3>JavaScript</h3>o <strong>comportamento</strong>: o que a página faz</div>
+      </div>
+      <p class="suave">Nesta disciplina, o HTML e o CSS vêm prontos. Você escreve só o JavaScript.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>O console do navegador</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>É uma área do navegador onde o JavaScript escreve mensagens.</li>
+        <li>Para abrir: <code>F12</code> e clique na aba <strong>Console</strong>.</li>
+        <li>Os erros também aparecem lá, em <strong>vermelho</strong>.</li>
+      </ul>
+      <div class="console">
+        <div class="console-barra">Console (F12): mensagens e um erro</div>
+        <div class="console-linha">Olá, JavaScript!</div>
+        <div class="console-linha">5</div>
+        <div class="console-linha erro">Uncaught SyntaxError: missing ) after argument list</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>console.log: escrever no console</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="01" data-lingua="js"><code>console.log("Olá, JavaScript!");
+console.log(2 + 3);</code></pre>
+  </div>
+  <div>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Olá, JavaScript!</div>
+        <div class="console-linha">5</div>
+      </div>
+  </div>
+      </div>
+      <ul>
+        <li>Texto vai entre <strong>aspas</strong>: <code>"Olá"</code>.</li>
+        <li>Número vai <strong>sem aspas</strong>: <code>10</code>.</li>
+        <li>Conta sem aspas: o JavaScript <strong>calcula</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Com aspas ou sem aspas?</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Sem aspas: conta</h3><pre data-aula="01" data-lingua="js"><code>console.log(10 + 5);</code></pre><p>No console: <code>15</code></p></div>
+        <div class="caixa"><h3>Com aspas: texto</h3><pre data-aula="01" data-lingua="js"><code>console.log("10 + 5");</code></pre><p>No console: <code>10 + 5</code></p></div>
+      </div>
+      <p class="suave">Entre aspas, o JavaScript mostra <strong>exatamente</strong> o que está escrito. Sem aspas, ele faz a conta.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou fechar o parêntese: <code>console.log("Olá"</code><span class="mensagem">Uncaught SyntaxError: missing ) after argument list</span></div>
+        <div class="erro-item">Faltou fechar as aspas: <code>console.log("Olá);</code><span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item">Não salvou (<code>Ctrl + S</code>) ou não atualizou (<code>F5</code>): nada muda no console.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-introducao/aula-01-introducao</div>
+      <ol>
+        <li>Abra a pasta no VS Code e o <code>index.html</code> no navegador.</li>
+        <li>Abra o console: <code>F12</code> → <strong>Console</strong>.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 6</strong>.</li>
+        <li>A cada passo: escreva → <code>Ctrl + S</code> → <code>F5</code> → olhe o console.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Script interno, script externo e hello world</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender como um projeto web é organizado, conhecer as duas formas de colocar JavaScript numa página e escrever o primeiro "Olá, mundo!".</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Um projeto web é uma pasta</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="arvore">aula-02-primeiro-script/
+├── index.html
+├── style.css
+└── script.js</div>
+  </div>
+  <div>
+      <ul>
+        <li><code>index.html</code>: a <strong>estrutura</strong></li>
+        <li><code>style.css</code>: a <strong>aparência</strong></li>
+        <li><code>script.js</code>: o <strong>comportamento</strong></li>
+      </ul>
+  </div>
+      </div>
+      <p class="suave">Em todas as aulas, você só edita o <code>script.js</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Script interno e script externo</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Interno</h3><pre data-aula="02" data-lingua="html"><code>&lt;script&gt;
+  console.log("Olá");
+&lt;/script&gt;</code></pre><p>O código fica <strong>dentro</strong> do HTML. Serve para coisas pequenas.</p></div>
+        <div class="caixa forte"><h3>Externo</h3><pre data-aula="02" data-lingua="html"><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre><p>O código fica num arquivo <code>.js</code> separado. É o que usamos <strong>em todas as aulas</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Ordem de execução</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">O navegador lê o <code>index.html</code> de cima para baixo</div>
+        <div class="seta">↓</div>
+        <div class="caixa">1º o script <strong>interno</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">2º o script <strong>externo</strong> (<code>script.js</code>)</div>
+      </div>
+      <div class="console">
+        <div class="console-barra">Console (F12): começo do resultado da aula</div>
+        <div class="console-linha">Mensagem do script INTERNO (escrito dentro do index.html)</div>
+        <div class="console-linha">Olá, mundo!</div>
+        <div class="console-linha">Mensagem do script EXTERNO (escrito no script.js)</div>
+      </div>
+      <p class="suave">O script que aparece antes no HTML roda antes.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Comentários e console.log com vírgula</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="02" data-lingua="js"><code><span class="comentario">// isto é um comentário:</span>
+<span class="comentario">// o JavaScript ignora esta linha</span>
+console.log("Olá, mundo!");
+console.log("Ano:", 2026);</code></pre>
+  </div>
+  <div>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Olá, mundo!</div>
+        <div class="console-linha">Ano: 2026</div>
+      </div>
+  </div>
+      </div>
+      <ul>
+        <li>Linha que começa com <code>//</code> é <strong>comentário</strong>: não aparece no console.</li>
+        <li>Com <strong>vírgula</strong>, vários valores saem na mesma linha, separados por espaço.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Parêntese sem fechar: <code>console.log("teste"</code><span class="mensagem">Uncaught SyntaxError: missing ) after argument list</span></div>
+        <div class="erro-item">Aspas sem fechar: <code>console.log("teste);</code><span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item">Esperar ver o comentário no console: ele <strong>nunca</strong> aparece, é de propósito.</div>
+      </div>
+      <p class="suave">Saber ler a mensagem vermelha é parte do trabalho: ela diz <strong>o que</strong> faltou.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-introducao/aula-02-primeiro-script</div>
+      <ol>
+        <li>Abra o <code>index.html</code> e o console: a mensagem do script interno já aparece.</li>
+        <li>Olhe o final do <code>index.html</code> no VS Code (só olhe, não altere).</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 6</strong>, salvando e atualizando a cada passo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Atividade: primeiro script</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-introducao/aula-03-atividade</div>
+      <ul>
+        <li>8 questões curtas no <code>script.js</code>, sobre as aulas 01 e 02: comentário, textos, contas e um erro para encontrar.</li>
+        <li>Use só o que vimos: <code>console.log</code>, textos entre aspas, números, contas e comentários.</li>
+        <li>Nas contas, quem calcula é o JavaScript: escreva a <strong>conta</strong>, não o resultado.</li>
+        <li>O enunciado completo está na página e no README da aula.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 04</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Use a sua pasta <code>aula-03-atividade</code>. Confira no seu código:</p>
+      <ul>
+        <li>cada questão logo abaixo do comentário com o mesmo número;</li>
+        <li>todo texto entre aspas, e as aspas abrem e fecham;</li>
+        <li>os parênteses do <code>console.log</code> abrem e fecham;</li>
+        <li>nas contas, os números <strong>sem</strong> aspas;</li>
+        <li>arquivo salvo antes de atualizar a página.</li>
+      </ul>
+      <p class="suave">No fim: o console mostra todas as respostas e <strong>nenhuma</strong> mensagem vermelha.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>JavaScript é o <strong>comportamento</strong> da página; HTML é a estrutura e CSS, a aparência.</li>
+        <li><code>F12</code> → <strong>Console</strong>: onde aparecem as mensagens e os erros.</li>
+        <li><code>console.log</code>: texto entre aspas, número sem aspas, conta é calculada.</li>
+        <li>Script <strong>externo</strong> (<code>script.js</code>) é o que usamos; o que vem antes no HTML roda antes.</li>
+        <li><code>//</code> é comentário; a vírgula junta valores na mesma linha.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> variáveis (<code>let</code> e <code>const</code>) e tipos primitivos (texto, número e verdadeiro/falso).</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

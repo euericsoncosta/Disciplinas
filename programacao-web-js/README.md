@@ -43,6 +43,14 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 - **Ids:** nenhum `id` de elemento pode ter o mesmo nome de uma variável, parâmetro ou função usados na aula.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
 
+### Slides
+
+- Cada módulo com slides tem a pasta `modulo-NN-tema/slides/`, com `index.html`, `slides.css` e `slides.js`. Os links estão na tabela [Módulos](#módulos) (coluna **Slides**).
+- Para apresentar: abra o `slides/index.html` no navegador, direto da pasta baixada (não precisa de internet). Avance com as setas, a barra de espaço, um clique no slide ou os botões da barra de baixo. `Home` volta ao primeiro slide, `End` vai ao último e `F` liga e desliga a tela cheia.
+- Para gerar PDF: no navegador, `Ctrl + P` e escolha **Salvar como PDF**. Sai um slide por página, com as cores.
+- [`_modelo/slides/`](_modelo/slides/) é a **fonte única** do motor (`slides.css` e `slides.js`): cada módulo tem uma cópia idêntica. O `slides.js` é ferramenta do professor e usa recursos fora da disciplina; não é material de estudo.
+- Os slides não têm resposta de atividade: na atividade e na correção, mostram só o que será feito e os pontos de atenção.
+
 ### Receitas de saída e de leitura
 
 | Desde a aula | Receita |
@@ -119,36 +127,36 @@ Pesos e datas: definidos pelo professor.
 
 ## Módulos
 
-| Módulo | Tema | Aulas | Pasta |
-|:---:|---|:---:|---|
-| 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) |
-| 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |
-| 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |
-| 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |
-| 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |
-| 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) |
-| 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) |
-| 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |
-| 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |
-| 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |
-| 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |
-| 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |
-| 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |
-| 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |
-| 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |
-| 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |
-| 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |
+| Módulo | Tema | Aulas | Pasta | Slides |
+|:---:|---|:---:|---|:---:|
+| 01 | Introdução e primeiro script | 01 a 04 | [`modulo-01-introducao`](modulo-01-introducao/) | [abrir](modulo-01-introducao/slides/index.html) |
+| 02 | Variáveis e tipos primitivos | 05 a 08 | [`modulo-02-variaveis-e-tipos`](modulo-02-variaveis-e-tipos/) |  |
+| 03 | Operadores matemáticos e saída no HTML | 09 a 12 | [`modulo-03-operadores-e-saida-no-html`](modulo-03-operadores-e-saida-no-html/) |  |
+| 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) |  |
+| 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) |  |
+| 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) |  |
+| 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) |  |
+| 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |  |
+| 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |  |
+| 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |  |
+| 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |  |
+| 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |  |
+| 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |  |
+| 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) |  |
+| 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |  |
+| 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |  |
+| 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |  |
 
 ## As 80 aulas
 
-Só as aulas entregues têm link. As pendentes ainda não têm pasta.
+O número da aula abre a pasta da aula. O número do módulo, quando tem link, abre os slides do módulo.
 
 | Aula | Módulo | Tema | Avaliação | Status |
 |:---:|:---:|---|:---:|---|
-| [01](modulo-01-introducao/aula-01-introducao/) | 01 | Introdução ao JavaScript, breve história, conhecendo o JavaScript |  | entregue |
-| [02](modulo-01-introducao/aula-02-primeiro-script/) | 01 | Criando um projeto, script interno e externo, hello world com console.log |  | entregue |
-| [03](modulo-01-introducao/aula-03-atividade/) | 01 | Atividade |  | entregue |
-| [04](modulo-01-introducao/aula-04-correcao/) | 01 | Correção (da aula 03) |  | entregue |
+| [01](modulo-01-introducao/aula-01-introducao/) | [01](modulo-01-introducao/slides/index.html) | Introdução ao JavaScript, breve história, conhecendo o JavaScript |  | entregue |
+| [02](modulo-01-introducao/aula-02-primeiro-script/) | [01](modulo-01-introducao/slides/index.html) | Criando um projeto, script interno e externo, hello world com console.log |  | entregue |
+| [03](modulo-01-introducao/aula-03-atividade/) | [01](modulo-01-introducao/slides/index.html) | Atividade |  | entregue |
+| [04](modulo-01-introducao/aula-04-correcao/) | [01](modulo-01-introducao/slides/index.html) | Correção (da aula 03) |  | entregue |
 | [05](modulo-02-variaveis-e-tipos/aula-05-variaveis/) | 02 | Conceito de variáveis, variáveis dinâmicas, let e const | A1 | entregue |
 | [06](modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos/) | 02 | Tipos primitivos (String, Number, Boolean), imprimindo cada dado, concatenação e interpolação |  | entregue |
 | [07](modulo-02-variaveis-e-tipos/aula-07-atividade/) | 02 | Atividade | A1 | entregue |
