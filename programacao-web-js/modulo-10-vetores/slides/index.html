@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 10 · Vetores</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 10 · Vetores</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 49 a 52</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>guardar uma lista de valores num <strong>vetor</strong>;</li>
+        <li>acessar cada elemento pelo <strong>índice</strong>, que começa em 0;</li>
+        <li>mostrar todos os elementos com <code>for</code> e <code>.length</code>;</li>
+        <li>mudar, remover (<code>pop</code>, <code>shift</code>) e adicionar (<code>push</code>) elementos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>Vetores: elementos e índices</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um vetor, como se escreve, o que são elementos e índices, e por que o primeiro índice é <strong>0</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>Um vetor é uma lista com posições</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="49" data-lingua="js"><code>let chamada = ["Ana", "Bruno", "Carla", "Diego"];</code></pre>
+      <div class="vetor"><div class="celula"><span class="indice">0</span>"Ana"</div><div class="celula"><span class="indice">1</span>"Bruno"</div><div class="celula"><span class="indice">2</span>"Carla"</div><div class="celula"><span class="indice">3</span>"Diego"</div></div>
+      <ul>
+        <li><strong>Elemento</strong>: cada valor da lista. <strong>Índice</strong>: a posição, que <strong>começa em 0</strong>.</li>
+        <li><code>.length</code>: a quantidade de elementos (aqui, 4).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>Acessar pelo índice</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="49" data-lingua="js"><code>chamada[0]                    // "Ana"   (o PRIMEIRO é o índice 0)
+chamada[3]                    // "Diego" (o último: quantidade menos 1)
+chamada.length                // 4
+chamada[chamada.length - 1]   // "Diego" (o último, sem precisar saber o número)
+chamada[4]                    // undefined: a posição 4 não existe</code></pre>
+      <div class="caixas">
+        <div class="caixa forte"><h3>O primeiro</h3>sempre <code>[0]</code></div>
+        <div class="caixa forte"><h3>O último</h3>sempre <code>[vetor.length - 1]</code></div>
+      </div>
+      <p class="suave">Pedir uma posição que não existe <strong>não dá erro</strong>: vem <code>undefined</code> e o programa segue com um valor errado.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>O vetor no console</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>console.log(equipamentos);</code> mostra a <strong>quantidade</strong> de elementos e os elementos, na ordem.</li>
+        <li>Uma setinha ao lado abre o vetor e mostra o <strong>índice</strong> de cada elemento.</li>
+        <li>Um vetor vazio aparece como <code>[]</code>.</li>
+      </ul>
+      <p class="suave">A aparência exata muda um pouco de um navegador para outro.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou a vírgula entre dois elementos: <code>["Mouse" "Teclado"]</code><span class="mensagem">Uncaught SyntaxError: Unexpected string</span></div>
+        <div class="erro-item">Faltaram as aspas num texto: <code>[Mouse, "Teclado"]</code><span class="mensagem">Uncaught ReferenceError: Mouse is not defined</span></div>
+        <div class="erro-item">Aparece <code>undefined</code>: posição que não existe.</div>
+        <div class="erro-item">Aparece o segundo quando queria o primeiro: o primeiro é <code>[0]</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 49</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-10-vetores/aula-49-vetores-elementos-indices</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 6</strong>.</li>
+        <li>Teste: acrescente <code>"Webcam"</code> no fim; deixe só <code>["Mouse"]</code>; deixe vazio <code>[]</code>.</li>
+        <li>Observe: qual passo continua certo quando o vetor muda?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 50</p>
+      <h2>Imprimir um e imprimir todos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> criar um vetor de nomes, mostrar um elemento e mostrar todos: primeiro um por um pelo índice, depois com o <code>for</code> e o <code>.length</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 50</p>
+      <h2>Três jeitos de mostrar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Jeito</th><th>Resultado</th><th>Problema</th></tr>
+        <tr><td>o vetor direto na caixa</td><td><code>Ana,Bruno,Carla</code></td><td>não dá para escolher o formato</td></tr>
+        <tr><td>um por um: <code>nomes[0] + "\n" + nomes[1] + ...</code></td><td>um por linha</td><td>a lista mudou, o código precisa mudar</td></tr>
+        <tr><td>com <code>for</code> e <code>.length</code></td><td>um por linha</td><td class="sim">funciona com qualquer quantidade</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 50</p>
+      <h2>Percorrer o vetor com for</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="50" data-lingua="js"><code>let nomes = ["Ana", "Bruno", "Carla"];
+let texto = "";
+for (let i = 0; i &lt; nomes.length; i = i + 1) {
+  texto = texto + nomes[i] + "\n";
+}</code></pre>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th><code>i</code></th><th><code>nomes[i]</code></th></tr>
+        <tr><td>0</td><td>"Ana"</td></tr>
+        <tr><td>1</td><td>"Bruno"</td></tr>
+        <tr><td>2</td><td>"Carla"</td></tr>
+        <tr><td class="nao">3: <code>3 &lt; 3</code> é false</td><td>o laço termina</td></tr>
+      </table>
+  </div>
+      </div>
+      <ul>
+        <li>O <code>i</code> começa em <strong>0</strong>, porque o primeiro índice é 0.</li>
+        <li>Condição <code>i &lt; nomes.length</code> (<strong>menor</strong>, não menor ou igual).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 50</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A última linha mostra <code>undefined</code>: <code>i &lt;= nomes.length</code> passa uma vez a mais.</div>
+        <div class="erro-item">O primeiro nome não aparece: o <code>for</code> começou em <code>let i = 1</code>.</div>
+        <div class="erro-item">A numeração começa em 0 (<code>0. Ana</code>): mostre <code>i + 1</code>, não <code>i</code>.</div>
+        <div class="erro-item">Só o último nome: o texto foi substituído, não acumulado.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 50</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-10-vetores/aula-50-vetor-imprimir-todos</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 5</strong>.</li>
+        <li>Passo 6: acrescente <code>"Diego"</code> no vetor; depois deixe o vetor vazio.</li>
+        <li>Compare: qual jeito continua certo com 4 nomes e com nenhum?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 51</p>
+      <h2>Concatenar, mudar e remover</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> mostrar os elementos numa frase só, mudar o valor de um elemento, remover com <code>pop()</code> e <code>shift()</code> e adicionar com <code>push()</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 51</p>
+      <h2>Mudar, remover e adicionar</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="51" data-lingua="js"><code>produtos[2] = "HD externo";        // muda o elemento do índice 2
+let removido = produtos.pop();     // guarda o que saiu
+produtos.push("Webcam");           // adiciona no FIM</code></pre>
+      <table class="tabela">
+        <tr><th>Método</th><th>O que faz</th><th>Devolve</th></tr>
+        <tr><td><code>pop()</code></td><td>remove o <strong>último</strong></td><td>o elemento que saiu</td></tr>
+        <tr><td><code>shift()</code></td><td>remove o <strong>primeiro</strong>; os outros andam uma posição</td><td>o elemento que saiu</td></tr>
+        <tr><td><code>push(valor)</code></td><td>adiciona no <strong>fim</strong></td><td>(o <code>.length</code> aumenta)</td></tr>
+      </table>
+      <p class="suave">Num vetor vazio, <code>pop()</code> e <code>shift()</code> devolvem <code>undefined</code>, sem erro.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 51</p>
+      <h2>Numa frase só: vírgula entre os elementos</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="51" data-lingua="js"><code>texto = texto + lista[i];
+if (i &lt; lista.length - 1) {
+  texto = texto + ", ";
+}</code></pre>
+      <div class="saida"><span class="saida-titulo">Resultado</span>Mouse, Teclado, Pendrive, Monitor</div>
+      <p class="suave">O <code>", "</code> entra depois de cada elemento, <strong>menos o último</strong>. Na aula, isso fica numa função que devolve o texto.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 51</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Sobra uma vírgula no fim (<code>Mouse, Teclado, </code>): junte só quando <code>i &lt; lista.length - 1</code>.</div>
+        <div class="erro-item"><code>pop()</code> removeu o primeiro: trocou os métodos (<code>pop</code> tira do fim).</div>
+        <div class="erro-item"><code>undefined</code> no lugar do removido: o método foi chamado duas vezes, ou não foi guardado.</div>
+        <div class="erro-item"><code>produtos</code> deixou de ser um vetor<span class="mensagem">Uncaught TypeError: produtos.pop is not a function</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 51</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-10-vetores/aula-51-concatenar-mudar-remover</div>
+      <ol>
+        <li>O vetor <code>produtos</code> já está no começo do <code>script.js</code>.</li>
+        <li>Faça os <strong>passos 1 a 5, na ordem</strong>: cada passo muda o vetor para o seguinte.</li>
+        <li>Use <code>console.log(produtos);</code> depois de cada mudança. Teste com o vetor vazio.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 52</p>
+      <h2>Atividade: vetores</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-10-vetores/aula-52-atividade-e-correcao</div>
+      <ul>
+        <li>Metade da aula: questões com vetores de notas e uma chamada com botões.</li>
+        <li>Percorrer com <code>for</code>, somar, contar e mudar a lista com <code>push</code> e <code>shift</code>.</li>
+        <li>Os botões já estão na página: use os nomes de função do <code>onclick</code>.</li>
+        <li>Teste com o vetor vazio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Aula 52</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>laços com <code>i = 0</code> e <code>i &lt; vetor.length</code>;</li>
+        <li>vetor vazio conferido <strong>antes</strong> de dividir;</li>
+        <li>vetores declarados <strong>fora</strong> das funções, no começo do arquivo;</li>
+        <li>a lista mostrada de novo depois de cada mudança;</li>
+        <li>nenhum <code>id</code> com o mesmo nome de uma variável ou função.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 10 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Vetor: lista em ordem, entre <code>[ ]</code>, com vírgulas.</li>
+        <li>Índice começa em 0; o último é <code>[vetor.length - 1]</code>.</li>
+        <li>Posição que não existe dá <code>undefined</code>, sem erro.</li>
+        <li>Percorrer: <code>for (let i = 0; i &lt; vetor.length; i = i + 1)</code>.</li>
+        <li><code>pop()</code> tira do fim, <code>shift()</code> do início, <code>push()</code> põe no fim.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> objetos: guardar várias informações sobre <strong>uma</strong> coisa, cada uma com um nome.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

@@ -138,7 +138,7 @@ Pesos e datas: definidos pelo professor.
 | 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) | [abrir](modulo-07-funcoes/slides/index.html) |
 | 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) | [abrir](modulo-08-formularios/slides/index.html) |
 | 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) | [abrir](modulo-09-git-e-github/slides/index.html) |
-| 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |  |
+| 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) | [abrir](modulo-10-vetores/slides/index.html) |
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |  |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |  |
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) |  |
@@ -201,10 +201,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | [09](modulo-09-git-e-github/slides/index.html) | git commit, git remote, git push | A2 | entregue |
 | [47](modulo-09-git-e-github/aula-47-atividade/) | [09](modulo-09-git-e-github/slides/index.html) | Atividade |  | entregue |
 | [48](modulo-09-git-e-github/aula-48-correcao/) | [09](modulo-09-git-e-github/slides/index.html) | Correção (da aula 47) | A2 | entregue |
-| [49](modulo-10-vetores/aula-49-vetores-elementos-indices/) | 10 | O que é um vetor, sintaxe, elementos e índices |  | entregue |
-| [50](modulo-10-vetores/aula-50-vetor-imprimir-todos/) | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | entregue |
-| [51](modulo-10-vetores/aula-51-concatenar-mudar-remover/) | 10 | Imprimir concatenado, alterar elemento, remover elemento |  | entregue |
-| [52](modulo-10-vetores/aula-52-atividade-e-correcao/) | 10 | Atividade e correção |  | entregue |
+| [49](modulo-10-vetores/aula-49-vetores-elementos-indices/) | [10](modulo-10-vetores/slides/index.html) | O que é um vetor, sintaxe, elementos e índices |  | entregue |
+| [50](modulo-10-vetores/aula-50-vetor-imprimir-todos/) | [10](modulo-10-vetores/slides/index.html) | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | entregue |
+| [51](modulo-10-vetores/aula-51-concatenar-mudar-remover/) | [10](modulo-10-vetores/slides/index.html) | Imprimir concatenado, alterar elemento, remover elemento |  | entregue |
+| [52](modulo-10-vetores/aula-52-atividade-e-correcao/) | [10](modulo-10-vetores/slides/index.html) | Atividade e correção |  | entregue |
 | [53](modulo-11-objetos/aula-53-objetos-atributos-valores/) | 11 | O que é um objeto, sintaxe, atributos e valores |  | entregue |
 | [54](modulo-11-objetos/aula-54-objeto-nome-idade/) | 11 | Objeto com nome e idade, imprimir o objeto, imprimir um atributo |  | entregue |
 | [55](modulo-11-objetos/aula-55-objeto-concatenar-alterar/) | 11 | Imprimir concatenado, alterar atributo, tira-dúvidas |  | entregue |
