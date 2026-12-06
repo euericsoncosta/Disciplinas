@@ -348,6 +348,11 @@ body {
   color: #ffffff;
 }
 
+.tabela th code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
 .tabela td.sim {
   background: var(--ok-fundo);
 }

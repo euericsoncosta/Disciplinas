@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 05 · Condicionais</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 05 · Condicionais</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 17 a 24</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>executar um trecho só quando uma condição é verdadeira, com <code>if</code>;</li>
+        <li>escolher entre dois caminhos com <code>if</code> e <code>else</code>;</li>
+        <li>escolher entre três ou mais caminhos com <code>else if</code>;</li>
+        <li>comparar uma variável com vários valores com <code>switch</code>;</li>
+        <li>testar todos os caminhos, trocando os valores das variáveis.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Condição if: algoritmo de votos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> usar o <code>if</code> para executar um trecho só quando uma condição for verdadeira, montando um algoritmo que diz se uma pessoa pode votar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Como o if decide</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa">A condição entre <code>( )</code> é <code>true</code>?</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte"><strong>Sim</strong>: roda o bloco entre <code>{ }</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa"><strong>Não</strong>: pula o bloco e segue o código</div>
+      </div>
+  </div>
+  <div>
+      <pre data-aula="17" data-lingua="js"><code>let situacao = "Reprovado";
+if (nota &gt;= 6) {
+  situacao = "Aprovado";
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave">Valor padrão + <code>if</code>: a variável começa com um valor e só muda dentro do <code>if</code> (sem <code>let</code>).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Vários ifs: faixas sem sobreposição</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Idade</th><th>Voto no Brasil (Constituição)</th></tr>
+        <tr><td>menos de 16</td><td>não vota</td></tr>
+        <tr><td>16 e 17</td><td>facultativo</td></tr>
+        <tr><td>de 18 a 70</td><td>obrigatório</td></tr>
+        <tr><td>mais de 70</td><td>facultativo</td></tr>
+      </table>
+      <ul>
+        <li>Cada faixa ganha o seu <code>if</code>; cuidado com os <strong>limites</strong> (<code>&gt;</code> ou <code>&gt;=</code>).</li>
+        <li>Para testar outro caso: troque o valor, salve e atualize.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Condição sem parênteses (o certo é <code>if (idade &gt;= 16) {</code>)<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'idade'</span></div>
+        <div class="erro-item">Faltou fechar uma chave: cada <code>{</code> precisa do seu <code>}</code><span class="mensagem">Uncaught SyntaxError: Unexpected end of input</span></div>
+        <div class="erro-item">Sempre o mesmo texto, para qualquer idade: <code>=</code> no lugar de <code>===</code> ou <code>&gt;=</code>.</div>
+        <div class="erro-item">Caixa vazia: nenhum <code>if</code> foi verdadeiro, falta uma faixa.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-17-if-algoritmo-de-votos</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
+        <li>Teste com <strong>15, 16, 18, 70 e 71</strong> anos: troque, salve e atualize.</li>
+        <li>Teste também os votos <code>9 x 11</code> e <code>12 x 12</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 18</p>
+      <h2>Atividade e correção: if</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-18-atividade-e-correcao</div>
+      <div class="colunas">
+  <div>
+      <h3>Na atividade</h3>
+      <ul>
+        <li>3 questões curtas com <code>if</code> e valor padrão.</li>
+        <li>Teste com vários valores.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Na correção, confira</h3>
+      <ul>
+        <li>condição em <code>( )</code>, bloco em <code>{ }</code>;</li>
+        <li>variável criada <strong>antes</strong> do <code>if</code>;</li>
+        <li>textos comparados iguais, com acento.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>if e else</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> usar <code>if</code> e <code>else</code> para escolher entre dois caminhos, melhorando o algoritmo de votos da aula 17.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>Dois caminhos: sempre um dos dois roda</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa">A condição é <code>true</code>?</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte"><strong>Sim</strong>: roda o bloco do <code>if</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte"><strong>Não</strong>: roda o bloco do <code>else</code></div>
+      </div>
+  </div>
+  <div>
+      <pre data-aula="19" data-lingua="js"><code>let situacao = "";
+if (nota &gt;= 6) {
+  situacao = "Aprovado";
+} else {
+  situacao = "Reprovado";
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave">O <code>else</code> é o "senão": <strong>não tem condição</strong> e vem logo depois do <code>}</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>Testar os dois caminhos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Com <code>if (nota &gt;= 6)</code>, troque o valor da nota, salve e atualize:</p>
+      <table class="tabela">
+        <tr><th><code>nota</code></th><th><code>nota &gt;= 6</code></th><th>Roda o bloco</th><th><code>situacao</code></th></tr>
+        <tr><td>5.9</td><td class="nao">false</td><td><code>else</code></td><td>"Reprovado"</td></tr>
+        <tr><td>6</td><td class="sim">true</td><td><code>if</code></td><td>"Aprovado"</td></tr>
+        <tr><td>9.5</td><td class="sim">true</td><td><code>if</code></td><td>"Aprovado"</td></tr>
+      </table>
+      <p class="suave">Teste um valor de cada caminho e o valor da <strong>fronteira</strong> (aqui, o 6): é nela que <code>&gt;</code> e <code>&gt;=</code> dão resultados diferentes.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>Boolean como condição e limite do if/else</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Se a variável já é <code>true</code> ou <code>false</code>, ela pode ser a própria condição: <code>if (votou) { ... }</code>.</li>
+        <li><code>if</code>/<code>else</code> são só <strong>dois</strong> caminhos.</li>
+        <li>Três ou mais (vitória da A, vitória da B ou empate)? Na aula 21 vem o <code>else if</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Algo entre o <code>}</code> do <code>if</code> e o <code>else</code><span class="mensagem">Uncaught SyntaxError: Unexpected token 'else'</span></div>
+        <div class="erro-item">Condição no <code>else</code>: <code>else (idade &lt; 16) {</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item">Variável criada de novo com <code>let</code>: altere a linha que já existe<span class="mensagem">Uncaught SyntaxError: Identifier 'situacaoVoto' has already been declared</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 19</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-19-if-e-else</div>
+      <ol>
+        <li>O <code>script.js</code> já vem com o algoritmo da aula 17.</li>
+        <li>Faça os passos 1 a 3 da parte <strong>MELHORIAS DA AULA 19</strong>.</li>
+        <li>Teste: idade 15 e 16; <code>votou</code> <code>true</code> e <code>false</code>; votos 14 x 11 e 11 x 14.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 20</p>
+      <h2>Atividade e correção: if e else</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-20-atividade-e-correcao</div>
+      <div class="colunas">
+  <div>
+      <h3>Na atividade</h3>
+      <ul>
+        <li>4 questões, cada uma com um <code>if</code> e um <code>else</code>.</li>
+        <li>Cada resultado numa caixa da página.</li>
+        <li>Teste os <strong>dois caminhos</strong> de cada questão.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Na correção, confira</h3>
+      <ul>
+        <li><code>else</code> sem condição, logo depois do <code>}</code>;</li>
+        <li>médias com parênteses;</li>
+        <li>em subtrações, qual valor vem primeiro;</li>
+        <li>textos comparados com <code>===</code>.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>if, else if e else: dias da semana</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escolher entre <strong>três ou mais</strong> caminhos com <code>if</code>, <code>else if</code> e <code>else</code>, usando os dias da semana como exemplo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>Testa de cima para baixo e para no primeiro true</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa"><code>nota &gt;= 9</code>? Sim: <code>"A"</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">Não. <code>nota &gt;= 7</code>? Sim: <code>"B"</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Nenhuma: <code>else</code>, <code>"C"</code></div>
+      </div>
+  </div>
+  <div>
+      <pre data-aula="21" data-lingua="js"><code>if (nota &gt;= 9) {
+  conceito = "A";
+} else if (nota &gt;= 7) {
+  conceito = "B";
+} else {
+  conceito = "C";
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave">Só chega no <code>else if (nota &gt;= 7)</code> quem tem nota menor que 9.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>Vários if soltos x else if</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Vários <code>if</code> soltos (aula 17)</h3><strong>todos</strong> são testados</div>
+        <div class="caixa forte"><h3><code>if</code> … <code>else if</code> … <code>else</code></h3>achou um verdadeiro, os outros são <strong>pulados</strong></div>
+      </div>
+      <table class="tabela">
+        <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+        <tr><td>domingo</td><td>segunda</td><td>terça</td><td>quarta</td><td>quinta</td><td>sexta</td><td>sábado</td></tr>
+      </table>
+      <p class="suave">O <code>else</code> final cobre todos os outros casos, como o "Dia inválido".</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>A ordem das condições importa</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="21" data-lingua="js"><code>if (nota &gt;= 7) {
+  conceito = "B";
+} else if (nota &gt;= 9) {
+  conceito = "A";   // nunca chega aqui
+} else {
+  conceito = "C";
+}</code></pre>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th><code>nota</code></th><th>Primeiro <code>true</code></th><th><code>conceito</code></th></tr>
+        <tr><td>9.5</td><td><code>nota &gt;= 7</code></td><td class="nao">"B"</td></tr>
+        <tr><td>8</td><td><code>nota &gt;= 7</code></td><td>"B"</td></tr>
+        <tr><td>5</td><td>nenhum: <code>else</code></td><td>"C"</td></tr>
+      </table>
+  </div>
+      </div>
+      <p>Quem tem 9.5 também tem 7 ou mais: a primeira condição já é <code>true</code> e o resto é pulado. Aqui, a condição do 9 tem de vir <strong>antes</strong> da do 7.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Chave fechada no lugar errado antes do <code>else if</code><span class="mensagem">Uncaught SyntaxError: Unexpected token 'else'</span></div>
+        <div class="erro-item"><code>elseif</code> ou <code>else If</code>: são duas palavras, minúsculas<span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item"><code>dia === 1 || 7</code> vale para qualquer dia: cada lado precisa de comparação completa.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 21</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-21-else-if-dias-semana</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
+        <li>Teste com os dias <strong>1, 3, 7 e 9</strong>.</li>
+        <li>Teste os votos 14 x 11, 9 x 11 e 12 x 12.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 22</p>
+      <h2>Atividade e correção: else if</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-22-atividade-e-correcao</div>
+      <div class="colunas">
+  <div>
+      <h3>Na atividade</h3>
+      <ul>
+        <li>3 questões com faixas de valores.</li>
+        <li>Cada resultado numa caixa da página.</li>
+        <li>Teste um valor de cada faixa.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Na correção, confira</h3>
+      <ul>
+        <li>a ordem das condições (de cima para baixo);</li>
+        <li>valores na <strong>fronteira</strong> de cada faixa;</li>
+        <li>o último caso no <code>else</code>, sem condição;</li>
+        <li>contas como nas aulas anteriores.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>switch: dias da semana</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> usar o <code>switch</code> para comparar uma variável com vários valores, resolvendo o mesmo problema da aula 21.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>Como o switch decide</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa"><code>switch (dia)</code>: compara <code>dia</code> com cada <code>case</code> (com <code>===</code>)</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Combinou: roda até o <code>break</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">Nenhum combinou: roda o <code>default</code></div>
+      </div>
+  </div>
+  <div>
+      <pre data-aula="23" data-lingua="js"><code>switch (dia) {
+  case 1:
+    nomeDia = "Domingo";
+    break;
+  case 2:
+    nomeDia = "Segunda-feira";
+    break;
+  default:
+    nomeDia = "Dia inválido";
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave">Sem <code>break</code>, o código continua no <code>case</code> de baixo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>O mesmo problema, dois jeitos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="23" data-lingua="js"><code>if (dia === 1) {
+  nomeDia = "Domingo";
+} else if (dia === 2) {
+  nomeDia = "Segunda-feira";
+} else {
+  nomeDia = "Dia inválido";
+}</code></pre>
+  </div>
+  <div>
+      <pre data-aula="23" data-lingua="js"><code>switch (dia) {
+  case 1:
+    nomeDia = "Domingo";
+    break;
+  case 2:
+    nomeDia = "Segunda-feira";
+    break;
+  default:
+    nomeDia = "Dia inválido";
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave">O <code>default</code> faz o papel do <code>else</code> final.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>Cases juntos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="23" data-lingua="js"><code>switch (resposta) {
+  case "s":
+  case "S":
+    texto = "Sim";
+    break;
+  default:
+    texto = "Resposta inválida";
+}</code></pre>
+  </div>
+  <div>
+      <ul>
+        <li>Vários <code>case</code> seguidos, <strong>sem nada entre eles</strong>, dividem o mesmo bloco.</li>
+        <li>Aqui, <code>"s"</code> e <code>"S"</code> dão o mesmo resultado.</li>
+        <li>O <code>break</code> fica só no fim do bloco.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>switch ou else if?</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3><code>switch</code></h3>a mesma variável comparada com valores <strong>exatos</strong> (1, 2, 3… ou textos)</div>
+        <div class="caixa forte"><h3><code>else if</code></h3><strong>faixas</strong> (<code>&gt;= 7</code>, <code>&lt; 18.5</code>) ou condições diferentes</div>
+      </div>
+      <ul>
+        <li>O <code>switch</code> não faz <code>&gt;</code> nem <code>&lt;</code>.</li>
+        <li>O tipo importa: <code>case 3</code> não combina com o texto <code>"3"</code>.</li>
+        <li>Vários <code>case</code> seguidos, sem nada entre eles, dividem o mesmo bloco.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Aparece o dia seguinte, ou sempre "Dia inválido": faltou um <code>break</code>.</div>
+        <div class="erro-item">Faltaram os dois-pontos (o certo é <code>case 3:</code>)<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'nomeDia'</span></div>
+        <div class="erro-item">Sempre cai no <code>default</code>: a variável é texto e o <code>case</code> é número, ou o contrário.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 23</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-23-switch-dias-semana</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>No passo 2, apague o <code>break</code> de propósito e observe. Depois ponha de volta.</li>
+        <li>Teste com os dias <strong>1, 3, 4, 5, 7 e 0</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 24</p>
+      <h2>Atividade e correção: switch</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-condicionais/aula-24-atividade-e-correcao</div>
+      <div class="colunas">
+  <div>
+      <h3>Na atividade</h3>
+      <ul>
+        <li>3 questões com <code>switch</code>, inclusive com textos e com cases juntos.</li>
+        <li>Cada resultado numa caixa da página.</li>
+        <li>Teste todos os valores, também os inválidos.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Na correção, confira</h3>
+      <ul>
+        <li><code>break</code> no fim de cada <code>case</code> (menos os juntados de propósito);</li>
+        <li>um <code>default</code> em cada <code>switch</code>;</li>
+        <li>o tipo do <code>case</code> igual ao da variável;</li>
+        <li>texto no <code>case</code> entre aspas.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Resumo</p>
+      <h2>Qual usar?</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Situação</th><th>Use</th></tr>
+        <tr><td>fazer algo só se a condição for verdadeira</td><td><code>if</code></td></tr>
+        <tr><td>dois caminhos: um ou outro</td><td><code>if</code> e <code>else</code></td></tr>
+        <tr><td>três ou mais caminhos, com faixas ou condições diferentes</td><td><code>if</code>, <code>else if</code> e <code>else</code></td></tr>
+        <tr><td>a mesma variável comparada com valores exatos</td><td><code>switch</code>, com <code>break</code> e <code>default</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>if (condição) { }</code>: roda o bloco só se a condição for <code>true</code>.</li>
+        <li><code>else</code>: o outro caminho, sem condição.</li>
+        <li><code>else if</code>: várias condições; para no primeiro <code>true</code>.</li>
+        <li><code>switch</code>: valores exatos, com <code>break</code> e <code>default</code>.</li>
+        <li>Teste todos os caminhos e os valores de fronteira.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> repetição (<code>while</code> e <code>for</code>): o programa repete uma tarefa sem copiar código.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
