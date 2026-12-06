@@ -143,7 +143,7 @@ Pesos e datas: definidos pelo professor.
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) | [abrir](modulo-12-percorrendo-vetores-e-objetos/slides/index.html) |
 | 13 | Eventos | 61 a 64 | [`modulo-13-eventos`](modulo-13-eventos/) | [abrir](modulo-13-eventos/slides/index.html) |
 | 14 | DOM | 65 a 68 | [`modulo-14-dom`](modulo-14-dom/) | [abrir](modulo-14-dom/slides/index.html) |
-| 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) |  |
+| 15 | Projeto Cadastro | 69 a 72 | [`modulo-15-projeto-cadastro`](modulo-15-projeto-cadastro/) | [abrir](modulo-15-projeto-cadastro/slides/index.html) |
 | 16 | Projeto Currículo | 73 a 76 | [`modulo-16-projeto-curriculo`](modulo-16-projeto-curriculo/) |  |
 | 17 | Hospedagem e GitHub Pages | 77 a 80 | [`modulo-17-hospedagem-github-pages`](modulo-17-hospedagem-github-pages/) |  |
 
@@ -221,10 +221,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [66](modulo-14-dom/aula-66-selecionando-com-queryselector/) | [14](modulo-14-dom/slides/index.html) | Selecionando elemento, sintaxe e uso do querySelector |  | entregue |
 | [67](modulo-14-dom/aula-67-titulo-id-paragrafo-classe/) | [14](modulo-14-dom/slides/index.html) | Página com título e dois parágrafos, selecionar por id e por classe, imprimir no console |  | entregue |
 | [68](modulo-14-dom/aula-68-atividade-e-correcao/) | [14](modulo-14-dom/slides/index.html) | Atividade e correção |  | entregue |
-| [69](modulo-15-projeto-cadastro/aula-69-explicando-o-projeto/) | 15 | Projeto Cadastro: explicação e entrega do HTML |  | entregue |
-| [70](modulo-15-projeto-cadastro/aula-70-atividade-parte-1/) | 15 | Atividade (parte 1) |  | entregue |
-| [71](modulo-15-projeto-cadastro/aula-71-atividade-parte-2/) | 15 | Atividade (parte 2) |  | entregue |
-| [72](modulo-15-projeto-cadastro/aula-72-correcao/) | 15 | Correção (das aulas 70 e 71) |  | entregue |
+| [69](modulo-15-projeto-cadastro/aula-69-explicando-o-projeto/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Projeto Cadastro: explicação e entrega do HTML |  | entregue |
+| [70](modulo-15-projeto-cadastro/aula-70-atividade-parte-1/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Atividade (parte 1) |  | entregue |
+| [71](modulo-15-projeto-cadastro/aula-71-atividade-parte-2/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Atividade (parte 2) |  | entregue |
+| [72](modulo-15-projeto-cadastro/aula-72-correcao/) | [15](modulo-15-projeto-cadastro/slides/index.html) | Correção (das aulas 70 e 71) |  | entregue |
 | [73](modulo-16-projeto-curriculo/aula-73-explicando-o-projeto/) | 16 | Projeto Currículo: explicação, abrir no VS Code |  | entregue |
 | [74](modulo-16-projeto-curriculo/aula-74-atividade-parte-1/) | 16 | Atividade (parte 1) |  | entregue |
 | [75](modulo-16-projeto-curriculo/aula-75-atividade-parte-2/) | 16 | Atividade (parte 2) |  | entregue |

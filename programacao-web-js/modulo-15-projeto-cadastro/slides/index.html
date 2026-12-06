@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 15 · Projeto: cadastro de alunos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 15 · Projeto: cadastro de alunos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 69 a 72</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>juntar num projeto só o que vimos: campos, funções, <code>if</code>, vetor de objetos, eventos e classes;</li>
+        <li>construir um cadastro em duas partes, uma por aula;</li>
+        <li>testar cada parte com uma tabela de resultados esperados;</li>
+        <li>usar sempre <strong>dados fictícios</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>Apresentação do projeto e da página</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer o projeto de cadastro de alunos: a página pronta, o que cada parte faz, como os dados ficam guardados e o plano das duas atividades (aulas 70 e 71).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>O projeto: um cadastro de alunos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Digitar</h3><strong>nome</strong>, <strong>idade</strong> e <strong>curso</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Clicar</h3>em <strong>Cadastrar</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Ver</h3>o aluno na lista da página, com o total</div>
+      </div>
+      <ul>
+        <li>Uma página de cadastro, como as de inscrição e matrícula, que guarda os alunos enquanto a página está aberta.</li>
+        <li>Nada de assunto novo: o projeto junta o que vocês já fizeram, num programa só.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>O que o projeto usa</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Recurso</th><th>Onde foi visto</th></tr>
+        <tr><td>ler campos com <code>.value</code> e converter com <code>Number()</code></td><td>aulas 37 e 38</td></tr>
+        <tr><td>funções</td><td>aulas 33 e 34</td></tr>
+        <tr><td><code>if</code>, <code>else if</code>, <code>else</code></td><td>aulas 17 a 22</td></tr>
+        <tr><td>vetor de objetos, <code>push</code>, <code>pop</code>, <code>for of</code></td><td>aulas 51, 57 e 59</td></tr>
+        <tr><td>ligar o botão pelo JavaScript</td><td>aula 63</td></tr>
+        <tr><td><code>classList</code> com classes prontas</td><td>aula 67</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>Os dados: um vetor de objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="69" data-lingua="js"><code>let alunos = [];
+
+<span class="comentario">// depois de dois cadastros (dados fictícios):</span>
+<span class="comentario">// [</span>
+<span class="comentario">//   { nome: "Ana Souza", idade: 16, curso: "Informática" },</span>
+<span class="comentario">//   { nome: "Bruno Lima", idade: 17, curso: "Enfermagem" }</span>
+<span class="comentario">// ]</span></code></pre>
+      <ul>
+        <li>A estrutura da aula 59: cada aluno é um objeto; o vetor guarda todos.</li>
+        <li>O vetor começa <strong>vazio</strong>. Cada clique em <strong>Cadastrar</strong> acrescenta um objeto.</li>
+      </ul>
+      <div class="receita"><strong>Dados fictícios:</strong> nos testes, use nomes inventados. Não cadastre colegas com dados reais.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>O fluxo do cadastro</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa">A pessoa digita e clica em <strong>Cadastrar</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa">O evento chama a função</div>
+        <div class="seta">↓</div>
+        <div class="caixa">A função lê e confere os campos</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Dados certos: o objeto entra no vetor</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Lista, total e mensagem escritos de novo</div>
+      </div>
+  </div>
+  <div>
+      <ul>
+        <li>Dados errados (parte 2): aparece uma mensagem, e nada entra no vetor.</li>
+        <li>A lista na página é sempre montada <strong>a partir do vetor</strong>.</li>
+        <li>Remover (parte 2) tira do vetor e mostra a lista de novo.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>A página pronta</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte da página</th><th>id</th></tr>
+        <tr><td>Campos Nome, Idade e Curso</td><td><code>campoNome</code>, <code>campoIdade</code>, <code>campoCurso</code></td></tr>
+        <tr><td>Botão Cadastrar (parte 1)</td><td><code>botaoCadastrar</code></td></tr>
+        <tr><td>Botão Remover o último (parte 2)</td><td><code>botaoRemover</code></td></tr>
+        <tr><td>Caixa de mensagem: sucesso ou erro</td><td><code>mensagemCadastro</code></td></tr>
+        <tr><td>Lista de alunos, um por linha, e total</td><td><code>listaAlunos</code>, <code>totalAlunos</code></td></tr>
+        <tr><td>Estatísticas: quantidade e média (parte 2)</td><td><code>estatisticasTurma</code></td></tr>
+      </table>
+      <p class="suave">Botões sem <code>onclick</code> no HTML. Idade aceita texto (<code>abc</code>) de propósito. Classes de mensagem prontas no <code>style.css</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>Uma pasta só para o projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-15-projeto-cadastro/projeto-cadastro</div>
+      <ul>
+        <li><code>index.html</code> e <code>style.css</code>: prontos, não edite. <code>script.js</code>: o único que você edita.</li>
+        <li>As pastas das aulas 69 a 72 têm só o roteiro (<code>README.md</code>).</li>
+        <li>Na aula 71 você <strong>continua</strong> o mesmo <code>script.js</code> da aula 70, sem copiar nada.</li>
+        <li>Ao fim de cada aula, <strong>guarde o seu <code>script.js</code></strong> (no seu GitHub, como no módulo 09, ou num pendrive).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>O plano: duas partes</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <h3>Parte 1 · aula 70: cadastrar e listar</h3>
+      <ol>
+        <li>mostrar a lista, uma linha por aluno, e o total;</li>
+        <li>cadastrar: ler, montar o objeto, guardar, mostrar e limpar os campos;</li>
+        <li>ligar o botão Cadastrar.</li>
+      </ol>
+  </div>
+  <div>
+      <h3>Parte 2 · aula 71: deixar confiável</h3>
+      <ol>
+        <li>validar campos vazios e idade inválida;</li>
+        <li>remover o último cadastrado;</li>
+        <li>estatísticas: quantidade e média de idade;</li>
+        <li>mensagem de erro ou de sucesso com a classe pronta.</li>
+      </ol>
+  </div>
+      </div>
+      <p class="suave">Extra opcional na aula 71, fora do conteúdo cobrado.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 69</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-15-projeto-cadastro/projeto-cadastro</div>
+      <ol>
+        <li>Abra a pasta do projeto: a página abre <strong>sem erro</strong> no console, e os botões ainda não fazem nada.</li>
+        <li>Leia os comentários das partes 1 e 2 do <code>script.js</code>: são o enunciado das próximas aulas.</li>
+        <li>Compare a tabela da página com o <code>index.html</code> e ache cada <code>id</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 70</p>
+      <h2>Atividade, parte 1: cadastrar e listar</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-15-projeto-cadastro/projeto-cadastro</div>
+      <ul>
+        <li>Questões 1 a 3, logo abaixo dos comentários com o mesmo número no <code>script.js</code>.</li>
+        <li>O vetor <code>alunos</code> já está no começo do arquivo, <strong>fora</strong> das funções. Deixe assim.</li>
+        <li>Ainda não há validação: isso é da parte 2.</li>
+        <li>No fim da aula, guarde o seu <code>script.js</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 70</p>
+      <h2>Parte 1: o que precisa funcionar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Resultado esperado</th></tr>
+        <tr><td>Abrir a página</td><td><code>Nenhum aluno cadastrado</code>; <code>Total de alunos: 0</code></td></tr>
+        <tr><td>Cadastrar Ana Souza, 16, Informática</td><td><code>Aluno cadastrado: Ana Souza</code>; lista <code>1. Ana Souza, 16 anos, Informática</code>; <code>Total de alunos: 1</code>; campos vazios</td></tr>
+        <tr><td>Cadastrar também Bruno Lima, 17, Enfermagem</td><td>a lista com as duas linhas; <code>Total de alunos: 2</code></td></tr>
+      </table>
+      <p class="suave">Use <strong>dados fictícios</strong>. A tabela está no README da aula 70.</p>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 71</p>
+      <h2>Atividade, parte 2: deixar o cadastro confiável</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-15-projeto-cadastro/projeto-cadastro</div>
+      <ul>
+        <li>Continue no <strong>mesmo</strong> <code>script.js</code>, com a parte 1 feita. Questões 4 a 7.</li>
+        <li>Com erro, nada é cadastrado e os campos <strong>não</strong> são limpos.</li>
+        <li>Atenção à idade <code>abc</code>: releia, no README, as dicas sobre <code>NaN</code> e sobre a média com a lista vazia.</li>
+        <li>Extra opcional, fora do conteúdo cobrado: só para quem terminou tudo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 71</p>
+      <h2>Parte 2: o que precisa funcionar (erros)</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Resultado esperado</th></tr>
+        <tr><td>Abrir a página</td><td><code>Alunos: 0 | Média de idade: sem alunos</code></td></tr>
+        <tr><td>Remover com a lista vazia</td><td><code>Não há aluno para remover</code>, em vermelho</td></tr>
+        <tr><td>Cadastrar com o nome vazio</td><td><code>Preencha nome, idade e curso</code>, em vermelho; nada muda na lista</td></tr>
+        <tr><td>Idade <code>abc</code>, <code>0</code> ou <code>150</code></td><td><code>Idade inválida: digite um número de 1 a 120</code>, em vermelho; campos preenchidos</td></tr>
+      </table>
+      <p class="suave">Com erro, nada é cadastrado e os campos continuam preenchidos.</p>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 71</p>
+      <h2>Parte 2: o que precisa funcionar (cadastrar e remover)</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Resultado esperado</th></tr>
+        <tr><td>Cadastrar Ana Souza, 16; Bruno Lima, 17; Carla Dias, 18</td><td><code>Aluno cadastrado: Carla Dias</code>, em verde; <code>Alunos: 3 | Média de idade: 17</code></td></tr>
+        <tr><td>Remover</td><td><code>Removido: Carla Dias</code>, em verde; <code>Alunos: 2 | Média de idade: 16.5</code></td></tr>
+      </table>
+      <p class="suave">Use <strong>dados fictícios</strong>. As duas tabelas estão no README da aula 71.</p>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 72</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <h3>Parte 1</h3>
+      <ul>
+        <li>vetor <strong>fora</strong> das funções;</li>
+        <li>campos lidos <strong>dentro</strong> da função;</li>
+        <li>idade convertida antes de guardar;</li>
+        <li>lista mostrada ao abrir e depois de cada mudança;</li>
+        <li>botão ligado <strong>sem parênteses</strong>.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Parte 2</h3>
+      <ul>
+        <li>validação <strong>antes</strong> de guardar;</li>
+        <li><code>abc</code> recusado;</li>
+        <li>lista vazia: sem erro e sem <code>NaN</code>;</li>
+        <li>a mensagem liga uma classe <strong>e desliga</strong> a outra;</li>
+        <li>nenhum <code>id</code> igual a uma variável ou função.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Aula 72</p>
+      <h2>Correção: refaça os testes</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">Abra o seu <code>script.js</code> e a página, com o console aberto</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Corrigimos juntos: primeiro a parte 1, depois a parte 2</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Compare com o seu código e corrija</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Refaça as tabelas de teste das aulas 70 e 71, com dados fictícios</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 15 · Resumo</p>
+      <h2>O que o projeto juntou</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Dados num vetor de objetos, declarado fora das funções.</li>
+        <li>Eventos ligados pelo JavaScript chamando funções.</li>
+        <li>Validação antes de guardar; mensagens na própria página.</li>
+        <li>A página sempre montada a partir do vetor.</li>
+        <li>Testes com tabela de resultados esperados e dados fictícios.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> o currículo pessoal, o projeto que vai ser publicado no módulo 17.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
