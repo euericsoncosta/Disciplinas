@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 11 · Objetos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 11 · Objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 53 a 56</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>guardar vários dados sobre <strong>uma coisa só</strong> num <strong>objeto</strong>;</li>
+        <li>ler e mudar cada dado pelo nome do <strong>atributo</strong>, com o ponto;</li>
+        <li>ver o objeto no console e evitar o <code>[object Object]</code> na página;</li>
+        <li>passar um objeto para uma função.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Objetos: atributos e valores</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um objeto, como se escreve, o que são atributos e valores, como pegar um valor com o ponto, e quando usar objeto ou vetor.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Um objeto descreve uma coisa só</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="53" data-lingua="js"><code>let aluno = {
+  nome: "Ana",
+  idade: 16,
+  curso: "Informática"
+};</code></pre>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>Atributo (o nome)</th><th>Valor</th></tr>
+        <tr><td><code>nome</code></td><td><code>"Ana"</code></td></tr>
+        <tr><td><code>idade</code></td><td><code>16</code></td></tr>
+        <tr><td><code>curso</code></td><td><code>"Informática"</code></td></tr>
+      </table>
+  </div>
+      </div>
+      <ul>
+        <li>Os dados ficam entre <strong>chaves</strong> <code>{ }</code>.</li>
+        <li>Cada par é <code>atributo: valor</code>, com <strong>dois-pontos</strong>; os pares são separados por <strong>vírgula</strong>.</li>
+        <li>Valores: texto (entre aspas), número ou <code>true</code>/<code>false</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Pegar um valor: o ponto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="53" data-lingua="js"><code>aluno.nome      // "Ana"
+aluno.idade     // 16
+aluno.turma     // undefined: esse atributo não existe</code></pre>
+      <ul>
+        <li>Leia <code>aluno.nome</code> como "o nome do aluno".</li>
+        <li>Atributo que <strong>não existe</strong> vale <code>undefined</code> e <strong>não dá erro</strong>, como uma posição que não existe num vetor (aula 49).</li>
+        <li>Maiúsculas importam: <code>aluno.Nome</code> também é <code>undefined</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Vetor ou objeto?</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th></th><th>Vetor</th><th>Objeto</th></tr>
+        <tr><td>Serve para</td><td>uma <strong>lista</strong> de coisas do mesmo tipo</td><td>a <strong>descrição</strong> de uma coisa só</td></tr>
+        <tr><td>Exemplo</td><td>os nomes da turma</td><td>um aluno: nome, idade, curso</td></tr>
+        <tr><td>Escrito com</td><td>colchetes <code>[ ]</code></td><td>chaves <code>{ }</code></td></tr>
+        <tr><td>Cada valor é achado pela</td><td>posição: <code>nomes[0]</code></td><td>nome do atributo: <code>aluno.nome</code></td></tr>
+      </table>
+      <p class="suave">No módulo 12, os dois se juntam: uma lista de alunos em que cada aluno é um objeto.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou a vírgula depois do atributo de cima<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'memoria'</span></div>
+        <div class="erro-item">Usou <code>=</code> no lugar de <code>:</code> dentro do objeto<span class="mensagem">Uncaught SyntaxError: Invalid shorthand property initializer</span></div>
+        <div class="erro-item">Faltaram as aspas num valor de texto: <code>marca: Positivo</code><span class="mensagem">Uncaught ReferenceError: Positivo is not defined</span></div>
+        <div class="erro-item">Aparece <code>undefined</code>: atributo escrito diferente (maiúscula, acento).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 53</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-11-objetos/aula-53-objetos-atributos-valores</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 5</strong>: o objeto <code>computador</code> e seus atributos.</li>
+        <li>No passo 5, observe: o que aparece para um atributo que não existe? Dá erro?</li>
+        <li>Teste: outra marca, memória 16, <code>funcionando: false</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 54</p>
+      <h2>Imprimir o objeto e um atributo</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> criar um objeto com dois atributos, ver o objeto inteiro no console, entender o <code>[object Object]</code> e mostrar na página um atributo de cada vez.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 54</p>
+      <h2>No console: a estrutura do objeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="54" data-lingua="js"><code>let aluno = { nome: "Ana", idade: 16 };
+console.log(aluno);</code></pre>
+      <ul>
+        <li>O console mostra o objeto entre <strong>chaves</strong>, cada atributo com o seu valor.</li>
+        <li>Textos aparecem entre aspas; números, sem aspas.</li>
+        <li>Uma setinha ao lado abre o objeto e mostra <strong>um atributo por linha</strong>.</li>
+      </ul>
+      <p class="suave">A aparência exata muda um pouco de um navegador para outro. O <code>console.log</code> é o jeito certo de <strong>ver a estrutura</strong> enquanto você programa.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 54</p>
+      <h2>Na página: o erro clássico</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="54" data-lingua="js"><code>document.getElementById("objetoDireto").textContent = aluno;</code></pre>
+      <div class="saida"><span class="saida-titulo">Na página</span>[object Object]</div>
+      <p>O navegador transforma o objeto em texto e só consegue dizer que "é um objeto". Ele não sabe quais atributos você quer nem em que formato.</p>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Solução</h3>escreva os <strong>atributos</strong>, com o ponto: <code>aluno.nome</code>, <code>aluno.idade</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 54</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Aparece <code>[object Object]</code>: o objeto inteiro foi escrito na caixa.</div>
+        <div class="erro-item">Aparece <code>Nome: undefined</code>: nome do atributo errado (<code>aluno.Nome</code>).</div>
+        <div class="erro-item">Nome do <strong>objeto</strong> errado (com um <code>s</code> a mais)<span class="mensagem">Uncaught ReferenceError: alunos is not defined</span></div>
+        <div class="erro-item">Faltou a vírgula entre <code>nome: "Ana"</code> e <code>idade: 16</code><span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'idade'</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 54</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-11-objetos/aula-54-objeto-nome-idade</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 5</strong>.</li>
+        <li>No passo 2, abra a setinha do objeto no console. No passo 3, explique o que apareceu.</li>
+        <li>Teste: troque o nome e a idade (por exemplo, Bruno, 17).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Concatenar, mudar atributo e tira-dúvidas</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> mostrar os atributos de um objeto numa frase, mudar o valor de um atributo, passar objetos para uma função e tirar as dúvidas do módulo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Concatenar e mudar um atributo</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="55" data-lingua="js"><code>`${aluno.nome} tem ${aluno.idade} anos`        // "Ana tem 16 anos"
+aluno.nome + " tem " + aluno.idade + " anos"   // o mesmo, com +
+
+aluno.idade = 17;               // passa a valer 17
+aluno.idade = aluno.idade + 1;  // soma 1 ao valor atual</code></pre>
+      <p>Mudar um atributo é igual a mudar uma variável, só que com o nome do objeto e o ponto na frente. O objeto continua o mesmo; só aquele atributo muda.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Função que recebe um objeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="55" data-lingua="js"><code>function apresentar(pessoa) {
+  return `${pessoa.nome} tem ${pessoa.idade} anos`;
+}
+
+apresentar(aluno);    // "Ana tem 16 anos"</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>O objeto</h3><code>aluno</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>O parâmetro</h3><code>pessoa</code> recebe o objeto inteiro</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>A frase</h3>que a função devolve</div>
+      </div>
+      <p class="suave">A mesma função serve para qualquer objeto com <code>nome</code> e <code>idade</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Tira-dúvidas</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>aluno.nome</code> e <code>nome</code> são a mesma coisa? <strong>Não</strong>: um é o atributo do objeto; o outro, uma variável solta.</li>
+        <li><code>aluno.curso = "Informática";</code> com um atributo que não existe: o atributo é <strong>criado</strong>. Cuidado: <code>aluno.idadee = 17;</code> cria um novo e não muda a idade.</li>
+        <li>Objeto declarado com <code>const</code>: pode mudar os atributos, não pode trocar o objeto inteiro.</li>
+        <li>Objeto dentro de vetor? Dá, e é muito usado: aula 59.</li>
+      </ul>
+      <p class="suave">As outras perguntas estão no README da aula.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A idade não muda, sem erro: nome do atributo errado na mudança.</div>
+        <div class="erro-item">Aparece <code>Ana tem 161 anos</code>: a idade virou texto, e o <code>+ 1</code> juntou.</div>
+        <div class="erro-item">A função ignora o objeto que recebeu: usou <code>aluno.nome</code> em vez de <code>pessoa.nome</code>.</div>
+        <div class="erro-item">Faltou passar o objeto na chamada: <code>apresentar()</code><span class="mensagem">Uncaught TypeError: Cannot read properties of undefined (reading 'nome')</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 55</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-11-objetos/aula-55-objeto-concatenar-alterar</div>
+      <ol>
+        <li>O objeto <code>aluno</code> já está no começo do <code>script.js</code>. Faça os <strong>passos 1 a 3, na ordem</strong>.</li>
+        <li>Passo 4: escolha uma pergunta do tira-dúvidas, teste e depois apague o teste.</li>
+        <li>Teste: troque a idade inicial e os dados do colega.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 56</p>
+      <h2>Atividade: objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-11-objetos/aula-56-atividade-e-correcao</div>
+      <ul>
+        <li>Metade da aula: quatro questões com os objetos <code>produto</code> e <code>time</code>.</li>
+        <li>Use o ponto para <strong>ler</strong> e para <strong>mudar</strong> os atributos.</li>
+        <li>Os valores vêm dos atributos, não de números escritos à mão.</li>
+        <li>Teste com outros valores, como pede o enunciado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Aula 56</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>valores lidos dos atributos (<code>produto.preco</code>, <code>time.vitorias</code>);</li>
+        <li>quando a questão pede mudança, o atributo do <strong>objeto</strong> muda, e não só o que aparece;</li>
+        <li>nenhuma caixa com <code>[object Object]</code> ou <code>undefined</code>;</li>
+        <li>cada caixa conferida de novo com os valores do teste.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 11 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Objeto: dados sobre uma coisa só, entre <code>{ }</code>, em pares <code>atributo: valor</code>.</li>
+        <li>Ler e mudar: <code>objeto.atributo</code>.</li>
+        <li>Atributo que não existe vale <code>undefined</code>, sem erro.</li>
+        <li>Na página, escreva os atributos: o objeto inteiro vira <code>[object Object]</code>.</li>
+        <li>Uma função pode receber um objeto como parâmetro.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> vetor de objetos: uma lista em que cada elemento é um objeto.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
