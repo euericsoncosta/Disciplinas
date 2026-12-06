@@ -397,6 +397,7 @@ body {
   border-radius: 6px;
   padding: 10px 20px;
   font-size: 26px;
+  white-space: pre-line;
 }
 
 .saida .saida-titulo {
