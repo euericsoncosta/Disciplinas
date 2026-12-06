@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 08 · Formulários</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 08 · Formulários</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 37 a 40</span><span class="capa-aval">Avaliação A2: aulas 37, 39 e 40</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>reconhecer as partes de um formulário (que já vem pronto no HTML);</li>
+        <li>ler o que a pessoa digitou com <code>.value</code>, na hora do clique;</li>
+        <li>converter texto em número com <code>Number()</code> e contar caracteres com <code>.length</code>;</li>
+        <li>ler rádio (<code>.checked</code>), data, hora, arquivo e texto de várias linhas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Formulário: form, fieldset, legend, label e input text</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer as partes de um formulário e ler, com JavaScript, o que a pessoa digitou, mostrando o resultado na página quando ela clica num botão.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>As partes do formulário (só leitura)</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="37" data-lingua="html"><code>&lt;form onsubmit="return false"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Dados do aluno&lt;/legend&gt;
+    &lt;label for="nomeAluno"&gt;Nome&lt;/label&gt;
+    &lt;input type="text" id="nomeAluno"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+  </div>
+  <div>
+      <ul>
+        <li><code>form</code>: agrupa os campos; o <code>return false</code> impede a página de recarregar.</li>
+        <li><code>fieldset</code> e <code>legend</code>: moldura com título.</li>
+        <li><code>label</code>: o texto do campo; <code>for</code> liga ao <code>id</code>.</li>
+        <li><code>input type="text"</code>: uma linha de texto. O HTML vem pronto.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Receita: o botão chama a sua função</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="receita"><strong>Receita</strong> (use do jeito que está; eventos como o <code>onclick</code> são explicados no <strong>Módulo 13</strong>)</div>
+      <pre class="miudo" data-aula="37" data-lingua="html"><code>&lt;button type="button" onclick="mostrarInscricao()"&gt;Mostrar inscrição&lt;/button&gt;</code></pre>
+      <ul>
+        <li>Ao ser clicado, o botão chama a função <code>mostrarInscricao</code>.</li>
+        <li>Você escreve essa função no <code>script.js</code>, com o <strong>mesmo nome</strong>.</li>
+        <li><code>type="button"</code>: o botão não envia o formulário.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Do campo para a caixa: id e .value</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="37" data-lingua="js"><code>function mostrarInscricao() {
+  let nome = document.getElementById("nomeAluno").value;
+}</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>Campo</h3><code>id="nomeAluno"</code>; a pessoa digita Ana</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3><code>.value</code></h3>lê o que foi digitado</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Variável</h3><code>nome</code> guarda <code>"Ana"</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Caixa</h3>mostrar com <code>.textContent</code></div>
+      </div>
+      <p class="suave">Leia o campo <strong>dentro</strong> da função, na hora do clique. Campo vazio: <code>""</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Ao clicar: a função não existe ou tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarInscricao is not defined</span></div>
+        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'value')</span></div>
+        <div class="erro-item">Sempre vazio: o <code>.value</code> foi lido <strong>fora</strong> da função, quando a página abriu.</div>
+        <div class="erro-item">Aparece <code>[object HTMLInputElement]</code>: faltou o <code>.value</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-formularios/aula-37-form-e-input-text</div>
+      <ol>
+        <li>Antes de programar, clique em <strong>Mostrar inscrição</strong> e veja o erro: a função ainda não existe.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>Teste: preenchido, vazio e com um número no campo Turma.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>Formulário: email, password e number</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> ler campos de e-mail, senha e número, contar caracteres com <code>.length</code> e converter o texto em número com <code>Number()</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>Três tipos de campo</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3><code>type="email"</code></h3>para e-mail; no celular, o teclado já mostra o <code>@</code></div>
+        <div class="caixa"><h3><code>type="password"</code></h3>esconde o que é digitado com bolinhas</div>
+        <div class="caixa"><h3><code>type="number"</code></h3>só aceita número; <code>min</code>, <code>max</code> e <code>step</code> controlam as setinhas</div>
+      </div>
+      <p>A senha desta aula é só um exemplo: vamos <strong>contar</strong> os caracteres, nunca mostrar a senha. Não digite uma senha que você usa de verdade.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>.value sempre devolve texto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="38" data-lingua="js"><code>"2" + "3"                    // "23"  (juntou os textos)
+Number("2") + Number("3")    // 5     (converteu e somou)</code></pre>
+      <ul>
+        <li>Mesmo num campo <code>type="number"</code>, o <code>.value</code> é <strong>texto</strong>: para fazer conta, use <code>Number()</code>.</li>
+        <li>Cuidado: <code>Number("")</code> dá <code>0</code>. Confira se o campo está vazio <strong>antes</strong> de converter.</li>
+        <li><code>.length</code> conta os caracteres: <code>"Horizonte".length</code> dá <code>9</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item"><code>Soma: 73</code> com notas 7 e 3: faltou <code>Number()</code>.</div>
+        <div class="erro-item"><code>Soma: 73</code> mesmo com <code>Number()</code>: converta <strong>cada</strong> nota, não o resultado.</div>
+        <div class="erro-item">Campo vazio virou nota 0: faltou conferir o vazio antes de converter.</div>
+        <div class="erro-item">Aparece <code>NaN</code>: <code>Number()</code> recebeu um texto que não é número.</div>
+        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarEmail is not defined</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-formularios/aula-38-email-password-number</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>No passo 3, faça primeiro <strong>sem</strong> <code>Number()</code> e veja o <code>73</code>. Depois corrija.</li>
+        <li>Teste: notas 7 e 3; 6.5 e 8; uma nota vazia; senha com 5 e com 10 caracteres.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 39</p>
+      <h2>Formulário: radio, data e hora, file e textarea</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> ler opções de rádio, data, hora, arquivo e texto de várias linhas, mostrando o resultado na página ao clicar nos botões.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 39</p>
+      <h2>Rádio: qual opção está marcada?</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="39" data-lingua="js"><code>let turno = "";
+if (document.getElementById("manha").checked) {
+  turno = "manhã";
+} else if (document.getElementById("tarde").checked) {
+  turno = "tarde";
+}</code></pre>
+      <ul>
+        <li>Só uma opção do grupo fica marcada: o grupo é formado pelo <strong>mesmo <code>name</code></strong>.</li>
+        <li><code>.checked</code> é <code>true</code> ou <code>false</code>: um <code>if</code> para cada opção.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 39</p>
+      <h2>Data, hora, arquivo e texto longo</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Campo</th><th>O <code>.value</code> vem assim</th></tr>
+        <tr><td><code>type="date"</code></td><td><code>"2026-03-10"</code> (ano-mês-dia), mesmo que a tela mostre 10/03/2026</td></tr>
+        <tr><td><code>type="time"</code></td><td><code>"14:30"</code></td></tr>
+        <tr><td><code>type="file"</code></td><td><code>C:\fakepath\plano-de-aula.pdf</code>: o caminho é falso de propósito</td></tr>
+        <tr><td><code>textarea</code></td><td>texto com várias linhas; cada Enter vem como <code>"\n"</code></td></tr>
+      </table>
+      <p class="suave">Sem nada escolhido, o <code>.value</code> vem vazio: <code>""</code>. O <code>fakepath</code> protege as pastas do seu computador.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 39</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">O turno nunca aparece: foi usado <code>.value</code> no lugar de <code>.checked</code>.</div>
+        <div class="erro-item">A data aparece como <code>2026-03-10</code>: correto, é o formato do campo.</div>
+        <div class="erro-item">O arquivo aparece com <code>C:\fakepath\</code>: correto, é a proteção do navegador.</div>
+        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarTurno is not defined</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 39</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-formularios/aula-39-radio-data-file-textarea</div>
+      <ol>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>Teste: cada turno e nenhum turno; sem data; sem arquivo.</li>
+        <li>Teste as observações com <strong>duas linhas</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 40</p>
+      <h2>Atividade: formulários</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-formularios/aula-40-atividade-e-correcao</div>
+      <ul>
+        <li>Metade da aula: duas funções chamadas por botões que já estão na página.</li>
+        <li>Conferir os campos de uma inscrição, na ordem pedida, e contar caracteres de um texto.</li>
+        <li>Use os nomes de função que estão no <code>onclick</code> dos botões.</li>
+        <li>Teste com campos vazios, preenchidos e com valores fora do esperado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 40</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>nomes das funções <strong>iguais</strong> aos do <code>onclick</code>;</li>
+        <li>campos lidos <strong>dentro</strong> das funções;</li>
+        <li>campo vazio conferido <strong>antes</strong> do <code>Number()</code>;</li>
+        <li>condições na ordem pedida, com <code>else if</code>: só <strong>uma</strong> mensagem;</li>
+        <li>rádio lido com <code>.checked</code>, uma opção por vez.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>O formulário vem pronto; o botão chama a sua função (receita do <code>onclick</code>).</li>
+        <li>Ler: <code>document.getElementById("id").value</code>, sempre dentro da função.</li>
+        <li><code>.value</code> é texto: <code>Number()</code> para contas, depois de conferir o vazio.</li>
+        <li><code>.length</code> conta caracteres; <code>.checked</code> diz se a opção está marcada.</li>
+        <li>Data em ano-mês-dia; arquivo com <code>C:\fakepath\</code>.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> Git e GitHub: guardar as versões do seu código e publicar na internet.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

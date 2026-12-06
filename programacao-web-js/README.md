@@ -136,7 +136,7 @@ Pesos e datas: definidos pelo professor.
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) | [abrir](modulo-05-condicionais/slides/index.html) |
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) | [abrir](modulo-06-repeticao/slides/index.html) |
 | 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) | [abrir](modulo-07-funcoes/slides/index.html) |
-| 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |  |
+| 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) | [abrir](modulo-08-formularios/slides/index.html) |
 | 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |  |
 | 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |  |
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |  |
@@ -189,10 +189,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [34](modulo-07-funcoes/aula-34-funcoes-com-parametros/) | [07](modulo-07-funcoes/slides/index.html) | Função sem parâmetros e com parâmetros (nome, idade) | A2 | entregue |
 | [35](modulo-07-funcoes/aula-35-atividade/) | [07](modulo-07-funcoes/slides/index.html) | Atividade |  | entregue |
 | [36](modulo-07-funcoes/aula-36-correcao/) | [07](modulo-07-funcoes/slides/index.html) | Correção (da aula 35) | A2 | entregue |
-| [37](modulo-08-formularios/aula-37-form-e-input-text/) | 08 | form, fieldset, legend, label, input text | A2 | entregue |
-| [38](modulo-08-formularios/aula-38-email-password-number/) | 08 | input email, password, number |  | entregue |
-| [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | 08 | input radio, data e hora, file, textarea | A2 | entregue |
-| [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | 08 | Atividade e correção | A2 | entregue |
+| [37](modulo-08-formularios/aula-37-form-e-input-text/) | [08](modulo-08-formularios/slides/index.html) | form, fieldset, legend, label, input text | A2 | entregue |
+| [38](modulo-08-formularios/aula-38-email-password-number/) | [08](modulo-08-formularios/slides/index.html) | input email, password, number |  | entregue |
+| [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | [08](modulo-08-formularios/slides/index.html) | input radio, data e hora, file, textarea | A2 | entregue |
+| [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | [08](modulo-08-formularios/slides/index.html) | Atividade e correção | A2 | entregue |
 | [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | 09 | Sistemas de versionamento, GitHub, Git Bash |  | entregue |
 | [42](modulo-09-git-e-github/aula-42-conta-no-github/) | 09 | Criando conta no GitHub |  | entregue |
 | [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | entregue |
