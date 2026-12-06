@@ -135,7 +135,7 @@ Pesos e datas: definidos pelo professor.
 | 04 | Comparação, lógicos e ternário | 13 a 16 | [`modulo-04-comparacao-logicos-ternario`](modulo-04-comparacao-logicos-ternario/) | [abrir](modulo-04-comparacao-logicos-ternario/slides/index.html) |
 | 05 | Condicionais (if, else, else if, switch) | 17 a 24 | [`modulo-05-condicionais`](modulo-05-condicionais/) | [abrir](modulo-05-condicionais/slides/index.html) |
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) | [abrir](modulo-06-repeticao/slides/index.html) |
-| 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) |  |
+| 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) | [abrir](modulo-07-funcoes/slides/index.html) |
 | 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) |  |
 | 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |  |
 | 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |  |
@@ -185,10 +185,10 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [30](modulo-06-repeticao/aula-30-correcao/) | [06](modulo-06-repeticao/slides/index.html) | Correção (da aula 29) |  | entregue |
 | [31](modulo-06-repeticao/aula-31-atividade-em-grupo/) | [06](modulo-06-repeticao/slides/index.html) | Atividade em dupla ou trio |  | entregue |
 | [32](modulo-06-repeticao/aula-32-correcao/) | [06](modulo-06-repeticao/slides/index.html) | Correção (da aula 31) |  | entregue |
-| [33](modulo-07-funcoes/aula-33-funcoes-declaracao/) | 07 | Funções: o que são, por que usar, declaração, exemplo | A2 | entregue |
-| [34](modulo-07-funcoes/aula-34-funcoes-com-parametros/) | 07 | Função sem parâmetros e com parâmetros (nome, idade) | A2 | entregue |
-| [35](modulo-07-funcoes/aula-35-atividade/) | 07 | Atividade |  | entregue |
-| [36](modulo-07-funcoes/aula-36-correcao/) | 07 | Correção (da aula 35) | A2 | entregue |
+| [33](modulo-07-funcoes/aula-33-funcoes-declaracao/) | [07](modulo-07-funcoes/slides/index.html) | Funções: o que são, por que usar, declaração, exemplo | A2 | entregue |
+| [34](modulo-07-funcoes/aula-34-funcoes-com-parametros/) | [07](modulo-07-funcoes/slides/index.html) | Função sem parâmetros e com parâmetros (nome, idade) | A2 | entregue |
+| [35](modulo-07-funcoes/aula-35-atividade/) | [07](modulo-07-funcoes/slides/index.html) | Atividade |  | entregue |
+| [36](modulo-07-funcoes/aula-36-correcao/) | [07](modulo-07-funcoes/slides/index.html) | Correção (da aula 35) | A2 | entregue |
 | [37](modulo-08-formularios/aula-37-form-e-input-text/) | 08 | form, fieldset, legend, label, input text | A2 | entregue |
 | [38](modulo-08-formularios/aula-38-email-password-number/) | 08 | input email, password, number |  | entregue |
 | [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | 08 | input radio, data e hora, file, textarea | A2 | entregue |

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 07 · Funções</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 07 · Funções</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 33 a 36</span><span class="capa-aval">Avaliação A2: aulas 33, 34 e 36</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>explicar o que é uma função e por que usar;</li>
+        <li>declarar uma função com <code>function</code> e <strong>chamar</strong> a função;</li>
+        <li>passar valores com <strong>parâmetros</strong>, na ordem certa;</li>
+        <li>devolver um valor com <code>return</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Funções: o que são e por que usar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é uma função, como declarar com <code>function</code> e como chamar, reescrevendo com uma função um código que se repete.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Por que usar funções</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Função: um bloco de código <strong>com nome</strong>, que só roda quando é <strong>chamado</strong>.</p>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Evita repetir</h3>escreve uma vez, usa quantas vezes quiser</div>
+        <div class="caixa forte"><h3>Organiza</h3>cada função faz uma tarefa; o nome diz qual</div>
+        <div class="caixa forte"><h3>Facilita mudar</h3>mudou a função, muda em todo lugar que a chama</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Declarar e chamar</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="33" data-lingua="js"><code>function mostrarSaudacao() {
+  let texto = "Bem-vindos ao 2º ano de Informática!";
+  document.getElementById("saudacao").textContent = texto;
+}
+
+mostrarSaudacao();</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>Declaração</h3><code>function nome() { }</code><br>guarda a receita, <strong>não executa</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Chamada</h3><code>nome();</code><br>é a chamada que <strong>executa</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Parâmetros: valores que entram na função</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Parâmetros são variáveis da função que recebem, <strong>na mesma ordem</strong>, os valores da chamada.</li>
+        <li>Sem parâmetros, os parênteses ficam vazios: <code>mostrarSaudacao()</code>.</li>
+        <li>Um parâmetro pode guardar até o <code>id</code> da caixa: <code>getElementById(idCaixa)</code>, <strong>sem aspas</strong>.</li>
+      </ul>
+      <p class="suave">No passo 2, três blocos repetidos viram <strong>uma</strong> função e três chamadas: a página fica igual.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Nada aparece e não há erro: a função não foi <strong>chamada</strong>, ou a chamada ficou sem <code>()</code>.</div>
+        <div class="erro-item">Nome diferente na chamada (um <code>s</code> a mais)<span class="mensagem">Uncaught ReferenceError: mostrarMedias is not defined</span></div>
+        <div class="erro-item"><code>Function</code> com F maiúsculo<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'mostrarSaudacao'</span></div>
+        <div class="erro-item">Declaração sem <code>()</code>: <code>function mostrarSaudacao {</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item"><code>"idCaixa"</code> entre aspas dentro da função<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-funcoes/aula-33-funcoes-declaracao</div>
+      <ol>
+        <li>Passo 1: escreva a função <strong>sem</strong> a chamada e veja que nada aparece. Depois, chame.</li>
+        <li>Passo 2: troque os três blocos repetidos por uma função e três chamadas.</li>
+        <li>Passos 3 e 4: um quarto aluno com uma linha só; mude a função e veja todos mudarem.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Funções sem parâmetros e com parâmetros</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> criar funções sem e com parâmetros, reaproveitar uma regra de aulas anteriores dentro de uma função e usar <code>return</code> para devolver um valor.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Parâmetro e argumento</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="34" data-lingua="js"><code>function mostrarDados(nome, idade) {
+  document.getElementById("dados").textContent = `${nome} tem ${idade} anos`;
+}
+
+mostrarDados("Bruno", 17);</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>Argumentos (chamada)</h3><code>"Bruno"</code>, <code>17</code></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Parâmetros (declaração)</h3><code>nome</code>, <code>idade</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><div class="saida"><span class="saida-titulo">Caixa dados</span>Bruno tem 17 anos</div></div>
+      </div>
+      <p class="suave">Entram <strong>na ordem</strong>: o primeiro argumento vai para o primeiro parâmetro.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>return: a função devolve um valor</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="34" data-lingua="js"><code>function dobro(numero) {
+  return numero * 2;
+}
+
+let resultado = dobro(21);</code></pre>
+  </div>
+  <div>
+      <div class="fluxo">
+        <div class="caixa">Entra: <code>21</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">A função calcula <code>21 * 2</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">Sai (<code>return</code>): <code>42</code>, guardado em <code>resultado</code></div>
+      </div>
+  </div>
+      </div>
+      <ul>
+        <li>Quem chamou decide o que fazer com o valor: mostrar, guardar ou usar em outra conta.</li>
+        <li>O <code>return</code> encerra a função. Sem <code>return</code>, ela devolve <code>undefined</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Aparece <code>undefined</code> na caixa: faltou o <code>return</code>.</div>
+        <div class="erro-item">Aparece <code>NaN</code>: faltou um argumento na chamada.</div>
+        <div class="erro-item"><code>16 tem Ana anos</code>: argumentos na ordem errada.</div>
+        <div class="erro-item">Parâmetro usado <strong>fora</strong> da função<span class="mensagem">Uncaught ReferenceError: idade is not defined</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-funcoes/aula-34-funcoes-com-parametros</div>
+      <ol>
+        <li>Passos 1 e 2 com o seu nome e a sua idade.</li>
+        <li>Passo 3: a regra do voto dentro de uma função. Teste com <strong>15, 16, 18, 70 e 71</strong>.</li>
+        <li>Passos 4 e 5: funções com <code>return</code>; quem mostra na página é o código de fora.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 35</p>
+      <h2>Atividade: funções</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-funcoes/aula-35-atividade</div>
+      <ul>
+        <li>4 questões: uma função que escreve na página e três funções que <strong>devolvem</strong> com <code>return</code>.</li>
+        <li>Regras das aulas anteriores (condições, faixas, laço) agora dentro de funções.</li>
+        <li>Cada função é declarada e <strong>chamada</strong>; os resultados aparecem nas caixas.</li>
+        <li>Teste trocando os valores nas chamadas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 36</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Use a sua pasta <code>aula-35-atividade</code>. Confira no seu código:</p>
+      <ul>
+        <li>toda função declarada com <code>function</code> e chamada com o <strong>mesmo nome</strong>;</li>
+        <li>parâmetro com o <code>id</code> usado <strong>sem aspas</strong> no <code>getElementById</code>;</li>
+        <li>funções com <code>return</code> não escrevem na página: quem escreve é o código de fora;</li>
+        <li>faixas testadas da maior para a menor;</li>
+        <li><code>return</code> depois do laço, não dentro dele.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Função: bloco com nome que só roda quando é chamado.</li>
+        <li>Declarar (<code>function nome() { }</code>) não executa; chamar (<code>nome();</code>) executa.</li>
+        <li>Parâmetros recebem os argumentos <strong>na ordem</strong> e só existem dentro da função.</li>
+        <li><code>return</code> devolve um valor e encerra a função.</li>
+        <li>Mudou a função, muda em todo lugar que a chama.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> formulários: o usuário digita os dados na página e o JavaScript lê.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
