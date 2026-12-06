@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 17 · Hospedagem e GitHub Pages</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 17 · Hospedagem e GitHub Pages</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 77 a 80</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>o que são cliente, servidor e hospedagem;</li>
+        <li>ler um endereço: protocolo, domínio e caminho;</li>
+        <li>publicar o seu currículo no <strong>GitHub Pages</strong> e atualizar o site;</li>
+        <li>revisar a disciplina e praticar com desafios opcionais.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Servidor, hospedagem e GitHub Pages</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um servidor, o que é hospedar um site e como o GitHub Pages publica uma página feita com HTML, CSS e JavaScript, para preparar a publicação do seu currículo na aula 78.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Cliente e servidor</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Navegador (cliente)</h3><strong>pede</strong> a página a um computador na internet</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Servidor</h3><strong>responde</strong> enviando os arquivos: <code>index.html</code>, <code>style.css</code>, <code>script.js</code></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Navegador</h3>monta a página e <strong>roda o JavaScript no seu computador</strong></div>
+      </div>
+      <p>Um <strong>servidor</strong> é um computador que fica ligado o tempo todo, conectado à internet, esperando pedidos.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>As partes de um endereço</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="saida"><span class="saida-titulo">Endereço (URL)</span>https://www.exemplo.com.br/cursos/index.html</div>
+      <table class="tabela">
+        <tr><th>Parte</th><th>No exemplo</th><th>O que é</th></tr>
+        <tr><td>Protocolo</td><td><code>https</code></td><td>o <code>s</code> quer dizer que a conversa é protegida</td></tr>
+        <tr><td>Domínio</td><td><code>www.exemplo.com.br</code></td><td>o nome do servidor</td></tr>
+        <tr><td>Caminho</td><td><code>/cursos/index.html</code></td><td>a pasta e o arquivo dentro do servidor</td></tr>
+      </table>
+      <p class="suave">Quando o caminho termina em <code>/</code>, o servidor entrega o <code>index.html</code> daquela pasta. Por isso a página principal se chama <code>index.html</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Hospedar: sair do seu computador</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3><code>file:///C:/Users/.../index.html</code></h3>arquivo do <strong>seu</strong> computador: ninguém mais abre esse endereço</div>
+        <div class="caixa forte"><h3><code>https://...</code></h3>arquivos guardados num <strong>servidor</strong>: qualquer pessoa acessa</div>
+      </div>
+      <p><strong>Hospedar</strong> um site é guardar os arquivos dele num servidor, para que qualquer pessoa possa acessar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Site estático ou dinâmico</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Tipo</th><th>Como funciona</th><th>Exemplos</th></tr>
+        <tr><td><strong>Estático</strong></td><td>o servidor só entrega os arquivos prontos (HTML, CSS, JS)</td><td>o seu currículo, páginas de apresentação, portfólios</td></tr>
+        <tr><td><strong>Dinâmico</strong></td><td>o servidor roda um programa que monta a página na hora, muitas vezes com um banco de dados</td><td>lojas virtuais, redes sociais, o sistema de notas da escola</td></tr>
+      </table>
+      <p class="suave">Tudo o que fizemos na disciplina é <strong>estático</strong>: o JavaScript roda no navegador de quem visita.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Do computador ao endereço publicado</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">A pasta <code>meu-curriculo</code>, no seu computador</div>
+        <div class="seta">↓</div>
+        <div class="caixa"><code>git add</code>, <code>git commit</code> e <code>git push</code> (módulo 09)</div>
+        <div class="seta">↓</div>
+        <div class="caixa">O repositório <code>meu-curriculo</code> no GitHub, <strong>público</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa">O <strong>GitHub Pages</strong> (hospedagem de graça para sites estáticos) ligado nas configurações</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">O site no ar, no endereço que o Pages mostra (aula 78)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Privacidade: confira antes de publicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Página, arquivos <strong>e histórico</strong> de commits ficam visíveis para qualquer pessoa.</p>
+      <div class="colunas">
+  <div>
+      <h3>Não pode estar na página</h3>
+      <ul>
+        <li>telefone e endereço;</li>
+        <li>CPF ou outro documento;</li>
+        <li>data de nascimento completa;</li>
+        <li>foto.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Bastam</h3>
+      <ul>
+        <li>nome e sobrenome;</li>
+        <li>cidade;</li>
+        <li>curso e escola;</li>
+        <li><strong>e-mail</strong> só escolar ou profissional.</li>
+      </ul>
+  </div>
+      </div>
+      <div class="receita">Confira o objeto <code>curriculo</code> linha por linha <strong>antes</strong> do primeiro <code>git push</code>.</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 77</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-17-hospedagem-github-pages/aula-77-servidor-hospedagem-pages</div>
+      <ol>
+        <li>Passos 1 a 3 do README: o endereço <code>file:///</code>, as partes de um endereço e sites estáticos ou dinâmicos.</li>
+        <li>Passo 4: escreva o endereço que o seu currículo vai ter, com o seu usuário do GitHub.</li>
+        <li>Passo 5: confira o objeto <code>curriculo</code> com a lista de privacidade e corrija <strong>antes</strong> da aula 78.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Configurando o GitHub Pages</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> publicar o seu currículo (módulo 16) no GitHub Pages: criar o repositório, enviar a pasta <code>meu-curriculo</code> com os comandos do módulo 09, ligar o Pages e acessar a página pela internet.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Antes de começar</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>A pasta <code>meu-curriculo</code> com o currículo pronto (aulas 74 e 75), <strong>sem erro</strong> no console.</li>
+        <li>A sua conta do GitHub (aula 42) e o Git Bash no VS Code (aulas 43 e 44).</li>
+        <li>O nome e o e-mail do Git configurados (aula 43).</li>
+      </ul>
+      <p class="suave">Já enviou a pasta para um repositório seu? Confira só se ele é <strong>público</strong> e vá direto para a parte 4 do README.</p>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Privacidade: confira antes de publicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Página, arquivos <strong>e histórico</strong> de commits ficam visíveis para qualquer pessoa.</p>
+      <div class="colunas">
+  <div>
+      <h3>Não pode estar na página</h3>
+      <ul>
+        <li>telefone e endereço;</li>
+        <li>CPF ou outro documento;</li>
+        <li>data de nascimento completa;</li>
+        <li>foto.</li>
+      </ul>
+  </div>
+  <div>
+      <h3>Bastam</h3>
+      <ul>
+        <li>nome e sobrenome;</li>
+        <li>cidade;</li>
+        <li>curso e escola;</li>
+        <li><strong>e-mail</strong> só escolar ou profissional.</li>
+      </ul>
+  </div>
+      </div>
+      <div class="receita">Confira o objeto <code>curriculo</code> linha por linha <strong>antes</strong> do primeiro <code>git push</code>.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>O e-mail do Git também aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Cada commit guarda o <strong>nome</strong> e o <strong>e-mail</strong> configurados no Git (aula 43).</li>
+        <li>O histórico de um repositório público pode ser visto por qualquer pessoa.</li>
+        <li>O GitHub tem uma opção para manter o e-mail privado. Se quiser usá-la, peça ajuda ao professor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Parte 2 · Criar o repositório no GitHub</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Crie um novo repositório na sua conta, como na aula 43.</li>
+        <li>Nome: <code>meu-curriculo</code>.</li>
+        <li>Visibilidade: <strong>público</strong>.</li>
+        <li>O repositório precisa nascer <strong>vazio</strong>: sem README, <code>.gitignore</code> ou licença.</li>
+      </ul>
+      <p class="suave">Os nomes exatos de cada opção da tela estão no README da aula 78.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Parte 3 · Preparar os arquivos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">git config --global user.name</div>
+        <div class="console-linha">Ana Souza</div>
+        <div class="console-linha comando">git init</div>
+        <div class="console-linha">Initialized empty Git repository in C:/Users/aluno/Documents/meu-curriculo/.git/</div>
+        <div class="console-linha comando">git add .</div>
+        <div class="console-linha comando">git status</div>
+      </div>
+      <p class="suave">Confira o nome e o e-mail do Git antes de tudo. O caminho do <code>git init</code> muda de acordo com o lugar da sua pasta; os avisos de <code>LF</code> do <code>git add</code> não são erro.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Parte 3 · Registrar e enviar</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">git commit -m "Primeiro commit: meu currículo"</div>
+        <div class="console-linha">[main (root-commit) 3f9c2d1] Primeiro commit: meu currículo</div>
+        <div class="console-linha comando">git remote add origin https://github.com/SEU-USUARIO/meu-curriculo.git</div>
+        <div class="console-linha comando">git branch -M main</div>
+        <div class="console-linha comando">git push -u origin main</div>
+        <div class="console-linha">branch 'main' set up to track 'origin/main'.</div>
+      </div>
+      <p class="suave">No <code>git remote add</code>, use o <strong>seu</strong> usuário. O código do commit será diferente no seu computador. Depois, atualize a página do repositório: os quatro arquivos estão lá.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Partes 4 e 5 · Ligar o Pages e acessar</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">Nas configurações do repositório, abra a seção do GitHub Pages</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Escolha publicar a partir da branch <code>main</code>, na raiz, e salve</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Espere a publicação e atualize a página de configurações</div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Abra o endereço do seu site</div>
+      </div>
+      <p class="suave">O passo a passo com os nomes da tela está no README da aula 78.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Confira a página publicada</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="saida"><span class="saida-titulo">Endereço</span>https://SEU-USUARIO.github.io/meu-curriculo/</div>
+      <ul>
+        <li>o seu nome, o objetivo, a formação, os cursos e as habilidades aparecem;</li>
+        <li>os três botões funcionam;</li>
+        <li>o console (<code>F12</code>) não mostra erro;</li>
+        <li>o mesmo endereço funciona no celular.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Parte 6 · Atualizar o site</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">git add .</div>
+        <div class="console-linha comando">git commit -m "Acrescenta habilidade no currículo"</div>
+        <div class="console-linha">[main 8b1e4a7] Acrescenta habilidade no currículo</div>
+        <div class="console-linha comando">git push</div>
+      </div>
+      <ul>
+        <li>Mude algo no currículo, salve e teste no computador.</li>
+        <li>Envie com o ciclo do módulo 09: <code>add</code>, <code>commit</code> e <code>push</code>.</li>
+        <li>Espere e atualize a página publicada. A antiga continua? <code>Ctrl + F5</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">O Pages não deixa escolher a branch: o repositório está privado, ou ainda não tem commit enviado.</div>
+        <div class="erro-item">Página de erro 404: a publicação não terminou, ou o <code>index.html</code> não está na raiz com esse nome exato.</div>
+        <div class="erro-item">Página sem cores: o <code>style.css</code> não foi enviado, ou o nome está diferente.</div>
+        <div class="erro-item">Página sem os seus dados: o <code>script.js</code> enviado é o vazio, ou tem erro. Abra o console na página publicada.</div>
+        <div class="erro-item">Publicou um dado pessoal por engano: apague, faça commit e push na hora e avise o professor. O dado continua no histórico.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 78</p>
+      <h2>Computador compartilhado: antes de sair</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">git config --global --unset user.name</div>
+        <div class="console-linha comando">git config --global --unset user.email</div>
+        <div class="console-linha comando">printf "protocol=https\nhost=github.com\n\n" | git credential reject</div>
+      </div>
+      <ul>
+        <li>Saia da sua conta do GitHub no navegador e recuse salvar a senha.</li>
+        <li>Apague o seu nome e o seu e-mail do Git e o login guardado: os comandos acima não mostram nada na tela.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 79</p>
+      <h2>Tira-dúvidas: revisão guiada</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-17-hospedagem-github-pages/aula-79-tira-duvidas-revisao</div>
+      <div class="fluxo">
+        <div class="caixa">Em cada bloco (um por módulo, do 01 ao 17), responda no caderno, <strong>sem consultar</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa">Não sabe? Abra a aula indicada no link e releia o README</div>
+        <div class="seta">↓</div>
+        <div class="caixa">Faça os mini exercícios numa cópia de um <code>script.js</code>, só com <strong>dados fictícios</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">Anote as dúvidas que sobrarem e traga para o professor</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Aula 80</p>
+      <h2>Tira-dúvidas: desafios opcionais</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-17-hospedagem-github-pages/aula-80-desafios-opcionais</div>
+      <table class="tabela">
+        <tr><th>Nível</th><th>Desafio</th><th>Revise</th></tr>
+        <tr><td>1 · básico</td><td>tabuada</td><td>campos, <code>Number()</code>, <code>for</code> e validação</td></tr>
+        <tr><td>2 · intermediário</td><td>boletim</td><td>funções com <code>return</code>, vetor de objetos, <code>if</code></td></tr>
+        <tr><td>3 · desafio</td><td>votação</td><td><code>for in</code>, eventos, <code>querySelectorAll</code> e <code>classList</code></td></tr>
+      </table>
+      <ul>
+        <li>Na ordem: passe de nível só quando o anterior funcionar sem erro.</li>
+        <li>Confira com as tabelas do README. São <strong>opcionais</strong> e não valem nota.</li>
+        <li>Traga as dúvidas que sobraram da aula 79.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 17 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>O navegador (cliente) pede; o servidor entrega os arquivos; o JavaScript roda no navegador.</li>
+        <li>Endereço: protocolo, domínio e caminho.</li>
+        <li>Hospedar é guardar os arquivos num servidor. O GitHub Pages hospeda sites estáticos.</li>
+        <li>Atualizar o site: <code>git add</code>, <code>git commit</code>, <code>git push</code>.</li>
+        <li>Antes de publicar: nada de dado pessoal sensível, na página nem no histórico.</li>
+      </ul>
+      <p class="suave">Fim da disciplina: o seu currículo está na internet.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
