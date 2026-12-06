@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 12 · Percorrendo vetores e objetos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 12 · Percorrendo vetores e objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 57 a 60</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>percorrer um vetor com <code>for of</code>, sem índice;</li>
+        <li>percorrer os atributos de um objeto com <code>for in</code>;</li>
+        <li>guardar uma lista de objetos num <strong>vetor de objetos</strong>;</li>
+        <li>juntar tudo com <code>if</code> e funções, na estrutura do projeto do módulo 15.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 57</p>
+      <h2>for of: percorrendo um vetor</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> percorrer um vetor com <code>for of</code>, refazer com ele o exemplo da aula 50 feito com o <code>for</code> clássico, e comparar os dois.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 57</p>
+      <h2>Para cada nome do vetor</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="57" data-lingua="js"><code>for (let nome of nomes) {
+<span class="comentario">  // a cada volta, nome recebe o próximo elemento: "Ana", "Bruno", "Carla"</span>
+}</code></pre>
+      <div class="vetor"><div class="celula"><span class="indice">0</span>"Ana"</div><div class="celula"><span class="indice">1</span>"Bruno"</div><div class="celula"><span class="indice">2</span>"Carla"</div></div>
+      <ul>
+        <li>Leia como "para cada <code>nome</code> <strong>do</strong> vetor <code>nomes</code>" (<em>of</em> quer dizer "de").</li>
+        <li>A variável recebe o <strong>valor</strong> do próximo elemento; o laço para sozinho no fim.</li>
+        <li>Sem índice, sem condição, sem <code>i = i + 1</code>: não tem como errar o <code>&lt;</code> ou o <code>&lt;=</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 57</p>
+      <h2>for clássico x for of</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="57" data-lingua="js"><code><span class="comentario">// for clássico (aula 50): anda pelos ÍNDICES</span>
+for (let i = 0; i &lt; nomes.length; i = i + 1) {
+  texto = texto + nomes[i] + "\n";
+}
+<span class="comentario">// for of: anda pelos VALORES</span>
+for (let nome of nomes) {
+  texto = texto + nome + "\n";
+}</code></pre>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th></th><th><code>for</code> clássico</th><th><code>for of</code></th></tr>
+        <tr><td>A variável recebe</td><td>o <strong>índice</strong> (0, 1, 2)</td><td>o <strong>valor</strong> (<code>"Ana"</code>)</td></tr>
+        <tr><td>Use quando</td><td>precisa da posição ou de mudar elementos</td><td>só precisa dos valores</td></tr>
+      </table>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 57</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item"><code>undefined</code> em todas as linhas: usou <code>nomes[nome]</code>. A variável <strong>já é</strong> o valor.</div>
+        <div class="erro-item">Aparecem <code>0</code>, <code>1</code>, <code>2</code>: escreveu <code>in</code> no lugar de <code>of</code>.</div>
+        <div class="erro-item">Números grudados no total: o total começou como texto (<code>""</code>), não como <code>0</code>.</div>
+        <div class="erro-item">O <code>for of</code> recebeu algo que não é vetor<span class="mensagem">Uncaught TypeError: nomes is not iterable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 57</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-12-percorrendo-vetores-e-objetos/aula-57-for-of-vetor</div>
+      <ol>
+        <li>O exemplo da aula 50, com o <code>for</code> clássico, já está pronto: não mexa nele.</li>
+        <li>Faça os <strong>passos 1 a 3</strong> com <code>for of</code>. No passo 2, compare: qual laço ficou mais simples para numerar?</li>
+        <li>Teste: acrescente <code>"Diego"</code> e <code>80</code>; depois deixe os dois vetores vazios.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>for in: percorrendo um objeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> percorrer os atributos de um objeto com <code>for in</code>, mostrando cada chave e cada valor, e entender por que, aqui, o valor é pego com colchetes.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>Para cada chave no objeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="58" data-lingua="js"><code>let aluno = { nome: "Ana", idade: 16, curso: "Informática", turma: "2º ano" };
+for (let chave in aluno) {
+<span class="comentario">  // 1ª volta: chave = "nome"   → aluno[chave] = "Ana"</span>
+<span class="comentario">  // 2ª volta: chave = "idade"  → aluno[chave] = 16</span>
+}</code></pre>
+      <table class="tabela">
+        <tr><th>Volta</th><th><code>chave</code></th><th><code>aluno[chave]</code></th></tr>
+        <tr><td>1ª</td><td><code>"nome"</code></td><td><code>"Ana"</code></td></tr>
+        <tr><td>2ª</td><td><code>"idade"</code></td><td><code>16</code></td></tr>
+        <tr><td>3ª</td><td><code>"curso"</code></td><td><code>"Informática"</code></td></tr>
+        <tr><td>4ª</td><td><code>"turma"</code></td><td><code>"2º ano"</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>Ponto ou colchetes?</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Escrito</th><th>Procura o atributo</th><th>Resultado</th></tr>
+        <tr><td><code>aluno.nome</code></td><td>chamado <code>nome</code></td><td class="sim"><code>"Ana"</code></td></tr>
+        <tr><td><code>aluno.chave</code></td><td>chamado <code>chave</code>, que não existe</td><td class="nao"><code>undefined</code></td></tr>
+        <tr><td><code>aluno[chave]</code></td><td>cujo nome está <strong>na variável</strong> <code>chave</code></td><td class="sim">o valor da vez</td></tr>
+      </table>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Nome escrito no código</h3>ponto: <code>aluno.nome</code></div>
+        <div class="caixa forte"><h3>Nome numa variável</h3>colchetes: <code>aluno[chave]</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>Cada laço com a sua estrutura</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Laço</th><th>Para</th><th>A variável recebe</th></tr>
+        <tr><td><code>for of</code></td><td><strong>vetor</strong></td><td>os valores</td></tr>
+        <tr><td><code>for in</code></td><td><strong>objeto</strong></td><td>as chaves (nomes dos atributos)</td></tr>
+      </table>
+      <p>Num vetor, o <code>for in</code> devolve as <strong>posições como texto</strong> (<code>"0"</code>, <code>"1"</code>, <code>"2"</code>), e <code>x + 1</code> dá <code>"01"</code>. Para vetor, use <code>for of</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Todos os valores <code>undefined</code>: usou <code>aluno.chave</code> no lugar de <code>aluno[chave]</code>.</div>
+        <div class="erro-item">Aparece <code>nome: nome</code>: mostrou <code>chave</code> duas vezes.</div>
+        <div class="erro-item"><code>aluno["chave"]</code>, com aspas, procura o atributo chamado "chave".</div>
+        <div class="erro-item">Usou <code>chave</code> fora do laço<span class="mensagem">Uncaught ReferenceError: chave is not defined</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 58</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-12-percorrendo-vetores-e-objetos/aula-58-for-in-objeto</div>
+      <ol>
+        <li>O objeto <code>aluno</code> já está no começo do <code>script.js</code>. Faça os <strong>passos 1 a 4</strong>.</li>
+        <li>No passo 3, explique o que apareceu com o ponto.</li>
+        <li>Teste: acrescente <code>cidade: "Horizonte"</code> no objeto, sem mudar nenhum laço.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>Objetos dentro de um vetor</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> guardar vários alunos num vetor em que cada aluno é um objeto, acessar um aluno, percorrer todos com <code>for of</code> e adicionar um novo com <code>push</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>Um vetor de objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="59" data-lingua="js"><code>let alunos = [
+  { nome: "Ana", idade: 16, curso: "Informática" },
+  { nome: "Bruno", idade: 17, curso: "Informática" },
+  { nome: "Carla", idade: 16, curso: "Enfermagem" },
+  { nome: "Diego", idade: 18, curso: "Informática" }
+];</code></pre>
+      <table class="tabela">
+        <tr><th>Índice</th><th><code>.nome</code></th><th><code>.idade</code></th><th><code>.curso</code></th></tr>
+        <tr><td><code>alunos[0]</code></td><td>"Ana"</td><td>16</td><td>"Informática"</td></tr>
+        <tr><td><code>alunos[1]</code></td><td>"Bruno"</td><td>17</td><td>"Informática"</td></tr>
+        <tr><td><code>alunos[2]</code></td><td>"Carla"</td><td>16</td><td>"Enfermagem"</td></tr>
+        <tr><td><code>alunos[3]</code></td><td>"Diego"</td><td>18</td><td>"Informática"</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>Acessar, percorrer e adicionar</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="59" data-lingua="js"><code>alunos[1].nome     // "Bruno"
+alunos.length      // 4
+for (let aluno of alunos) {
+<span class="comentario">  // a cada volta, aluno é UM objeto: aluno.nome, aluno.idade</span>
+}
+alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3><code>alunos</code></h3>o vetor</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3><code>alunos[1]</code></h3>um objeto</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3><code>alunos[1].nome</code></h3>um valor</div>
+      </div>
+      <p class="suave"><code>alunos</code> (plural) é o vetor; <code>aluno</code> (singular) é um objeto de cada vez.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>No console e na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>console.log(alunos);</code> mostra a quantidade e um <code>{…}</code> para cada objeto, fechado.</li>
+        <li>A setinha do vetor mostra os índices; a de cada objeto, os atributos.</li>
+        <li>Na página, o vetor inteiro vira um <code>[object Object]</code> para cada aluno, separados por vírgula.</li>
+      </ul>
+      <div class="saida"><span class="saida-titulo">Na página</span>[object Object],[object Object],[object Object],[object Object]</div>
+      <p class="suave">Por isso o texto é montado com o laço, atributo por atributo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Pediu o atributo de um aluno que não existe (<code>alunos[4]</code> com quatro)<span class="mensagem">Uncaught TypeError: Cannot read properties of undefined (reading 'nome')</span></div>
+        <div class="erro-item">Aparece <code>undefined</code>: usou <code>alunos.nome</code>. O vetor não tem <code>nome</code>; cada objeto tem.</div>
+        <div class="erro-item">Faltou a vírgula entre dois objetos do vetor<span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item">Diz <code>4 alunos:</code> e lista cinco: o <code>push</code> veio depois do <code>alunos.length</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 59</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-12-percorrendo-vetores-e-objetos/aula-59-vetor-de-objetos</div>
+      <ol>
+        <li>O vetor <code>alunos</code> já está no começo do <code>script.js</code>. Faça os <strong>passos 1 a 5</strong>.</li>
+        <li>No passo 1, abra a setinha do vetor e a de um objeto.</li>
+        <li>Teste: deixe o vetor com um aluno só; depois, vazio.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 60</p>
+      <h2>Atividade: inventário do laboratório</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-12-percorrendo-vetores-e-objetos/aula-60-atividade-e-correcao</div>
+      <ul>
+        <li>Vetor de objetos, <code>for of</code>, <code>if</code> e funções: a mesma estrutura do projeto do módulo 15.</li>
+        <li>Uma função que <strong>devolve</strong> a descrição de um equipamento.</li>
+        <li>Uma função que percorre o vetor e escreve as caixas.</li>
+        <li>Um formulário que cadastra um equipamento novo, com avisos.</li>
+        <li>Faça todos os testes do enunciado, inclusive com o vetor vazio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Aula 60</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>a função de descrição <strong>devolve</strong> o texto (<code>return</code>) e não escreve na página;</li>
+        <li>a tela é atualizada no fim do arquivo <strong>e</strong> depois de cada cadastro;</li>
+        <li>os totais começam em 0 <strong>dentro</strong> da função que atualiza a tela;</li>
+        <li>o vetor declarado <strong>fora</strong> das funções;</li>
+        <li>números convertidos com <code>Number()</code> antes de comparar e antes do <code>push</code>;</li>
+        <li>nenhum <code>id</code> com o mesmo nome de uma variável ou função.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 12 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>for of</code>: percorre um <strong>vetor</strong>, valor por valor.</li>
+        <li><code>for in</code>: percorre um <strong>objeto</strong>, chave por chave; valor com <code>objeto[chave]</code>.</li>
+        <li>Vetor de objetos: <code>alunos[1].nome</code>; no laço, <code>aluno.nome</code>.</li>
+        <li><code>push</code> de um objeto adiciona um item ao cadastro.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> eventos: o que acontece quando o usuário clica, digita ou passa o mouse.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
