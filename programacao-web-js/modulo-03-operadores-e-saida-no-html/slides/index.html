@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 03 · Operadores matemáticos e saída no HTML</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 03 · Operadores matemáticos e saída no HTML</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 09 a 12</span><span class="capa-aval">Avaliação A1: aulas 10 e 11</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>fazer contas com os seis operadores matemáticos;</li>
+        <li>usar o resto da divisão (<code>%</code>);</li>
+        <li>saber em que ordem o JavaScript resolve uma conta e usar parênteses;</li>
+        <li>mostrar um resultado <strong>na página</strong>, e não só no console.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Operadores matemáticos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> usar os seis operadores matemáticos em contas do dia a dia, guardando os resultados em variáveis.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Os seis operadores</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Operador</th><th>Nome</th><th>Exemplo</th><th>Resultado</th></tr>
+        <tr><td><code>+</code></td><td>soma</td><td><code>10 + 3</code></td><td><code>13</code></td></tr>
+        <tr><td><code>-</code></td><td>subtração</td><td><code>10 - 3</code></td><td><code>7</code></td></tr>
+        <tr><td><code>*</code></td><td>multiplicação</td><td><code>10 * 3</code></td><td><code>30</code></td></tr>
+        <tr><td><code>/</code></td><td>divisão</td><td><code>10 / 4</code></td><td><code>2.5</code></td></tr>
+        <tr><td><code>%</code></td><td>resto da divisão</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+        <tr><td><code>**</code></td><td>potência</td><td><code>10 ** 2</code></td><td><code>100</code></td></tr>
+      </table>
+      <p class="suave">O resultado decimal usa <strong>ponto</strong>: <code>2.5</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Resto da divisão: %</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>10 dividido por 3</h3>dá 3 e <strong>sobra 1</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3><code>10 % 3</code></h3>resultado: <code>1</code></div>
+      </div>
+      <ul>
+        <li>O <code>%</code> mostra o que <strong>sobra</strong> numa divisão inteira.</li>
+        <li>O resto de um número dividido por 2 é sempre <code>0</code> ou <code>1</code>.</li>
+        <li>Resto <code>0</code> na divisão por 2: o número é <strong>par</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Guardar o resultado numa variável</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="09" data-lingua="js"><code>let conta = 120;
+let amigos = 4;
+let porPessoa = conta / amigos;
+console.log(`Cada um paga R$ ${porPessoa}`);</code></pre>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Cada um paga R$ 30</div>
+      </div>
+      <ul>
+        <li>A conta usa os <strong>nomes</strong> das variáveis, não os números escritos à mão.</li>
+        <li>Mudou um dado? Muda só a variável; a conta se refaz sozinha.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-operadores-e-saida-no-html/aula-09-operadores-matematicos</div>
+      <ol>
+        <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 7</strong>, salvando e atualizando a cada passo.</li>
+        <li>Monte as frases com <strong>interpolação</strong>, usando as variáveis.</li>
+        <li>No passo 5, troque o número e observe o resto: quais dão <code>0</code>?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Precedência, IMC e resultado na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> saber em que ordem o JavaScript resolve uma conta, usar parênteses, calcular o IMC e mostrar o resultado <strong>na página</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Precedência: quem vem primeiro</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <div class="fluxo">
+        <div class="caixa forte">1º <code>( )</code> parênteses</div>
+        <div class="seta">↓</div>
+        <div class="caixa">2º <code>**</code> potência</div>
+        <div class="seta">↓</div>
+        <div class="caixa">3º <code>*</code> <code>/</code> <code>%</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">4º <code>+</code> <code>-</code></div>
+      </div>
+  </div>
+  <div>
+      <ul>
+        <li><code>2 + 3 * 4</code> dá <code>14</code>: primeiro <code>3 * 4</code>.</li>
+        <li><code>(2 + 3) * 4</code> dá <code>20</code>: o parêntese vem antes.</li>
+        <li>No mesmo nível: da esquerda para a direita.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Média: cuidado com a ordem</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>Sem parênteses</h3><code>7 + 8 + 9 / 3</code><br>só o 9 é dividido<br>resultado: <code>18</code></div>
+        <div class="caixa forte"><h3>Com parênteses</h3><code>(7 + 8 + 9) / 3</code><br>soma primeiro, depois divide<br>resultado: <code>8</code></div>
+      </div>
+      <p>IMC: <code>peso / altura ** 2</code>. Não precisa de parênteses, porque <code>**</code> vem antes de <code>/</code>. Altura em metros, com ponto: <code>1.8</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Receita: mostrar na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="receita"><strong>Receita</strong> (use do jeito que está; a explicação completa vem no <strong>Módulo 14 – DOM</strong>)</div>
+      <pre data-aula="10" data-lingua="js"><code>document.getElementById("resultado").textContent = valor;</code></pre>
+      <ul>
+        <li>Troque <code>"resultado"</code> pelo <code>id</code> da caixa, <strong>entre aspas</strong>.</li>
+        <li>Troque <code>valor</code> pela variável, número ou texto.</li>
+        <li>O <code>id</code> de cada caixa está escrito na própria página.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Do script.js para a caixa da página</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="10" data-lingua="js"><code>let nome = "Maria";
+document.getElementById("seuNome").textContent = nome;</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>id: <code>seuNome</code></h3>o <code>id</code> diz <strong>qual</strong> caixa</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><div class="saida"><span class="saida-titulo">Caixa seuNome, na página</span>Maria</div></div>
+      </div>
+      <p class="suave">O <code>console.log</code> continua servindo para conferir valores; o resultado que vale aparece na página.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item"><code>id</code> que não existe na página (confira letra por letra)<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+        <div class="erro-item"><code>getElementByID</code> com <code>D</code> maiúsculo<span class="mensagem">Uncaught TypeError: document.getElementByID is not a function</span></div>
+        <div class="erro-item"><code>textcontent</code> escrito errado: a caixa fica vazia e <strong>não há erro</strong>.</div>
+        <div class="erro-item">Aparece <code>${imc}</code> escrito na caixa: aspas no lugar das crases.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-operadores-e-saida-no-html/aula-10-precedencia-e-imc</div>
+      <ol>
+        <li>Abra o <code>index.html</code>: as caixas azuis estão vazias.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, salvando e atualizando a cada passo.</li>
+        <li>Copie a receita com cuidado: <code>getElementById</code> e <code>textContent</code>.</li>
+        <li>Deixe o console aberto: se a receita tiver erro, a mensagem aparece lá.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide atividade">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 11</p>
+      <h2>Atividade: operadores e resultado na página</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-operadores-e-saida-no-html/aula-11-atividade</div>
+      <ul>
+        <li>9 questões com contas do dia a dia; cada resultado aparece numa <strong>caixa da página</strong>.</li>
+        <li>Guarde os dados em variáveis e faça as contas <strong>com as variáveis</strong>.</li>
+        <li>Mostre cada resultado com a receita da aula 10, no <code>id</code> indicado.</li>
+        <li>Ao terminar: todas as caixas preenchidas e o console sem mensagem vermelha.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide correcao">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 12</p>
+      <h2>Correção: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Use a sua pasta <code>aula-11-atividade</code>. Confira no seu código:</p>
+      <ul>
+        <li>contas com os nomes das variáveis, e decimais com <strong>ponto</strong>;</li>
+        <li><strong>parênteses</strong> onde a soma precisa vir antes da divisão ou da subtração;</li>
+        <li>o <code>id</code> da receita igual ao da página, com as mesmas maiúsculas;</li>
+        <li>frases com crases e <code>${ }</code>;</li>
+        <li>apareceu <code>NaN</code> ("não é um número")? Uma variável da conta não guarda um número.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Operadores: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (resto) e <code>**</code> (potência).</li>
+        <li>Ordem: parênteses, potência, <code>*</code> <code>/</code> <code>%</code>, e por último <code>+</code> <code>-</code>.</li>
+        <li>Contas sempre com as variáveis; o resultado vai para outra variável.</li>
+        <li>Receita para a página: <code>document.getElementById("id").textContent = valor;</code></li>
+        <li>Erro com <code>null</code>: o <code>id</code> não existe na página.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> comparação (<code>===</code>, <code>&gt;</code>…), operadores lógicos e ternário: o programa começa a <strong>decidir</strong>.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
