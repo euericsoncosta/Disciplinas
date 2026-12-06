@@ -137,7 +137,7 @@ Pesos e datas: definidos pelo professor.
 | 06 | Repetição (while, for) e atividades em grupo | 25 a 32 | [`modulo-06-repeticao`](modulo-06-repeticao/) | [abrir](modulo-06-repeticao/slides/index.html) |
 | 07 | Funções | 33 a 36 | [`modulo-07-funcoes`](modulo-07-funcoes/) | [abrir](modulo-07-funcoes/slides/index.html) |
 | 08 | Formulários | 37 a 40 | [`modulo-08-formularios`](modulo-08-formularios/) | [abrir](modulo-08-formularios/slides/index.html) |
-| 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) |  |
+| 09 | Git e GitHub | 41 a 48 | [`modulo-09-git-e-github`](modulo-09-git-e-github/) | [abrir](modulo-09-git-e-github/slides/index.html) |
 | 10 | Vetores | 49 a 52 | [`modulo-10-vetores`](modulo-10-vetores/) |  |
 | 11 | Objetos | 53 a 56 | [`modulo-11-objetos`](modulo-11-objetos/) |  |
 | 12 | Percorrendo vetores e objetos (for of, for in) | 57 a 60 | [`modulo-12-percorrendo-vetores-e-objetos`](modulo-12-percorrendo-vetores-e-objetos/) |  |
@@ -193,14 +193,14 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [38](modulo-08-formularios/aula-38-email-password-number/) | [08](modulo-08-formularios/slides/index.html) | input email, password, number |  | entregue |
 | [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | [08](modulo-08-formularios/slides/index.html) | input radio, data e hora, file, textarea | A2 | entregue |
 | [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | [08](modulo-08-formularios/slides/index.html) | Atividade e correção | A2 | entregue |
-| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | 09 | Sistemas de versionamento, GitHub, Git Bash |  | entregue |
-| [42](modulo-09-git-e-github/aula-42-conta-no-github/) | 09 | Criando conta no GitHub |  | entregue |
-| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | 09 | Instalando o Git Bash, criando um projeto no GitHub |  | entregue |
-| [44](modulo-09-git-e-github/aula-44-git-no-vscode/) | 09 | Git no VS Code |  | entregue |
-| [45](modulo-09-git-e-github/aula-45-init-status-add/) | 09 | git init, git status, git add . | A2 | entregue |
-| [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | 09 | git commit, git remote, git push | A2 | entregue |
-| [47](modulo-09-git-e-github/aula-47-atividade/) | 09 | Atividade |  | entregue |
-| [48](modulo-09-git-e-github/aula-48-correcao/) | 09 | Correção (da aula 47) | A2 | entregue |
+| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | [09](modulo-09-git-e-github/slides/index.html) | Sistemas de versionamento, GitHub, Git Bash |  | entregue |
+| [42](modulo-09-git-e-github/aula-42-conta-no-github/) | [09](modulo-09-git-e-github/slides/index.html) | Criando conta no GitHub |  | entregue |
+| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | [09](modulo-09-git-e-github/slides/index.html) | Instalando o Git Bash, criando um projeto no GitHub |  | entregue |
+| [44](modulo-09-git-e-github/aula-44-git-no-vscode/) | [09](modulo-09-git-e-github/slides/index.html) | Git no VS Code |  | entregue |
+| [45](modulo-09-git-e-github/aula-45-init-status-add/) | [09](modulo-09-git-e-github/slides/index.html) | git init, git status, git add . | A2 | entregue |
+| [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | [09](modulo-09-git-e-github/slides/index.html) | git commit, git remote, git push | A2 | entregue |
+| [47](modulo-09-git-e-github/aula-47-atividade/) | [09](modulo-09-git-e-github/slides/index.html) | Atividade |  | entregue |
+| [48](modulo-09-git-e-github/aula-48-correcao/) | [09](modulo-09-git-e-github/slides/index.html) | Correção (da aula 47) | A2 | entregue |
 | [49](modulo-10-vetores/aula-49-vetores-elementos-indices/) | 10 | O que é um vetor, sintaxe, elementos e índices |  | entregue |
 | [50](modulo-10-vetores/aula-50-vetor-imprimir-todos/) | 10 | Vetor com 3 nomes, imprimir um elemento, imprimir todos |  | entregue |
 | [51](modulo-10-vetores/aula-51-concatenar-mudar-remover/) | 10 | Imprimir concatenado, alterar elemento, remover elemento |  | entregue |
