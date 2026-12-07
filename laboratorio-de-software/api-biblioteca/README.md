@@ -32,39 +32,71 @@ da turma é fazer as telas em React que conversam com ela.
 
 ## 1. O que precisa estar instalado
 
+Os computadores do laboratório usam **Linux**. O material foi testado no
+Ubuntu 24.04.
+
 | Programa | Versão | Para quê |
 |---|---|---|
 | Node.js | 24 LTS (testado com 22, 24 e 26) | rodar a API |
-| MariaDB | 10.4 ou mais nova | guardar os dados |
+| MariaDB | a do Ubuntu (testado com 10.11) | guardar os dados |
 | VS Code + extensão REST Client | qualquer recente | testar as rotas (opcional) |
-| Git Bash | vem com o Git para Windows | rodar os comandos e o `curl` |
+| `curl` | o do Linux | testar as rotas pelo terminal |
 
-O passo a passo da instalação está na
-[aula 01](../modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/README.md).
-Resumo:
+**Não use o Node.js do `apt`.** No Ubuntu 24.04, o `sudo apt install
+nodejs` instala o Node.js 18, e a API precisa do 22 ou mais novo. Com o
+Node.js 18, o `npm start` avisa: `Esta API precisa do Node.js 22 ou mais
+novo...`.
 
-**Node.js.** Baixe o instalador "LTS" em <https://nodejs.org>. Para conferir,
-abra o Git Bash e digite `node -v` (deve aparecer `v24...`) e `npm -v`.
+### Preparação do laboratório (professor, uma vez por máquina)
 
-**MariaDB.** Há dois caminhos. Use o que o laboratório tiver:
+Precisa da senha de administrador (`sudo`). Os alunos não fazem esta parte.
 
-| | MariaDB instalado sozinho | MariaDB do XAMPP |
-|---|---|---|
-| Onde baixar | <https://mariadb.org/download> | <https://www.apachefriends.org> |
-| Senha do `root` | você escolhe na instalação | vem **sem senha** |
-| Como ligar | liga sozinho como serviço do Windows | abrir o XAMPP Control Panel e clicar em **Start** na linha **MySQL** |
-| No `.env` | `DB_SENHA=` a senha escolhida | `DB_SENHA=` vazio |
-| Cliente gráfico | HeidiSQL vem junto no instalador | phpMyAdmin (botão **Admin** da linha MySQL) |
+**1. MariaDB.** Instale o servidor (ele já fica ligado e liga sozinho
+quando o computador liga):
 
-> **Conferir no laboratório:** se as máquinas permitem instalar Node.js e
-> MariaDB sem senha de administrador; se o serviço do MariaDB liga sozinho
-> ao iniciar o Windows; qual é a senha do `root` nas máquinas; se a porta
-> 3306 (MariaDB) ou 3000 (API) já está ocupada por outro programa.
+```bash
+sudo apt install mariadb-server
+```
+
+**2. Usuário do banco.** No Ubuntu, o `root` do MariaDB só entra pelo
+`sudo`, e a API não consegue usá-lo. Crie um usuário `biblioteca` que só
+mexe nos bancos da biblioteca. Troque `troque-pela-senha-do-laboratorio`
+pela senha que você vai passar para a turma (sem aspas e sem espaço):
+
+```bash
+sudo mariadb <<'FIM'
+CREATE USER 'biblioteca'@'localhost' IDENTIFIED BY 'troque-pela-senha-do-laboratorio';
+GRANT ALL PRIVILEGES ON `biblioteca%`.* TO 'biblioteca'@'localhost';
+FIM
+```
+
+O comando não mostra nada quando dá certo. O usuário só entra pelo próprio
+computador (`localhost`) e só mexe nos bancos cujo nome começa com
+`biblioteca` (o banco do dia a dia e o `biblioteca_teste` do `npm test`).
+Para conferir, rode `mariadb -u biblioteca -p` e digite a senha; para sair,
+`exit`.
+
+**3. Node.js para todos os usuários** (opcional: sem isto, cada aluno
+instala o seu, sem `sudo`, como na aula 01):
+
+```bash
+cd /tmp
+curl -fLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+sudo tar -xf node-v24.23.0-linux-x64.tar.xz -C /usr/local --strip-components=1
+```
+
+Confira com `node -v` (deve mostrar `v24.23.0`).
+
+> **Conferir no laboratório:** qual distribuição Linux e qual processador
+> (`uname -m` deve mostrar `x86_64`) as máquinas têm; se o `apt install`
+> funciona com a rede da escola; se a porta 3306 (MariaDB) ou 3000 (API)
+> já está ocupada por outro programa; se a pasta pessoal dos alunos é
+> apagada quando o computador desliga.
 
 ## 2. Primeira vez: deixando a API rodando
 
-Abra o **Git Bash** na pasta `api-biblioteca` (no VS Code: menu
-*Terminal > New Terminal* e escolha *Git Bash*). Depois:
+Abra o terminal na pasta `api-biblioteca` (no VS Code: menu
+*Terminal > New Terminal*). Depois:
 
 **Passo 1.** Crie o arquivo de configuração `.env` a partir do exemplo:
 
@@ -72,9 +104,9 @@ Abra o **Git Bash** na pasta `api-biblioteca` (no VS Code: menu
 cp .env.example .env
 ```
 
-Abra o `.env` no VS Code e confira a linha `DB_SENHA`: vazia no XAMPP; a
-senha do `root` no MariaDB instalado sozinho. Troque também a frase do
-`JWT_SEGREDO` por outra qualquer.
+Abra o `.env` no VS Code e escreva, depois de `DB_SENHA=`, a senha do
+usuário `biblioteca` (a que o professor passou na preparação do
+laboratório). Troque também a frase do `JWT_SEGREDO` por outra qualquer.
 
 **Passo 2.** Instale as dependências (cria a pasta `node_modules`):
 
@@ -162,9 +194,9 @@ Cada requisição do arquivo diz o status esperado.
 > **Conferir no laboratório:** se a extensão REST Client pode ser instalada
 > nas máquinas (ela precisa de internet na primeira vez).
 
-### Com o curl no Git Bash
+### Com o curl no terminal
 
-Todos os exemplos deste README usam o `curl`, que já vem no Git Bash.
+Todos os exemplos deste README usam o `curl`, que já vem no Linux.
 Primeiro faça o login:
 
 ```bash
@@ -186,17 +218,14 @@ Resposta (200):
 ```
 
 Copie o token (o texto grande entre aspas, sem as aspas) e guarde numa
-variável do Git Bash:
+variável do terminal:
 
 ```bash
 TOKEN="cole-aqui-o-token"
 ```
 
-Pronto: os outros exemplos usam `$TOKEN`. Se fechar o Git Bash, faça o
-login e guarde o token de novo.
-
-> Use o **Git Bash**. No PowerShell e no Prompt de Comando, as aspas dos
-> exemplos funcionam de outro jeito e os comandos dão erro.
+Pronto: os outros exemplos usam `$TOKEN`. A variável vale só naquele
+terminal: se fechar o terminal, faça o login e guarde o token de novo.
 
 ## 6. Regras que valem para todas as rotas
 
@@ -1393,12 +1422,14 @@ Resposta (200):
 | Mensagem ou sintoma | O que fazer |
 |---|---|
 | `Arquivo .env não encontrado...` | Faça o passo 1 da [seção 2](#2-primeira-vez-deixando-a-api-rodando): `cp .env.example .env`. |
-| `Não foi possível conectar ao MariaDB em 127.0.0.1:3306...` | O MariaDB está desligado. XAMPP: clique em **Start** na linha MySQL. MariaDB sozinho: abra *Serviços* do Windows e inicie o serviço **MariaDB**. Se o MariaDB usa outra porta, mude `DB_PORTA` no `.env`. |
-| `O MariaDB recusou o usuário "root" ou a senha...` | A senha no `.env` está errada. XAMPP: deixe `DB_SENHA=` vazio. MariaDB sozinho: use a senha escolhida na instalação. |
+| `Esta API precisa do Node.js 22 ou mais novo...` | O Node.js do computador é antigo (talvez o do `apt`). Instale o Node.js 24 como na aula 01 ou na [seção 1](#1-o-que-precisa-estar-instalado). |
+| `Não foi possível conectar ao MariaDB em 127.0.0.1:3306...` | O MariaDB está desligado ou não está instalado. O professor liga com `sudo systemctl start mariadb` (ou instala, [seção 1](#1-o-que-precisa-estar-instalado)). Se o MariaDB usa outra porta, mude `DB_PORTA` no `.env`. |
+| `O MariaDB recusou o usuário "biblioteca" ou a senha...` | A senha no `.env` está errada (ou vazia): escreva depois de `DB_SENHA=` a senha que o professor passou. Se aparecer `"root"`, volte `DB_USUARIO=biblioteca`: no Ubuntu, o `root` não entra pela API. Se a senha estiver certa, o usuário não foi criado ([seção 1](#1-o-que-precisa-estar-instalado)). |
+| `O usuário "biblioteca" não tem permissão no banco...` | Faltou o `GRANT` da preparação do laboratório, ou `DB_NOME` no `.env` não começa com `biblioteca`. |
 | `O banco "biblioteca" não existe...` | Rode `npm run banco`. |
 | `O banco "biblioteca" existe, mas está sem as tabelas...` | Rode `npm run banco`. |
 | `A porta 3000 já está em uso...` | A API já está rodando em outro terminal (feche-o com Ctrl+C) ou outro programa usa a porta: mude `PORTA` no `.env`. |
-| `npm` não funciona no PowerShell ("a execução de scripts foi desabilitada neste sistema") | É a política de execução do PowerShell. Use o **Git Bash** ou o **Prompt de Comando**, onde o `npm` funciona normalmente. |
+| `Command 'node' not found` ou `node: command not found` (ou em português) | O Node.js não está instalado, ou o terminal foi aberto antes da instalação: feche e abra o terminal (no VS Code, feche e abra o VS Code). |
 | `npm install` fica parado ou dá erro de rede | Confira a internet. Se a escola usa proxy, o `npm` precisa ser configurado para ele (pergunte ao responsável pela rede). |
 | `Cannot find package 'express'` (ou outro pacote) | Faltou o `npm install` nesta pasta. |
 | Resposta 401 "Sessão expirada" | O token passou de 8 horas. Faça login de novo. |
@@ -1407,17 +1438,17 @@ Resposta (200):
 
 ## 15. Para conferir no laboratório
 
-Estes pontos não puderam ser testados fora do laboratório:
+Estes pontos não puderam ser testados fora do laboratório (o resto foi
+testado no Ubuntu 24.04):
 
-- [ ] Instalar Node.js e MariaDB **sem senha de administrador**.
-- [ ] O serviço do MariaDB liga sozinho ao iniciar o Windows (ou o XAMPP precisa ser aberto a cada aula).
-- [ ] Qual é a senha do `root` do MariaDB nas máquinas.
+- [ ] A distribuição Linux e o processador das máquinas (`x86_64`).
+- [ ] Quem tem a senha de administrador (`sudo`) para a preparação do laboratório.
+- [ ] O `apt install` e o download do Node.js funcionam com a rede da escola.
 - [ ] As portas 3000 e 3306 estão livres.
 - [ ] O `npm install` funciona com o proxy ou a rede da escola; e sem internet, não funciona.
 - [ ] Quanto tempo o `npm install` leva em cada máquina.
-- [ ] O `npm` funciona no PowerShell ou é bloqueado pela política de execução.
 - [ ] A extensão REST Client pode ser instalada.
-- [ ] Os acentos dos exemplos com `curl` saem certos no Git Bash.
+- [ ] A pasta pessoal dos alunos continua lá depois que o computador desliga.
 
 ## 16. Como a API é organizada
 

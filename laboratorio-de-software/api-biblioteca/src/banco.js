@@ -32,6 +32,9 @@ export function mensagemDeConexao(erro) {
   if (erro.code === 'ER_ACCESS_DENIED_ERROR' || erro.code === 'ER_ACCESS_DENIED_NO_PASSWORD_ERROR') {
     return `O MariaDB recusou o usuário "${user}" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.`;
   }
+  if (erro.code === 'ER_DBACCESS_DENIED_ERROR') {
+    return `O usuário "${user}" não tem permissão no banco "${database}". Peça ao professor para conferir a preparação do laboratório (README da API).`;
+  }
   if (erro.code === 'ER_BAD_DB_ERROR') {
     return `O banco "${database}" não existe. Crie o banco com: npm run banco`;
   }

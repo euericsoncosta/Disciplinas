@@ -26,7 +26,7 @@ O caminho tem três partes:
 
 ### Aluno
 
-1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair tudo**. Quem sabe Git pode clonar.
+1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**. Quem sabe Git pode clonar.
 2. Na tabela [As 60 aulas](#as-60-aulas), clique no número da aula e leia o `README.md` dela.
 3. Faça só o que a aula pede, **nos arquivos que ela indica**.
 4. Guarde o seu trabalho na sua pasta **`meu-laboratorio`** (veja a [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)), nunca dentro da pasta baixada: ela é substituída quando você baixa de novo.
@@ -43,6 +43,7 @@ desligado. Se for o caso:
 |---|---|---|
 | Fim da aula | Copiar a pasta `meu-laboratorio` para o GitHub ou o pendrive, **sem** a pasta `node_modules` (a partir do módulo 04) | 2 minutos |
 | Começo da aula | Baixar o repositório da disciplina de novo e trazer a pasta `meu-laboratorio` do GitHub ou do pendrive | 3 a 5 minutos |
+| Começo da aula, se o `node -v` não funcionar mais | Instalar o Node.js de novo na pasta pessoal (parte 3 da aula 01) | 2 a 5 minutos |
 | Começo da aula, se for usar a API | Na pasta `api-biblioteca`: `cp .env.example .env` (e a senha do banco, se houver), `npm install`, `npm run banco` | 3 a 10 minutos |
 | Começo da aula, a partir do módulo 04 | Na pasta do projeto React: `npm install` | 2 a 10 minutos |
 
@@ -50,13 +51,17 @@ Os tempos são **estimativas** e dependem da internet da escola. O
 `npm install` precisa de internet. A [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)
 tem o passo a passo da API; a aula 25 terá o do projeto React.
 
-### O `npm` não funciona no PowerShell
+### Computadores do laboratório
 
-Se aparecer uma mensagem de que "a execução de scripts foi desabilitada
-neste sistema", é a política de execução do PowerShell bloqueando o `npm`.
-Não mude a configuração do Windows: use o **Git Bash** (recomendado em todas
-as aulas) ou o **Prompt de Comando**, onde o `npm` funciona normalmente.
-**(conferir no laboratório)**
+Todas as aulas usam **Linux** (o material foi testado no Ubuntu 24.04), o
+VS Code e o terminal (o do VS Code ou o do sistema). Antes da aula 01, o
+professor faz a **preparação do laboratório**, uma vez por máquina e com
+`sudo`: instala o MariaDB e cria o usuário `biblioteca` do banco. O passo a
+passo está na seção 1 do [README da API](api-biblioteca/README.md#preparação-do-laboratório-professor-uma-vez-por-máquina).
+
+**Não use o Node.js do `apt`:** no Ubuntu 24.04 ele é a versão 18, e a API
+precisa da 22 ou mais nova. A aula 01 instala o Node.js 24 na pasta pessoal
+do aluno, sem `sudo`.
 
 ## Professor
 
@@ -81,9 +86,8 @@ as aulas) ou o **Prompt de Comando**, onde o `npm` funciona normalmente.
 | Programa | Recomendado | Testado com |
 |---|---|---|
 | Node.js | 24 LTS | 22.23.5, 24.23.0 e 26.14.0 |
-| MariaDB | a do laboratório | 10.11.14 |
-
-O XAMPP traz uma versão mais antiga do MariaDB **(conferir no laboratório)**.
+| MariaDB | o do `apt` | 10.11.14 |
+| Sistema | Linux | Ubuntu 24.04 |
 
 ### O que cada módulo pode usar
 
@@ -91,7 +95,7 @@ Cada aula usa só o que já foi ensinado até ela:
 
 | Desde a aula | Recurso |
 |:---:|---|
-| 01 | terminal (Git Bash): `cd`, `cp`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
+| 01 | terminal: `cd`, `cp`, `curl`, `tar`, `echo`, `node -v`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
 | 15 | `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
 | 18 e 19 | revisão: variáveis, condicionais, laços, funções, vetores e objetos |
 | 20 | arrow function (`=>`) |

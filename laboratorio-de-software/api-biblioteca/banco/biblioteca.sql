@@ -7,7 +7,7 @@
 -- é real.
 --
 -- Como rodar: na pasta da API, "npm run banco" (veja o README).
--- Também funciona colado no HeidiSQL ou no cliente do MariaDB.
+-- Também funciona no cliente do MariaDB: mariadb -u biblioteca -p < banco/biblioteca.sql
 --
 -- As datas dos empréstimos são calculadas a partir do dia em que o
 -- script roda (CURDATE()), para os totais do painel não mudarem com

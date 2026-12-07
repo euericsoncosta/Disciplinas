@@ -44,79 +44,99 @@ O sistema tem duas partes:
 Tudo o que você fizer na disciplina fica numa pasta só sua, chamada
 `meu-laboratorio`.
 
-1. Abra a pasta **Documentos** no Explorador de Arquivos.
-2. Clique com o botão direito num espaço vazio, **Novo → Pasta** **(conferir na tela)**, e dê o nome `meu-laboratorio` (sem acento e sem espaço).
+1. Abra o gerenciador de arquivos e entre na **Pasta pessoal** (o ícone da casinha) e depois em **Documentos**.
+2. Clique com o botão direito num espaço vazio, **Nova pasta** **(conferir na tela)**, e dê o nome `meu-laboratorio` (sem acento e sem espaço).
 3. No fim de **toda** aula, copie essa pasta para o seu GitHub ou para um pendrive.
 
 A pasta da disciplina, que você baixa do GitHub, **não** é lugar de guardar
 trabalho: quando você baixar de novo, ela é substituída.
 
-## Parte 3 – Instalar os programas
+## Parte 3 – Instalar o Node.js
 
-Confira com o professor quais destes programas o laboratório já tem.
+Os computadores do laboratório usam **Linux**. Antes desta aula, o professor
+já instalou o **MariaDB** (o banco de dados) e criou o usuário do banco
+`biblioteca`. Você instala o **Node.js**, que roda a API, na sua pasta
+pessoal, sem precisar de senha de administrador.
 
-| Programa | Versão | Onde baixar |
+| Programa | Versão | Quem instala |
 |---|---|---|
-| Git (traz o Git Bash) | a mais nova | <https://git-scm.com> |
-| VS Code | a mais nova | <https://code.visualstudio.com> |
-| Node.js | **24 LTS** | <https://nodejs.org> |
-| MariaDB | a do laboratório | <https://mariadb.org/download> ou junto com o XAMPP |
+| VS Code | a mais nova | já vem no laboratório |
+| MariaDB | a do laboratório | o professor, antes da aula |
+| Node.js | **24 LTS** | você, nesta parte |
 
-O material foi testado com o Node.js 22.23.5, 24.23.0 e 26.14.0 e com o
-MariaDB 10.11.14.
+O material foi testado no Ubuntu 24.04, com o Node.js 22.23.5, 24.23.0 e
+26.14.0 e com o MariaDB 10.11.14.
 
-> **Conferir no laboratório:** se os programas podem ser instalados **sem
-> senha de administrador**. Se não puderem, o professor instala antes da aula.
-
-### Node.js
-
-1. Em <https://nodejs.org>, baixe o instalador marcado como **LTS**, versão 24 **(conferir na tela)**.
-2. Instale com as opções que já vêm marcadas.
-3. **Feche e abra de novo** o VS Code (ou o Git Bash), para ele encontrar o Node.
-
-### MariaDB: escolha um dos dois caminhos
-
-**Caminho A – MariaDB instalado sozinho**
-
-1. Em <https://mariadb.org/download>, baixe o instalador para Windows **(conferir na tela)**.
-2. Na instalação, o programa pede uma senha para o usuário `root`. Escolha uma e **anote**: você vai precisar dela na parte 5 **(conferir na tela)**.
-3. Deixe marcada a opção de instalar como serviço do Windows, na porta `3306` **(conferir na tela)**. Assim o MariaDB liga sozinho quando o computador liga.
-4. O instalador traz o **HeidiSQL**, um programa para ver o banco.
-
-**Caminho B – MariaDB do XAMPP**
-
-1. Abra o **XAMPP Control Panel**.
-2. Na linha **MySQL**, clique em **Start**. O nome fica verde **(conferir na tela)**. (No XAMPP, a linha se chama MySQL, mas o banco instalado é o MariaDB.)
-3. No XAMPP, o usuário `root` vem **sem senha**.
-4. Deixe o XAMPP aberto enquanto usar a API.
-
-> **Conferir no laboratório:** qual dos dois caminhos o laboratório usa; se
-> o serviço do MariaDB liga sozinho ao iniciar o Windows; qual é a senha do
-> `root`; se a porta 3306 já está ocupada por outro programa.
-
-### VS Code: terminal Git Bash e extensão REST Client
-
-1. No VS Code, abra o terminal: menu **Terminal → New Terminal** **(conferir na tela)**.
-2. No canto do terminal, na setinha ao lado do **+**, escolha **Git Bash** **(conferir na tela)**. Use sempre o Git Bash nesta disciplina.
-3. Na barra da esquerda, abra **Extensions**, procure **REST Client** e clique em **Install** **(conferir na tela)**.
-
-> **Conferir no laboratório:** se a extensão REST Client pode ser instalada (ela precisa de internet).
-
-## Parte 4 – Conferir o Node.js
-
-No terminal Git Bash do VS Code, digite:
+**Primeiro, veja se o Node.js já está instalado.** No VS Code, abra o
+terminal: menu **Terminal → New Terminal** **(conferir na tela)**. Digite:
 
 ```bash
 node -v
 ```
 
-Deve aparecer a versão, começando com `v24`:
+Se aparecer `v22`, `v24` ou um número maior, o Node.js já está pronto:
+pule para a parte 4. Siga os passos abaixo se aparecer um número menor,
+como `v18`, ou uma mensagem dizendo que o comando `node` não foi encontrado
+(em inglês ou em português), por exemplo `Command 'node' not found` ou `node: command not found` **(conferir no laboratório)**.
+
+> **Atenção:** se o terminal sugerir `sudo apt install nodejs`, **não**
+> use. Essa é a versão 18, antiga demais para a API.
+
+**Passo 1.** Vá para a sua pasta pessoal (o `~` é o nome curto dela):
+
+```bash
+cd ~
+```
+
+**Passo 2.** Baixe o Node.js 24 (são cerca de 30 MB):
+
+```bash
+curl -fLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+```
+
+Aparece uma barra de progresso. Espere chegar a 100%.
+
+**Passo 3.** Extraia o arquivo baixado (não mostra nada quando dá certo):
+
+```bash
+tar -xf node-v24.23.0-linux-x64.tar.xz
+```
+
+**Passo 4.** Avise o terminal onde o Node.js ficou. Copie a linha inteira,
+com as aspas simples (não mostra nada quando dá certo):
+
+```bash
+echo 'export PATH="$HOME/node-v24.23.0-linux-x64/bin:$PATH"' >> ~/.bashrc
+```
+
+Rode esse comando **uma vez só**. Agora **feche o VS Code e abra de novo**,
+para o terminal ler a mudança.
+
+> **Conferir no laboratório:** se o download do Node.js funciona com a rede
+> da escola; se a pasta pessoal continua lá depois que o computador desliga
+> (se for apagada, os passos 1 a 4 precisam ser feitos de novo).
+
+### Extensão REST Client no VS Code
+
+Na barra da esquerda do VS Code, abra **Extensions**, procure **REST Client** e clique em **Install** **(conferir na tela)**.
+
+> **Conferir no laboratório:** se a extensão REST Client pode ser instalada (ela precisa de internet).
+
+## Parte 4 – Conferir o Node.js
+
+No terminal do VS Code, digite:
+
+```bash
+node -v
+```
+
+Deve aparecer a versão. Com o Node.js da parte 3, é esta:
 
 ```text
 v24.23.0
 ```
 
-O número depois do `v24.` pode ser outro. Agora o `npm`, que vem junto com o Node:
+Se o professor instalou outro Node.js, o número pode ser outro: vale qualquer um a partir de `v22`. Agora o `npm`, que vem junto com o Node:
 
 ```bash
 npm -v
@@ -126,16 +146,14 @@ npm -v
 11.21.3
 ```
 
-Se aparecer `command not found`, feche e abra o VS Code de novo. Se o `npm`
-não funcionar no **PowerShell** ("a execução de scripts foi desabilitada
-neste sistema"), troque o terminal para o **Git Bash** ou o **Prompt de
-Comando**: não mude a configuração do Windows **(conferir no laboratório)**.
+Se aparecer que o comando não foi encontrado, feche e abra o VS Code de novo.
+Se continuar, confira o passo 4 da parte 3.
 
 ## Parte 5 – Ligar a API da Biblioteca
 
-1. Baixe o repositório da disciplina: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Extraia o `.zip`.
+1. Baixe o repositório da disciplina: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. No gerenciador de arquivos, clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**.
 2. No VS Code, abra a pasta `laboratorio-de-software/api-biblioteca` (**File → Open Folder**) **(conferir na tela)**.
-3. Abra o terminal Git Bash (parte 3). Ele já começa dentro da pasta `api-biblioteca`.
+3. Abra o terminal (menu **Terminal → New Terminal**). Ele já começa dentro da pasta `api-biblioteca`.
 
 **Passo 1.** Crie o arquivo de configuração `.env`, copiando o exemplo:
 
@@ -144,12 +162,9 @@ cp .env.example .env
 ```
 
 Esse comando não mostra nada quando dá certo. Abra o arquivo `.env` no
-VS Code e confira a linha `DB_SENHA`:
-
-| Caminho | Como deixar a linha |
-|---|---|
-| A – MariaDB sozinho | `DB_SENHA=` seguido da senha que você anotou |
-| B – XAMPP | `DB_SENHA=` vazio, do jeito que já está |
+VS Code e procure a linha `DB_SENHA=`. Escreva, logo depois do `=`, a senha
+do banco que o professor passar (sem espaço e sem aspas). A linha
+`DB_USUARIO=biblioteca` fica como está.
 
 Salve o arquivo (`Ctrl + S`). O `.env` fica só no seu computador: ele não
 vai para o GitHub.
@@ -230,8 +245,8 @@ Pronto: a API está ligada. **Não feche este terminal.**
 O token muda a cada login. Os dados de exemplo são **fictícios**, e a senha
 `biblioteca123` é só para uso local.
 
-**Sem o REST Client?** Abra um **segundo** terminal Git Bash (o primeiro
-está ocupado com a API) e use o `curl`:
+**Sem o REST Client?** Abra um **segundo** terminal (no VS Code, o botão
+**+** do terminal; o primeiro está ocupado com a API) e use o `curl`:
 
 ```bash
 curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email": "bibliotecaria@exemplo.com", "senha": "biblioteca123"}'
@@ -253,9 +268,10 @@ só precisam ser feitos de novo se a pasta for apagada (veja abaixo).
 Se o computador volta ao estado original quando é desligado, no começo da
 aula em que for usar a API:
 
-1. Baixe o repositório da disciplina de novo (parte 5, item 1).
-2. Na pasta `api-biblioteca`, faça de novo os passos 1 a 4 da parte 5: `cp .env.example .env` (e a senha, se houver), `npm install`, `npm run banco` e `npm start`.
-3. Traga a sua pasta `meu-laboratorio` do GitHub ou do pendrive.
+1. Se o `node -v` não funcionar mais, faça de novo os passos 1 a 4 da parte 3.
+2. Baixe o repositório da disciplina de novo (parte 5, item 1).
+3. Na pasta `api-biblioteca`, faça de novo os passos 1 a 4 da parte 5: `cp .env.example .env` (e a senha do banco), `npm install`, `npm run banco` e `npm start`.
+4. Traga a sua pasta `meu-laboratorio` do GitHub ou do pendrive.
 
 Tempo estimado: **5 a 15 minutos**, dependendo da internet. No fim da aula,
 salve a `meu-laboratorio` **sem** a pasta `node_modules`.
@@ -264,26 +280,24 @@ salve a `meu-laboratorio` **sem** a pasta `node_modules`.
 
 | No terminal aparece | O que fazer |
 |---|---|
-| `bash: node: command not found` | O Node não está instalado, ou o VS Code foi aberto antes da instalação: feche e abra o VS Code. |
+| `Command 'node' not found` ou `node: command not found` (ou em português) | O Node não está instalado (parte 3), ou o VS Code foi aberto antes do passo 4: feche e abra o VS Code. |
+| `Esta API precisa do Node.js 22 ou mais novo, e este computador tem o v18.19.1. Instale o Node.js 24 LTS (veja a aula 01).` | O Node do computador é antigo (o do `apt`). Faça a parte 3 e feche e abra o VS Code. |
 | `Arquivo .env não encontrado. Copie o arquivo .env.example com o nome .env (veja o README).` | Faltou o passo 1: `cp .env.example .env`. |
 | `Cannot find package 'express'` | Faltou o passo 2: `npm install`. |
-| `Não foi possível conectar ao MariaDB em 127.0.0.1:3306. Confira se o serviço do MariaDB está rodando.` | O MariaDB está desligado. XAMPP: **Start** na linha MySQL. MariaDB sozinho: peça ajuda ao professor para iniciar o serviço. |
-| `O MariaDB recusou o usuário "root" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.` | A senha no `.env` está errada: vazia no XAMPP, a senha anotada no MariaDB sozinho. Salve o `.env` e rode o comando de novo. |
+| `Não foi possível conectar ao MariaDB em 127.0.0.1:3306. Confira se o serviço do MariaDB está rodando.` | O MariaDB está desligado. Chame o professor (ele liga com `sudo systemctl start mariadb`). |
+| `O MariaDB recusou o usuário "biblioteca" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.` | A senha no `.env` está errada ou vazia. Escreva a senha que o professor passou, salve o `.env` e rode o comando de novo. |
 | `O banco "biblioteca" não existe. Crie o banco com: npm run banco` | Faltou o passo 3: `npm run banco`. |
 | `A porta 3000 já está em uso. Feche o outro programa (talvez outro terminal com a API) ou mude PORTA no arquivo .env.` | A API já está ligada em outro terminal. Use aquele, ou feche-o com `Ctrl + C`. |
-| A execução de scripts foi desabilitada neste sistema | Você está no PowerShell: troque o terminal para o Git Bash. |
 
 O [README da API](../../api-biblioteca/README.md) tem a lista completa de
 problemas e todas as rotas.
 
 ## Para conferir no laboratório
 
-- [ ] Instalar o Node.js e o MariaDB sem senha de administrador.
-- [ ] O serviço do MariaDB liga sozinho ao iniciar o Windows.
-- [ ] A senha do `root` do MariaDB nas máquinas.
+- [ ] A preparação do laboratório (MariaDB e usuário `biblioteca`) foi feita em todas as máquinas.
+- [ ] O download do Node.js (`curl`) funciona com a rede da escola.
 - [ ] As portas 3000 e 3306 estão livres.
 - [ ] O `npm install` com o proxy da escola, e o tempo dele em cada máquina.
-- [ ] O `npm` no PowerShell (política de execução).
-- [ ] O laboratório apaga os arquivos ao desligar.
+- [ ] A pasta pessoal dos alunos continua lá depois que o computador desliga.
 
 Próxima aula: metodologias de projeto.

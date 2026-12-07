@@ -95,21 +95,32 @@
       <h2>Os programas</h2>
     </header>
     <div class="slide-corpo">
+      <p>Os computadores do laboratório usam <strong>Linux</strong>.</p>
       <table class="tabela">
-        <tr><th>Programa</th><th>Versão</th><th>Para quê</th></tr>
-        <tr><td>Git (com o Git Bash)</td><td>a mais nova</td><td>terminal de todas as aulas</td></tr>
-        <tr><td>VS Code + REST Client</td><td>a mais nova</td><td>editar arquivos e testar a API</td></tr>
-        <tr><td>Node.js</td><td><strong>24 LTS</strong></td><td>rodar a API e, depois, o React</td></tr>
-        <tr><td>MariaDB</td><td>a do laboratório</td><td>o banco de dados</td></tr>
+        <tr><th>Programa</th><th>Para quê</th><th>Quem instala</th></tr>
+        <tr><td>VS Code + REST Client</td><td>editar arquivos e testar a API</td><td>já vem; a extensão, você</td></tr>
+        <tr><td>MariaDB</td><td>o banco de dados</td><td>o professor, antes da aula</td></tr>
+        <tr><td>Node.js <strong>24 LTS</strong></td><td>rodar a API e, depois, o React</td><td>você, na pasta pessoal</td></tr>
       </table>
-      <div class="colunas">
-  <div>
-      <p><strong>Caminho A:</strong> MariaDB instalado sozinho. A senha do <code>root</code> é escolhida na instalação: anote.</p>
-  </div>
-  <div>
-      <p><strong>Caminho B:</strong> XAMPP. Clique em <strong>Start</strong> na linha MySQL. O <code>root</code> vem sem senha.</p>
-  </div>
+      <p><strong>Não use</strong> o <code>sudo apt install nodejs</code>: ele instala o Node.js 18, antigo demais para a API.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Instalar o Node.js na pasta pessoal</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Só se o <code>node -v</code> não mostrar <code>v22</code> ou mais. Sem senha de administrador:</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">cd ~</div>
+        <div class="console-linha comando">curl -fLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz</div>
+        <div class="console-linha comando">tar -xf node-v24.23.0-linux-x64.tar.xz</div>
+        <div class="console-linha comando">echo 'export PATH="$HOME/node-v24.23.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</div>
       </div>
+      <p>Depois, <strong>feche o VS Code e abra de novo</strong>. O último comando é feito uma vez só.</p>
     </div>
   </section>
 
@@ -119,15 +130,15 @@
       <h2>Ligar a API: configuração e instalação</h2>
     </header>
     <div class="slide-corpo">
-      <p>No VS Code, abra a pasta <code>api-biblioteca</code> e o terminal <strong>Git Bash</strong>:</p>
+      <p>No VS Code, abra a pasta <code>api-biblioteca</code> e o terminal (<strong>Terminal → New Terminal</strong>):</p>
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">cp .env.example .env</div>
         <div class="console-linha comando">npm install</div>
         <div class="console-linha">added 91 packages, and audited 92 packages in 462ms</div>
         <div class="console-linha">found 0 vulnerabilities</div>
       </div>
-      <p>Depois do <code>cp</code>, abra o <code>.env</code> e confira <code>DB_SENHA</code>: vazia no XAMPP, a senha anotada no caminho A.</p>
+      <p>Depois do <code>cp</code>, abra o <code>.env</code> e escreva depois de <code>DB_SENHA=</code> a senha do banco que o professor passar.</p>
     </div>
   </section>
 
@@ -138,7 +149,7 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">npm run banco</div>
         <div class="console-linha">Recriando o banco "biblioteca" em 127.0.0.1:3306...</div>
         <div class="console-linha">Pronto! 3 funcionários, 12 alunos, 5 editoras, 15 livros e 10 empréstimos.</div>
@@ -189,6 +200,7 @@
       <div class="erros">
         <div class="erro-item">Faltou copiar o <code>.env</code>:<span class="mensagem">Arquivo .env não encontrado. Copie o arquivo .env.example com o nome .env (veja o README).</span></div>
         <div class="erro-item">Faltou o <code>npm install</code>:<span class="mensagem">Cannot find package 'express'</span></div>
+        <div class="erro-item">Node.js antigo (o do <code>apt</code>):<span class="mensagem">Esta API precisa do Node.js 22 ou mais novo, e este computador tem o v18.19.1. Instale o Node.js 24 LTS (veja a aula 01).</span></div>
         <div class="erro-item">A API já está ligada em outro terminal:<span class="mensagem">A porta 3000 já está em uso. Feche o outro programa (talvez outro terminal com a API) ou mude PORTA no arquivo .env.</span></div>
       </div>
     </div>
@@ -201,8 +213,8 @@
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">MariaDB desligado (XAMPP: <strong>Start</strong> na linha MySQL):<span class="mensagem">Não foi possível conectar ao MariaDB em 127.0.0.1:3306. Confira se o serviço do MariaDB está rodando.</span></div>
-        <div class="erro-item">Senha errada no <code>.env</code>:<span class="mensagem">O MariaDB recusou o usuário "root" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.</span></div>
+        <div class="erro-item">MariaDB desligado (chame o professor):<span class="mensagem">Não foi possível conectar ao MariaDB em 127.0.0.1:3306. Confira se o serviço do MariaDB está rodando.</span></div>
+        <div class="erro-item">Senha errada no <code>.env</code>:<span class="mensagem">O MariaDB recusou o usuário "biblioteca" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.</span></div>
         <div class="erro-item">Faltou criar o banco:<span class="mensagem">O banco "biblioteca" não existe. Crie o banco com: npm run banco</span></div>
       </div>
     </div>
@@ -217,8 +229,8 @@
       <div class="pasta">modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao</div>
       <ol>
         <li>Crie a pasta <code>meu-laboratorio</code>.</li>
-        <li>Confira o Node: <code>node -v</code> e <code>npm -v</code> no Git Bash.</li>
-        <li>Ligue o MariaDB (caminho A ou B).</li>
+        <li>Confira o Node: <code>node -v</code>. Se precisar, instale o Node.js 24 na pasta pessoal.</li>
+        <li>Confira o Node e o npm de novo: <code>node -v</code> e <code>npm -v</code>.</li>
         <li>Na pasta <code>api-biblioteca</code>: <code>.env</code>, <code>npm install</code>, <code>npm run banco</code>, <code>npm start</code>.</li>
         <li>Teste o login com o REST Client.</li>
       </ol>
