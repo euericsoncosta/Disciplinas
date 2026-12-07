@@ -1,0 +1,22 @@
+{
+  "name": "api-biblioteca",
+  "version": "1.0.0",
+  "description": "API da Biblioteca: alunos, funcionários, editoras, livros e empréstimos (material da disciplina Laboratório de Software).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "banco": "node scripts/recriar-banco.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "mysql2": "3.26.1"
+  }
+}

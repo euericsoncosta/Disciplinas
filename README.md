@@ -7,6 +7,7 @@ Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lis
 | Disciplina | Pasta | Aulas | Situação |
 |---|---|:---:|---|
 | Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | **Concluída:** as 80 aulas (módulos 01 a 17) estão entregues |
+| Laboratório de Software | [`laboratorio-de-software`](laboratorio-de-software/) | 60 | **Em andamento:** módulo 01 (aulas 01 a 09) e API da Biblioteca entregues |
 
 Outras disciplinas serão adicionadas a este repositório.
 
@@ -14,4 +15,4 @@ Outras disciplinas serão adicionadas a este repositório.
 
 1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com o Git.
 2. Entre na pasta da sua disciplina e abra o `README.md` dela.
-3. Cada aula fica em uma pasta própria e funciona sozinha: basta abrir o `index.html` no navegador.
+3. Cada aula fica em uma pasta própria. Em Programação Web com JavaScript, basta abrir o `index.html` no navegador; em Laboratório de Software, siga o `README.md` da aula (a aula 01 ensina a instalar o que for preciso).

@@ -1,0 +1,340 @@
+# Requisições de exemplo para a API da Biblioteca.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+
+@api = http://localhost:3000/api
+@token = {{login.response.body.$.token}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "bibliotecaria@exemplo.com",
+  "senha": "biblioteca123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "bibliotecaria@exemplo.com",
+  "senha": "senha-errada"
+}
+
+### Perfil de quem está logado (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/alunos
+
+### Resumo para o painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+# =====================================================================
+# Alunos
+# =====================================================================
+
+### Listar alunos (esperado: 200)
+GET {{api}}/alunos
+Authorization: Bearer {{token}}
+
+### Buscar alunos pelo nome ou matrícula (esperado: 200)
+GET {{api}}/alunos?busca=souza
+Authorization: Bearer {{token}}
+
+### Um aluno pelo id (esperado: 200)
+GET {{api}}/alunos/1
+Authorization: Bearer {{token}}
+
+### Aluno que não existe (esperado: 404)
+GET {{api}}/alunos/999
+Authorization: Bearer {{token}}
+
+### Cadastrar aluno (esperado: 201)
+# @name novoAluno
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Aluno de Teste",
+  "matricula": "2026100",
+  "email": "aluno.teste@exemplo.com",
+  "curso": "Informática",
+  "serie": "1º ano"
+}
+
+### Cadastrar aluno sem os dados obrigatórios (esperado: 400)
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### Cadastrar aluno com matrícula repetida (esperado: 409)
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Outro Aluno",
+  "matricula": "2026001",
+  "curso": "Informática",
+  "serie": "1º ano"
+}
+
+### Alterar o aluno cadastrado acima (esperado: 200)
+PUT {{api}}/alunos/{{novoAluno.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Aluno de Teste",
+  "matricula": "2026100",
+  "email": "aluno.teste@exemplo.com",
+  "curso": "Informática",
+  "serie": "2º ano"
+}
+
+### Excluir o aluno cadastrado acima (esperado: 204)
+DELETE {{api}}/alunos/{{novoAluno.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir aluno que tem empréstimos (esperado: 409)
+DELETE {{api}}/alunos/1
+Authorization: Bearer {{token}}
+
+# =====================================================================
+# Funcionários
+# =====================================================================
+
+### Listar funcionários (esperado: 200)
+GET {{api}}/funcionarios
+Authorization: Bearer {{token}}
+
+### Cadastrar funcionário (esperado: 201)
+# @name novoFuncionario
+POST {{api}}/funcionarios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Funcionário de Teste",
+  "email": "funcionario.teste@exemplo.com",
+  "cargo": "Auxiliar de biblioteca",
+  "senha": "senha-de-teste"
+}
+
+### Alterar funcionário sem trocar a senha (esperado: 200)
+PUT {{api}}/funcionarios/{{novoFuncionario.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Funcionário de Teste",
+  "email": "funcionario.teste@exemplo.com",
+  "cargo": "Bibliotecário"
+}
+
+### Excluir o funcionário cadastrado acima (esperado: 204)
+DELETE {{api}}/funcionarios/{{novoFuncionario.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir o próprio usuário (esperado: 409)
+DELETE {{api}}/funcionarios/1
+Authorization: Bearer {{token}}
+
+# =====================================================================
+# Editoras
+# =====================================================================
+
+### Listar editoras (esperado: 200)
+GET {{api}}/editoras
+Authorization: Bearer {{token}}
+
+### Cadastrar editora (esperado: 201)
+# @name novaEditora
+POST {{api}}/editoras
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Editora de Teste",
+  "cidade": "Sobral"
+}
+
+### Alterar editora (esperado: 200)
+PUT {{api}}/editoras/{{novaEditora.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Editora de Teste",
+  "cidade": "Fortaleza"
+}
+
+### Excluir editora (esperado: 204)
+DELETE {{api}}/editoras/{{novaEditora.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir editora que tem livros (esperado: 409)
+DELETE {{api}}/editoras/1
+Authorization: Bearer {{token}}
+
+# =====================================================================
+# Livros
+# =====================================================================
+
+### Listar livros (esperado: 200)
+GET {{api}}/livros
+Authorization: Bearer {{token}}
+
+### Buscar livros pelo título, autor ou ISBN (esperado: 200)
+GET {{api}}/livros?busca=farol
+Authorization: Bearer {{token}}
+
+### Um livro pelo id (esperado: 200)
+GET {{api}}/livros/6
+Authorization: Bearer {{token}}
+
+### Cadastrar livro (esperado: 201)
+# @name novoLivro
+POST {{api}}/livros
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Livro de Teste",
+  "autor": "Autora Fictícia",
+  "isbn": "978-0-00-000100-0",
+  "ano": 2024,
+  "quantidade": 2,
+  "editora_id": 1
+}
+
+### Cadastrar livro com editora que não existe (esperado: 400)
+POST {{api}}/livros
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Outro Livro",
+  "autor": "Autor Fictício",
+  "isbn": "978-0-00-000101-0",
+  "ano": 2024,
+  "quantidade": 1,
+  "editora_id": 999
+}
+
+### Alterar livro (esperado: 200)
+PUT {{api}}/livros/{{novoLivro.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Livro de Teste",
+  "autor": "Autora Fictícia",
+  "isbn": "978-0-00-000100-0",
+  "ano": 2024,
+  "quantidade": 3,
+  "editora_id": 1
+}
+
+### Excluir livro (esperado: 204)
+DELETE {{api}}/livros/{{novoLivro.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+# =====================================================================
+# Empréstimos
+# =====================================================================
+
+### Listar empréstimos (esperado: 200)
+GET {{api}}/emprestimos
+Authorization: Bearer {{token}}
+
+### Só os atrasados (esperado: 200)
+# Outros filtros: agendado, emprestado, devolvido
+GET {{api}}/emprestimos?status=atrasado
+Authorization: Bearer {{token}}
+
+### Agendar: o aluno vai retirar o livro depois (esperado: 201)
+# A data precisa ser de hoje em diante, no formato AAAA-MM-DD.
+# @name agendamento
+POST {{api}}/emprestimos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 1,
+  "livro_id": 2,
+  "status": "agendado",
+  "data_retirada_prevista": "2099-12-31"
+}
+
+### Registrar a retirada do livro agendado (esperado: 200)
+PUT {{api}}/emprestimos/{{agendamento.response.body.$.id}}/retirada
+Authorization: Bearer {{token}}
+
+### Retirada de novo (esperado: 409)
+PUT {{api}}/emprestimos/{{agendamento.response.body.$.id}}/retirada
+Authorization: Bearer {{token}}
+
+### Mudar a data de devolução prevista (esperado: 200)
+PUT {{api}}/emprestimos/{{agendamento.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "data_devolucao_prevista": "2099-12-31"
+}
+
+### Registrar a devolução (esperado: 200)
+PUT {{api}}/emprestimos/{{agendamento.response.body.$.id}}/devolucao
+Authorization: Bearer {{token}}
+
+### Devolução de novo (esperado: 409)
+PUT {{api}}/emprestimos/{{agendamento.response.body.$.id}}/devolucao
+Authorization: Bearer {{token}}
+
+### Emprestar agora: o aluno já leva o livro (esperado: 201)
+# A devolução prevista fica para daqui a 7 dias.
+# @name emprestimoAgora
+POST {{api}}/emprestimos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 2,
+  "livro_id": 1,
+  "status": "emprestado"
+}
+
+### Excluir empréstimo com o livro ainda com o aluno (esperado: 409)
+DELETE {{api}}/emprestimos/{{emprestimoAgora.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Emprestar livro sem exemplar disponível (esperado: 409)
+POST {{api}}/emprestimos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 3,
+  "livro_id": 6,
+  "status": "emprestado"
+}

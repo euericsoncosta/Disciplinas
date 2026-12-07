@@ -1,0 +1,222 @@
+# Laboratório de Software
+
+Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulo 01 entregue (aulas 01 a 09)**
+
+## Visão geral
+
+Nesta disciplina a turma planeja, analisa e constrói um sistema de verdade:
+o **Sistema de Agendamento para Biblioteca**. Depois, cada equipe faz o
+próprio projeto com o mesmo processo.
+
+O caminho tem três partes:
+
+1. **Planejar** (módulo 01): metodologias, tempo, equipe, plano de projeto e painel.
+2. **Analisar** (módulo 02): briefing, requisitos, casos de uso, modelagem e dicionário de dados da biblioteca, até ver o banco e a API funcionando.
+3. **Construir** (módulos 03 a 07): JavaScript moderno, React e as telas do sistema, que conversam com a API pronta.
+
+> **Princípios da disciplina**
+>
+> - O aluno **não escreve CSS** nem **back-end**. A [API da Biblioteca](api-biblioteca/) vem pronta, com banco e documentação; as telas usam classes de estilo prontas.
+> - Cada aula diz **exatamente quais arquivos** o aluno edita.
+> - Cada aula usa só o que já foi ensinado (tabela [O que cada módulo pode usar](#o-que-cada-módulo-pode-usar)).
+> - React só com componentes de função e os hooks `useState` e `useEffect`. Sem classes, sem TypeScript, sem bibliotecas de estado, de componentes ou de CSS, sem rotas.
+> - Projeto React com Vite e o mínimo de instalações. A pasta `node_modules` nunca vai para o repositório.
+
+## Como usar
+
+### Aluno
+
+1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair tudo**. Quem sabe Git pode clonar.
+2. Na tabela [As 60 aulas](#as-60-aulas), clique no número da aula e leia o `README.md` dela.
+3. Faça só o que a aula pede, **nos arquivos que ela indica**.
+4. Guarde o seu trabalho na sua pasta **`meu-laboratorio`** (veja a [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)), nunca dentro da pasta baixada: ela é substituída quando você baixa de novo.
+5. No fim de cada aula, salve a pasta `meu-laboratorio` no seu GitHub ou num pendrive.
+
+**Dados pessoais:** em todos os exercícios e projetos, use dados **fictícios**. E-mails de exemplo terminam sempre em `@exemplo.com`.
+
+### Se o laboratório apaga os arquivos (conferir no laboratório)
+
+Em alguns laboratórios, o computador volta ao estado original quando é
+desligado. Se for o caso:
+
+| Quando | O que fazer | Tempo estimado |
+|---|---|---|
+| Fim da aula | Copiar a pasta `meu-laboratorio` para o GitHub ou o pendrive, **sem** a pasta `node_modules` (a partir do módulo 04) | 2 minutos |
+| Começo da aula | Baixar o repositório da disciplina de novo e trazer a pasta `meu-laboratorio` do GitHub ou do pendrive | 3 a 5 minutos |
+| Começo da aula, se for usar a API | Na pasta `api-biblioteca`: `cp .env.example .env` (e a senha do banco, se houver), `npm install`, `npm run banco` | 3 a 10 minutos |
+| Começo da aula, a partir do módulo 04 | Na pasta do projeto React: `npm install` | 2 a 10 minutos |
+
+Os tempos são **estimativas** e dependem da internet da escola. O
+`npm install` precisa de internet. A [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)
+tem o passo a passo da API; a aula 25 terá o do projeto React.
+
+### O `npm` não funciona no PowerShell
+
+Se aparecer uma mensagem de que "a execução de scripts foi desabilitada
+neste sistema", é a política de execução do PowerShell bloqueando o `npm`.
+Não mude a configuração do Windows: use o **Git Bash** (recomendado em todas
+as aulas) ou o **Prompt de Comando**, onde o `npm` funciona normalmente.
+**(conferir no laboratório)**
+
+## Professor
+
+### Arquivos e pastas
+
+- Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/`, com numeração contínua (01 a 60).
+- As aulas do módulo 01 são documentos: o aluno edita arquivos Markdown (`.md`) que copia para a pasta `meu-laboratorio`. Cada README de aula diz qual arquivo copiar e editar.
+- [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto e painel). Os modelos de requisitos e de dicionário de dados chegam com o módulo 02.
+- [`api-biblioteca/`](api-biblioteca/) é a API pronta, usada do módulo 02 em diante. O README dela explica a instalação, todas as rotas e os erros.
+- **Gabaritos, exemplos preenchidos e critérios de correção não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
+- **Dados:** todos os exemplos usam pessoas e dados fictícios.
+
+### Slides
+
+- Cada módulo tem a pasta `modulo-NN-tema/slides/`, com `index.html`, `slides.css` e `slides.js`. Os links estão na tabela [Módulos](#módulos).
+- Para apresentar: abra o `slides/index.html` no navegador, direto da pasta baixada (não precisa de internet). Avance com as setas, a barra de espaço, um clique no slide ou os botões da barra de baixo. `Home` volta ao primeiro slide, `End` vai ao último e `F` liga e desliga a tela cheia.
+- Para gerar PDF: no navegador, `Ctrl + P` e escolha **Salvar como PDF**. Sai um slide por página, com as cores.
+- [`_modelo/slides/`](_modelo/slides/) é a fonte única do motor (`slides.css` e `slides.js`): cada módulo tem uma cópia idêntica. O `slides.js` é ferramenta do professor, não material de estudo.
+
+### Versões testadas
+
+| Programa | Recomendado | Testado com |
+|---|---|---|
+| Node.js | 24 LTS | 22.23.5, 24.23.0 e 26.14.0 |
+| MariaDB | a do laboratório | 10.11.14 |
+
+O XAMPP traz uma versão mais antiga do MariaDB **(conferir no laboratório)**.
+
+### O que cada módulo pode usar
+
+Cada aula usa só o que já foi ensinado até ela:
+
+| Desde a aula | Recurso |
+|:---:|---|
+| 01 | terminal (Git Bash): `cd`, `cp`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
+| 15 | `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
+| 18 e 19 | revisão: variáveis, condicionais, laços, funções, vetores e objetos |
+| 20 | arrow function (`=>`) |
+| 21 | `map` e `filter` |
+| 22 | desestruturação e spread (`...`) |
+| 23 | `import` e `export` |
+| 24 | `fetch`, `async` e `await`, `JSON` |
+| 26 | componente de função e JSX, `className` com as classes prontas |
+| 27 | props |
+| 28 | `useState` e eventos (`onClick`, `onChange`) |
+| 29 | listas com `map` e `key` |
+| 30 | renderização condicional (`&&` e ternário no JSX) |
+| 31 | formulário controlado (`onSubmit`, `preventDefault`) |
+| 32 | `useEffect` para buscar dados |
+
+**Nunca usados** (fora do programa): componentes de classe, TypeScript,
+outros hooks além de `useState` e `useEffect`, bibliotecas de estado, de
+componentes, de CSS ou de rotas, `axios`, CSS escrito pelo aluno,
+código de back-end escrito pelo aluno.
+
+### Para conferir
+
+Trechos que dependem da tela de um programa ou site, ou dos computadores da
+escola, estão marcados no texto como **(conferir na tela)** ou **(conferir
+no laboratório)**. A lista completa está no repositório privado do professor.
+
+## Ementa e módulos
+
+| Conteúdo da ementa | Onde aparece |
+|---|---|
+| Planejamento de projetos: metodologias, gestão do tempo, trabalho em equipe, plano de projeto | Módulo 01 |
+| Processo de desenvolvimento: fases e painel de desenvolvimento | Módulo 01 |
+| Análise do sistema (Sistema de Agendamento para Biblioteca): briefing, requisitos, casos de uso | Módulo 02 |
+| Modelagem conceitual e lógica, dicionário de dados | Módulo 02 |
+| Codificação: base de dados | Módulo 02 (o banco da biblioteca pronto, consultado com `SELECT`) |
+| Codificação: scripts | Módulo 03 (JavaScript moderno) e módulos 04 a 06 |
+| Codificação: páginas | Módulos 04 a 06 (React) |
+| Codificação: estilos | Módulos 05 e 06 (classes prontas, aplicadas com `className`) |
+| Codificação: integração | Módulos 05 e 06 (telas conversando com a API) |
+| Codificação: testes | Módulos 05 e 06 (tabelas de teste manual) |
+| Projeto em equipe e apresentação | Módulos 06 e 07 |
+
+## Módulos
+
+| Módulo | Tema | Aulas | Pasta | Slides |
+|:---:|---|:---:|---|:---:|
+| 01 | Planejamento de projetos | 01 a 09 | [`modulo-01-planejamento-de-projetos`](modulo-01-planejamento-de-projetos/) | [abrir](modulo-01-planejamento-de-projetos/slides/index.html) |
+| 02 | Análise do sistema e API | 10 a 17 | pendente | pendente |
+| 03 | JavaScript moderno | 18 a 24 | pendente | pendente |
+| 04 | Base do React | 25 a 33 | pendente | pendente |
+| 05 | Projeto Biblioteca | 34 a 44 | pendente | pendente |
+| 06 | Projeto das equipes | 45 a 56 | pendente | pendente |
+| 07 | Fechamento | 57 a 60 | pendente | pendente |
+
+## As 60 aulas
+
+Avaliações, pesos e datas: definidos pelo professor.
+
+| Aula | Título | Módulo | Tipo | Situação |
+|:---:|---|:---:|---|---|
+| [01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/) | Apresentação da disciplina e instalação | 01 | Roteiro | entregue |
+| [02](modulo-01-planejamento-de-projetos/aula-02-metodologias-de-projeto/) | Metodologias de projeto | 01 | Aula | entregue |
+| [03](modulo-01-planejamento-de-projetos/aula-03-gestao-do-tempo/) | Gestão do tempo | 01 | Aula | entregue |
+| [04](modulo-01-planejamento-de-projetos/aula-04-trabalho-em-equipe/) | Trabalho em equipe | 01 | Aula | entregue |
+| [05](modulo-01-planejamento-de-projetos/aula-05-plano-de-projeto/) | Plano de projeto | 01 | Aula | entregue |
+| [06](modulo-01-planejamento-de-projetos/aula-06-fases-de-desenvolvimento/) | Fases do desenvolvimento | 01 | Aula | entregue |
+| [07](modulo-01-planejamento-de-projetos/aula-07-painel-de-desenvolvimento/) | Painel de desenvolvimento | 01 | Aula | entregue |
+| [08](modulo-01-planejamento-de-projetos/aula-08-atividade-plano-de-projeto/) | Atividade: plano de projeto | 01 | Atividade | entregue |
+| [09](modulo-01-planejamento-de-projetos/aula-09-atividade-e-correcao/) | Atividade: painel, e correção | 01 | Atividade e correção | entregue |
+| 10 | Briefing da biblioteca | 02 | Aula | pendente |
+| 11 | Requisitos e casos de uso | 02 | Aula | pendente |
+| 12 | Modelagem conceitual | 02 | Aula | pendente |
+| 13 | Modelagem lógica | 02 | Aula | pendente |
+| 14 | Dicionário de dados | 02 | Aula | pendente |
+| 15 | Banco e API rodando | 02 | Roteiro | pendente |
+| 16 | Documentação e endpoints | 02 | Aula | pendente |
+| 17 | Login, token e atividade | 02 | Atividade | pendente |
+| 18 | Revisão: variáveis, condicionais e laços | 03 | Aula | pendente |
+| 19 | Revisão: funções, vetores e objetos | 03 | Aula | pendente |
+| 20 | Arrow function | 03 | Aula | pendente |
+| 21 | `map` e `filter` | 03 | Aula | pendente |
+| 22 | Desestruturação e spread | 03 | Aula | pendente |
+| 23 | Módulos: `import` e `export` | 03 | Aula | pendente |
+| 24 | `fetch`, `async` e `await` | 03 | Aula | pendente |
+| 25 | Projeto com Vite | 04 | Roteiro | pendente |
+| 26 | Componente e JSX | 04 | Aula | pendente |
+| 27 | Props | 04 | Aula | pendente |
+| 28 | Estado e eventos | 04 | Aula | pendente |
+| 29 | Listas: `map` e `key` | 04 | Aula | pendente |
+| 30 | Renderização condicional | 04 | Aula | pendente |
+| 31 | Formulário controlado | 04 | Aula | pendente |
+| 32 | `useEffect`: buscar dados | 04 | Aula | pendente |
+| 33 | Atividade e correção | 04 | Atividade e correção | pendente |
+| 34 | Tela de login | 05 | Aula | pendente |
+| 35 | Guardar e enviar o token | 05 | Aula | pendente |
+| 36 | Layout e painel inicial | 05 | Aula | pendente |
+| 37 | Alunos: listar | 05 | Aula | pendente |
+| 38 | Alunos: cadastrar | 05 | Aula | pendente |
+| 39 | Alunos: editar | 05 | Aula | pendente |
+| 40 | Alunos: excluir | 05 | Aula | pendente |
+| 41 | Atividade: livros, parte 1 | 05 | Atividade | pendente |
+| 42 | Atividade: livros, parte 2 | 05 | Atividade | pendente |
+| 43 | Correção: livros | 05 | Correção | pendente |
+| 44 | Ajustes, mensagens e testes | 05 | Aula | pendente |
+| 45 | Escolha da API | 06 | Projeto | pendente |
+| 46 | Plano e painel | 06 | Projeto | pendente |
+| 47 | Telas e login | 06 | Projeto | pendente |
+| 48 | Entrega parcial 1 | 06 | Projeto | pendente |
+| 49 | Listagens | 06 | Projeto | pendente |
+| 50 | Cadastros | 06 | Projeto | pendente |
+| 51 | Entrega parcial 2 | 06 | Projeto | pendente |
+| 52 | Edição e exclusão | 06 | Projeto | pendente |
+| 53 | Integração completa | 06 | Projeto | pendente |
+| 54 | Testes das telas | 06 | Projeto | pendente |
+| 55 | Ajustes finais | 06 | Projeto | pendente |
+| 56 | Entrega parcial 3 | 06 | Projeto | pendente |
+| 57 | Projeto no repositório | 07 | Roteiro | pendente |
+| 58 | Apresentações, parte 1 | 07 | Projeto | pendente |
+| 59 | Apresentações, parte 2 | 07 | Projeto | pendente |
+| 60 | Feedback e encerramento | 07 | Aula | pendente |
+
+## Tipos de aula
+
+- **Roteiro:** só o `README.md`, com o passo a passo, os comandos e a saída esperada de cada um.
+- **Aula:** conceito + prática guiada. O `README.md` traz objetivo, conceito, exemplo, prática (com o arquivo a editar) e resultado esperado.
+- **Atividade:** enunciado, arquivos de partida e critérios do que precisa estar pronto.
+- **Atividade e correção:** enunciado e, abaixo, o roteiro da correção com a lista de conferência.
+- **Projeto:** cada equipe trabalha no próprio projeto, com um roteiro por aula.

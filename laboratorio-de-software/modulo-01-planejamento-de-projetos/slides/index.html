@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 01 · Planejamento de projetos</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 01 · Planejamento de projetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 01 a 09</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>instalar o Node.js e o MariaDB e ligar a <strong>API da Biblioteca</strong>;</li>
+        <li>comparar <strong>cascata</strong>, <strong>Scrum</strong> e <strong>Kanban</strong>;</li>
+        <li>dividir o trabalho, estimar, priorizar e montar um <strong>cronograma</strong>;</li>
+        <li>combinar papéis e regras de uma <strong>equipe</strong>;</li>
+        <li>escrever um <strong>plano de projeto</strong> e montar um <strong>painel</strong> de tarefas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Apresentação e instalação</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer a disciplina e o projeto do semestre, criar a pasta <code>meu-laboratorio</code> e deixar a API da Biblioteca rodando no computador.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>O projeto do semestre</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>Sistema de Agendamento para Biblioteca</strong>: cadastrar alunos e livros, agendar a retirada de um livro e controlar empréstimos e devoluções.</p>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Telas (front-end)</h3>o que a bibliotecária vê; vocês fazem em <strong>React</strong>, a partir do módulo 04</div>
+        <div class="seta">⇄</div>
+        <div class="caixa"><h3>API (back-end)</h3>recebe os pedidos e responde; <strong>vem pronta</strong></div>
+        <div class="seta">⇄</div>
+        <div class="caixa"><h3>Banco MariaDB</h3>guarda os dados; <strong>vem pronto</strong></div>
+      </div>
+      <div class="receita">Nesta disciplina ninguém escreve back-end nem CSS: o visual também vem pronto.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Os 7 módulos</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Módulo</th><th>Aulas</th><th>O que vamos fazer</th></tr>
+        <tr><td>01</td><td>01 a 09</td><td>planejar: metodologias, tempo, equipe, plano e painel</td></tr>
+        <tr><td>02</td><td>10 a 17</td><td>analisar o sistema da biblioteca; banco e API funcionando</td></tr>
+        <tr><td>03</td><td>18 a 24</td><td>revisar JavaScript e aprender o JavaScript do React</td></tr>
+        <tr><td>04</td><td>25 a 33</td><td>a base do React</td></tr>
+        <tr><td>05</td><td>34 a 44</td><td>as telas do sistema da biblioteca</td></tr>
+        <tr><td>06</td><td>45 a 56</td><td>o projeto da sua equipe</td></tr>
+        <tr><td>07</td><td>57 a 60</td><td>publicar e apresentar</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>A sua pasta de trabalho</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Crie a pasta <code>meu-laboratorio</code> em <strong>Documentos</strong>: sem acento e sem espaço.</li>
+        <li>Todo trabalho da disciplina fica nela.</li>
+        <li>No fim de <strong>toda</strong> aula: copie a pasta para o seu GitHub ou um pendrive.</li>
+        <li>A pasta baixada do GitHub <strong>não</strong> guarda trabalho: ela é substituída quando você baixa de novo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Os programas</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Programa</th><th>Versão</th><th>Para quê</th></tr>
+        <tr><td>Git (com o Git Bash)</td><td>a mais nova</td><td>terminal de todas as aulas</td></tr>
+        <tr><td>VS Code + REST Client</td><td>a mais nova</td><td>editar arquivos e testar a API</td></tr>
+        <tr><td>Node.js</td><td><strong>24 LTS</strong></td><td>rodar a API e, depois, o React</td></tr>
+        <tr><td>MariaDB</td><td>a do laboratório</td><td>o banco de dados</td></tr>
+      </table>
+      <div class="colunas">
+  <div>
+      <p><strong>Caminho A:</strong> MariaDB instalado sozinho. A senha do <code>root</code> é escolhida na instalação: anote.</p>
+  </div>
+  <div>
+      <p><strong>Caminho B:</strong> XAMPP. Clique em <strong>Start</strong> na linha MySQL. O <code>root</code> vem sem senha.</p>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Ligar a API: configuração e instalação</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>No VS Code, abra a pasta <code>api-biblioteca</code> e o terminal <strong>Git Bash</strong>:</p>
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">cp .env.example .env</div>
+        <div class="console-linha comando">npm install</div>
+        <div class="console-linha">added 91 packages, and audited 92 packages in 462ms</div>
+        <div class="console-linha">found 0 vulnerabilities</div>
+      </div>
+      <p>Depois do <code>cp</code>, abra o <code>.env</code> e confira <code>DB_SENHA</code>: vazia no XAMPP, a senha anotada no caminho A.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Ligar a API: banco e servidor</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Git Bash</div>
+        <div class="console-linha comando">npm run banco</div>
+        <div class="console-linha">Recriando o banco "biblioteca" em 127.0.0.1:3306...</div>
+        <div class="console-linha">Pronto! 3 funcionários, 12 alunos, 5 editoras, 15 livros e 10 empréstimos.</div>
+        <div class="console-linha comando">npm start</div>
+        <div class="console-linha">API da Biblioteca rodando em http://localhost:3000</div>
+        <div class="console-linha">Para parar, aperte Ctrl+C neste terminal.</div>
+      </div>
+      <p>Deixe esse terminal aberto. Para desligar a API: <code>Ctrl + C</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Testar o login</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <ol>
+        <li>Abra o <code>requisicoes.http</code> no VS Code.</li>
+        <li>Clique em <strong>Send Request</strong> em cima do login.</li>
+        <li>Resposta: <code>HTTP/1.1 200 OK</code>, um <code>token</code> e os dados da funcionária.</li>
+      </ol>
+  </div>
+  <div>
+      <pre class="miudo" data-aula="01" data-lingua="json"><code>{
+  "token": "eyJhbGciOi...",
+  "funcionario": {
+    "id": 1,
+    "nome": "Marta Ribeiro Lopes",
+    "email": "bibliotecaria@exemplo.com",
+    "cargo": "Bibliotecária"
+  }
+}</code></pre>
+  </div>
+      </div>
+      <p>Usuário de exemplo, só para uso local: <code>bibliotecaria@exemplo.com</code>, senha <code>biblioteca123</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Erros comuns: arquivos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou copiar o <code>.env</code>:<span class="mensagem">Arquivo .env não encontrado. Copie o arquivo .env.example com o nome .env (veja o README).</span></div>
+        <div class="erro-item">Faltou o <code>npm install</code>:<span class="mensagem">Cannot find package 'express'</span></div>
+        <div class="erro-item">A API já está ligada em outro terminal:<span class="mensagem">A porta 3000 já está em uso. Feche o outro programa (talvez outro terminal com a API) ou mude PORTA no arquivo .env.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Erros comuns: banco</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">MariaDB desligado (XAMPP: <strong>Start</strong> na linha MySQL):<span class="mensagem">Não foi possível conectar ao MariaDB em 127.0.0.1:3306. Confira se o serviço do MariaDB está rodando.</span></div>
+        <div class="erro-item">Senha errada no <code>.env</code>:<span class="mensagem">O MariaDB recusou o usuário "root" ou a senha. Confira DB_USUARIO e DB_SENHA no arquivo .env.</span></div>
+        <div class="erro-item">Faltou criar o banco:<span class="mensagem">O banco "biblioteca" não existe. Crie o banco com: npm run banco</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 01</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao</div>
+      <ol>
+        <li>Crie a pasta <code>meu-laboratorio</code>.</li>
+        <li>Confira o Node: <code>node -v</code> e <code>npm -v</code> no Git Bash.</li>
+        <li>Ligue o MariaDB (caminho A ou B).</li>
+        <li>Na pasta <code>api-biblioteca</code>: <code>.env</code>, <code>npm install</code>, <code>npm run banco</code>, <code>npm start</code>.</li>
+        <li>Teste o login com o REST Client.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Metodologias de projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> saber o que é um projeto e comparar três jeitos de organizar o trabalho: cascata, Scrum e Kanban.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Projeto ou rotina?</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th></th><th>Projeto</th><th>Rotina</th></tr>
+        <tr><td>Tem data para acabar?</td><td>sim</td><td>não</td></tr>
+        <tr><td>O resultado é novo?</td><td>sim</td><td>não, é sempre igual</td></tr>
+        <tr><td>Exemplo</td><td>criar o site da feira de profissões</td><td>fazer a chamada todo dia</td></tr>
+      </table>
+      <p><strong>Metodologia:</strong> o combinado sobre <strong>como</strong> a equipe trabalha: em que ordem, quem faz o quê e quando o trabalho é revisado.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Cascata</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="02" data-lingua="text"><code>requisitos → análise → projeto → codificação → testes → entrega</code></pre>
+      <ul>
+        <li>As fases acontecem <strong>uma depois da outra</strong>, sem voltar.</li>
+        <li><strong>Bom quando</strong> o cliente sabe exatamente o que quer, e isso não muda.</li>
+        <li><strong>Problema:</strong> o cliente só vê o sistema no final. Erro de entendimento aparece tarde e custa caro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Scrum</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <table class="tabela">
+        <tr><th>Papel</th><th>Quem é</th></tr>
+        <tr><td>Dono do produto</td><td>fala pelo cliente e decide o que é mais importante</td></tr>
+        <tr><td>Scrum Master</td><td>ajuda a equipe a seguir o combinado</td></tr>
+        <tr><td>Desenvolvedores</td><td>analisam, programam e testam</td></tr>
+      </table>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>Evento</th><th>O que acontece</th></tr>
+        <tr><td>Sprint</td><td>ciclo curto e fixo; no fim, uma parte funcionando</td></tr>
+        <tr><td>Reunião diária</td><td>o que fiz, o que vou fazer, o que me impede</td></tr>
+        <tr><td>Revisão</td><td>mostrar ao cliente o que ficou pronto</td></tr>
+        <tr><td>Retrospectiva</td><td>como a equipe trabalhou e o que melhorar</td></tr>
+      </table>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Kanban</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>A fazer</h3>tarefas combinadas</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Fazendo</h3>no máximo 3 cartões</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Feito</h3>terminadas e testadas</div>
+      </div>
+      <ul>
+        <li>Cada tarefa é um <strong>cartão</strong> que anda da esquerda para a direita.</li>
+        <li>Não tem sprint: o trabalho <strong>flui</strong> o tempo todo.</li>
+        <li><strong>Limite</strong> na coluna Fazendo: ninguém começa tudo e termina nada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Comparando, e como vamos trabalhar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th></th><th>Cascata</th><th>Scrum</th><th>Kanban</th></tr>
+        <tr><td>Entregas</td><td>uma, no final</td><td>uma por sprint</td><td>contínuas</td></tr>
+        <tr><td>Mudança no meio</td><td>difícil</td><td>na próxima sprint</td><td>quando surgir</td></tr>
+      </table>
+      <ul>
+        <li><strong>Fases com ordem:</strong> entender e analisar (módulos 01 e 02) antes de construir.</li>
+        <li><strong>Entregas parciais</strong> no projeto das equipes (módulo 06), como sprints.</li>
+        <li><strong>Painel Kanban</strong> em cada equipe (aula 07).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Escrevendo em Markdown</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="02" data-lingua="md"><code># Título
+## Subtítulo
+**negrito**
+- item de lista
+- [ ] tarefa a fazer
+- [x] tarefa feita
+| Situação | Resposta |
+|---|---|
+| fazer a chamada | rotina |</code></pre>
+  </div>
+  <div>
+      <ul>
+        <li>Os exercícios são arquivos <code>.md</code>.</li>
+        <li>Pré-visualização no VS Code: <code>Ctrl + Shift + V</code>.</li>
+        <li>Tabela: cada linha começa e termina com <code>|</code>; a segunda linha separa o cabeçalho.</li>
+      </ul>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 02</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-02-metodologias-de-projeto</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-02.md</code>.</li>
+        <li>Responda embaixo de cada questão.</li>
+        <li>Confira as tabelas com <code>Ctrl + Shift + V</code>.</li>
+        <li>Salve e guarde a pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Gestão do tempo</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> dividir um trabalho em tarefas, estimar o tempo de cada uma, escolher o que é mais importante e montar um cronograma.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Dividir para estimar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>Regra:</strong> divida até cada tarefa caber em <strong>uma aula</strong>. Exemplo: agenda da quadra esportiva.</p>
+      <div class="caixas">
+        <div class="caixa forte"><h3>Fazer a tela de reservas</h3>grande demais para estimar</div>
+        <div class="seta">→</div>
+        <div class="caixa">mostrar os horários do dia · escolher um horário livre · confirmar a reserva · mostrar mensagem de sucesso</div>
+      </div>
+      <ul>
+        <li>Estime em <strong>aulas</strong> (50 minutos) e compare com o que você já fez.</li>
+        <li>Some uma <strong>margem</strong>: imprevistos acontecem.</li>
+        <li>Estimativa não é promessa: passou muito do previsto, avise cedo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Priorizar: MoSCoW</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Prioridade</th><th>Significa</th><th>Na agenda da quadra</th></tr>
+        <tr><td><strong>Tem que ter</strong></td><td>sem isso o sistema não serve</td><td>reservar um horário</td></tr>
+        <tr><td><strong>Deveria ter</strong></td><td>importante, mas dá para entregar sem</td><td>cancelar uma reserva</td></tr>
+        <tr><td><strong>Poderia ter</strong></td><td>se sobrar tempo</td><td>foto da quadra na tela</td></tr>
+        <tr><td><strong>Não vai ter agora</strong></td><td>fica para outra versão</td><td>aplicativo de celular</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Cronograma e marcos</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Aula</th><th>Tarefa</th><th>Responsável</th><th>Estimativa</th></tr>
+        <tr><td>1</td><td>mostrar os horários do dia</td><td>Davi</td><td>1 aula</td></tr>
+        <tr><td>2</td><td>escolher um horário livre e confirmar</td><td>Davi e Bia</td><td>1 aula</td></tr>
+        <tr><td>3</td><td>cancelar uma reserva</td><td>Bia</td><td>1 aula</td></tr>
+        <tr><td>4</td><td>testar tudo e corrigir</td><td>todos</td><td>1 aula</td></tr>
+      </table>
+      <p><strong>Marco:</strong> ponto em que algo precisa estar pronto ("na aula 2, já dá para reservar"). Mostra cedo se o projeto atrasou.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 03</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-03-gestao-do-tempo</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-03.md</code>.</li>
+        <li>Leia a situação do <strong>mural de avisos</strong>.</li>
+        <li>Divida, priorize e monte o cronograma das 4 aulas.</li>
+        <li>Salve e guarde a pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 04</p>
+      <h2>Trabalho em equipe</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> formar a equipe, dividir os papéis e escrever os combinados de como a equipe vai trabalhar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 04</p>
+      <h2>Papéis e a conversa rápida</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <table class="tabela">
+        <tr><th>Papel</th><th>O que faz</th></tr>
+        <tr><td>Líder</td><td>puxa a conversa rápida, cuida do painel, avisa quando a equipe trava</td></tr>
+        <tr><td>Dono do produto</td><td>conhece o pedido do cliente, decide a prioridade, confere o que ficou pronto</td></tr>
+        <tr><td>Desenvolvedores</td><td>fazem as tarefas: escrevem, programam e testam</td></tr>
+      </table>
+  </div>
+  <div>
+      <p><strong>Conversa rápida</strong>: 5 minutos, em pé, no começo da aula. Cada pessoa responde:</p>
+      <ol>
+        <li>O que eu fiz na aula passada?</li>
+        <li>O que eu vou fazer hoje?</li>
+        <li>Tem alguma coisa me impedindo?</li>
+      </ol>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 04</p>
+      <h2>Acordo da equipe e conflitos</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <p><strong>Acordo:</strong> combinados curtos que todos aceitam. Exemplos:</p>
+      <ul>
+        <li>Avisar no grupo se for faltar.</li>
+        <li>Não apagar o trabalho de um colega sem conversar.</li>
+        <li>Travou 10 minutos? Pedir ajuda.</li>
+      </ul>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>Em vez de</th><th>Tente</th></tr>
+        <tr><td>"Você nunca faz nada."</td><td>"A tarefa do login está parada desde terça. O que está atrapalhando?"</td></tr>
+        <tr><td>Reclamar com outra equipe</td><td>Levar à conversa da equipe ou ao professor</td></tr>
+      </table>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 04</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-04-trabalho-em-equipe</div>
+      <ol>
+        <li>Reúna-se com a equipe formada pelo professor (3 a 5 pessoas).</li>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-04.md</code>.</li>
+        <li>Em equipe: papéis e pelo menos 5 combinados.</li>
+        <li>Individual: as situações da parte 3.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 05</p>
+      <h2>Plano de projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer as partes de um plano de projeto e preencher as principais a partir de uma situação real.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 05</p>
+      <h2>As 9 partes do plano</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>Pergunta</th></tr>
+        <tr><td>1. Problema</td><td>O que incomoda hoje, e quem sofre com isso?</td></tr>
+        <tr><td>2. Objetivo</td><td>O que o sistema vai resolver? (frase com verbo)</td></tr>
+        <tr><td>3. Quem vai usar</td><td>Que usuários existem e o que cada um faz?</td></tr>
+        <tr><td>4. Escopo</td><td>O que está <strong>dentro</strong> e o que está <strong>fora</strong>?</td></tr>
+        <tr><td>5. Entregas</td><td>O que vai estar funcionando, e em que aula?</td></tr>
+        <tr><td>6 e 7. Equipe e cronograma</td><td>Quem faz o quê, e quando? (aulas 03 e 04)</td></tr>
+        <tr><td>8. Riscos</td><td>O que pode dar errado, e o que fazer?</td></tr>
+        <tr><td>9. Ferramentas</td><td>Com o que e como a equipe trabalha?</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 05</p>
+      <h2>Exemplo: agenda da quadra</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Objetivo:</strong> permitir que os alunos reservem horários da quadra pelo computador, sem reservas repetidas.</li>
+        <li><strong>Escopo dentro:</strong> ver os horários do dia, reservar, cancelar.</li>
+        <li><strong>Escopo fora:</strong> outros espaços, aplicativo de celular, aviso por e-mail.</li>
+        <li><strong>Entrega 1 (aula 2):</strong> lista de horários do dia.</li>
+        <li><strong>Risco:</strong> integrante faltar em dia de entrega → as tarefas estão no painel; o líder redistribui.</li>
+      </ul>
+      <div class="receita">O escopo <strong>fora</strong> é tão importante quanto o de dentro: o que não está nele vira discussão no meio do projeto.</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 05</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-05-plano-de-projeto</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-05.md</code>.</li>
+        <li>Leia a situação da <strong>cantina</strong>.</li>
+        <li>Preencha problema, objetivo, usuários, escopo, entregas e riscos.</li>
+        <li>Salve e guarde a pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 06</p>
+      <h2>Fases do desenvolvimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conhecer as fases do desenvolvimento de um sistema, o que cada uma produz e onde cada uma aparece na disciplina.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 06</p>
+      <h2>As fases</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Fase</th><th>O que produz</th><th>Na disciplina</th></tr>
+        <tr><td>Levantamento de requisitos</td><td>briefing, requisitos</td><td>módulo 02</td></tr>
+        <tr><td>Análise</td><td>casos de uso, modelo conceitual</td><td>módulo 02</td></tr>
+        <tr><td>Projeto</td><td>modelo lógico, dicionário de dados</td><td>módulo 02</td></tr>
+        <tr><td>Codificação</td><td>banco, API e telas</td><td>módulos 02 a 06</td></tr>
+        <tr><td>Testes</td><td>tabela de testes</td><td>módulos 05 e 06</td></tr>
+        <tr><td>Implantação</td><td>sistema publicado</td><td>módulo 07</td></tr>
+        <tr><td>Manutenção</td><td>correções e melhorias</td><td>depois da disciplina</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 06</p>
+      <h2>Erro descoberto tarde custa caro</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O erro é descoberto...</th><th>O que precisa ser refeito</th></tr>
+        <tr><td>no levantamento</td><td>uma frase no briefing</td></tr>
+        <tr><td>na análise</td><td>o requisito e o modelo</td></tr>
+        <tr><td>na codificação</td><td>o modelo, o banco e as telas que já usavam aquilo</td></tr>
+        <tr><td>depois da entrega</td><td>tudo isso, e os dados já cadastrados</td></tr>
+      </table>
+      <p>Por isso, no módulo 02, vamos <strong>entender</strong> o sistema da biblioteca antes de escrever qualquer tela.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 06</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-06-fases-de-desenvolvimento</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-06.md</code>.</li>
+        <li>Classifique as tarefas da biblioteca nas fases.</li>
+        <li>Escreva as fases na ordem.</li>
+        <li>Salve e guarde a pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 07</p>
+      <h2>Painel de desenvolvimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar e usar um painel Kanban para acompanhar as tarefas de um projeto.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 07</p>
+      <h2>Colunas e cartões</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa"><h3>A fazer</h3>combinadas, ninguém começou</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Fazendo</h3>alguém está fazendo agora</div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Feito</h3>terminadas <strong>e testadas</strong></div>
+        <div class="seta">·</div>
+        <div class="caixa"><h3>Bloqueado</h3>paradas, com o motivo</div>
+      </div>
+      <table class="tabela">
+        <tr><th>Cartão ruim</th><th>Cartão bom</th></tr>
+        <tr><td>quadra</td><td>Mostrar os horários livres do dia · Davi · 1 aula</td></tr>
+        <tr><td>fazer o sistema todo</td><td>Confirmar a reserva de um horário · Bia · 1 aula</td></tr>
+      </table>
+      <p>Cartão bom: começa com <strong>verbo</strong>, tem <strong>responsável</strong> e <strong>estimativa</strong>, e cabe em uma aula.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 07</p>
+      <h2>Regras e o painel em Markdown</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Limite do Fazendo:</strong> um cartão por pessoa. <strong>Bloqueado</strong> sempre diz o motivo.</li>
+        <li><strong>Definição de pronto:</strong> só vai para Feito o que foi <strong>testado</strong>.</li>
+        <li>Outras opções: quadro de papel ou GitHub Projects.</li>
+      </ul>
+      <pre data-aula="07" data-lingua="md"><code>## Fazendo
+
+- [ ] Mostrar os horários livres do dia · Davi · 1 aula
+
+## Feito
+
+- [x] Desenhar as telas no papel · Bia · 1 aula</code></pre>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 07</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-07-painel-de-desenvolvimento</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-07.md</code> e faça as partes 1 e 2.</li>
+        <li>Copie o modelo <code>_modelo/documentos/painel.md</code> com o nome <code>painel-mural.md</code>.</li>
+        <li>Monte o painel do mural de avisos no começo da aula 2.</li>
+        <li>Salve e guarde a pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 08</p>
+      <h2>Atividade em equipe: plano de projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>A equipe planeja as <strong>telas do Sistema de Agendamento para Biblioteca</strong>, a partir do pedido da bibliotecária, para as <strong>aulas 34 a 44</strong>.</p>
+      <ol>
+        <li>Copie o modelo <code>plano-de-projeto.md</code> para a <code>meu-laboratorio</code>, com o nome <code>plano-biblioteca.md</code>.</li>
+        <li>Preencha as <strong>9 partes</strong>, com a equipe e os papéis da aula 04.</li>
+        <li>A tabela "O que precisa estar no plano" do README diz o que será conferido.</li>
+      </ol>
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-08-atividade-plano-de-projeto</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 09</p>
+      <h2>Atividade: o painel da equipe</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Copie o modelo <code>painel.md</code> com o nome <code>painel-biblioteca.md</code>.</li>
+        <li>Transforme o cronograma do plano em <strong>cartões</strong> (pelo menos 10).</li>
+        <li>Monte o painel como ele deve estar <strong>no começo da aula 34</strong>.</li>
+        <li>Escreva o limite do Fazendo e a <strong>definição de pronto</strong>.</li>
+      </ol>
+      <div class="pasta">modulo-01-planejamento-de-projetos/aula-09-atividade-e-correcao</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Aula 09</p>
+      <h2>Correção cruzada: pontos de atenção</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>As equipes trocam de arquivos e revisam com a lista de conferência do README.</p>
+      <table class="tabela">
+        <tr><th>No documento aparece</th><th>O que costuma faltar</th></tr>
+        <tr><td>Objetivo "fazer um sistema de biblioteca"</td><td>o <strong>resultado</strong> para quem usa</td></tr>
+        <tr><td>Escopo só com a lista de dentro</td><td>a lista <strong>fora</strong></td></tr>
+        <tr><td>Cronograma com "todos" em todas as linhas</td><td>um responsável por tarefa</td></tr>
+        <tr><td>Risco sem plano</td><td>uma ação concreta da equipe</td></tr>
+        <tr><td>Definição de pronto "quando terminar"</td><td>condições que dá para conferir, como testar</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 01 · Fechamento</p>
+      <h2>O que vimos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>A API da Biblioteca instalada e ligada: <code>npm install</code>, <code>npm run banco</code>, <code>npm start</code>.</li>
+        <li>Cascata, Scrum e Kanban, e o jeito misto da disciplina.</li>
+        <li>Dividir, estimar, priorizar (MoSCoW) e montar um cronograma.</li>
+        <li>Papéis, conversa rápida e acordo da equipe.</li>
+        <li>Plano de projeto em 9 partes e painel com definição de pronto.</li>
+      </ul>
+      <div class="receita"><strong>Próximo módulo:</strong> análise do sistema da biblioteca: briefing, requisitos, casos de uso, modelagem, dicionário de dados e a API por dentro.</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
