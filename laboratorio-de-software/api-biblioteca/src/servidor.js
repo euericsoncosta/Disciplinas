@@ -1,34 +1,10 @@
-// Ponto de partida da API: confere o banco e começa a ouvir a porta.
+// Ponto de partida da API (npm start).
+// Primeiro confere a versão do Node.js. Só depois carrega a API (ligar-api.js),
+// que usa recursos que um Node.js antigo nem consegue ler.
 
-import { app } from './app.js';
-import { config } from './config.js';
-import { conexoes, consultar, mensagemDeConexao } from './banco.js';
+import './versao-do-node.js';
 
-try {
-  await consultar('SELECT COUNT(*) AS total FROM funcionarios');
-} catch (erro) {
-  let mensagem = mensagemDeConexao(erro);
-  if (!mensagem && erro.code === 'ER_NO_SUCH_TABLE') {
-    mensagem = `O banco "${config.banco.database}" existe, mas está sem as tabelas. Recrie o banco com: npm run banco`;
-  }
-  console.error(mensagem || erro);
-  await conexoes.end();
+import('./ligar-api.js').catch(function (erro) {
+  console.error(erro);
   process.exit(1);
-}
-
-// No Express 5, se a porta não puder ser usada, o erro chega neste mesmo callback.
-app.listen(config.porta, async (erro) => {
-  if (erro) {
-    if (erro.code === 'EADDRINUSE') {
-      console.error(
-        `A porta ${config.porta} já está em uso. Feche o outro programa (talvez outro terminal com a API) ou mude PORTA no arquivo .env.`,
-      );
-    } else {
-      console.error(erro);
-    }
-    await conexoes.end();
-    process.exit(1);
-  }
-  console.log(`API da Biblioteca rodando em http://localhost:${config.porta}`);
-  console.log('Para parar, aperte Ctrl+C neste terminal.');
 });

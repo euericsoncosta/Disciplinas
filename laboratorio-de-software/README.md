@@ -53,15 +53,17 @@ tem o passo a passo da API; a aula 25 terá o do projeto React.
 
 ### Computadores do laboratório
 
-Todas as aulas usam **Linux** (o material foi testado no Ubuntu 24.04), o
-VS Code e o terminal (o do VS Code ou o do sistema). Antes da aula 01, o
+Todas as aulas usam **Linux Mint**, o VS Code e o terminal (o do VS Code ou
+o **Terminal** do Mint). A aula 01 mostra como ver a versão do Mint
+(`cat /etc/os-release`). Antes da aula 01, o
 professor faz a **preparação do laboratório**, uma vez por máquina e com
 `sudo`: instala o MariaDB e cria o usuário `biblioteca` do banco. O passo a
 passo está na seção 1 do [README da API](api-biblioteca/README.md#preparação-do-laboratório-professor-uma-vez-por-máquina).
 
-**Não use o Node.js do `apt`:** no Ubuntu 24.04 ele é a versão 18, e a API
-precisa da 22 ou mais nova. A aula 01 instala o Node.js 24 na pasta pessoal
-do aluno, sem `sudo`.
+**Não use o Node.js do `apt`:** ele é a versão 12 no Mint 21 e a 18 no
+Mint 22, e a API precisa da 22 ou mais nova. A aula 01 instala o Node.js 24
+na pasta pessoal do aluno, sem `sudo`. Se a rede da escola não deixar baixar,
+a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 
 ## Professor
 
@@ -86,8 +88,8 @@ do aluno, sem `sudo`.
 | Programa | Recomendado | Testado com |
 |---|---|---|
 | Node.js | 24 LTS | 22.23.5, 24.23.0 e 26.14.0 |
-| MariaDB | o do `apt` | 10.11.14 |
-| Sistema | Linux | Ubuntu 24.04 |
+| MariaDB | o do `apt` | 10.6.23 (base do Mint 21) e 10.11.14 (base do Mint 22) |
+| Sistema | Linux Mint 21 ou 22 | bases Ubuntu 22.04 (API e banco) e 24.04 (API, banco e roteiro da aula 01) |
 
 ### O que cada módulo pode usar
 
@@ -95,7 +97,7 @@ Cada aula usa só o que já foi ensinado até ela:
 
 | Desde a aula | Recurso |
 |:---:|---|
-| 01 | terminal: `cd`, `cp`, `curl`, `tar`, `echo`, `node -v`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
+| 01 | terminal: `cat`, `cd`, `cp`, `curl`, `tar`, `echo`, `export`, `node -v`, `npm config`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
 | 15 | `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
 | 18 e 19 | revisão: variáveis, condicionais, laços, funções, vetores e objetos |
 | 20 | arrow function (`=>`) |

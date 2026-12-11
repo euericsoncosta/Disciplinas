@@ -44,8 +44,8 @@ O sistema tem duas partes:
 Tudo o que você fizer na disciplina fica numa pasta só sua, chamada
 `meu-laboratorio`.
 
-1. Abra o gerenciador de arquivos e entre na **Pasta pessoal** (o ícone da casinha) e depois em **Documentos**.
-2. Clique com o botão direito num espaço vazio, **Nova pasta** **(conferir na tela)**, e dê o nome `meu-laboratorio` (sem acento e sem espaço).
+1. Abra o gerenciador de arquivos do Linux Mint (o **Arquivos**, também chamado **Nemo**) e entre na **Pasta pessoal** e depois em **Documentos** **(conferir na tela)**.
+2. Clique com o botão direito num espaço vazio, escolha a opção de criar uma **nova pasta** **(conferir na tela)** e dê o nome `meu-laboratorio` (sem acento e sem espaço).
 3. No fim de **toda** aula, copie essa pasta para o seu GitHub ou para um pendrive.
 
 A pasta da disciplina, que você baixa do GitHub, **não** é lugar de guardar
@@ -53,7 +53,7 @@ trabalho: quando você baixar de novo, ela é substituída.
 
 ## Parte 3 – Instalar o Node.js
 
-Os computadores do laboratório usam **Linux**. Antes desta aula, o professor
+Os computadores do laboratório usam **Linux Mint**. Antes desta aula, o professor
 já instalou o **MariaDB** (o banco de dados) e criou o usuário do banco
 `biblioteca`. Você instala o **Node.js**, que roda a API, na sua pasta
 pessoal, sem precisar de senha de administrador.
@@ -64,11 +64,29 @@ pessoal, sem precisar de senha de administrador.
 | MariaDB | a do laboratório | o professor, antes da aula |
 | Node.js | **24 LTS** | você, nesta parte |
 
-O material foi testado no Ubuntu 24.04, com o Node.js 22.23.5, 24.23.0 e
-26.14.0 e com o MariaDB 10.11.14.
+O material foi testado com o Node.js 22.23.5, 24.23.0 e 26.14.0 e com o
+MariaDB 10.6.23 e 10.11.14, nas bases do Linux Mint 21 e 22 (Ubuntu 22.04
+e 24.04).
 
-**Primeiro, veja se o Node.js já está instalado.** No VS Code, abra o
-terminal: menu **Terminal → New Terminal** **(conferir na tela)**. Digite:
+**Primeiro, veja a versão do sistema.** No VS Code, abra o terminal: menu
+**Terminal → New Terminal** **(conferir na tela)**. Digite:
+
+```bash
+cat /etc/os-release
+```
+
+Aparecem várias linhas. Procure estas três e anote no caderno o que vem
+depois do `=` **(conferir no laboratório)**:
+
+| Linha | O que diz |
+|---|---|
+| `NAME=` | o nome do sistema: deve ser `"Linux Mint"` |
+| `VERSION=` | a versão: começa com `21` ou com `22` (por exemplo, `"22.1 (Xia)"`) |
+| `UBUNTU_CODENAME=` | a base: `jammy` (Ubuntu 22.04) no Mint 21, `noble` (Ubuntu 24.04) no Mint 22 |
+
+Os passos desta aula são os mesmos nas duas versões.
+
+**Agora, veja se o Node.js já está instalado.** No mesmo terminal, digite:
 
 ```bash
 node -v
@@ -80,7 +98,8 @@ como `v18`, ou uma mensagem dizendo que o comando `node` não foi encontrado
 (em inglês ou em português), por exemplo `Command 'node' not found` ou `node: command not found` **(conferir no laboratório)**.
 
 > **Atenção:** se o terminal sugerir `sudo apt install nodejs`, **não**
-> use. Essa é a versão 18, antiga demais para a API.
+> use. O Node.js do `apt` é antigo demais para a API: versão 12 no Mint 21
+> e 18 no Mint 22.
 
 **Passo 1.** Vá para a sua pasta pessoal (o `~` é o nome curto dela):
 
@@ -94,7 +113,9 @@ cd ~
 curl -fLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
 ```
 
-Aparece uma barra de progresso. Espere chegar a 100%.
+Aparece uma barra de progresso. Espere chegar a 100%. Se aparecer uma
+mensagem começando com `curl:`, veja a seção
+[Se o download ou o npm install falhar](#se-o-download-ou-o-npm-install-falhar-conferir-no-laboratório).
 
 **Passo 3.** Extraia o arquivo baixado (não mostra nada quando dá certo):
 
@@ -151,7 +172,7 @@ Se continuar, confira o passo 4 da parte 3.
 
 ## Parte 5 – Ligar a API da Biblioteca
 
-1. Baixe o repositório da disciplina: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. No gerenciador de arquivos, clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**.
+1. Baixe o repositório da disciplina: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. No gerenciador de arquivos (Arquivos/Nemo), clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**.
 2. No VS Code, abra a pasta `laboratorio-de-software/api-biblioteca` (**File → Open Folder**) **(conferir na tela)**.
 3. Abra o terminal (menu **Terminal → New Terminal**). Ele já começa dentro da pasta `api-biblioteca`.
 
@@ -187,11 +208,15 @@ added 91 packages, and audited 92 packages in 462ms
 found 0 vulnerabilities
 ```
 
-Apareceu a pasta `node_modules`. Ela **nunca** vai para o GitHub nem para o
-pendrive: se precisar, ela é criada de novo com o `npm install`.
+Apareceu a pasta `node_modules`. Ela **nunca** vai para o GitHub nem para a
+sua pasta `meu-laboratorio`: se precisar, ela é criada de novo com o
+`npm install`.
+
+Se aparecer uma mensagem começando com `npm error`, veja a seção
+[Se o download ou o npm install falhar](#se-o-download-ou-o-npm-install-falhar-conferir-no-laboratório).
 
 > **Conferir no laboratório:** quanto tempo o `npm install` leva em cada
-> máquina, e se ele funciona com o proxy da escola. Sem internet, ele não
+> máquina, e se ele funciona com a rede da escola. Sem internet, ele não
 > funciona.
 
 **Passo 3.** Crie o banco da biblioteca:
@@ -262,6 +287,67 @@ A resposta é o mesmo JSON, numa linha só.
 Na próxima vez, para ligar a API basta abrir o terminal na pasta
 `api-biblioteca` e rodar `npm start`. O `npm install` e o `npm run banco`
 só precisam ser feitos de novo se a pasta for apagada (veja abaixo).
+
+## Se o download ou o npm install falhar (conferir no laboratório)
+
+Faça esta parte **só** se o `curl` da parte 3 ou o `npm install` da parte 5
+der erro. Leia o começo da mensagem e procure na tabela:
+
+| Começo da mensagem | O que quer dizer | O que fazer |
+|---|---|---|
+| `curl: (6) Could not resolve host` ou `npm error code ENOTFOUND` | o computador não achou o site: sem internet, ou a rede só funciona pelo proxy | confira se o navegador abre sites; se a escola usa proxy, faça o **caminho A** |
+| `curl: (7) Failed to connect` ou `npm error code ECONNREFUSED` | a conexão foi recusada: o endereço do proxy está errado ou o proxy está desligado | confira o endereço do proxy (caminho A) com o professor |
+| `curl: (22) The requested URL returned error: 403` ou `npm error code E403` | a rede da escola bloqueia o site | chame o professor: ele pede a liberação dos sites ou usa o **caminho B** |
+| `curl: (22) The requested URL returned error: 404` | o endereço foi digitado errado | copie o comando de novo, inteiro |
+| `curl: (60) SSL certificate problem` ou `npm error code SELF_SIGNED_CERT_IN_CHAIN` | o proxy da escola abre as conexões seguras e o Linux não confia nele | chame o professor; **não** desligue a verificação de segurança. Enquanto isso, **caminho B** |
+| `curl: (28)` ou `npm error code ETIMEDOUT` | a rede demorou demais para responder | tente de novo; se repetir, chame o professor |
+
+### Caminho A – A escola usa proxy
+
+Peça ao professor o endereço do proxy (algo como `http://endereco:porta`).
+Nos comandos abaixo, troque `endereco-do-proxy:porta` por ele.
+
+Para o `curl`, neste terminal (não mostra nada quando dá certo):
+
+```bash
+export https_proxy=http://endereco-do-proxy:porta
+```
+
+Isso vale só para este terminal: se abrir outro, rode de novo. Depois,
+repita o comando que falhou.
+
+Para o `npm` (fica guardado no arquivo `~/.npmrc` da sua pasta pessoal; não
+mostra nada quando dá certo):
+
+```bash
+npm config set proxy http://endereco-do-proxy:porta
+npm config set https-proxy http://endereco-do-proxy:porta
+```
+
+Depois, rode o `npm install` de novo. Se um dia o proxy deixar de existir,
+apague as duas configurações com `npm config delete proxy` e
+`npm config delete https-proxy`.
+
+### Caminho B – O professor traz tudo no pendrive
+
+Quando a rede não deixa baixar, o professor traz os arquivos preparados em
+outro computador (o passo a passo dele está no
+[README da API](../../api-biblioteca/README.md#plano-b-sem-internet-no-laboratório)):
+
+- `node-v24.23.0-linux-x64.tar.xz` (o Node.js);
+- `node_modules-api-biblioteca.tar.gz` (a pasta `node_modules` da API, compactada);
+- se nem o GitHub abrir, também o `.zip` do repositório da disciplina (o mesmo do botão **Download ZIP**).
+
+1. Copie os arquivos do pendrive para a sua **Pasta pessoal**, pelo gerenciador de arquivos (Arquivos) **(conferir na tela)**.
+2. **Node.js:** faça os passos 1, 3 e 4 da parte 3. Pule o passo 2 (o download): o arquivo já está na pasta pessoal.
+3. **API:** na parte 5, no lugar do `npm install` (passo 2), rode na pasta `api-biblioteca` (não mostra nada quando dá certo):
+
+```bash
+tar -xzf ~/node_modules-api-biblioteca.tar.gz
+```
+
+Esse comando cria a pasta `node_modules`. Depois, siga a parte 5 a partir do
+passo 3 (`npm run banco`).
 
 ## Se o laboratório apaga os arquivos (conferir no laboratório)
 

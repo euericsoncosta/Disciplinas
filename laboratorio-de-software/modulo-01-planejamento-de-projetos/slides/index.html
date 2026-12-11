@@ -18,7 +18,7 @@
       <div class="capa-etiquetas"><span class="capa-aulas">Aulas 01 a 09</span></div>
       <p>Ao final deste módulo, você vai saber:</p>
       <ul>
-        <li>instalar o Node.js e o MariaDB e ligar a <strong>API da Biblioteca</strong>;</li>
+        <li>instalar o Node.js e ligar a <strong>API da Biblioteca</strong> no Linux Mint;</li>
         <li>comparar <strong>cascata</strong>, <strong>Scrum</strong> e <strong>Kanban</strong>;</li>
         <li>dividir o trabalho, estimar, priorizar e montar um <strong>cronograma</strong>;</li>
         <li>combinar papéis e regras de uma <strong>equipe</strong>;</li>
@@ -95,14 +95,14 @@
       <h2>Os programas</h2>
     </header>
     <div class="slide-corpo">
-      <p>Os computadores do laboratório usam <strong>Linux</strong>.</p>
+      <p>Os computadores do laboratório usam <strong>Linux Mint</strong>. Para ver a versão: <code>cat /etc/os-release</code> (anote o <code>VERSION=</code>).</p>
       <table class="tabela">
         <tr><th>Programa</th><th>Para quê</th><th>Quem instala</th></tr>
         <tr><td>VS Code + REST Client</td><td>editar arquivos e testar a API</td><td>já vem; a extensão, você</td></tr>
         <tr><td>MariaDB</td><td>o banco de dados</td><td>o professor, antes da aula</td></tr>
         <tr><td>Node.js <strong>24 LTS</strong></td><td>rodar a API e, depois, o React</td><td>você, na pasta pessoal</td></tr>
       </table>
-      <p><strong>Não use</strong> o <code>sudo apt install nodejs</code>: ele instala o Node.js 18, antigo demais para a API.</p>
+      <p><strong>Não use</strong> o <code>sudo apt install nodejs</code>: ele instala o Node.js 12 (Mint 21) ou 18 (Mint 22), antigos demais para a API.</p>
     </div>
   </section>
 
@@ -121,6 +121,7 @@
         <div class="console-linha comando">echo 'export PATH="$HOME/node-v24.23.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</div>
       </div>
       <p>Depois, <strong>feche o VS Code e abra de novo</strong>. O último comando é feito uma vez só.</p>
+      <p>Se o <code>curl</code> ou o <code>npm install</code> der erro: README da aula, seção <strong>Se o download ou o npm install falhar</strong> (proxy ou pendrive).</p>
     </div>
   </section>
 

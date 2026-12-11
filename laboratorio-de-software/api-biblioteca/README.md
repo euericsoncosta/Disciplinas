@@ -32,20 +32,21 @@ da turma é fazer as telas em React que conversam com ela.
 
 ## 1. O que precisa estar instalado
 
-Os computadores do laboratório usam **Linux**. O material foi testado no
-Ubuntu 24.04.
+Os computadores do laboratório usam **Linux Mint**. A API e o banco foram
+testados nas bases do Mint 21 e 22 (Ubuntu 22.04, com o MariaDB 10.6.23, e
+Ubuntu 24.04, com o MariaDB 10.11.14).
 
 | Programa | Versão | Para quê |
 |---|---|---|
 | Node.js | 24 LTS (testado com 22, 24 e 26) | rodar a API |
-| MariaDB | a do Ubuntu (testado com 10.11) | guardar os dados |
+| MariaDB | a do `apt` (10.6 no Mint 21, 10.11 no Mint 22) | guardar os dados |
 | VS Code + extensão REST Client | qualquer recente | testar as rotas (opcional) |
 | `curl` | o do Linux | testar as rotas pelo terminal |
 
-**Não use o Node.js do `apt`.** No Ubuntu 24.04, o `sudo apt install
-nodejs` instala o Node.js 18, e a API precisa do 22 ou mais novo. Com o
-Node.js 18, o `npm start` avisa: `Esta API precisa do Node.js 22 ou mais
-novo...`.
+**Não use o Node.js do `apt`.** O `sudo apt install nodejs` instala o
+Node.js 12 no Mint 21 e o 18 no Mint 22, e a API precisa do 22 ou mais novo.
+Com um Node.js antigo, o `npm start` e o `npm run banco` avisam:
+`Esta API precisa do Node.js 22 ou mais novo...` (testado com o 12.22.9 e o 18.19.1).
 
 ### Preparação do laboratório (professor, uma vez por máquina)
 
@@ -58,10 +59,15 @@ quando o computador liga):
 sudo apt install mariadb-server
 ```
 
-**2. Usuário do banco.** No Ubuntu, o `root` do MariaDB só entra pelo
+**2. Usuário do banco.** No Linux Mint, o `root` do MariaDB só entra pelo
 `sudo`, e a API não consegue usá-lo. Crie um usuário `biblioteca` que só
 mexe nos bancos da biblioteca. Troque `troque-pela-senha-do-laboratorio`
-pela senha que você vai passar para a turma (sem aspas e sem espaço):
+pela senha que você vai passar para a turma (sem aspas e sem espaço).
+Use **a mesma senha em todas as máquinas**: você digita a senha aqui, direto
+em cada máquina, e escreve no quadro; cada aluno coloca a senha no `.env` do
+próprio computador. **Nenhuma senha real vai para o repositório:** o comando
+abaixo fica com o marcador `troque-pela-senha-do-laboratorio`, e o
+`.env.example` fica sem senha.
 
 ```bash
 sudo mariadb <<'FIM'
@@ -87,8 +93,45 @@ sudo tar -xf node-v24.23.0-linux-x64.tar.xz -C /usr/local --strip-components=1
 
 Confira com `node -v` (deve mostrar `v24.23.0`).
 
-> **Conferir no laboratório:** qual distribuição Linux e qual processador
-> (`uname -m` deve mostrar `x86_64`) as máquinas têm; se o `apt install`
+### Plano B: sem internet no laboratório
+
+Se a rede da escola não deixa baixar o Node.js ou fazer o `npm install`
+(a aula 01 tem a tabela das mensagens de erro), prepare um pendrive num
+computador **com** internet, com o Linux e o Node.js 22 ou mais novo:
+
+```bash
+cd ~
+curl -fLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz
+```
+
+Depois, na pasta `api-biblioteca` do **mesmo** `.zip` que os alunos usam:
+
+```bash
+npm ci
+tar -czf ~/node_modules-api-biblioteca.tar.gz node_modules
+```
+
+Copie para o pendrive os dois arquivos da pasta pessoal
+(`node-v24.23.0-linux-x64.tar.xz` e `node_modules-api-biblioteca.tar.gz`)
+e, se o GitHub também estiver bloqueado, o `.zip` do repositório. A aula 01
+(caminho B) diz o que o aluno faz com eles.
+
+O que precisa ser igual para funcionar:
+
+- **A versão da API:** o `package-lock.json` do computador que gerou o
+  arquivo e o dos alunos precisam ser iguais (o mesmo `.zip`). Se o
+  repositório mudar, gere o arquivo de novo.
+- **O processador:** o pacote do Node.js é para `x86_64` (`uname -m`).
+- **O Node.js:** 22 ou mais novo no computador que gera e no dos alunos (no
+  teste, o `npm` do Node.js 12 do `apt` não seguiu o `package-lock.json` e
+  instalou 89 pacotes no lugar de 91).
+- O Linux Mint 21 ou 22 não importa: a `node_modules` da API não tem
+  partes compiladas (testado: a mesma pasta funcionou em outro computador).
+- Copie os **arquivos compactados**, não as pastas: o pendrive formatado
+  em FAT32 não guarda os atalhos que existem dentro da `node_modules`.
+
+> **Conferir no laboratório:** a versão do Linux Mint (`cat /etc/os-release`)
+> e o processador (`uname -m` deve mostrar `x86_64`) das máquinas; se o `apt install`
 > funciona com a rede da escola; se a porta 3306 (MariaDB) ou 3000 (API)
 > já está ocupada por outro programa; se a pasta pessoal dos alunos é
 > apagada quando o computador desliga.
@@ -1091,8 +1134,8 @@ Resposta (200):
     "funcionario_id": 2,
     "funcionario_nome": "Paulo Henrique Sales",
     "data_retirada_prevista": null,
-    "data_emprestimo": "2026-11-25",
-    "data_devolucao_prevista": "2026-12-02",
+    "data_emprestimo": "2026-11-29",
+    "data_devolucao_prevista": "2026-12-06",
     "data_devolucao": null
   },
   {
@@ -1106,8 +1149,8 @@ Resposta (200):
     "funcionario_id": 1,
     "funcionario_nome": "Marta Ribeiro Lopes",
     "data_retirada_prevista": null,
-    "data_emprestimo": "2026-11-27",
-    "data_devolucao_prevista": "2026-12-04",
+    "data_emprestimo": "2026-12-01",
+    "data_devolucao_prevista": "2026-12-08",
     "data_devolucao": null
   }
 ]
@@ -1178,8 +1221,8 @@ Resposta (200):
   "funcionario_id": 1,
   "funcionario_nome": "Marta Ribeiro Lopes",
   "data_retirada_prevista": "2099-12-31",
-  "data_emprestimo": "2026-12-07",
-  "data_devolucao_prevista": "2026-12-14",
+  "data_emprestimo": "2026-12-11",
+  "data_devolucao_prevista": "2026-12-18",
   "data_devolucao": null
 }
 ```
@@ -1220,7 +1263,7 @@ Resposta (200):
   "funcionario_id": 1,
   "funcionario_nome": "Marta Ribeiro Lopes",
   "data_retirada_prevista": "2099-12-31",
-  "data_emprestimo": "2026-12-07",
+  "data_emprestimo": "2026-12-11",
   "data_devolucao_prevista": "2099-12-31",
   "data_devolucao": null
 }
@@ -1260,9 +1303,9 @@ Resposta (200):
   "funcionario_id": 1,
   "funcionario_nome": "Marta Ribeiro Lopes",
   "data_retirada_prevista": "2099-12-31",
-  "data_emprestimo": "2026-12-07",
+  "data_emprestimo": "2026-12-11",
   "data_devolucao_prevista": "2099-12-31",
-  "data_devolucao": "2026-12-07"
+  "data_devolucao": "2026-12-11"
 }
 ```
 
@@ -1304,8 +1347,8 @@ Resposta (201):
   "funcionario_id": 1,
   "funcionario_nome": "Marta Ribeiro Lopes",
   "data_retirada_prevista": null,
-  "data_emprestimo": "2026-12-07",
-  "data_devolucao_prevista": "2026-12-14",
+  "data_emprestimo": "2026-12-11",
+  "data_devolucao_prevista": "2026-12-18",
   "data_devolucao": null
 }
 ```
@@ -1424,7 +1467,7 @@ Resposta (200):
 | `Arquivo .env não encontrado...` | Faça o passo 1 da [seção 2](#2-primeira-vez-deixando-a-api-rodando): `cp .env.example .env`. |
 | `Esta API precisa do Node.js 22 ou mais novo...` | O Node.js do computador é antigo (talvez o do `apt`). Instale o Node.js 24 como na aula 01 ou na [seção 1](#1-o-que-precisa-estar-instalado). |
 | `Não foi possível conectar ao MariaDB em 127.0.0.1:3306...` | O MariaDB está desligado ou não está instalado. O professor liga com `sudo systemctl start mariadb` (ou instala, [seção 1](#1-o-que-precisa-estar-instalado)). Se o MariaDB usa outra porta, mude `DB_PORTA` no `.env`. |
-| `O MariaDB recusou o usuário "biblioteca" ou a senha...` | A senha no `.env` está errada (ou vazia): escreva depois de `DB_SENHA=` a senha que o professor passou. Se aparecer `"root"`, volte `DB_USUARIO=biblioteca`: no Ubuntu, o `root` não entra pela API. Se a senha estiver certa, o usuário não foi criado ([seção 1](#1-o-que-precisa-estar-instalado)). |
+| `O MariaDB recusou o usuário "biblioteca" ou a senha...` | A senha no `.env` está errada (ou vazia): escreva depois de `DB_SENHA=` a senha que o professor passou. Se aparecer `"root"`, volte `DB_USUARIO=biblioteca`: no Linux Mint, o `root` não entra pela API. Se a senha estiver certa, o usuário não foi criado ([seção 1](#1-o-que-precisa-estar-instalado)). |
 | `O usuário "biblioteca" não tem permissão no banco...` | Faltou o `GRANT` da preparação do laboratório, ou `DB_NOME` no `.env` não começa com `biblioteca`. |
 | `O banco "biblioteca" não existe...` | Rode `npm run banco`. |
 | `O banco "biblioteca" existe, mas está sem as tabelas...` | Rode `npm run banco`. |
@@ -1438,10 +1481,12 @@ Resposta (200):
 
 ## 15. Para conferir no laboratório
 
-Estes pontos não puderam ser testados fora do laboratório (o resto foi
-testado no Ubuntu 24.04):
+Estes pontos não puderam ser testados fora do laboratório. A API e o banco
+foram testados com o MariaDB das bases do Linux Mint 21 e 22 (10.6.23 e
+10.11.14); a instalação do Node.js e o roteiro da aula 01, só na base do
+Mint 22 (Ubuntu 24.04).
 
-- [ ] A distribuição Linux e o processador das máquinas (`x86_64`).
+- [ ] A versão do Linux Mint (21 ou 22) e o processador das máquinas (`x86_64`).
 - [ ] Quem tem a senha de administrador (`sudo`) para a preparação do laboratório.
 - [ ] O `apt install` e o download do Node.js funcionam com a rede da escola.
 - [ ] As portas 3000 e 3306 estão livres.
@@ -1449,6 +1494,7 @@ testado no Ubuntu 24.04):
 - [ ] Quanto tempo o `npm install` leva em cada máquina.
 - [ ] A extensão REST Client pode ser instalada.
 - [ ] A pasta pessoal dos alunos continua lá depois que o computador desliga.
+- [ ] O plano B do pendrive (se a rede não deixar baixar).
 
 ## 16. Como a API é organizada
 
@@ -1457,9 +1503,13 @@ Só para quem tiver curiosidade (a disciplina não pede para mexer aqui):
 ```text
 api-biblioteca/
 ├── banco/biblioteca.sql      script que cria as tabelas e os dados de exemplo
-├── scripts/recriar-banco.js  o "npm run banco"
+├── scripts/
+│   ├── recriar-banco.js      o "npm run banco": confere a versão do Node.js e chama o recriar.js
+│   └── recriar.js            apaga e cria o banco
 ├── src/
-│   ├── servidor.js           liga a API (npm start)
+│   ├── servidor.js           o "npm start": confere a versão do Node.js e chama o ligar-api.js
+│   ├── versao-do-node.js     a conferência da versão (funciona até no Node.js antigo)
+│   ├── ligar-api.js          confere o banco e liga a API
 │   ├── app.js                junta as rotas
 │   ├── config.js             lê o .env
 │   ├── banco.js              conexão com o MariaDB
