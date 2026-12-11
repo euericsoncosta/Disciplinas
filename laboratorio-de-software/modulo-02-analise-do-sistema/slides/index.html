@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 02 · Análise do sistema e API</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 02 · Análise do sistema e API</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 10 a 17</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>escrever um <strong>briefing</strong> a partir da conversa com o cliente;</li>
+        <li>transformar o briefing em <strong>requisitos</strong>, <strong>regras de negócio</strong> e <strong>casos de uso</strong>;</li>
+        <li>fazer o <strong>modelo conceitual</strong>, o <strong>modelo lógico</strong> e o <strong>dicionário de dados</strong>;</li>
+        <li>consultar o banco da Biblioteca no <strong>MariaDB</strong> com <code>SELECT</code>;</li>
+        <li>ler a documentação da API e usar os <strong>endpoints</strong>, com login e <strong>token</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>Briefing da biblioteca</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um briefing, ler o briefing do Sistema de Agendamento para Biblioteca e organizar as anotações de uma conversa com um cliente.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>Do plano para a análise</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Aula</th><th>Documento</th><th>Pergunta que responde</th></tr>
+        <tr><td>10</td><td>briefing</td><td>o que o cliente contou e quer?</td></tr>
+        <tr><td>11</td><td>requisitos e casos de uso</td><td>o que o sistema faz, com que regras, e quem usa cada função?</td></tr>
+        <tr><td>12</td><td>modelo conceitual</td><td>que informações o sistema guarda, e como elas se ligam?</td></tr>
+        <tr><td>13</td><td>modelo lógico</td><td>em que tabelas essas informações ficam?</td></tr>
+        <tr><td>14</td><td>dicionário de dados</td><td>como é cada coluna de cada tabela?</td></tr>
+      </table>
+      <p>Os documentos da Biblioteca estão prontos e descrevem <strong>exatamente</strong> a API da aula 01.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>As 6 partes do briefing</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>O <strong>briefing</strong> é o resumo da conversa com o <strong>cliente</strong>, com as palavras dele.</p>
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que vai nela</th></tr>
+        <tr><td>1. Como funciona hoje</td><td>o trabalho sem o sistema (caderno, papel, planilha)</td></tr>
+        <tr><td>2. O que o cliente contou</td><td>frases do cliente, entre aspas, sobre os problemas</td></tr>
+        <tr><td>3. O que o cliente quer</td><td>uma lista de ações, cada uma começando com verbo</td></tr>
+        <tr><td>4. Combinados com o cliente</td><td>prazos, limites, o que pode e o que não pode</td></tr>
+        <tr><td>5. Fora desta versão</td><td>ideias citadas que ficam para depois</td></tr>
+        <tr><td>6. Dúvidas</td><td>perguntas que ainda faltam fazer</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>Como conversar com o cliente</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Pergunte <strong>como é feito hoje</strong>, passo a passo. O problema aparece sozinho.</li>
+        <li>Anote as <strong>frases</strong> do cliente do jeito que ele disse.</li>
+        <li>Separe o <strong>problema</strong> ("o bilhete cai") da <strong>solução</strong> ("guardar o livro no sistema").</li>
+        <li>Pergunte pelos <strong>números e limites</strong>: quantos dias, até que horas, quantos itens.</li>
+        <li>O que fica <strong>fora</strong> é tão importante quanto o que fica dentro.</li>
+        <li>O que você não sabe vira <strong>dúvida</strong>, nunca um chute.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>Exemplo: o briefing da Biblioteca</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>No briefing da Biblioteca</th></tr>
+        <tr><td>Como funciona hoje</td><td>caderno de empréstimos e bilhetes colados nos livros</td></tr>
+        <tr><td>O que ela quer</td><td>11 ações; a mais importante: <strong>agendar</strong> a retirada, guardando o exemplar</td></tr>
+        <tr><td>Combinados</td><td>prazo de 7 dias; nada de agendar para um dia que já passou; só com exemplar disponível</td></tr>
+        <tr><td>Fora desta versão</td><td>multa, limite de livros por aluno, aviso por e-mail, o aluno agendar sozinho</td></tr>
+      </table>
+      <div class="pasta">modulo-02-analise-do-sistema/documentos-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 10</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-10-briefing-da-biblioteca</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> para a <code>meu-laboratorio</code>, com o nome <code>aula-10.md</code>.</li>
+        <li>Leia as anotações da conversa com a dona da <strong>cantina</strong>.</li>
+        <li>Organize as anotações nas 6 partes do briefing.</li>
+        <li>Guarde o arquivo: a cantina volta nas aulas 11 a 14.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Requisitos e casos de uso</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> transformar um briefing em requisitos funcionais, não funcionais, regras de negócio e casos de uso, e ler o documento de requisitos da Biblioteca.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Três tipos de requisito</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Tipo</th><th>Responde</th><th>Exemplo da Biblioteca</th></tr>
+        <tr><td><strong>RF</strong> funcional</td><td>o que o sistema <strong>faz</strong></td><td>RF16: registrar a retirada de um livro agendado</td></tr>
+        <tr><td><strong>RNF</strong> não funcional</td><td><strong>como</strong> funciona: acesso, segurança, formato</td><td>RNF01: só funcionários logados; o token vale 8 horas</td></tr>
+        <tr><td><strong>RN</strong> regra de negócio</td><td>o que o sistema <strong>aceita e recusa</strong></td><td>RN19: a retirada prevista não pode ser antes de hoje</td></tr>
+      </table>
+      <p>O <strong>código</strong> (RF01, RNF01, RN01) liga os documentos entre si.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Como escrever um bom requisito</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>RF:</strong> verbo e uma ação só. "Registrar a devolução", e não "controlar os livros".</li>
+        <li><strong>RNF:</strong> algo que dá para conferir. "O token vale 8 horas", e não "ser rápido".</li>
+        <li><strong>RN:</strong> o que é aceito, o que é recusado e <strong>a mensagem</strong> que aparece.</li>
+        <li>Todo requisito vem do briefing. Se não veio, pergunte ao cliente.</li>
+      </ul>
+      <table class="tabela">
+        <tr><th>No briefing</th><th>No documento de requisitos</th></tr>
+        <tr><td>"Os bilhetes de 'guardar para fulano' caem"</td><td>RF14: agendar a retirada de um livro</td></tr>
+        <tr><td>"Ninguém agenda para um dia que já passou"</td><td>RN19, com a mensagem exata</td></tr>
+        <tr><td>multa por atraso, em "Fora desta versão"</td><td class="nao">nada: o que está fora não vira requisito</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Casos de uso</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Ator:</strong> quem usa. Na Biblioteca, só o <strong>Funcionário</strong>: o aluno pede no balcão, mas não usa o sistema.</li>
+        <li><strong>Nome:</strong> começa com verbo, como "Agendar a retirada".</li>
+        <li><strong>Fluxo principal:</strong> os passos quando tudo dá certo, alternando ator e sistema.</li>
+        <li><strong>Fluxos alternativos:</strong> o que muda quando algo dá errado; "2a" é uma alternativa do passo 2.</li>
+      </ul>
+      <div class="caixas">
+        <div class="caixa"><h3>Funcionário</h3>o ator (o bonequinho)</div>
+        <div class="seta">—</div>
+        <div class="caixa forte"><h3>Sistema da Biblioteca</h3>(Agendar a retirada)<br>(Registrar a retirada)<br>(Registrar a devolução)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Exemplo: o documento de requisitos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Os <strong>18 RF</strong>, cada um com a rota da API que o cumpre.</li>
+        <li>As regras <strong>RN01 a RN24</strong>, cada uma com a situação, o status e a mensagem exata.</li>
+        <li>A seção <strong>5. Casos de uso</strong>: diagrama, tabela de ligação com RF e RN, UC06 e UC07 passo a passo.</li>
+      </ul>
+      <div class="receita"><strong>Nenhuma regra do documento que a API não cumpra, e nenhuma regra da API fora dele.</strong> Na aula 17 você confere direto na API.</div>
+      <div class="pasta">modulo-02-analise-do-sistema/documentos-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 11</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-11-requisitos-casos-de-uso</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-11.md</code>.</li>
+        <li>Abra também o seu <code>aula-10.md</code> (o briefing da cantina).</li>
+        <li>Preencha requisitos, regras e casos de uso da cantina.</li>
+        <li>Descreva o caso de uso pedido, com fluxo principal e pelo menos dois alternativos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Modelagem conceitual</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> descobrir que informações um sistema guarda e como elas se ligam: entidades, atributos, identificadores, relacionamentos e cardinalidade.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Entidade, atributo e identificador</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Conceito</th><th>O que é</th><th>Exemplo da Biblioteca</th></tr>
+        <tr><td><strong>Entidade</strong></td><td>uma "coisa" com informações próprias; quase sempre um substantivo</td><td>Aluno, Livro, Editora</td></tr>
+        <tr><td><strong>Atributo</strong></td><td>uma informação da entidade</td><td>o título e o autor do Livro</td></tr>
+        <tr><td><strong>Identificador</strong></td><td>o atributo que não se repete</td><td>a matrícula do Aluno, o ISBN do Livro</td></tr>
+      </table>
+      <p>Dica: sublinhe os <strong>substantivos</strong> do briefing e dos requisitos.</p>
+      <div class="receita">O que pode ser <strong>calculado</strong> não vira atributo: "exemplares disponíveis" é a quantidade menos os agendados e emprestados.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Relacionamento e cardinalidade</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Um <strong>relacionamento</strong> liga duas entidades com um verbo. Leia a cardinalidade nos <strong>dois sentidos</strong>:</p>
+      <table class="tabela">
+        <tr><th>Cardinalidade</th><th>Exemplo</th></tr>
+        <tr><td>1 : 1</td><td>Escola <strong>tem</strong> Diretor</td></tr>
+        <tr><td>1 : N</td><td>Editora <strong>publica</strong> Livro: uma editora, vários livros; cada livro, uma editora</td></tr>
+        <tr><td>N : N</td><td>Aluno <strong>participa de</strong> Clube: um aluno em vários clubes; um clube com vários alunos</td></tr>
+      </table>
+      <div class="caixas">
+        <div class="caixa"><h3>Editora</h3>lado 1</div>
+        <div class="seta">1 — publica — N</div>
+        <div class="caixa"><h3>Livro</h3>lado N</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Quando o relacionamento tem dados próprios</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>"Aluno <strong>participa de</strong> Clube" pode ter a <strong>data de entrada</strong>: ela não é do aluno nem do clube.</p>
+      <div class="caixas">
+        <div class="caixa"><h3>Aluno</h3>1</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Participação</h3>data de entrada</div>
+        <div class="seta">←</div>
+        <div class="caixa"><h3>Clube</h3>1</div>
+      </div>
+      <p>O relacionamento vira uma <strong>entidade</strong> nova, ligada aos dois lados por relacionamentos 1 : N.</p>
+      <p>Na Biblioteca: o encontro de um aluno com um livro tem situação e datas, por isso virou a entidade <strong>Empréstimo</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Exemplo: o modelo conceitual da Biblioteca</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>5 entidades:</strong> Funcionário, Aluno, Editora, Livro, Empréstimo.</li>
+        <li><strong>4 relacionamentos 1 : N</strong>, lidos nos dois sentidos.</li>
+        <li><strong>Calculado, não guardado:</strong> exemplares disponíveis e "atrasado".</li>
+        <li>A decisão de <strong>não</strong> guardar cada exemplar separado.</li>
+      </ul>
+      <div class="pasta">modulo-02-analise-do-sistema/documentos-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 12</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-12-modelagem-conceitual</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-12.md</code>.</li>
+        <li>Use o briefing e os requisitos da cantina (<code>aula-10.md</code> e <code>aula-11.md</code>).</li>
+        <li>Preencha as entidades e os relacionamentos.</li>
+        <li>Desenhe o diagrama no caderno.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 13</p>
+      <h2>Modelagem lógica</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> transformar o modelo conceitual em tabelas, com chave primária e chaves estrangeiras.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 13</p>
+      <h2>Tabela, PK e FK</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>id</th><th>nome</th><th>matricula</th><th>curso</th></tr>
+        <tr><td>1</td><td>Ana Souza</td><td>2026001</td><td>Informática</td></tr>
+        <tr><td>2</td><td>Bruno Lima</td><td>2026002</td><td>Informática</td></tr>
+      </table>
+      <ul>
+        <li>Cada entidade vira uma <strong>tabela</strong>; cada <strong>linha</strong> é um registro; cada <strong>coluna</strong>, um atributo.</li>
+        <li><strong>PK</strong> (chave primária): o <code>id</code> que o banco numera sozinho.</li>
+        <li><strong>FK</strong> (chave estrangeira): guarda o <code>id</code> de uma linha de <strong>outra</strong> tabela.</li>
+        <li>O banco não deixa a FK apontar para um <code>id</code> que não existe, nem apagar uma linha apontada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 13</p>
+      <h2>Do conceitual para o lógico</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>No modelo conceitual</th><th>No modelo lógico</th></tr>
+        <tr><td>entidade</td><td>tabela, no plural, sem acento, em minúsculas</td></tr>
+        <tr><td>atributo</td><td>coluna, sem acento, com <code>_</code> no lugar do espaço</td></tr>
+        <tr><td>identificador</td><td>coluna <strong>única</strong>; a PK é o <code>id</code></td></tr>
+        <tr><td>relacionamento 1 : N</td><td>FK no lado <strong>N</strong></td></tr>
+        <tr><td>relacionamento N : N</td><td><strong>tabela de ligação</strong>, com uma FK para cada lado</td></tr>
+        <tr><td>relacionamento 1 : 1</td><td>FK em um dos lados, marcada como única</td></tr>
+      </table>
+      <p>Cada livro tem <strong>uma</strong> editora: cabe numa coluna <code>editora_id</code> do livro.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 13</p>
+      <h2>A notação da disciplina</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="13" data-lingua="text"><code>alunos        (id PK, nome, matricula)
+clubes        (id PK, nome, dia_da_semana)
+participacoes (id PK, aluno_id FK → alunos.id, clube_id FK → clubes.id,
+               data_entrada)</code></pre>
+      <p>O N : N da aula 12 virou a tabela de ligação <code>participacoes</code>.</p>
+      <p>Na Biblioteca: <strong>5 tabelas</strong> e <strong>4 chaves estrangeiras</strong>, todas no lado N (em <code>livros</code> e em <code>emprestimos</code>).</p>
+      <div class="pasta">modulo-02-analise-do-sistema/documentos-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 13</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-13-modelagem-logica</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-13.md</code>.</li>
+        <li>Use o seu modelo conceitual da cantina (<code>aula-12.md</code>).</li>
+        <li>Escreva as tabelas na notação da disciplina.</li>
+        <li>Faça a lista de chaves estrangeiras e responda às perguntas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 14</p>
+      <h2>Dicionário de dados</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> descrever cada coluna de cada tabela: tipo, tamanho, se é obrigatória, chave e significado.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 14</p>
+      <h2>Os tipos da disciplina</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr>
+        <tr><td><code>INT</code></td><td>número inteiro</td><td>ano, quantidade, id</td></tr>
+        <tr><td><code>VARCHAR(n)</code></td><td>texto de até n caracteres</td><td>nome, e-mail, matrícula</td></tr>
+        <tr><td><code>DECIMAL(p,c)</code></td><td>número exato, c casas depois da vírgula</td><td>preço: <code>DECIMAL(6,2)</code> vai até 9999,99</td></tr>
+        <tr><td><code>DATE</code></td><td>data</td><td>data de devolução</td></tr>
+        <tr><td><code>DATETIME</code></td><td>data e hora</td><td>quando o registro foi criado</td></tr>
+        <tr><td><code>ENUM(...)</code></td><td>um dos valores da lista</td><td><code>ENUM('agendado', 'emprestado', 'devolvido')</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 14</p>
+      <h2>Escolhas que confundem</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Matrícula, ISBN e telefone são texto</strong> (<code>VARCHAR</code>): ninguém faz conta com eles, e o zero do começo não pode sumir.</li>
+        <li><strong>Dinheiro é <code>DECIMAL</code></strong>: o valor precisa ficar exato, centavo por centavo.</li>
+        <li><strong>Tamanho</strong> do <code>VARCHAR</code>: o maior valor real, com folga.</li>
+        <li><strong>Obrigatório: sim</strong> = não pode ficar vazio (<code>NOT NULL</code>). O e-mail do aluno é opcional.</li>
+        <li><strong>Chave:</strong> PK, FK (com a tabela para onde aponta) ou único.</li>
+      </ul>
+      <p>O dicionário da Biblioteca bate <strong>exatamente</strong> com o banco: na aula 15 você confere no MariaDB.</p>
+      <div class="pasta">modulo-02-analise-do-sistema/documentos-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 14</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-14-dicionario-de-dados</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-14.md</code>.</li>
+        <li>Use o seu modelo lógico da cantina (<code>aula-13.md</code>).</li>
+        <li>Preencha o dicionário das três tabelas pedidas, na ordem do modelo lógico.</li>
+        <li>Responda à pergunta do fim.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Banco e API rodando</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> ver o banco da Biblioteca de verdade, no MariaDB, consultar com <code>SELECT</code> e conferir que o banco e a API mostram os mesmos números.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Ligar a API com o banco do zero</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Na pasta <code>api-biblioteca</code>, no terminal do VS Code:</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">npm run banco</div>
+        <div class="console-linha">Recriando o banco "biblioteca" em 127.0.0.1:3306...</div>
+        <div class="console-linha">Pronto! 3 funcionários, 12 alunos, 5 editoras, 15 livros e 10 empréstimos.</div>
+        <div class="console-linha comando">npm start</div>
+        <div class="console-linha">API da Biblioteca rodando em http://localhost:3000</div>
+        <div class="console-linha">Para parar, aperte Ctrl+C neste terminal.</div>
+      </div>
+      <p>Hoje ninguém edita arquivo: você só <strong>consulta</strong> o banco.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Entrar no MariaDB</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Num <strong>segundo</strong> terminal (o primeiro está com a API):</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">mariadb -u biblioteca -p biblioteca</div>
+        <div class="console-linha">Enter password:</div>
+        <div class="console-linha">MariaDB [biblioteca]&gt;</div>
+      </div>
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que é</th></tr>
+        <tr><td><code>-u biblioteca</code></td><td>o usuário</td></tr>
+        <tr><td><code>-p</code></td><td>pede a senha (a do <code>.env</code>); nada aparece enquanto você digita</td></tr>
+        <tr><td>o último <code>biblioteca</code></td><td>o banco</td></tr>
+      </table>
+      <p>Daqui em diante é <strong>SQL</strong>. Todo comando termina com <strong><code>;</code></strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>As tabelas do modelo lógico</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="15" data-lingua="sql"><code>SHOW TABLES;</code></pre>
+      <pre class="miudo" data-aula="15" data-lingua="text"><code>+----------------------+
+| Tables_in_biblioteca |
++----------------------+
+| alunos               |
+| editoras             |
+| emprestimos          |
+| funcionarios         |
+| livros               |
++----------------------+
+5 rows in set (0.000 sec)</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>DESCRIBE: o dicionário no banco</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="15" data-lingua="sql"><code>DESCRIBE livros;</code></pre>
+      <table class="tabela">
+        <tr><th>No <code>DESCRIBE</code></th><th>No dicionário</th></tr>
+        <tr><td><code>Type</code>: <code>int(11)</code>, <code>varchar(150)</code></td><td><code>INT</code>, <code>VARCHAR(150)</code> (o 11 é só a largura de exibição)</td></tr>
+        <tr><td><code>Null</code>: <code>NO</code></td><td>Obrigatório: sim</td></tr>
+        <tr><td><code>Key</code>: <code>PRI</code> / <code>UNI</code> / <code>MUL</code></td><td>PK / único / FK</td></tr>
+        <tr><td><code>Default</code>: <code>current_timestamp()</code></td><td>preenchida pelo banco</td></tr>
+        <tr><td><code>Extra</code>: <code>auto_increment</code></td><td>numerado pelo banco</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Consultar com SELECT</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="15" data-lingua="text"><code>SELECT colunas FROM tabela WHERE condição ORDER BY coluna;</code></pre>
+      <pre data-aula="15" data-lingua="sql"><code>SELECT titulo, ano FROM livros WHERE autor = 'Joana Prado';</code></pre>
+      <pre class="miudo" data-aula="15" data-lingua="text"><code>+-----------------------+------+
+| titulo                | ano  |
++-----------------------+------+
+| Contos do Litoral     | 2015 |
+| Histórias da Jangada  | 2019 |
++-----------------------+------+
+2 rows in set (0.000 sec)</code></pre>
+      <p><strong>Texto vai entre aspas simples.</strong> <code>WHERE</code> e <code>ORDER BY</code> são opcionais.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Juntar duas tabelas com JOIN</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><code>SELECT livros.titulo, editoras.nome FROM livros JOIN editoras ON editoras.id = livros.editora_id WHERE editoras.cidade = 'Natal' ORDER BY livros.titulo;</code></p>
+      <pre class="miudo" data-aula="15" data-lingua="text"><code>+-----------------------------+---------------------+
+| titulo                      | nome                |
++-----------------------------+---------------------+
+| Atlas do Ceará Imaginário   | Editora Vento Leste |
+| Contos do Litoral           | Editora Vento Leste |
+| Poemas do Sertão            | Editora Vento Leste |
++-----------------------------+---------------------+
+3 rows in set (0.001 sec)</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>O banco e a API contam a mesma história</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <p>No REST Client, <strong>Resumo para o painel</strong>:</p>
+      <pre data-aula="15" data-lingua="json"><code>{
+  "agendados": 2,
+  "emprestados": 4,
+  "atrasados": 2
+}</code></pre>
+  </div>
+  <div>
+      <p>No MariaDB:</p>
+      <pre class="miudo" data-aula="15" data-lingua="sql"><code>SELECT id, status FROM emprestimos WHERE status = 'agendado';</code></pre>
+      <p>Duas linhas: 9 e 10. Dois agendados, como a API disse.</p>
+  </div>
+      </div>
+      <div class="receita">"Disponíveis" <strong>não</strong> é coluna: é calculado (RN14). Livro 6: 1 exemplar, 1 emprestado, <strong>0 disponíveis</strong>.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Erros comuns no MariaDB</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Senha errada:<span class="mensagem">ERROR 1045 (28000): Access denied for user 'biblioteca'@'localhost' (using password: YES)</span></div>
+        <div class="erro-item">Faltou o <code>;</code>: aparece <code>-&gt;</code> e nada acontece. Digite <code>;</code> e Enter.</div>
+        <div class="erro-item">Tabela com nome errado:<span class="mensagem">ERROR 1146 (42S02): Table 'biblioteca.livro' doesn't exist</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Erros comuns no MariaDB: nomes e aspas</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Coluna com nome errado:<span class="mensagem">ERROR 1054 (42S22): Unknown column 'titullo' in 'SELECT'</span></div>
+        <div class="erro-item">Texto sem aspas:<span class="mensagem">ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Prado' at line 1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 15</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-15-banco-e-api-rodando</div>
+      <ol>
+        <li>Siga o README da aula, partes 1 a 7, com o professor.</li>
+        <li>Responda o "Confira" no caderno, com consultas suas.</li>
+        <li>Para sair do MariaDB: <code>exit</code>. Para desligar a API: <code>Ctrl + C</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Documentação e endpoints</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> ler a documentação de uma API e usar os endpoints: método, endereço, parâmetros, corpo, cabeçalhos e status, com o REST Client e com o <code>curl</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>API e endpoint</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Método</th><th>Para quê</th><th>Exemplo</th></tr>
+        <tr><td><code>GET</code></td><td>buscar</td><td><code>GET /api/livros</code></td></tr>
+        <tr><td><code>POST</code></td><td>cadastrar</td><td><code>POST /api/alunos</code></td></tr>
+        <tr><td><code>PUT</code></td><td>alterar</td><td><code>PUT /api/alunos/5</code></td></tr>
+        <tr><td><code>DELETE</code></td><td>excluir</td><td><code>DELETE /api/alunos/5</code></td></tr>
+      </table>
+      <p>Endpoint = <strong>método</strong> + <strong>endereço</strong>. As telas em React não falam com o banco: pedem à API.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>As partes do pedido e da resposta</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <table class="tabela">
+        <tr><th>Parte</th><th>Exemplo</th></tr>
+        <tr><td>parâmetro no caminho (<code>:id</code>)</td><td><code>/api/livros/6</code></td></tr>
+        <tr><td>parâmetro de busca</td><td><code>/api/livros?busca=farol</code></td></tr>
+        <tr><td>cabeçalho</td><td><code>Authorization: Bearer &lt;token&gt;</code></td></tr>
+        <tr><td>corpo (JSON)</td><td><code>{"nome": "Rafael Gomes"}</code></td></tr>
+      </table>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>Status</th><th>Quer dizer</th></tr>
+        <tr><td>200</td><td>deu certo</td></tr>
+        <tr><td>201</td><td>cadastrou</td></tr>
+        <tr><td>204</td><td>excluiu (sem corpo)</td></tr>
+        <tr><td>400</td><td>dados inválidos</td></tr>
+        <tr><td>401</td><td>sem login ou token inválido</td></tr>
+        <tr><td>404</td><td>não existe</td></tr>
+        <tr><td>409</td><td>esbarrou numa regra de negócio</td></tr>
+        <tr><td>500</td><td>problema no servidor</td></tr>
+      </table>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Como ler a documentação da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>README da API: o <strong>sumário</strong> primeiro; as seções 6 a 13 são os endpoints.</li>
+        <li>A <strong>seção 6</strong> tem as regras de todos os pedidos: endereço base, token, datas, status, formato dos erros.</li>
+        <li>Cada seção seguinte é um assunto, com a tabela dos endpoints, o <code>curl</code> de exemplo, a resposta e os erros.</li>
+        <li>Cada endpoint cumpre um <strong>RF</strong>; cada erro é uma <strong>RN</strong> do documento de requisitos.</li>
+        <li>No <code>requisicoes.http</code>: <strong>Send Request</strong> no login primeiro; o token fica guardado.</li>
+      </ul>
+      <div class="pasta">api-biblioteca</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Login com o curl</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email": "bibliotecaria@exemplo.com", "senha": "biblioteca123"}'</div>
+        <div class="console-linha comando">TOKEN="cole-aqui-o-token"</div>
+      </div>
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que faz</th></tr>
+        <tr><td><code>-s</code></td><td>não mostra a barra de progresso</td></tr>
+        <tr><td><code>-X POST</code></td><td>o método (sem <code>-X</code>, é <code>GET</code>)</td></tr>
+        <tr><td><code>-H "..."</code></td><td>um cabeçalho</td></tr>
+        <tr><td><code>-d '...'</code></td><td>o corpo, entre aspas simples</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Buscar pelo título</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">curl -s "http://localhost:3000/api/livros?busca=farol" -H "Authorization: Bearer $TOKEN"</div>
+      </div>
+      <p>Com <code>?</code> no endereço, use aspas. A resposta traz o livro 6, com <code>"disponiveis": 0</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Cadastrar sem os dados: RN05</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">curl -s -i -X POST http://localhost:3000/api/alunos -H "Content-Type: application/json" -H "Authorization: Bearer $TOKEN" -d '{}'</div>
+        <div class="console-linha">HTTP/1.1 400 Bad Request</div>
+      </div>
+      <pre class="miudo" data-aula="16" data-lingua="json"><code>{
+  "erro": "Dados inválidos.",
+  "detalhes": [
+    "O nome é obrigatório.",
+    "A matrícula é obrigatória.",
+    "O curso é obrigatório.",
+    "A série é obrigatória."
+  ]
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Erros comuns no curl</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou o token, ou a variável <code>TOKEN</code> está vazia:<span class="mensagem">Token não enviado. Faça login e envie o cabeçalho Authorization: Bearer &lt;token&gt;.</span></div>
+        <div class="erro-item">JSON do <code>-d</code> com erro:<span class="mensagem">O corpo da requisição não é um JSON válido.</span></div>
+        <div class="erro-item">Endereço errado:<span class="mensagem">Rota não encontrada: GET /api/livro</span></div>
+        <div class="erro-item">A API está desligada:<span class="mensagem">curl: (7) Failed to connect to localhost port 3000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 16</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-02-analise-do-sistema/aula-16-documentacao-e-endpoints</div>
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-16.md</code>.</li>
+        <li>Responda usando o README da API.</li>
+        <li>Teste cada pedido (REST Client ou <code>curl</code>): não copie a resposta da documentação.</li>
+        <li>Para cada erro, diga a regra de negócio que o explica.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>Login, token e atividade</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> entender como o login e o token protegem a API e conferir na API as regras do agendamento.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>Login e token</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="fluxo">
+        <div class="caixa">tela envia e-mail e senha para <code>POST /api/login</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa forte">API confere a senha e devolve o <strong>token</strong></div>
+        <div class="seta">↓</div>
+        <div class="caixa">tela guarda o token e envia em cada pedido: <code>Authorization: Bearer &lt;token&gt;</code></div>
+        <div class="seta">↓</div>
+        <div class="caixa">API confere o token: atende, ou responde <strong>401</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>O que tem dentro do token</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Três partes separadas por ponto. A do meio guarda o id do funcionário e a validade: <strong>8 horas</strong> (RNF01).</li>
+        <li>A última parte é uma <strong>assinatura</strong>: mudou uma letra, a API recusa.</li>
+        <li>O token <strong>não</strong> guarda a senha.</li>
+        <li>O token é pessoal: quem tem o token entra até ele vencer. Não compartilhe.</li>
+        <li>No módulo 05, a tela de login vai guardar o token e enviar em cada pedido.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>O token na prática</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">curl -s http://localhost:3000/api/perfil -H "Authorization: Bearer $TOKEN"</div>
+      </div>
+      <pre class="miudo" data-aula="17" data-lingua="json"><code>{
+  "id": 1,
+  "nome": "Marta Ribeiro Lopes",
+  "email": "bibliotecaria@exemplo.com",
+  "cargo": "Bibliotecária"
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>Token estragado: 401</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Estrague o token com um <code>x</code> na frente e veja o status com <code>-i</code>:</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">curl -s -i http://localhost:3000/api/perfil -H "Authorization: Bearer x$TOKEN"</div>
+        <div class="console-linha">HTTP/1.1 401 Unauthorized</div>
+      </div>
+      <p>As quatro respostas 401 do token estão na regra <strong>RN03</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>Atividade: login, token e agendamento</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Copie o <code>exercicio.md</code> com o nome <code>aula-17.md</code>.</li>
+        <li>Rode <code>npm run banco</code> antes de começar. Login do auxiliar: <code>paulo.sales@exemplo.com</code>, senha <code>biblioteca123</code>.</li>
+        <li>Siga os <strong>12 passos na ordem</strong>: login e token (A); agendar, retirar e devolver (B).</li>
+        <li>Para cada passo: o pedido, o status, a resposta e a <strong>regra</strong> que explica o resultado.</li>
+        <li>Datas no formato <code>AAAA-MM-DD</code>. Errou um passo? <code>npm run banco</code> e recomece do 1.</li>
+      </ol>
+      <div class="pasta">modulo-02-analise-do-sistema/aula-17-login-token-e-atividade</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 17</p>
+      <h2>Erros comuns na atividade</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou o cabeçalho, ou <code>TOKEN</code> vazio:<span class="mensagem">Token não enviado. Faça login e envie o cabeçalho Authorization: Bearer &lt;token&gt;.</span></div>
+        <div class="erro-item">Token copiado pela metade ou com as aspas:<span class="mensagem">Token inválido. Faça login novamente.</span></div>
+        <div class="erro-item">Token com mais de 8 horas:<span class="mensagem">Sessão expirada. Faça login novamente.</span></div>
+        <div class="erro-item">Os dados mudaram por um passo repetido (rode <code>npm run banco</code> e recomece):<span class="mensagem">Não há exemplar disponível deste livro.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Fechamento</p>
+      <h2>O que vimos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Briefing: o que o cliente contou, quer, combinou e deixou para depois.</li>
+        <li>Requisitos (RF, RNF, RN com mensagem) e casos de uso.</li>
+        <li>Modelo conceitual, modelo lógico (PK e FK) e dicionário de dados.</li>
+        <li>O banco no MariaDB: <code>SHOW TABLES</code>, <code>DESCRIBE</code>, <code>SELECT</code>, <code>JOIN</code>.</li>
+        <li>A API: endpoints, status, login e token, e as regras do agendamento.</li>
+      </ul>
+      <div class="receita"><strong>Próximo módulo:</strong> JavaScript moderno, o JavaScript que o React usa.</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

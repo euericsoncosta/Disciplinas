@@ -1,6 +1,6 @@
 # Laboratório de Software
 
-Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulo 01 entregue (aulas 01 a 09)**
+Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 e 02 entregues (aulas 01 a 17)**
 
 ## Visão geral
 
@@ -70,8 +70,9 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 ### Arquivos e pastas
 
 - Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/`, com numeração contínua (01 a 60).
-- As aulas do módulo 01 são documentos: o aluno edita arquivos Markdown (`.md`) que copia para a pasta `meu-laboratorio`. Cada README de aula diz qual arquivo copiar e editar.
-- [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto e painel). Os modelos de requisitos e de dicionário de dados chegam com o módulo 02.
+- As aulas dos módulos 01 e 02 são documentos: o aluno edita arquivos Markdown (`.md`) que copia para a pasta `meu-laboratorio`. Cada README de aula diz qual arquivo copiar e editar.
+- [`modulo-02-analise-do-sistema/documentos-biblioteca/`](modulo-02-analise-do-sistema/documentos-biblioteca/) tem os documentos prontos do sistema da biblioteca (briefing, requisitos, modelos conceitual e lógico, dicionário de dados), que descrevem exatamente o que a API faz.
+- [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto, painel, briefing, requisitos e dicionário de dados).
 - [`api-biblioteca/`](api-biblioteca/) é a API pronta, usada do módulo 02 em diante. O README dela explica a instalação, todas as rotas e os erros.
 - **Gabaritos, exemplos preenchidos e critérios de correção não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
@@ -89,7 +90,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 |---|---|---|
 | Node.js | 24 LTS | 22.23.5, 24.23.0 e 26.14.0 |
 | MariaDB | o do `apt` | 10.6.23 (base do Mint 21) e 10.11.14 (base do Mint 22) |
-| Sistema | Linux Mint 21 ou 22 | bases Ubuntu 22.04 (API e banco) e 24.04 (API, banco e roteiro da aula 01) |
+| Sistema | Linux Mint 21 ou 22 | bases Ubuntu 22.04 (API, banco e consultas da aula 15) e 24.04 (API, banco e roteiros das aulas 01, 15, 16 e 17) |
 
 ### O que cada módulo pode usar
 
@@ -98,7 +99,7 @@ Cada aula usa só o que já foi ensinado até ela:
 | Desde a aula | Recurso |
 |:---:|---|
 | 01 | terminal: `cat`, `cd`, `cp`, `curl`, `tar`, `echo`, `export`, `node -v`, `npm config`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
-| 15 | `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
+| 15 | cliente `mariadb` no terminal; `SHOW TABLES`, `DESCRIBE`, `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
 | 18 e 19 | revisão: variáveis, condicionais, laços, funções, vetores e objetos |
 | 20 | arrow function (`=>`) |
 | 21 | `map` e `filter` |
@@ -145,7 +146,7 @@ no laboratório)**. A lista completa está no repositório privado do professor.
 | Módulo | Tema | Aulas | Pasta | Slides |
 |:---:|---|:---:|---|:---:|
 | 01 | Planejamento de projetos | 01 a 09 | [`modulo-01-planejamento-de-projetos`](modulo-01-planejamento-de-projetos/) | [abrir](modulo-01-planejamento-de-projetos/slides/index.html) |
-| 02 | Análise do sistema e API | 10 a 17 | pendente | pendente |
+| 02 | Análise do sistema e API | 10 a 17 | [`modulo-02-analise-do-sistema`](modulo-02-analise-do-sistema/) | [abrir](modulo-02-analise-do-sistema/slides/index.html) |
 | 03 | JavaScript moderno | 18 a 24 | pendente | pendente |
 | 04 | Base do React | 25 a 33 | pendente | pendente |
 | 05 | Projeto Biblioteca | 34 a 44 | pendente | pendente |
@@ -167,14 +168,14 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [07](modulo-01-planejamento-de-projetos/aula-07-painel-de-desenvolvimento/) | Painel de desenvolvimento | 01 | Aula | entregue |
 | [08](modulo-01-planejamento-de-projetos/aula-08-atividade-plano-de-projeto/) | Atividade: plano de projeto | 01 | Atividade | entregue |
 | [09](modulo-01-planejamento-de-projetos/aula-09-atividade-e-correcao/) | Atividade: painel, e correção | 01 | Atividade e correção | entregue |
-| 10 | Briefing da biblioteca | 02 | Aula | pendente |
-| 11 | Requisitos e casos de uso | 02 | Aula | pendente |
-| 12 | Modelagem conceitual | 02 | Aula | pendente |
-| 13 | Modelagem lógica | 02 | Aula | pendente |
-| 14 | Dicionário de dados | 02 | Aula | pendente |
-| 15 | Banco e API rodando | 02 | Roteiro | pendente |
-| 16 | Documentação e endpoints | 02 | Aula | pendente |
-| 17 | Login, token e atividade | 02 | Atividade | pendente |
+| [10](modulo-02-analise-do-sistema/aula-10-briefing-da-biblioteca/) | Briefing da biblioteca | 02 | Aula | entregue |
+| [11](modulo-02-analise-do-sistema/aula-11-requisitos-casos-de-uso/) | Requisitos e casos de uso | 02 | Aula | entregue |
+| [12](modulo-02-analise-do-sistema/aula-12-modelagem-conceitual/) | Modelagem conceitual | 02 | Aula | entregue |
+| [13](modulo-02-analise-do-sistema/aula-13-modelagem-logica/) | Modelagem lógica | 02 | Aula | entregue |
+| [14](modulo-02-analise-do-sistema/aula-14-dicionario-de-dados/) | Dicionário de dados | 02 | Aula | entregue |
+| [15](modulo-02-analise-do-sistema/aula-15-banco-e-api-rodando/) | Banco e API rodando | 02 | Roteiro | entregue |
+| [16](modulo-02-analise-do-sistema/aula-16-documentacao-e-endpoints/) | Documentação e endpoints | 02 | Aula | entregue |
+| [17](modulo-02-analise-do-sistema/aula-17-login-token-e-atividade/) | Login, token e atividade | 02 | Atividade | entregue |
 | 18 | Revisão: variáveis, condicionais e laços | 03 | Aula | pendente |
 | 19 | Revisão: funções, vetores e objetos | 03 | Aula | pendente |
 | 20 | Arrow function | 03 | Aula | pendente |
