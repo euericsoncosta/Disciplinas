@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 03 · JavaScript moderno</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 03 · JavaScript moderno</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 18 a 24</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>rodar um arquivo JavaScript com o <strong>node</strong> e reler variáveis, condicionais, laços, funções, vetores e objetos;</li>
+        <li>escrever <strong>arrow functions</strong> e usar <code>map</code> e <code>filter</code> no lugar do <code>for</code>;</li>
+        <li><strong>desestruturar</strong> objetos e vetores e usar o <strong>spread</strong> (<code>...</code>);</li>
+        <li>dividir o programa em arquivos com <code>import</code> e <code>export</code>;</li>
+        <li>pedir dados à API da Biblioteca com <code>fetch</code>, <code>async</code> e <code>await</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Revisão: variáveis, condicionais e laços</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> rodar um arquivo JavaScript com o <code>node</code> e rever, do zero prático, <strong>variáveis</strong>, <strong>operadores</strong>, <strong>condicionais</strong> e <strong>laços</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Antes de tudo: o diagnóstico</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>10 minutos</strong>, sem rodar nada, sem nota.</p>
+      <ul>
+        <li>O professor usa as respostas só para saber <strong>onde a turma está</strong>.</li>
+        <li>Copie <code>diagnostico.md</code> para <code>meu-laboratorio/diagnostico-18.md</code>.</li>
+        <li>São 10 perguntas em 4 blocos: variáveis, operadores, condicionais e laços.</li>
+        <li>Errar aqui não é problema: é a informação de que a aula precisa.</li>
+      </ul>
+      <div class="pasta">modulo-03-javascript-moderno/aula-18-revisao-variaveis-condicionais-lacos</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Um arquivo JavaScript</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Um programa é um arquivo de texto com final <code>.js</code>. O <code>node</code> lê e executa, de cima para baixo.</p>
+      <pre class="miudo" data-aula="18" data-lingua="js"><code>const titulo = 'JavaScript Passo a Passo';
+const ano = 2022;
+let quantidade = 3;
+
+console.log(titulo);
+console.log(ano);
+
+quantidade = quantidade - 1;
+console.log(quantidade);
+console.log(`O livro ${titulo} tem ${quantidade} exemplares.`);</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Rodar com o node</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-variaveis.js</div>
+        <div class="console-linha">JavaScript Passo a Passo</div>
+        <div class="console-linha">2022</div>
+        <div class="console-linha">2</div>
+        <div class="console-linha">O livro JavaScript Passo a Passo tem 2 exemplares.</div>
+      </div>
+      <p><code>console.log</code> mostra um valor no terminal.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>const e let</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Palavra</th><th>Quando usar</th><th>O valor muda depois?</th></tr>
+        <tr><td><code>const</code></td><td>o valor <strong>não</strong> muda (comece sempre com <code>const</code>)</td><td class="nao">não</td></tr>
+        <tr><td><code>let</code></td><td>o valor <strong>muda</strong> durante o programa</td><td class="sim">sim</td></tr>
+      </table>
+      <pre data-aula="18" data-lingua="js"><code>const titulo = 'JavaScript Passo a Passo';
+const ano = 2022;
+let quantidade = 3;</code></pre>
+      <p>Uma variável é uma <strong>caixa com nome</strong>. Os tipos de hoje: número, texto e verdadeiro/falso.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Operadores</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="18" data-lingua="js"><code>const quantidade = 4;
+const emprestados = 3;
+
+console.log(quantidade - emprestados);
+console.log(quantidade * 2);
+console.log(17 % 4);
+
+console.log(quantidade &gt; emprestados);
+console.log(quantidade === 5);
+console.log(quantidade !== 5);</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Operadores: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-02-operadores.js</div>
+        <div class="console-linha">1</div>
+        <div class="console-linha">8</div>
+        <div class="console-linha">1</div>
+        <div class="console-linha">true</div>
+        <div class="console-linha">false</div>
+        <div class="console-linha">true</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>if, else if, else</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="18" data-lingua="js"><code>const ano = 2017;
+const disponiveis = 0;
+
+if (disponiveis &gt; 0) {
+  console.log('Pode agendar.');
+} else {
+  console.log('Sem exemplar agora.');
+}</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-condicionais.js</div>
+        <div class="console-linha">Sem exemplar agora.</div>
+        <div class="console-linha">Acervo intermediário</div>
+      </div>
+      <p>O <code>else</code> é o "senão": roda quando a condição do <code>if</code> é falsa.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Laços: for e while</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="18" data-lingua="js"><code>for (let numero = 1; numero &lt;= 3; numero++) {
+  console.log(`Exemplar ${numero}`);
+}
+
+let dias = 3;
+while (dias &gt; 0) {
+  console.log(`Faltam ${dias} dias para devolver`);
+  dias = dias - 1;
+}
+console.log('Devolva hoje!');</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Laços: for e while: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-04-lacos.js</div>
+        <div class="console-linha">Exemplar 1</div>
+        <div class="console-linha">Exemplar 2</div>
+        <div class="console-linha">Exemplar 3</div>
+        <div class="console-linha">Faltam 3 dias para devolver</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-18-revisao-variaveis-condicionais-lacos</div>
+      <ol>
+        <li>Copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-18.js</code>.</li>
+        <li>Faça um exercício de cada vez, na ordem, e rode com <code>node aula-18.js</code>.</li>
+        <li>Compare a saída com a <strong>Saída esperada</strong> do <code>exercicio.md</code>.</li>
+        <li>Use um nome diferente de variável em cada exercício.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 18</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Usou uma variável que não existe, ou escreveu o nome diferente:<span class="mensagem">ReferenceError: quantidade is not defined</span></div>
+        <div class="erro-item">Tentou mudar um <code>const</code> (troque por <code>let</code>):<span class="mensagem">TypeError: Assignment to constant variable.</span></div>
+        <div class="erro-item">Declarou o mesmo nome duas vezes:<span class="mensagem">SyntaxError: Identifier 'total' has already been declared</span></div>
+        <div class="erro-item">O terminal não volta: um <code>while</code> que nunca fica falso. Aperte <code>Ctrl + C</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Revisão: funções, vetores e objetos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escrever funções com <code>return</code>, guardar vários valores em <strong>vetores</strong> e <strong>objetos</strong>, e ler um vetor de objetos no formato que a API devolve.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Diagnóstico e ficha de revisão</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Abra a aula com o <strong>diagnóstico de 10 minutos</strong> (<code>diagnostico-19.md</code>), sem rodar nada.</li>
+        <li>Feche a aula com a <strong>ficha de revisão</strong>: uma página para consultar nos módulos seguintes.</li>
+      </ul>
+      <div class="pasta">modulo-03-javascript-moderno/aula-19-revisao-funcoes-vetores-objetos</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Função: parâmetros e return</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="19" data-lingua="js"><code>function disponiveis(quantidade, emprestados) {
+  return quantidade - emprestados;
+}
+
+function resumoAluno(nome, curso) {
+  return `${nome} - ${curso}`;
+}</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-funcoes.js</div>
+        <div class="console-linha">1</div>
+        <div class="console-linha">Ana Souza - Informática</div>
+      </div>
+      <p>Sem <code>return</code>, a função devolve <code>undefined</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Vetor: uma lista com posições</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="19" data-lingua="js"><code>const titulos = ['Contos do Litoral', 'Poemas do Sertão', 'Histórias da Jangada'];
+
+console.log(titulos[0]);
+console.log(titulos.length);
+console.log(titulos[titulos.length - 1]);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-02-vetores.js</div>
+        <div class="console-linha">Contos do Litoral</div>
+        <div class="console-linha">3</div>
+        <div class="console-linha">Histórias da Jangada</div>
+      </div>
+      <p>A primeira posição é a <strong>0</strong>; a última é <code>length - 1</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Objeto: um aluno, com propriedades</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="19" data-lingua="js"><code>const aluno = {
+  id: 1,
+  nome: 'Ana Souza',
+  matricula: '2026001',
+  curso: 'Informática',
+  serie: '1º ano',
+};
+
+console.log(aluno.nome);
+console.log(aluno.curso);</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Objeto: um aluno, com propriedades: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-objetos.js</div>
+        <div class="console-linha">Ana Souza</div>
+        <div class="console-linha">Informática</div>
+        <div class="console-linha">2º ano</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Vetor de objetos: o formato da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>É assim que a API devolve a lista de livros: um vetor, com um objeto por livro.</p>
+      <pre class="miudo" data-aula="19" data-lingua="js"><code>console.log(livros[1].titulo);
+console.log(resumoLivro(livros[0]));
+
+let exemplares = 0;
+for (let i = 0; i &lt; livros.length; i++) {
+  console.log(resumoLivro(livros[i]));
+  exemplares += livros[i].quantidade;
+}
+console.log(`Exemplares no acervo: ${exemplares}`);</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Vetor de objetos: o formato da API: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-04-vetor-de-objetos.js</div>
+        <div class="console-linha">O Farol e a Tempestade</div>
+        <div class="console-linha">Contos do Litoral (2015)</div>
+        <div class="console-linha">Contos do Litoral (2015)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-19-revisao-funcoes-vetores-objetos</div>
+      <ol>
+        <li>Copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-19.js</code>.</li>
+        <li>Faça os 13 exercícios, um de cada vez, e compare com a saída esperada.</li>
+        <li>Ao final, leia a <code>ficha-de-revisao.md</code> e guarde na sua pasta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 19</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A posição não existe no vetor (<code>livros[5]</code> num vetor de 3 itens):<span class="mensagem">TypeError: Cannot read properties of undefined (reading 'titulo')</span></div>
+        <div class="erro-item">Usou <code>push</code> em um objeto:<span class="mensagem">TypeError: livro.push is not a function</span></div>
+        <div class="erro-item">A função mostra <code>undefined</code>: faltou o <code>return</code>.</div>
+        <div class="erro-item">Escreveu o nome da função sem os parênteses:<span class="mensagem">[Function: disponiveis]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Arrow function</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escrever a mesma função de duas formas, <code>function</code> e <strong>arrow function</strong>, e passar uma função como valor para outra função.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Aquecimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>5 minutos</strong> do que você já sabe: funções, vetores e objetos.</p>
+      <ul>
+        <li>Copie o <code>aquecimento.js</code> e complete os 4 itens.</li>
+        <li>A conferência é com o professor, na tela.</li>
+      </ul>
+      <div class="pasta">modulo-03-javascript-moderno/aula-20-arrow-function</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>A mesma função, três jeitos</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="20" data-lingua="js"><code>function disponiveis(quantidade, emprestados) {
+  return quantidade - emprestados;
+}
+
+<span class="comentario">// arrow function, com chaves e return</span>
+const disponiveisArrow = (quantidade, emprestados) =&gt; {
+  return quantidade - emprestados;
+};
+const disponiveisCurta = (quantidade, emprestados) =&gt; quantidade - emprestados;</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-arrow.js</div>
+        <div class="console-linha">1</div>
+        <div class="console-linha">1</div>
+        <div class="console-linha">1</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Quando usar chaves e return</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Forma</th><th>Exemplo</th><th>Devolve</th></tr>
+        <tr><td>com chaves</td><td><code>(a, b) => { return a - b; }</code></td><td>só com <code>return</code></td></tr>
+        <tr><td>curta</td><td><code>(a, b) => a - b</code></td><td>o valor já é devolvido</td></tr>
+        <tr><td>objeto</td><td><code>(a) => ({ nome: a.nome })</code></td><td>parênteses em volta das chaves</td></tr>
+      </table>
+      <pre class="miudo" data-aula="20" data-lingua="js"><code>const bomDia = () =&gt; 'Bom dia, biblioteca!';
+const ehAtrasado = (dias) =&gt; dias &gt; 0;
+const resumoAluno = (aluno) =&gt; `${aluno.nome} - ${aluno.curso}`;
+const cartao = (aluno) =&gt; ({ nome: aluno.nome, matricula: aluno.matricula });</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Função como valor</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Uma função pode ser <strong>entregue</strong> a outra função, que a chama quando quiser.</p>
+      <pre class="miudo" data-aula="20" data-lingua="js"><code>function percorrer(lista, acao) {
+  for (let i = 0; i &lt; lista.length; i++) {
+    acao(lista[i]);
+  }
+}
+<span class="comentario">// a mesma ação, com arrow function curta</span>
+percorrer(livros, (livro) =&gt; console.log(`${livro.titulo} (${livro.ano})`));</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-funcao-como-valor.js</div>
+        <div class="console-linha">Contos do Litoral (2015)</div>
+        <div class="console-linha">O Farol e a Tempestade (2017)</div>
+        <div class="console-linha">Poemas do Sertão (2012)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-20-arrow-function</div>
+      <ol>
+        <li>Copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-20.js</code>.</li>
+        <li>Em cada exercício, escreva primeiro com <code>function</code> e depois como arrow function.</li>
+        <li>Compare com a saída esperada do <code>exercicio.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 20</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Chaves sem <code>return</code> (<code>(n) => { n * 2 }</code>): a função mostra <code>undefined</code>.</div>
+        <div class="erro-item">Escreveu <code>-&gt;</code> em vez de <code>=&gt;</code>:<span class="mensagem">SyntaxError: Unexpected token '&gt;'</span></div>
+        <div class="erro-item">Chamou a arrow function antes da linha que a cria:<span class="mensagem">ReferenceError: Cannot access 'dobro' before initialization</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>map e filter</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> trocar o <code>for</code> com <code>push</code> por <code>map</code> (transformar cada item) e <code>filter</code> (escolher alguns itens).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>Aquecimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>5 minutos</strong>: arrow functions e vetores de objetos, com os livros da Biblioteca.</p>
+      <div class="pasta">modulo-03-javascript-moderno/aula-21-map-e-filter</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>for e map: o mesmo resultado</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="21" data-lingua="js"><code><span class="comentario">// do jeito que você já conhece</span>
+const titulosFor = [];
+for (let i = 0; i &lt; livros.length; i++) {
+  titulosFor.push(livros[i].titulo);
+}
+
+<span class="comentario">// com map</span>
+const titulosMap = livros.map((livro) =&gt; livro.titulo);</code></pre>
+      <p><code>map</code> devolve um vetor <strong>novo</strong>, do mesmo tamanho, com o que a função devolveu para cada item.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>map devolve o que você quiser</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="21" data-lingua="js"><code>console.log(livros.map((livro) =&gt; livro.ano));</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-for-e-map.js</div>
+        <div class="console-linha">[ 2015, 2017, 2012, 2025 ]</div>
+      </div>
+      <p>Números, textos ou objetos: o que a função devolver para cada item vai para o vetor novo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>for e filter</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="21" data-lingua="js"><code><span class="comentario">// do jeito que você já conhece</span>
+const comExemplarFor = [];
+for (let i = 0; i &lt; livros.length; i++) {
+  if (livros[i].disponiveis &gt; 0) {
+    comExemplarFor.push(livros[i]);
+  }
+}
+
+<span class="comentario">// com filter</span>
+const comExemplar = livros.filter((livro) =&gt; livro.disponiveis &gt; 0);</code></pre>
+      <p><code>filter</code> devolve só os itens para os quais a função devolveu <strong>verdadeiro</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>Encadeando: filter e depois map</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="21" data-lingua="js"><code>const nomesInformatica = alunos
+  .filter((aluno) =&gt; aluno.curso === 'Informática')
+  .map((aluno) =&gt; aluno.nome);
+
+console.log(nomesInformatica);
+console.log(nomesInformatica.length);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-encadeando.js</div>
+        <div class="console-linha">[ 'Ana Souza', 'Diego Martins', 'Gabriela Pinto' ]</div>
+        <div class="console-linha">3</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-21-map-e-filter</div>
+      <ol>
+        <li>Copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-21.js</code>.</li>
+        <li>Em cada exercício, escreva primeiro com <code>for</code> e <code>push</code>, depois com <code>map</code> ou <code>filter</code>.</li>
+        <li>Compare com a saída esperada do <code>exercicio.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 21</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item"><code>map</code> num objeto, que não é vetor:<span class="mensagem">TypeError: livros.map is not a function</span></div>
+        <div class="erro-item"><code>filter</code> com chaves e sem <code>return</code>:<span class="mensagem">[]</span></div>
+        <div class="erro-item"><code>map</code> com chaves e sem <code>return</code>:<span class="mensagem">[ undefined, undefined ]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Desestruturação e spread</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> tirar valores de um objeto ou vetor de uma vez só (<strong>desestruturação</strong>) e copiar ou juntar objetos e vetores com o <strong>spread</strong> (<code>...</code>).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Aquecimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>5 minutos</strong>: <code>map</code>, <code>filter</code> e arrow functions.</p>
+      <div class="pasta">modulo-03-javascript-moderno/aula-22-desestruturacao-e-spread</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Do ponto para a desestruturação</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="22" data-lingua="js"><code><span class="comentario">// do jeito que você já conhece</span>
+const tituloPonto = livro.titulo;
+const autorPonto = livro.autor;
+console.log(tituloPonto, autorPonto);
+
+<span class="comentario">// desestruturando</span>
+const { titulo, autor, ano } = livro;
+console.log(titulo, autor, ano);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-desestruturando-objetos.js</div>
+        <div class="console-linha">O Farol e a Tempestade Miguel Torres</div>
+        <div class="console-linha">O Farol e a Tempestade Miguel Torres 2017</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Desestruturar o login da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>A API devolve o login como um objeto: <code>{ token, funcionario }</code>.</p>
+      <pre data-aula="22" data-lingua="js"><code>const { token, funcionario } = login;
+console.log(token);
+console.log(funcionario.nome);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-desestruturando-objetos.js</div>
+        <div class="console-linha">abc123</div>
+        <div class="console-linha">Marta Ribeiro Lopes</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>No parâmetro da função</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="22" data-lingua="js"><code><span class="comentario">// com o ponto</span>
+const resumoPonto = (livro) =&gt; `${livro.titulo} - ${livro.autor}`;
+
+<span class="comentario">// desestruturando no parâmetro</span>
+const resumoDesestruturado = ({ titulo, autor }) =&gt; `${titulo} - ${autor}`;
+
+console.log(resumoPonto(livros[0]));
+console.log(resumoDesestruturado(livros[0]));
+console.log(livros.map(({ titulo, ano }) =&gt; `${titulo} (${ano})`));</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-02-em-funcoes.js</div>
+        <div class="console-linha">Contos do Litoral - Joana Prado</div>
+        <div class="console-linha">Contos do Litoral - Joana Prado</div>
+        <div class="console-linha">[ 'Contos do Litoral (2015)', 'O Farol e a Tempestade (2017)' ]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Vetores: pela posição</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="22" data-lingua="js"><code><span class="comentario">// do jeito que você já conhece</span>
+const primeiroIndice = titulos[0];
+const segundoIndice = titulos[1];
+console.log(primeiroIndice, '|', segundoIndice);
+
+<span class="comentario">// desestruturando</span>
+const [primeiro, segundo] = titulos;
+console.log(primeiro, '|', segundo);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-desestruturando-vetores.js</div>
+        <div class="console-linha">Contos do Litoral | Poemas do Sertão</div>
+        <div class="console-linha">Contos do Litoral | Poemas do Sertão</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Spread: juntar vetores</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="22" data-lingua="js"><code><span class="comentario">// com spread</span>
+const juntos = [...informatica, ...enfermagem];
+console.log(juntosFor);
+console.log(juntos);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-04-spread-vetores.js</div>
+        <div class="console-linha">[ 'Ana Souza', 'Bruno Lima', 'Carla Dias' ]</div>
+        <div class="console-linha">[ 'Ana Souza', 'Bruno Lima', 'Carla Dias' ]</div>
+      </div>
+      <p>À mão eram dois <code>for</code> com <code>push</code>. Com o spread, uma linha.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Spread: copiar e trocar um campo</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="22" data-lingua="js"><code><span class="comentario">// copiar com spread e já trocar um campo</span>
+const promovida = { ...aluno, serie: '2º ano' };
+console.log(promovida);
+console.log(aluno.serie);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-05-spread-objetos.js</div>
+        <div class="console-linha">{ id: 1, nome: 'Ana Souza', curso: 'Informática', serie: '2º ano' }</div>
+        <div class="console-linha">1º ano</div>
+      </div>
+      <p>A cópia tem a série nova; o <code>aluno</code> original continua igual.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-22-desestruturacao-e-spread</div>
+      <ol>
+        <li>Copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-22.js</code>.</li>
+        <li>Em cada exercício, escreva primeiro com o ponto (ou à mão) e depois desestruturando (ou com spread).</li>
+        <li>Compare com a saída esperada do <code>exercicio.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 22</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Desestruturou algo que é <code>undefined</code>:<span class="mensagem">TypeError: Cannot destructure property 'titulo' of 'livro' as it is undefined.</span></div>
+        <div class="erro-item">Espalhou um <strong>objeto</strong> dentro de colchetes (<code>[...aluno]</code>):<span class="mensagem">TypeError: aluno is not iterable</span></div>
+        <div class="erro-item">O nome entre chaves não é o da propriedade: a variável vale <code>undefined</code>.</div>
+        <div class="erro-item">O spread veio <strong>depois</strong> do campo, e o campo novo perdeu: <code>{ serie: '2º ano', ...aluno }</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>import e export</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> dividir o programa em vários arquivos: o que um arquivo <strong>exporta</strong>, outro <strong>importa</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Aquecimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>5 minutos</strong>: desestruturação e spread.</p>
+      <div class="pasta">modulo-03-javascript-moderno/aula-23-import-e-export</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Um arquivo exporta</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Os dados ficam em <code>dados.js</code> e as funções em <code>funcoes.js</code>. O <code>export</code> deixa outro arquivo usar.</p>
+      <pre data-aula="23" data-lingua="js"><code>export const alunos = [ ... ];
+export const livros = [ ... ];</code></pre>
+      <pre class="miudo" data-aula="23" data-lingua="js"><code>export const nomesDoCurso = (alunos, curso) =&gt;
+  alunos.filter((aluno) =&gt; aluno.curso === curso).map((aluno) =&gt; aluno.nome);</code></pre>
+      <div class="pasta">modulo-03-javascript-moderno/aula-23-import-e-export/exemplo</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Export nomeado e export default</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>No arquivo de origem</th><th>No arquivo que usa</th></tr>
+        <tr><td><code>export const alunos = [...]</code></td><td><code>import { alunos } from './dados.js';</code></td></tr>
+        <tr><td><code>export default function cabecalho</code></td><td><code>import cabecalho from './cabecalho.js';</code></td></tr>
+      </table>
+      <p>Nomeado: <strong>com chaves</strong>. Default: <strong>sem chaves</strong>, e o nome é você que escolhe.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Um arquivo importa</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>O <code>principal.js</code> junta tudo:</p>
+      <pre class="miudo" data-aula="23" data-lingua="js"><code>import { alunos, livros } from './dados.js';
+import { nomesDoCurso, semExemplar } from './funcoes.js';
+import cabecalho from './cabecalho.js';
+
+console.log(cabecalho('Alunos de Informática'));
+console.log(nomesDoCurso(alunos, 'Informática'));
+
+console.log(cabecalho('Livros sem exemplar'));
+console.log(semExemplar(livros));</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>package.json</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Para o Node tratar os arquivos como módulos, a pasta tem um <code>package.json</code> com uma linha:</p>
+      <pre data-aula="23" data-lingua="json"><code>{
+  "type": "module"
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Rodar o exemplo</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">cd exemplo</div>
+        <div class="console-linha comando">node principal.js</div>
+        <div class="console-linha">--- Alunos de Informática ---</div>
+        <div class="console-linha">[ 'Ana Souza', 'Diego Martins', 'Gabriela Pinto' ]</div>
+        <div class="console-linha">--- Livros sem exemplar ---</div>
+        <div class="console-linha">[ 'O Farol e a Tempestade' ]</div>
+      </div>
+      <p>Sem instalar nada: <strong>não</strong> rode <code>npm install</code> aqui.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-23-import-e-export</div>
+      <ol>
+        <li>Entre na pasta <code>exercicio</code> e abra o <code>principal.js</code>.</li>
+        <li>Siga os comentários: exportar o que falta em cada arquivo e importar no <code>principal.js</code>.</li>
+        <li>Rode <strong>dentro</strong> da pasta, com <code>node principal.js</code>, e compare com o <code>exercicio.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 23</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Esqueceu o <code>export</code>, ou o nome é outro:<span class="mensagem">SyntaxError: The requested module './dados.js' does not provide an export named 'livros'</span></div>
+        <div class="erro-item">Importou com chaves um <code>export default</code> (ou o contrário):<span class="mensagem">SyntaxError: The requested module './cabecalho.js' does not provide an export named 'default'</span></div>
+        <div class="erro-item">Faltou o <code>.js</code> no caminho:<span class="mensagem">Error [ERR_MODULE_NOT_FOUND]: Cannot find module '.../dados'</span></div>
+        <div class="erro-item">Faltou o <code>./</code> no caminho:<span class="mensagem">Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dados.js'</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>fetch, async e await</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> pedir dados à API da Biblioteca com <code>fetch</code>, esperar a resposta com <code>async</code> e <code>await</code>, entrar com o login e usar uma rota protegida com o token.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Antes: a API ligada</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Todos os exemplos de hoje falam com a API da aula 01. Em um terminal, na pasta <code>api-biblioteca</code>:</p>
+      <pre data-aula="24" data-lingua="bash"><code>npm run banco
+npm start</code></pre>
+      <p>Deixe esse terminal aberto e rode os arquivos em <strong>outro</strong> terminal (o botão <strong>+</strong> do VS Code).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Aquecimento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><strong>5 minutos</strong>: <code>import</code>, <code>export</code> e objetos.</p>
+      <div class="pasta">modulo-03-javascript-moderno/aula-24-fetch-async-await</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Seu primeiro fetch</h2>
+    </header>
+    <div class="slide-corpo">
+      <p><code>await</code> espera a resposta chegar. Ele só vale dentro de uma função <code>async</code>.</p>
+      <pre class="miudo" data-aula="24" data-lingua="js"><code>async function principal() {
+  const resposta = await fetch('http://localhost:3000/api/livros');
+  console.log(resposta.status);
+  console.log(resposta.ok);
+
+  const dados = await resposta.json();
+  console.log(dados);
+}
+
+principal();</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Seu primeiro fetch: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-01-primeiro-fetch.js</div>
+        <div class="console-linha">401</div>
+        <div class="console-linha">false</div>
+        <div class="console-linha">{</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Login: POST com corpo em JSON</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="24" data-lingua="js"><code>async function entrar() {
+  const resposta = await fetch('http://localhost:3000/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'paulo.sales@exemplo.com', senha: 'biblioteca123' }),
+  });
+
+  const { token, funcionario } = await resposta.json();
+  console.log(resposta.status);
+  console.log(funcionario);</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Login: POST com corpo em JSON: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-02-login.js</div>
+        <div class="console-linha">200</div>
+        <div class="console-linha">{</div>
+        <div class="console-linha">  id: 2,</div>
+        <div class="console-linha">  nome: 'Paulo Henrique Sales',</div>
+        <div class="console-linha">  email: 'paulo.sales@exemplo.com',</div>
+        <div class="console-linha">  cargo: 'Auxiliar de biblioteca'</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Rota protegida: o token no cabeçalho</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="24" data-lingua="js"><code>  const token = await entrar('paulo.sales@exemplo.com', 'biblioteca123');
+
+  const resposta = await fetch(`${BASE}/livros`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const livros = await resposta.json();
+
+  console.log(`${resposta.status}: ${livros.length} livros`);
+  const semExemplar = livros.filter((livro) =&gt; livro.disponiveis === 0);
+  console.log(semExemplar.map((livro) =&gt; livro.titulo));</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-03-rota-protegida.js</div>
+        <div class="console-linha">200: 15 livros</div>
+        <div class="console-linha">[ 'Matemática Financeira Básica', 'O Farol e a Tempestade' ]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Tratando os erros da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Resposta com erro tem <code>resposta.ok</code> falso e a mensagem em <code>dados.erro</code>.</p>
+      <pre class="miudo" data-aula="24" data-lingua="js"><code>async function buscar(caminho, token) {
+  const resposta = await fetch(`${BASE}${caminho}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const dados = await resposta.json();
+  if (!resposta.ok) {
+    console.log(`Erro ${resposta.status}: ${dados.erro}`);
+    return null;
+  }
+  return dados;</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Tratando os erros da API: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-04-erros-da-api.js</div>
+        <div class="console-linha">O Farol e a Tempestade</div>
+        <div class="console-linha">Erro 404: Livro não encontrado.</div>
+        <div class="console-linha">Erro 404: Rota não encontrada: GET /api/livro</div>
+        <div class="console-linha">Erro 401: Token inválido. Faça login novamente.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>API desligada: try e catch</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="24" data-lingua="js"><code>async function principal() {
+  try {
+    const resposta = await fetch('http://localhost:3000/api/livros');
+    console.log(resposta.status);
+  } catch (erro) {
+    console.log('Não foi possível falar com a API. Ela está ligada?');
+    console.log(erro.message);
+    console.log(erro.cause.code);
+  }
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>API desligada: try e catch: o que aparece</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-05-api-desligada.js</div>
+        <div class="console-linha">Não foi possível falar com a API. Ela está ligada?</div>
+        <div class="console-linha">fetch failed</div>
+        <div class="console-linha">ECONNREFUSED</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Esqueci o await</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="24" data-lingua="js"><code>  const livros = resposta.json();
+  console.log(livros);
+  console.log(livros.length);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">node exemplo-06-esqueci-o-await.js</div>
+        <div class="console-linha">Promise { &lt;pending&gt; }</div>
+        <div class="console-linha">undefined</div>
+      </div>
+      <p>Sem o <code>await</code>, <code>livros</code> é uma <strong>promessa</strong>, e não o vetor.</p>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-03-javascript-moderno/aula-24-fetch-async-await</div>
+      <ol>
+        <li>Com a API ligada, copie o <code>exercicio.js</code> para <code>meu-laboratorio/aula-24.js</code> e faça os 5 exercícios.</li>
+        <li>Depois, a <strong>atividade final do módulo</strong>: abra a pasta <code>atividade</code> e siga o <code>atividade.md</code>.</li>
+        <li>Ela junta tudo: <code>import</code>, <code>fetch</code>, <code>map</code>, <code>filter</code> e desestruturação.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 24</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou o <code>await</code> antes do <code>.json()</code>:<span class="mensagem">Promise { &lt;pending&gt; }</span></div>
+        <div class="erro-item"><code>await</code> numa função que não é <code>async</code>:<span class="mensagem">SyntaxError: await is only valid in async functions and the top level bodies of modules</span></div>
+        <div class="erro-item">API desligada, ou endereço errado:<span class="mensagem">TypeError: fetch failed</span></div>
+        <div class="erro-item">Faltou o cabeçalho <code>Authorization</code> (status 401):<span class="mensagem">Token não enviado. Faça login e envie o cabeçalho Authorization: Bearer &lt;token&gt;.</span></div>
+        <div class="erro-item">Faltou o <code>JSON.stringify</code> no <code>body</code> (status 400):<span class="mensagem">O corpo da requisição não é um JSON válido.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Fechamento</p>
+      <h2>O que vimos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Revisão: variáveis, condicionais, laços, funções, vetores e objetos, rodando com <code>node arquivo.js</code>.</li>
+        <li>Arrow functions, <code>map</code> e <code>filter</code> no lugar do <code>for</code>.</li>
+        <li>Desestruturação e spread: tirar, copiar e juntar.</li>
+        <li><code>import</code> e <code>export</code>: um programa em vários arquivos.</li>
+        <li><code>fetch</code>, <code>async</code> e <code>await</code>: login, token e rotas da API.</li>
+      </ul>
+      <div class="receita"><strong>Próximo módulo:</strong> React. Você vai chegar conhecendo os objetos que a API devolve, o <code>map</code> e o <code>import</code>.</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

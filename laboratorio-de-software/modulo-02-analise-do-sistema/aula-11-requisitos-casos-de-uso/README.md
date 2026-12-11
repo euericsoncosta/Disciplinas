@@ -48,6 +48,7 @@ Um **caso de uso** é um jeito de usar o sistema para alcançar um objetivo,
 contado do ponto de vista de quem usa. Ele tem:
 
 - **Ator:** quem usa (uma pessoa ou outro sistema). Na Biblioteca, o único ator é o **Funcionário**: o aluno pede no balcão, mas não usa o sistema.
+  **Quem é ator depende de quem usa o sistema, não de quem aparece na história.** Na Biblioteca, o aluno só pede no balcão e o funcionário digita: o aluno **não** é ator. Na cantina do exercício, o aluno entra com a matrícula e encomenda sozinho: ele **é** ator.
 - **Nome:** começa com verbo, como "Agendar a retirada".
 - **Fluxo principal:** os passos quando tudo dá certo, alternando o ator e o sistema.
 - **Fluxos alternativos:** o que muda quando algo dá errado. O número diz em que passo acontece: "2a" é uma alternativa do passo 2.

@@ -1,6 +1,6 @@
 # Laboratório de Software
 
-Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 e 02 entregues (aulas 01 a 17)**
+Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 03 entregues (aulas 01 a 24)**
 
 ## Visão geral
 
@@ -71,6 +71,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 
 - Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/`, com numeração contínua (01 a 60).
 - As aulas dos módulos 01 e 02 são documentos: o aluno edita arquivos Markdown (`.md`) que copia para a pasta `meu-laboratorio`. Cada README de aula diz qual arquivo copiar e editar.
+- As aulas do módulo 03 são arquivos JavaScript (`.js`): o aluno copia o `exercicio.js` para a `meu-laboratorio` e roda com `node arquivo.js`, **sem** `npm install`. Só a aula 24 precisa da API ligada. As respostas ficam no repositório do professor.
 - [`modulo-02-analise-do-sistema/documentos-biblioteca/`](modulo-02-analise-do-sistema/documentos-biblioteca/) tem os documentos prontos do sistema da biblioteca (briefing, requisitos, modelos conceitual e lógico, dicionário de dados), que descrevem exatamente o que a API faz.
 - [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto, painel, briefing, requisitos e dicionário de dados).
 - [`api-biblioteca/`](api-biblioteca/) é a API pronta, usada do módulo 02 em diante. O README dela explica a instalação, todas as rotas e os erros.
@@ -90,7 +91,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 |---|---|---|
 | Node.js | 24 LTS | 22.23.5, 24.23.0 e 26.14.0 |
 | MariaDB | o do `apt` | 10.6.23 (base do Mint 21) e 10.11.14 (base do Mint 22) |
-| Sistema | Linux Mint 21 ou 22 | bases Ubuntu 22.04 (API, banco e consultas da aula 15) e 24.04 (API, banco e roteiros das aulas 01, 15, 16 e 17) |
+| Sistema | Linux Mint 21 ou 22 | bases Ubuntu 22.04 (API, banco e consultas da aula 15) e 24.04 (API, banco e roteiros das aulas 01, 15, 16, 17 e 24) |
 
 ### O que cada módulo pode usar
 
@@ -100,12 +101,13 @@ Cada aula usa só o que já foi ensinado até ela:
 |:---:|---|
 | 01 | terminal: `cat`, `cd`, `cp`, `curl`, `tar`, `echo`, `export`, `node -v`, `npm config`, `npm install`, `npm run`, `npm start`; Markdown nos documentos |
 | 15 | cliente `mariadb` no terminal; `SHOW TABLES`, `DESCRIBE`, `SELECT` com `WHERE`, `ORDER BY` e `JOIN` simples, só para consultar o banco pronto (revisão guiada, sem conteúdo novo de SQL) |
-| 18 e 19 | revisão: variáveis, condicionais, laços, funções, vetores e objetos |
-| 20 | arrow function (`=>`) |
-| 21 | `map` e `filter` |
-| 22 | desestruturação e spread (`...`) |
-| 23 | `import` e `export` |
-| 24 | `fetch`, `async` e `await`, `JSON` |
+| 18 | `node arquivo.js`, `console.log`, `const` e `let`, números, textos e booleanos, operadores (aritméticos, de comparação e `&&`, `\|\|`, `!`), `+=` e `++`, `if`, `else if` e `else`, `for`, `while`, template string |
+| 19 | `function` com parâmetros e `return`, vetores (posição, `length`, `push`, `includes`), objetos (ponto, objeto dentro de objeto) e vetor de objetos |
+| 20 | arrow function (`=>`): com chaves, curta e devolvendo objeto com parênteses; função como valor |
+| 21 | `map` e `filter`, e o encadeamento dos dois |
+| 22 | desestruturação (objeto, vetor e parâmetro) e spread (`...`) de vetor e de objeto |
+| 23 | `import` e `export` (nomeado e `default`) e o `package.json` com `"type": "module"` (sem dependências) |
+| 24 | `fetch`, `async` e `await`, `.json()`, `JSON.stringify`, `try` e `catch`, `resposta.ok` e `resposta.status` |
 | 26 | componente de função e JSX, `className` com as classes prontas |
 | 27 | props |
 | 28 | `useState` e eventos (`onClick`, `onChange`) |
@@ -147,7 +149,7 @@ no laboratório)**. A lista completa está no repositório privado do professor.
 |:---:|---|:---:|---|:---:|
 | 01 | Planejamento de projetos | 01 a 09 | [`modulo-01-planejamento-de-projetos`](modulo-01-planejamento-de-projetos/) | [abrir](modulo-01-planejamento-de-projetos/slides/index.html) |
 | 02 | Análise do sistema e API | 10 a 17 | [`modulo-02-analise-do-sistema`](modulo-02-analise-do-sistema/) | [abrir](modulo-02-analise-do-sistema/slides/index.html) |
-| 03 | JavaScript moderno | 18 a 24 | pendente | pendente |
+| 03 | JavaScript moderno | 18 a 24 | [`modulo-03-javascript-moderno`](modulo-03-javascript-moderno/) | [abrir](modulo-03-javascript-moderno/slides/index.html) |
 | 04 | Base do React | 25 a 33 | pendente | pendente |
 | 05 | Projeto Biblioteca | 34 a 44 | pendente | pendente |
 | 06 | Projeto das equipes | 45 a 56 | pendente | pendente |
@@ -176,13 +178,13 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [15](modulo-02-analise-do-sistema/aula-15-banco-e-api-rodando/) | Banco e API rodando | 02 | Roteiro | entregue |
 | [16](modulo-02-analise-do-sistema/aula-16-documentacao-e-endpoints/) | Documentação e endpoints | 02 | Aula | entregue |
 | [17](modulo-02-analise-do-sistema/aula-17-login-token-e-atividade/) | Login, token e atividade | 02 | Atividade | entregue |
-| 18 | Revisão: variáveis, condicionais e laços | 03 | Aula | pendente |
-| 19 | Revisão: funções, vetores e objetos | 03 | Aula | pendente |
-| 20 | Arrow function | 03 | Aula | pendente |
-| 21 | `map` e `filter` | 03 | Aula | pendente |
-| 22 | Desestruturação e spread | 03 | Aula | pendente |
-| 23 | Módulos: `import` e `export` | 03 | Aula | pendente |
-| 24 | `fetch`, `async` e `await` | 03 | Aula | pendente |
+| [18](modulo-03-javascript-moderno/aula-18-revisao-variaveis-condicionais-lacos/) | Revisão: variáveis, condicionais e laços | 03 | Aula | entregue |
+| [19](modulo-03-javascript-moderno/aula-19-revisao-funcoes-vetores-objetos/) | Revisão: funções, vetores e objetos | 03 | Aula | entregue |
+| [20](modulo-03-javascript-moderno/aula-20-arrow-function/) | Arrow function | 03 | Aula | entregue |
+| [21](modulo-03-javascript-moderno/aula-21-map-e-filter/) | `map` e `filter` | 03 | Aula | entregue |
+| [22](modulo-03-javascript-moderno/aula-22-desestruturacao-e-spread/) | Desestruturação e spread | 03 | Aula | entregue |
+| [23](modulo-03-javascript-moderno/aula-23-import-e-export/) | Módulos: `import` e `export` | 03 | Aula | entregue |
+| [24](modulo-03-javascript-moderno/aula-24-fetch-async-await/) | `fetch`, `async` e `await` | 03 | Atividade | entregue |
 | 25 | Projeto com Vite | 04 | Roteiro | pendente |
 | 26 | Componente e JSX | 04 | Aula | pendente |
 | 27 | Props | 04 | Aula | pendente |
