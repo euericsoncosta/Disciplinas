@@ -47,7 +47,7 @@
         <li>Criado em <strong>1995</strong> por <strong>Brendan Eich</strong>, na empresa Netscape, em cerca de 10 dias.</li>
         <li>O nome lembra Java só por <strong>marketing</strong>: são linguagens diferentes.</li>
         <li>Hoje a linguagem é padronizada com o nome <strong>ECMAScript</strong>.</li>
-        <li>Roda em todo <strong>navegador</strong> (Chrome, Edge, Firefox…) e também em servidores (Node.js) e aplicativos.</li>
+        <li>Roda em todo <strong>navegador</strong> (Firefox, Chrome, Safari…) e também em servidores (Node.js) e aplicativos.</li>
       </ul>
     </div>
   </section>
@@ -75,14 +75,14 @@
     <div class="slide-corpo">
       <ul>
         <li>É uma área do navegador onde o JavaScript escreve mensagens.</li>
-        <li>Para abrir: <code>F12</code> e clique na aba <strong>Console</strong>.</li>
+        <li>Para abrir no Firefox: <code>F12</code> (ou <code>Ctrl + Shift + K</code>) e clique na aba <strong>Console</strong>.</li>
         <li>Os erros também aparecem lá, em <strong>vermelho</strong>.</li>
       </ul>
       <div class="console">
         <div class="console-barra">Console (F12): mensagens e um erro</div>
         <div class="console-linha">Olá, JavaScript!</div>
         <div class="console-linha">5</div>
-        <div class="console-linha erro">Uncaught SyntaxError: missing ) after argument list</div>
+        <div class="console-linha erro">SyntaxError: missing ) after argument list</div>
       </div>
     </div>
   </section>
@@ -135,8 +135,8 @@ console.log(2 + 3);</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Faltou fechar o parêntese: <code>console.log("Olá"</code><span class="mensagem">Uncaught SyntaxError: missing ) after argument list</span></div>
-        <div class="erro-item">Faltou fechar as aspas: <code>console.log("Olá);</code><span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item">Faltou fechar o parêntese: <code>console.log("Olá"</code><span class="mensagem">SyntaxError: missing ) after argument list</span></div>
+        <div class="erro-item">Faltou fechar as aspas: <code>console.log("Olá);</code><span class="mensagem">SyntaxError: "" string literal contains an unescaped line break</span></div>
         <div class="erro-item">Não salvou (<code>Ctrl + S</code>) ou não atualizou (<code>F5</code>): nada muda no console.</div>
       </div>
     </div>
@@ -266,8 +266,8 @@ console.log("Ano:", 2026);</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Parêntese sem fechar: <code>console.log("teste"</code><span class="mensagem">Uncaught SyntaxError: missing ) after argument list</span></div>
-        <div class="erro-item">Aspas sem fechar: <code>console.log("teste);</code><span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item">Parêntese sem fechar: <code>console.log("teste"</code><span class="mensagem">SyntaxError: missing ) after argument list</span></div>
+        <div class="erro-item">Aspas sem fechar: <code>console.log("teste);</code><span class="mensagem">SyntaxError: "" string literal contains an unescaped line break</span></div>
         <div class="erro-item">Esperar ver o comentário no console: ele <strong>nunca</strong> aparece, é de propósito.</div>
       </div>
       <p class="suave">Saber ler a mensagem vermelha é parte do trabalho: ela diz <strong>o que</strong> faltou.</p>

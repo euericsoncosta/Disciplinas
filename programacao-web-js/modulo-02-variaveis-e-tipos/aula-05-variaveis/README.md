@@ -13,6 +13,7 @@ Criar variáveis para guardar valores, usar o nome delas no `console.log`, mudar
 - **`const`:** cria uma variável cujo valor **não muda**. Tentar mudar gera erro no console.
 - **Mudar o valor:** depois de criada, escreve-se só o nome, sem `let`: `idade = 17;`.
 - **Variável dinâmica:** no JavaScript a mesma variável `let` pode guardar um número e, depois, um texto.
+- **Variável que guarda o que a pessoa digita:** `let nome = prompt("Digite seu nome:", "Maria");` abre uma janela com a pergunta, e o que a pessoa digitar fica guardado em `nome`. O segundo texto (`"Maria"`) é o valor sugerido, que já vem escrito na janela. A janela do Firefox tem os botões **OK** e **Cancelar** **(conferir na tela)**.
 - **Regras para nomes:** sem espaço, sem acento, não começa com número. Quando o nome tem duas palavras, a segunda começa com maiúscula: `precoSalgado`, `notaFinal` (esse estilo se chama *camelCase*).
 - **Maiúsculas importam:** `nome` e `Nome` são variáveis diferentes.
 
@@ -29,20 +30,21 @@ console.log(escola);              // EEEP
 ## Passo a passo
 
 1. Abra a pasta `aula-05-variaveis` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
-2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo.
+2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 1 e 4 uma janela de pergunta aparece: clique em **OK** para aceitar o valor sugerido ou apague e digite o seu.
 3. No passo 5 o erro é **de propósito**: leia a mensagem e depois desative a linha com `//`.
+4. A idade fica escrita no código (passos 2 e 3) porque vamos fazer uma conta com ela; o que vem do `prompt` é sempre texto, e a aula 06 mostra isso.
 
 ## Resultado esperado no console
 
 Depois do passo 5, enquanto a linha estiver ativa, aparece em vermelho:
 
 ```
-Uncaught TypeError: Assignment to constant variable.
+TypeError: invalid assignment to const 'escola'
 ```
 
 Esse erro faz o navegador **parar de ler** o `script.js` naquela linha. Por isso os passos 6 e 7 só aparecem depois que você desativa a linha com `//`.
 
-Ao final, com a linha do passo 5 desativada (os dados pessoais são os seus):
+Ao final, com a linha do passo 5 desativada e os valores sugeridos aceitos (se você digitar outros, aparecem os seus):
 
 ```
 Maria Eduarda da Silva
@@ -53,3 +55,12 @@ EEEP Nome da Sua Escola
 dez
 Total do lanche: 9
 ```
+
+## Erros comuns na entrada
+
+| O que acontece | O que costuma ser |
+|---|---|
+| O console mostra `null` no lugar do nome | Você clicou em **Cancelar** (ou apertou `Esc`). Sem resposta, o `prompt` devolve `null`, que quer dizer "nada". |
+| O console mostra uma linha em branco | Você clicou em **OK** com o campo vazio: a variável guarda um texto vazio. |
+| `ReferenceError: Prompt is not defined` | `prompt` foi escrito com `P` maiúsculo. O JavaScript diferencia maiúsculas de minúsculas. |
+| `SyntaxError: redeclaration of let nome` | A mesma variável foi criada duas vezes com `let`. Para mudar o valor, use só o nome. |

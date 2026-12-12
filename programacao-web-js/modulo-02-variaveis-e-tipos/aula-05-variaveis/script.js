@@ -7,11 +7,13 @@
 // =============================================================
 
 
-// 1. Crie uma variável com let chamada nome, guardando o seu nome.
-//    Mostre a variável no console.
+// 1. Crie uma variável com let chamada nome, guardando o que a pessoa digitar:
+//    pergunte "Digite seu nome completo:" com o valor sugerido "Maria Eduarda da Silva"
+//    (veja o exemplo do prompt no README). Mostre a variável no console.
 
 
-// 2. Crie uma variável com let chamada idade, guardando a sua idade (número, sem aspas).
+// 2. Crie uma variável com let chamada idade, guardando a sua idade (número, sem aspas,
+//    escrito no código: no passo 3 vamos fazer uma conta com ela).
 //    Mostre no console "Idade:" e a variável idade, separados por vírgula.
 
 
@@ -20,7 +22,8 @@
 //    Mostre "Nova idade:" e a variável idade.
 
 
-// 4. Crie uma variável com const chamada escola, guardando o nome da sua escola.
+// 4. Crie uma variável com const chamada escola, guardando o que a pessoa digitar:
+//    pergunte "Digite o nome da sua escola:" com o valor sugerido "EEEP Nome da Sua Escola".
 //    Mostre a variável no console.
 
 

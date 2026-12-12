@@ -21,6 +21,7 @@
         <li>fazer contas com os seis operadores matemáticos;</li>
         <li>usar o resto da divisão (<code>%</code>);</li>
         <li>saber em que ordem o JavaScript resolve uma conta e usar parênteses;</li>
+        <li>converter o que a pessoa digita com <code>Number()</code>;</li>
         <li>mostrar um resultado <strong>na página</strong>, e não só no console.</li>
       </ul>
     </div>
@@ -95,6 +96,46 @@ console.log(`Cada um paga R$ ${porPessoa}`);</code></pre>
     </div>
   </section>
 
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>O que o prompt devolve é texto: Number()</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="09" data-lingua="js"><code>let a = prompt("Digite o primeiro número (exemplo 2):", "2");
+let b = prompt("Digite o segundo número (exemplo 3):", "3");
+console.log("Sem Number:", a + b);
+console.log("Com Number:", Number(a) + Number(b));</code></pre>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">Sem Number: 23</div>
+        <div class="console-linha">Com Number: 5</div>
+      </div>
+      <ul>
+        <li>Com texto, o <code>+</code> <strong>junta</strong>: <code>"2" + "3"</code> dá <code>"23"</code>.</li>
+        <li><code>Number(...)</code> converte o texto em número. Digite o decimal com <strong>ponto</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 09</p>
+      <h2>Number(): vírgula, texto, vazio e Cancelar</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Valor</th><th>Number(valor)</th><th>O que acontece</th></tr>
+        <tr><td><code>"2.5"</code></td><td><code>2.5</code></td><td>tudo certo</td></tr>
+        <tr><td><code>"2,5"</code> (vírgula)</td><td><code>NaN</code></td><td>"não é um número"</td></tr>
+        <tr><td><code>"abc"</code></td><td><code>NaN</code></td><td>texto que não é número</td></tr>
+        <tr><td><code>""</code> (campo vazio)</td><td><code>0</code></td><td>vira zero, sem aviso</td></tr>
+        <tr><td><code>null</code> (Cancelar)</td><td><code>0</code></td><td>vira zero, sem aviso</td></tr>
+      </table>
+      <p class="suave">Perguntas boas dizem a <strong>unidade</strong> e pedem <strong>ponto</strong>: <em>"Digite seu peso em kg (use ponto, exemplo 70.5)"</em>.</p>
+    </div>
+  </section>
+
   <section class="slide vez">
     <header class="slide-topo">
       <p class="rotulo">Módulo 03 · Aula 09</p>
@@ -104,7 +145,8 @@ console.log(`Cada um paga R$ ${porPessoa}`);</code></pre>
       <div class="pasta">modulo-03-operadores-e-saida-no-html/aula-09-operadores-matematicos</div>
       <ol>
         <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 7</strong>, salvando e atualizando a cada passo.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 8</strong>, salvando e atualizando a cada passo.</li>
+        <li>Nos passos 2 e 8 aparecem janelas de pergunta: <strong>OK</strong> aceita o valor sugerido.</li>
         <li>Monte as frases com <strong>interpolação</strong>, usando as variáveis.</li>
         <li>No passo 5, troque o número e observe o resto: quais dão <code>0</code>?</li>
       </ol>
@@ -167,6 +209,23 @@ console.log(`Cada um paga R$ ${porPessoa}`);</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 03 · Aula 10</p>
+      <h2>Perguntar peso e altura</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="10" data-lingua="js"><code>let peso = Number(prompt("Peso em kg (use ponto, ex. 70.5):", "81"));
+let altura = Number(prompt("Altura em m (use ponto, ex. 1.75):", "1.8"));
+let imc = peso / altura ** 2;</code></pre>
+      <ul>
+        <li>A pergunta diz a <strong>unidade</strong> e pede <strong>ponto</strong>; o valor sugerido já vem escrito.</li>
+        <li><code>Number(...)</code> converte a resposta (que é texto) em número.</li>
+        <li>Altura com vírgula, <code>1,8</code>: o IMC aparece como <code>NaN</code>. Altura vazia: <code>Infinity</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 03 · Aula 10</p>
       <h2>Receita: mostrar na página</h2>
     </header>
     <div class="slide-corpo">
@@ -204,8 +263,8 @@ document.getElementById("seuNome").textContent = nome;</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item"><code>id</code> que não existe na página (confira letra por letra)<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
-        <div class="erro-item"><code>getElementByID</code> com <code>D</code> maiúsculo<span class="mensagem">Uncaught TypeError: document.getElementByID is not a function</span></div>
+        <div class="erro-item"><code>id</code> que não existe na página (confira letra por letra)<span class="mensagem">TypeError: can't access property "textContent", document.getElementById(...) is null</span></div>
+        <div class="erro-item"><code>getElementByID</code> com <code>D</code> maiúsculo<span class="mensagem">TypeError: document.getElementByID is not a function</span></div>
         <div class="erro-item"><code>textcontent</code> escrito errado: a caixa fica vazia e <strong>não há erro</strong>.</div>
         <div class="erro-item">Aparece <code>${imc}</code> escrito na caixa: aspas no lugar das crases.</div>
       </div>
@@ -223,6 +282,7 @@ document.getElementById("seuNome").textContent = nome;</code></pre>
         <li>Abra o <code>index.html</code>: as caixas azuis estão vazias.</li>
         <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, salvando e atualizando a cada passo.</li>
         <li>Copie a receita com cuidado: <code>getElementById</code> e <code>textContent</code>.</li>
+        <li>Nos passos 1 e 4 aparecem janelas de pergunta (três no total): <strong>OK</strong> aceita o valor sugerido.</li>
         <li>Deixe o console aberto: se a receita tiver erro, a mensagem aparece lá.</li>
       </ol>
     </div>
@@ -239,6 +299,7 @@ document.getElementById("seuNome").textContent = nome;</code></pre>
         <li>9 questões com contas do dia a dia; cada resultado aparece numa <strong>caixa da página</strong>.</li>
         <li>Guarde os dados em variáveis e faça as contas <strong>com as variáveis</strong>.</li>
         <li>Mostre cada resultado com a receita da aula 10, no <code>id</code> indicado.</li>
+        <li>Nas questões 5 e 7 a página pergunta valores com <code>prompt</code> (três janelas no total); converta com <code>Number()</code>.</li>
         <li>Ao terminar: todas as caixas preenchidas e o console sem mensagem vermelha.</li>
       </ul>
     </div>
@@ -256,7 +317,8 @@ document.getElementById("seuNome").textContent = nome;</code></pre>
         <li><strong>parênteses</strong> onde a soma precisa vir antes da divisão ou da subtração;</li>
         <li>o <code>id</code> da receita igual ao da página, com as mesmas maiúsculas;</li>
         <li>frases com crases e <code>${ }</code>;</li>
-        <li>apareceu <code>NaN</code> ("não é um número")? Uma variável da conta não guarda um número.</li>
+        <li>tudo o que vem do <code>prompt</code> e entra numa conta passa por <code>Number()</code>;</li>
+        <li>apareceu <code>NaN</code> ("não é um número")? Uma variável da conta não guarda um número, ou o decimal foi digitado com vírgula.</li>
       </ul>
     </div>
   </section>
@@ -271,6 +333,7 @@ document.getElementById("seuNome").textContent = nome;</code></pre>
         <li>Operadores: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (resto) e <code>**</code> (potência).</li>
         <li>Ordem: parênteses, potência, <code>*</code> <code>/</code> <code>%</code>, e por último <code>+</code> <code>-</code>.</li>
         <li>Contas sempre com as variáveis; o resultado vai para outra variável.</li>
+        <li>O <code>prompt</code> devolve texto: use <code>Number()</code> antes de fazer contas.</li>
         <li>Receita para a página: <code>document.getElementById("id").textContent = valor;</code></li>
         <li>Erro com <code>null</code>: o <code>id</code> não existe na página.</li>
       </ul>

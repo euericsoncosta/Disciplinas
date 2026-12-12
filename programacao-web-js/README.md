@@ -14,10 +14,10 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 
 ### Aluno
 
-1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair tudo**. (Quem já sabe Git, do módulo 09, pode clonar.)
+1. Baixe este repositório: no GitHub, botão verde **Code → Download ZIP** **(conferir na tela)**. Clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**. (Quem já sabe Git, do módulo 09, pode clonar.)
 2. Na tabela [As 80 aulas](#as-80-aulas), clique no número da aula e leia o `README.md` dela.
-3. Abra a **pasta da aula** no VS Code (**Arquivo → Abrir Pasta**). Nos projetos, abra a pasta do projeto (veja abaixo).
-4. Abra o `index.html` no navegador (dois cliques no arquivo) e o console (`F12`).
+3. Abra a **pasta da aula** no VS Code (menu **File → Open Folder**, ou **Arquivo → Abrir Pasta** se o VS Code estiver em português) **(conferir na tela)**. Nos projetos, abra a pasta do projeto (veja abaixo).
+4. Abra o `index.html` no Firefox (dois cliques no arquivo) e o console (`F12`, ou `Ctrl + Shift + K`).
 5. Escreva **só no `script.js`**, seguindo os comentários numerados. Não mexa no `index.html` nem no `style.css`.
 6. A cada passo: salve (`Ctrl + S`) e atualize a página no navegador (`F5`). Erro em vermelho no console? Leia a mensagem: o README da correção de cada módulo explica os mais comuns.
 7. No fim da aula, guarde o seu `script.js` (no seu GitHub, a partir do módulo 09, ou num pendrive): os computadores do laboratório são compartilhados.
@@ -38,7 +38,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 - [`_modelo/style.css`](_modelo/style.css) é a **fonte única** do visual: cada aula (e o projeto de cadastro) tem uma cópia idêntica. Para mudar o visual, edite o `_modelo/` e copie para todas as aulas; nunca edite a cópia de uma aula só. O **projeto Currículo** é a exceção: tem `style.css` próprio, porque vira a página pessoal do aluno.
 - [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base de uma aula nova.
 - O aluno **nunca** escreve HTML nem CSS. O `script.js` de partida tem comentários-guia numerados e **nenhuma resposta**.
-- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas foram conferidas no Chromium).
+- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas nas aulas 01 a 12 foram conferidas no **Firefox**; nas aulas 13 a 80 ainda são as do Chromium, e serão refeitas no Firefox).
 - **Gabaritos e soluções não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
 - **Ids:** nenhum `id` de elemento pode ter o mesmo nome de uma variável, parâmetro ou função usados na aula.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
@@ -56,10 +56,12 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 | Desde a aula | Receita |
 |:---:|---|
 | 02 | Saída no console: `console.log(valor);` |
+| 05 | Entrada: `let nome = prompt("pergunta", "valor sugerido");` (janela de pergunta; devolve sempre texto, ou `null` se a pessoa clicar em Cancelar) |
+| 09 | Número a partir de texto: `Number(...)` (`Number(prompt(...))` converte a resposta; vírgula, texto ou vazio dão `NaN` ou `0`) |
 | 10 | Saída na página: `document.getElementById("id").textContent = valor;` (caixas com a classe `saida`) |
 | 25 | Várias linhas numa caixa: acumular num texto com `"\n"` e escrever uma vez (a classe `saida` tem `white-space: pre-line`) |
 | 37 | Leitura de campo: `document.getElementById("id").value` (sempre texto); botão com `onclick="funcao()"` no HTML |
-| 38 | Número: `Number(...)`; tamanho: `.length` |
+| 38 | Revisão de `Number(...)`, agora com `.value`; tamanho: `.length` |
 | 39 | Opção marcada: `.checked` |
 | 61 | Outros atributos de evento no HTML (`onchange`, `oninput`, ...), sempre só chamando uma função |
 | 63 | Evento ligado pelo JavaScript: `elemento.onclick = funcao;` (sem parênteses) |
@@ -74,6 +76,8 @@ Cada aula usa só o que já foi ensinado até ela:
 
 | Desde a aula | Recurso |
 |:---:|---|
+| 05 a 36 | `prompt(pergunta, valor sugerido)`: no máximo 3 por página, sempre com valor sugerido e a pergunta dizendo a unidade |
+| 09 | `Number(...)` |
 | 13 | comparação (`===`, `!==`, `>`, ...) |
 | 14 | lógicos (`&&`, `\|\|`, `!`) |
 | 15 | ternário |
@@ -83,13 +87,21 @@ Cada aula usa só o que já foi ensinado até ela:
 | 49 / 51 | vetores / `push`, `pop`, `shift` |
 | 53 | objetos |
 | 57 / 58 | `for of` / `for in` (e acesso com colchetes) |
-| 62 | `alert` |
+| 62 | `alert` (uma caixa de aviso, parecida com a janela do `prompt` que você já conhece) |
 
-**Nunca usados** (fora do programa): `innerHTML`, `prompt`, `confirm`, arrow functions (`=>`), funções anônimas, `addEventListener`, `new`, `Math`, `toFixed`, `parseInt`, `parseFloat`, `localStorage`, `JSON`, métodos de vetor além de `push`, `pop` e `shift`, `this`, `class`. A única exceção é o **extra opcional** da aula 71 (`createElement` e `appendChild`), marcado como fora do conteúdo cobrado.
+**Nunca usados** (fora do programa): `innerHTML`, `confirm`, arrow functions (`=>`), funções anônimas, `addEventListener`, `new`, `Math`, `toFixed`, `parseInt`, `parseFloat`, `localStorage`, `JSON`, métodos de vetor além de `push`, `pop` e `shift`, `this`, `class`. `prompt` só vai até a aula 36; a partir da aula 37 a entrada é por **formulário**. A única exceção é o **extra opcional** da aula 71 (`createElement` e `appendChild`), marcado como fora do conteúdo cobrado.
 
 ### Para conferir
 
 Trechos que dependem da tela do GitHub, do navegador ou do laboratório estão marcados no texto como **(conferir na tela)** ou **(conferir no laboratório)**. A lista completa está no repositório privado do professor.
+
+## De onde vêm os dados
+
+| Aulas | Entrada dos dados |
+|---|---|
+| 01 a 04 | Valores escritos no código. |
+| 05 a 36 | `prompt` (no máximo 3 janelas por página, com valor sugerido). Tratamento do que foi digitado (`null`, vazio, `NaN`) a partir da aula 17. |
+| 37 em diante | Formulários da própria página (`input`, `.value`). A aula 37 compara o `prompt` com o formulário. |
 
 ## Onde aparece o resultado
 
@@ -193,9 +205,9 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [38](modulo-08-formularios/aula-38-email-password-number/) | [08](modulo-08-formularios/slides/index.html) | input email, password, number |  | entregue |
 | [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | [08](modulo-08-formularios/slides/index.html) | input radio, data e hora, file, textarea | A2 | entregue |
 | [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | [08](modulo-08-formularios/slides/index.html) | Atividade e correção | A2 | entregue |
-| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | [09](modulo-09-git-e-github/slides/index.html) | Sistemas de versionamento, GitHub, Git Bash |  | entregue |
+| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | [09](modulo-09-git-e-github/slides/index.html) | Sistemas de versionamento, GitHub, Git no terminal |  | entregue |
 | [42](modulo-09-git-e-github/aula-42-conta-no-github/) | [09](modulo-09-git-e-github/slides/index.html) | Criando conta no GitHub |  | entregue |
-| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | [09](modulo-09-git-e-github/slides/index.html) | Instalando o Git Bash, criando um projeto no GitHub |  | entregue |
+| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | [09](modulo-09-git-e-github/slides/index.html) | Instalando o Git (apt), criando um projeto no GitHub |  | entregue |
 | [44](modulo-09-git-e-github/aula-44-git-no-vscode/) | [09](modulo-09-git-e-github/slides/index.html) | Git no VS Code |  | entregue |
 | [45](modulo-09-git-e-github/aula-45-init-status-add/) | [09](modulo-09-git-e-github/slides/index.html) | git init, git status, git add . | A2 | entregue |
 | [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | [09](modulo-09-git-e-github/slides/index.html) | git commit, git remote, git push | A2 | entregue |

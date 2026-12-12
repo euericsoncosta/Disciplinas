@@ -14,6 +14,7 @@ Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../au
 ## Confira no seu código
 
 - [ ] Cada questão está logo abaixo do comentário com o mesmo número.
+- [ ] As três perguntas usam `prompt` com pergunta clara e valor sugerido; a `idade` e o `matriculado` ficaram no código.
 - [ ] Cada variável foi criada **uma vez só** com `let` ou `const`. Para mudar o valor, usa-se só o nome.
 - [ ] Os nomes das variáveis não têm espaço nem acento.
 - [ ] O nome da variável está escrito igual em todo o código, com as mesmas maiúsculas e minúsculas.
@@ -26,8 +27,13 @@ Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../au
 
 | No console aparece | O que costuma ser |
 |---|---|
-| `Uncaught SyntaxError: Identifier 'nome' has already been declared` | A mesma variável foi criada duas vezes com `let` ou `const`. |
-| `Uncaught ReferenceError: nome is not defined` | O nome foi digitado diferente de onde a variável foi criada, ou a variável foi usada antes de ser criada. |
+| `SyntaxError: redeclaration of let nome` | A mesma variável foi criada duas vezes com `let` (com `const` a mensagem diz `redeclaration of const nome`). |
+| `ReferenceError: nome is not defined` | O nome foi digitado diferente de onde a variável foi criada. |
+| `ReferenceError: can't access lexical declaration 'idade' before initialization` | A variável foi usada **antes** da linha que a cria. |
+| `TypeError: invalid assignment to const 'anoLetivo'` | Uma variável `const` recebeu um novo valor. Use `let` se o valor precisa mudar. |
+| `SyntaxError: identifier starts immediately after numeric literal` | O nome da variável começa com número (`1nota`). |
+| `ReferenceError: Prompt is not defined` | `prompt` foi escrito com `P` maiúsculo. |
+| O console mostra `null` no lugar do nome, da turma ou da cidade | Você clicou em **Cancelar**: sem resposta, o `prompt` devolve `null`. |
 | `${nome}` aparece escrito no console | Foram usadas aspas no lugar das crases. |
 | `Aluno:Maria` sem espaço | Faltou o espaço dentro das aspas na concatenação. |
 | Nada mudou na tela | O arquivo não foi salvo ou a página não foi atualizada. |

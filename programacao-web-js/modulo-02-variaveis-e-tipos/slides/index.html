@@ -18,7 +18,7 @@
       <div class="capa-etiquetas"><span class="capa-aulas">Aulas 05 a 08</span><span class="capa-aval">Avaliação A1: aulas 05, 07 e 08</span></div>
       <p>Ao final deste módulo, você vai saber:</p>
       <ul>
-        <li>guardar valores em <strong>variáveis</strong> com <code>let</code> e <code>const</code>;</li>
+        <li>guardar valores em <strong>variáveis</strong> com <code>let</code> e <code>const</code>, inclusive o que a pessoa digita (<code>prompt</code>);</li>
         <li>mudar o valor de uma variável <code>let</code>;</li>
         <li>reconhecer os tipos <strong>String</strong>, <strong>Number</strong> e <strong>Boolean</strong> com <code>typeof</code>;</li>
         <li>montar frases com <strong>concatenação</strong> (<code>+</code>) e <strong>interpolação</strong> (<code>`${ }`</code>).</li>
@@ -109,6 +109,22 @@ console.log(escola);</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 02 · Aula 05</p>
+      <h2>Guardar o que a pessoa digita: prompt</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="05" data-lingua="js"><code>let nome = prompt("Digite seu nome:", "Maria");
+console.log(nome);</code></pre>
+      <ul>
+        <li>Uma <strong>janela de pergunta</strong> abre no navegador; o que a pessoa digitar fica guardado em <code>nome</code>.</li>
+        <li>O segundo texto (<code>"Maria"</code>) é o <strong>valor sugerido</strong>: já vem escrito na janela.</li>
+        <li><strong>Cancelar</strong> faz a variável guardar <code>null</code> ("nada"); <strong>OK</strong> com o campo vazio guarda um texto vazio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 05</p>
       <h2>Nomes de variáveis</h2>
     </header>
     <div class="slide-corpo">
@@ -127,9 +143,9 @@ console.log(escola);</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Mudar o valor de uma <code>const</code><span class="mensagem">Uncaught TypeError: Assignment to constant variable.</span></div>
-        <div class="erro-item">Criar a mesma variável duas vezes com <code>let</code><span class="mensagem">Uncaught SyntaxError: Identifier 'nome' has already been declared</span></div>
-        <div class="erro-item">Nome escrito diferente, ou variável usada antes de ser criada<span class="mensagem">Uncaught ReferenceError: nome is not defined</span></div>
+        <div class="erro-item">Mudar o valor de uma <code>const</code><span class="mensagem">TypeError: invalid assignment to const 'escola'</span></div>
+        <div class="erro-item">Criar a mesma variável duas vezes com <code>let</code><span class="mensagem">SyntaxError: redeclaration of let nome</span></div>
+        <div class="erro-item">Nome escrito diferente, ou variável usada antes de ser criada<span class="mensagem">ReferenceError: nome is not defined</span></div>
       </div>
       <p class="suave">Depois de um erro, o navegador <strong>para de ler</strong> o <code>script.js</code> naquela linha: o que vem depois não aparece.</p>
     </div>
@@ -145,6 +161,7 @@ console.log(escola);</code></pre>
       <ol>
         <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
         <li>No <code>script.js</code>, faça os <strong>passos 1 a 7</strong>, salvando e atualizando a cada passo.</li>
+        <li>Nos passos 1 e 4 aparecem janelas de pergunta: <strong>OK</strong> aceita o valor sugerido.</li>
         <li>No passo 5 o erro é <strong>de propósito</strong>: leia a mensagem e desative a linha com <code>//</code>.</li>
       </ol>
     </div>
@@ -241,13 +258,34 @@ console.log(`Aluno: ${nome}, ${idade} anos`);</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 02 · Aula 06</p>
+      <h2>O que o prompt devolve é sempre texto</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="06" data-lingua="js"><code>let ano = prompt("Digite o ano (exemplo 2010):", "2010");
+console.log(ano);
+console.log(typeof ano);</code></pre>
+      <div class="console">
+        <div class="console-barra">Console (F12)</div>
+        <div class="console-linha">2010</div>
+        <div class="console-linha">string</div>
+      </div>
+      <ul>
+        <li>Mesmo digitando só números, o <code>typeof</code> mostra <code>string</code>.</li>
+        <li>Por isso a conta com o que vem do <code>prompt</code> fica para a aula 09 (<code>Number()</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 02 · Aula 06</p>
       <h2>Erros comuns</h2>
     </header>
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item">Aparece <code>${nome}</code> escrito, em vez do nome: foram usadas aspas no lugar das crases.</div>
         <div class="erro-item">Aparece <code>Aluno:Maria</code> sem espaço: faltou o espaço dentro das aspas.</div>
-        <div class="erro-item">Variável criada de novo com <code>let</code><span class="mensagem">Uncaught SyntaxError: Identifier 'nome' has already been declared</span></div>
+        <div class="erro-item">Variável criada de novo com <code>let</code><span class="mensagem">SyntaxError: redeclaration of let nome</span></div>
       </div>
       <p class="suave">Crase no teclado ABNT2: tecla ao lado do <code>P</code>, com <code>Shift</code>, e depois <code>Espaço</code>.</p>
     </div>
@@ -262,7 +300,7 @@ console.log(`Aluno: ${nome}, ${idade} anos`);</code></pre>
       <div class="pasta">modulo-02-variaveis-e-tipos/aula-06-tipos-primitivos</div>
       <ol>
         <li>Abra o <code>index.html</code> e o console (<code>F12</code>).</li>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 8</strong>, salvando e atualizando a cada passo.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 9</strong>, salvando e atualizando a cada passo.</li>
         <li>Nos passos 4 e 5, preste atenção aos <strong>espaços</strong> dentro das aspas.</li>
       </ol>
     </div>
@@ -276,8 +314,8 @@ console.log(`Aluno: ${nome}, ${idade} anos`);</code></pre>
     <div class="slide-corpo">
       <div class="pasta">modulo-02-variaveis-e-tipos/aula-07-atividade</div>
       <ul>
-        <li>8 questões no <code>script.js</code>: fichas com concatenação e interpolação, <code>typeof</code>, contas com variáveis, <code>let</code> ou <code>const</code> e erros para encontrar.</li>
-        <li>Use só o que vimos: <code>console.log</code>, <code>let</code>, <code>const</code>, os três tipos, <code>typeof</code>, <code>+</code>, <code>-</code> e <code>*</code>.</li>
+        <li>8 questões no <code>script.js</code>: fichas com concatenação e interpolação (nome, turma e cidade vêm de <code>prompt</code>), <code>typeof</code>, contas com variáveis, <code>let</code> ou <code>const</code> e erros para encontrar.</li>
+        <li>Use só o que vimos: <code>console.log</code>, <code>prompt</code>, <code>let</code>, <code>const</code>, os três tipos, <code>typeof</code>, <code>+</code>, <code>-</code> e <code>*</code>.</li>
         <li>Nas contas, escreva a conta com os <strong>nomes</strong> das variáveis, não o resultado.</li>
         <li>O enunciado completo está na página e no README da aula.</li>
       </ul>
@@ -313,7 +351,7 @@ console.log(`Aluno: ${nome}, ${idade} anos`);</code></pre>
         <li>Para mudar uma <code>let</code>, use só o nome: <code>pontos = pontos + 5;</code></li>
         <li>String (texto, com aspas), Number (número) e Boolean (<code>true</code>/<code>false</code>); <code>typeof</code> mostra o tipo.</li>
         <li>Concatenação com <code>+</code>; interpolação com crases e <code>${ }</code>.</li>
-        <li>Texto <code>+</code> número junta: <code>"10" + 5</code> dá <code>105</code>.</li>
+        <li>Texto <code>+</code> número junta: <code>"10" + 5</code> dá <code>105</code>; o <code>prompt</code> devolve sempre texto.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> operadores matemáticos e o resultado aparecendo na <strong>página</strong>, não só no console.</p>
     </div>

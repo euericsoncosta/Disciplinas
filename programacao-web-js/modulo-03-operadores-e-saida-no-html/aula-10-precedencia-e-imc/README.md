@@ -25,7 +25,7 @@ No mesmo nível, a conta vai da esquerda para a direita.
 
 ### IMC
 
-O **Índice de Massa Corporal** é o peso dividido pela altura ao quadrado: `peso / altura ** 2`. Não precisa de parênteses, porque `**` é feito antes de `/`. Lembre: altura em metros, com **ponto** (`1.8`).
+O **Índice de Massa Corporal** é o peso dividido pela altura ao quadrado: `peso / altura ** 2`. Não precisa de parênteses, porque `**` é feito antes de `/`. Lembre: altura em metros, com **ponto** (`1.8`). Quando o peso e a altura vêm do `prompt`, a pergunta deve dizer a unidade e o ponto, por exemplo `"Digite seu peso em kg (use ponto, exemplo 70.5)"`, e a resposta passa por `Number(...)` (aula 09).
 
 ### Mostrar na página: a receita
 
@@ -54,9 +54,9 @@ O `console.log` continua valendo para conferir valores enquanto você programa, 
 ## Passo a passo
 
 1. Abra a pasta `aula-10-precedencia-e-imc` no VS Code e o `index.html` no navegador. As caixas azuis da página estão vazias.
-2. No `script.js`, faça os passos 1 a 4, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo.
+2. No `script.js`, faça os passos 1 a 4, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 1 e 4 janelas de pergunta aparecem (no total, três): clique em **OK** para aceitar o valor sugerido ou digite o seu.
 3. Copie a receita com cuidado: `getElementById` tem `I` maiúsculo e `d` minúsculo no final; `textContent` tem `C` maiúsculo.
-4. Deixe o console aberto (`F12`): se a receita tiver erro, a mensagem aparece lá.
+4. Deixe o console aberto (`F12`): se a receita tiver erro, a mensagem aparece lá. O Firefox pode escrever `Uncaught` na frente e mostra o arquivo e a linha ao lado **(conferir na tela)**.
 
 ## Resultado esperado na página
 
@@ -69,15 +69,29 @@ O `console.log` continua valendo para conferir valores enquanto você programa, 
 | `mediaCerta` | `Média: 8` |
 | `resultadoImc` | `IMC: 25` |
 
-Com outro peso e outra altura, o IMC pode aparecer com muitas casas decimais (ex.: `IMC: 22.857142857142858`). Isso é normal.
+Isso vale com os valores sugeridos aceitos (nome sugerido, 81 kg e 1.8 m). Com outro peso e outra altura, o IMC pode aparecer com muitas casas decimais (ex.: `IMC: 22.857142857142858`). Isso é normal.
 
 ## Erros mais comuns
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | O `id` escrito no `script.js` **não existe** na página. Confira letra por letra, inclusive maiúsculas: `"mediacerta"` é diferente de `"mediaCerta"`. Esse erro também faz o script parar ali: as caixas seguintes ficam vazias. |
-| Console: `Uncaught TypeError: document.getElementByID is not a function` | Erro de digitação em `getElementById`: o final é `Id`, com `d` minúsculo. |
-| Console: `Uncaught ReferenceError: imc is not defined` | A variável foi usada antes de ser criada, ou foi escrita de outro jeito. |
+| Console: `TypeError: can't access property "textContent", document.getElementById(...) is null` | O `id` escrito no `script.js` **não existe** na página. Confira letra por letra, inclusive maiúsculas: `"mediacerta"` é diferente de `"mediaCerta"`. Esse erro também faz o script parar ali: as caixas seguintes ficam vazias. |
+| Console: `TypeError: document.getElementByID is not a function` | Erro de digitação em `getElementById`: o final é `Id`, com `d` minúsculo. |
+| Console: `ReferenceError: imc is not defined` | A variável foi usada antes de ser criada, ou foi escrita de outro jeito. |
 | A caixa continua vazia e **não há erro** no console | `textContent` foi escrito errado (ex.: `textcontent`, `textContext`). O JavaScript não reclama, mas nada aparece. |
 | Aparece `${imc}` escrito na caixa | Foram usadas aspas no lugar das crases. |
 | A média deu 18 na caixa `mediaCerta` | Faltaram os parênteses em volta da soma. |
+
+### Erros comuns na entrada do IMC
+
+| O que você digita | O que aparece na caixa | Por quê |
+|---|---|---|
+| peso `81`, altura `1.8` | `IMC: 25` | Tudo certo. |
+| altura `1,8` (vírgula) | `IMC: NaN` | `Number("1,8")` não entende vírgula. Use ponto: `1.8`. |
+| peso `oitenta` (texto) | `IMC: NaN` | Texto que não é número vira `NaN`. |
+| altura vazia (OK sem digitar) | `IMC: Infinity` | O vazio vira `0`, e dividir por zero dá `Infinity` (infinito). |
+| **Cancelar** no peso | `IMC: 0` | `null` vira `0`: o programa calcula com zero e não avisa. |
+| **Cancelar** na altura | `IMC: Infinity` | Altura `0` de novo. |
+| **Cancelar** no nome | a caixa `seuNome` fica vazia | Sem resposta, o `prompt` devolve `null`, e a página mostra `null` como "nada". |
+
+A partir da aula 17 o programa aprende a **conferir** o que foi digitado antes de calcular.

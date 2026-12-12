@@ -8,7 +8,8 @@
 // =============================================================
 
 
-// 1. Cadastro: crie nome, idade, turma, cidade e matriculado.
+// 1. Cadastro: crie nome, turma e cidade com o que a pessoa digitar (prompt, com valor sugerido
+//    e a pergunta dizendo o que digitar), e idade e matriculado com valores no código.
 //    Mostre uma ficha de cinco linhas com CONCATENAÇÃO (formato "Nome: Maria").
 
 

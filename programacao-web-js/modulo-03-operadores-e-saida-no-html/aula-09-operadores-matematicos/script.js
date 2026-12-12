@@ -15,8 +15,9 @@
 
 
 // 2. Troco na cantina: o lanche custou 18 reais e o aluno pagou com 50.
-//    Crie as variáveis precoLanche, valorPago e troco (com a conta).
-//    Mostre: "Troco: R$ ..."
+//    Crie precoLanche (18). Crie valorPago perguntando com prompt quanto o aluno pagou
+//    (valor sugerido "50") e converta a resposta com Number(...).
+//    Crie troco (com a conta). Mostre: "Troco: R$ ..."
 
 
 // 3. Divisão da conta: a conta da pizzaria deu 120 reais para 4 amigos.
@@ -42,5 +43,11 @@
 // 7. Potência: o laboratório é um quadrado de 6 metros de lado.
 //    Crie lado e area = lado ** 2.
 //    Mostre: "Área do laboratório: ... m²"
+
+
+// 8. O erro clássico: pergunte com prompt "Digite o primeiro número (exemplo 4):" (sugerido "4")
+//    e "Digite o segundo número (exemplo 5):" (sugerido "5"), cada um em sua variável.
+//    Mostre "Sem Number:" e a soma das duas respostas como estão.
+//    Mostre "Com Number:" e a soma das duas respostas convertidas com Number(...).
 
 

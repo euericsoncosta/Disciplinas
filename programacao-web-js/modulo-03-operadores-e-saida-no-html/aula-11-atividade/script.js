@@ -28,7 +28,8 @@
 //    Caixa "valorPorPessoa", formato "Cada um paga: R$ ..."
 
 
-// 5. Par ou ímpar (só o cálculo): numero = 47, resto da divisão por 2.
+// 5. Par ou ímpar (só o cálculo): numero vem do prompt (valor sugerido "47"), convertido com Number(...).
+//    Calcule o resto da divisão por 2.
 //    Caixa "resto", formato "Resto de 47 por 2: ..." (o 47 vem da variável)
 
 
@@ -36,7 +37,8 @@
 //    Caixa "alunosSemTime", formato "Alunos sem time: ..."
 
 
-// 7. IMC: peso 73.5 kg e altura 1.75 m.
+// 7. IMC: pergunte o peso em kg (sugerido "73.5") e a altura em metros (sugerido "1.75"),
+//    cada pergunta dizendo a unidade e pedindo ponto no decimal, e converta com Number(...).
 //    Caixa "resultadoImc", formato "IMC: ..."
 
 

@@ -31,10 +31,27 @@ let porPessoa = conta / amigos;
 console.log(`Cada um paga R$ ${porPessoa}`);   // Cada um paga R$ 30
 ```
 
+### Contas com o que a pessoa digita: `Number()`
+
+O `prompt` devolve **texto**. Com texto, o `+` **junta** em vez de somar: `"2" + "3"` dá `"23"`. Para fazer a conta, converta o texto em número com `Number(...)`.
+
+```js
+let a = prompt("Digite o primeiro número (exemplo 2):", "2");
+let b = prompt("Digite o segundo número (exemplo 3):", "3");
+console.log("Sem Number:", a + b);                    // Sem Number: 23
+console.log("Com Number:", Number(a) + Number(b));    // Com Number: 5
+```
+
+- **Number("2.5"):** vira o número `2.5`. Digite o decimal com **ponto**.
+- **Number("2,5"):** com vírgula, o resultado é `NaN` (*Not a Number*, "não é um número"). O mesmo acontece com letras, como `Number("abc")`.
+- **Campo vazio ou Cancelar:** `Number("")` e `Number(null)` dão `0`, sem nenhum aviso. Cuidado: o programa continua e calcula com zero.
+- Dá para converter na hora de perguntar: `Number(prompt("Quanto pagou?", "50"))`.
+- Nos passos 1 e 3 a 7 os valores ficam no código, para você olhar só o operador. Nos passos 2 e 8 eles vêm do `prompt`.
+
 ## Passo a passo
 
 1. Abra a pasta `aula-09-operadores-matematicos` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
-2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo.
+2. No `script.js`, faça os passos 1 a 8, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 2 e 8 janelas de pergunta aparecem: clique em **OK** para aceitar o valor sugerido ou digite o seu.
 3. Monte as frases com interpolação, usando as variáveis, e não os números escritos à mão.
 
 ## Resultado esperado no console
@@ -52,6 +69,24 @@ Desconto: R$ 8
 Resto de 7 por 2: 1
 Alunos sem grupo: 1
 Área do laboratório: 36 m²
+Sem Number: 45
+Com Number: 9
 ```
 
-No passo 5, ao trocar o número: 8 e 20 dão resto `0`, e 7 e 15 dão resto `1`. Os números com resto `0` na divisão por 2 são os **pares**.
+Isso vale com os valores sugeridos aceitos. No passo 8, a resposta sem `Number` junta os textos (`45`), e com `Number` soma (`9`).
+
+No passo 5, ao trocar o número no código: 8 e 20 dão resto `0`, e 7 e 15 dão resto `1`. Os números com resto `0` na divisão por 2 são os **pares**.
+
+## Erros comuns na entrada
+
+Testados no passo 2 (valor pago, com 18 de lanche) e no passo 8 (números 4 e 5):
+
+| O que você digita | O que aparece | Por quê |
+|---|---|---|
+| `50` | `Troco: R$ 32` | Tudo certo. |
+| `50,5` (vírgula) | `Troco: R$ NaN` | `Number("50,5")` não entende vírgula. Use ponto: `50.5`. |
+| `abc` (texto) | `Troco: R$ NaN` | Texto que não é número vira `NaN`. |
+| campo vazio | `Troco: R$ -18` | O vazio vira `0`: o programa calcula com zero e não avisa. |
+| **Cancelar** | `Troco: R$ -18` | `null` vira `0`, e acontece o mesmo. |
+| passo 8 sem `Number`, digitando `4` e `5` | `Sem Number: 45` | O `+` junta textos. |
+| `number(...)` em minúsculo | `ReferenceError: number is not defined` | O nome certo é `Number`, com `N` maiúsculo. |

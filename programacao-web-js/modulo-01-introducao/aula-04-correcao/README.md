@@ -23,8 +23,11 @@ Esta aula é a correção da **[Aula 03 – Atividade: primeiro script](../aula-
 
 | No console aparece | O que costuma ser |
 |---|---|
-| `Uncaught SyntaxError: missing ) after argument list` | Faltou fechar um parêntese ou uma aspa. |
-| `Uncaught SyntaxError: Invalid or unexpected token` | Aspas abertas e não fechadas na mesma linha. |
+| `SyntaxError: missing ) after argument list` | Faltou fechar um parêntese ou uma aspa. |
+| `SyntaxError: "" string literal contains an unescaped line break` | Aspas abertas e não fechadas na mesma linha. |
+| `TypeError: console.Log is not a function` | `console.log` escrito com maiúscula: o JavaScript diferencia maiúsculas de minúsculas. |
 | Nada mudou na tela | O arquivo não foi salvo ou a página não foi atualizada. |
+
+O que importa é o texto da mensagem. O Firefox pode escrever `Uncaught` na frente e mostra, ao lado, o arquivo e a linha do erro (por exemplo, `script.js:12`) **(conferir na tela)**.
 
 Próximo módulo: variáveis e tipos primitivos.
