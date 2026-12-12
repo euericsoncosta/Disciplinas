@@ -11,6 +11,7 @@ Rodar um arquivo JavaScript com o `node` e rever, do zero prático, as quatro fe
 | Arquivo | O que fazer |
 |---|---|
 | `diagnostico.md` | copie para `meu-laboratorio/diagnostico-18.md` e responda, sem rodar nada (10 minutos) |
+| `reforco.md` e `reforco.js` | opcional: exercícios extras, por bloco do diagnóstico, para quem errou ou quer praticar mais (copie o `reforco.js` para `meu-laboratorio/reforco-18.js`) |
 | `exercicio.js` | copie para `meu-laboratorio/aula-18.js` e escreva as respostas; as saídas esperadas estão no [`exercicio.md`](exercicio.md) |
 
 ## Diagnóstico (10 minutos)
@@ -208,6 +209,10 @@ No `for`: `let numero = 1` é o começo, `numero <= 3` é "continue enquanto for
 
 Siga o [`exercicio.md`](exercicio.md). Copie o `exercicio.js` para a `meu-laboratorio` com o nome
 `aula-18.js`; as saídas esperadas estão no `exercicio.md`.
+
+## Reforço (opcional)
+
+Errou algum bloco do diagnóstico, ou quer praticar mais? O [`reforco.md`](reforco.md) tem exercícios extras, um grupo para cada bloco do diagnóstico, do mais fácil ao mais difícil, com a saída esperada. O [`reforco.js`](reforco.js) é o arquivo de partida. As respostas ficam com o professor.
 
 ## Erros comuns
 

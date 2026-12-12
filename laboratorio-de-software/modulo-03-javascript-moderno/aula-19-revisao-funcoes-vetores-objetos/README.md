@@ -11,6 +11,7 @@ Rever **funções**, **vetores** (listas) e **objetos**, e juntar os três com o
 | Arquivo | O que fazer |
 |---|---|
 | `diagnostico.md` | copie para `meu-laboratorio/diagnostico-19.md` e responda, sem rodar nada (10 minutos) |
+| `reforco.md` e `reforco.js` | opcional: exercícios extras, por bloco do diagnóstico, para quem errou ou quer praticar mais (copie o `reforco.js` para `meu-laboratorio/reforco-19.js`) |
 | `exercicio.js` | copie para `meu-laboratorio/aula-19.js` e escreva as respostas; as saídas esperadas estão no [`exercicio.md`](exercicio.md) |
 | `ficha-de-revisao.md` | só leitura: guarde para consultar nas próximas aulas |
 
@@ -223,6 +224,10 @@ revisaram. Mantenha-a aberta nas próximas aulas.
 ## Exercícios
 
 Siga o [`exercicio.md`](exercicio.md): copie o `exercicio.js` para a `meu-laboratorio` com o nome `aula-19.js`.
+
+## Reforço (opcional)
+
+Errou algum bloco do diagnóstico, ou quer praticar mais? O [`reforco.md`](reforco.md) tem exercícios extras, um grupo para cada bloco do diagnóstico, do mais fácil ao mais difícil, com a saída esperada. O [`reforco.js`](reforco.js) é o arquivo de partida. As respostas ficam com o professor.
 
 ## Erros comuns
 
