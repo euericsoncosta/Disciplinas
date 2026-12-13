@@ -90,3 +90,5 @@ Testados no passo 2 (valor pago, com 18 de lanche) e no passo 8 (números 4 e 5)
 | **Cancelar** | `Troco: R$ -18` | `null` vira `0`, e acontece o mesmo. |
 | passo 8 sem `Number`, digitando `4` e `5` | `Sem Number: 45` | O `+` junta textos. |
 | `number(...)` em minúsculo | `ReferenceError: number is not defined` | O nome certo é `Number`, com `N` maiúsculo. |
+
+> **O programa parou de perguntar?** Foi a caixa de impedir novas janelas do Firefox (veja a [aula 05](../../modulo-02-variaveis-e-tipos/aula-05-variaveis/README.md#o-programa-parou-de-perguntar)). Feche a aba e abra a página de novo.

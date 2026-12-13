@@ -64,6 +64,8 @@ O programa ainda não sabe **validar** o que a pessoa digitou (isso vem com o `i
 | nota `7,5` (vírgula) | `situacaoAluno` | `Reprovado` | `NaN >= 6` é `false`: a nota 7,5 parece reprovada. Use ponto: `7.5`. |
 | **Cancelar** na nota | `situacaoAluno` | `Reprovado` | `null` vira `0`. |
 
+> **O programa parou de perguntar?** Foi a caixa de impedir novas janelas do Firefox (veja a [aula 05](../../modulo-02-variaveis-e-tipos/aula-05-variaveis/README.md#o-programa-parou-de-perguntar)). Feche a aba e abra a página de novo.
+
 ## Erros mais comuns
 
 | O que acontece | O que costuma ser |

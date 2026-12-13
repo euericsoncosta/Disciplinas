@@ -66,3 +66,5 @@ No passo 8, `"10" + 5` **junta** (`105`) e `10 + 5` **soma** (`15`). No passo 9,
 | No passo 9, o `typeof` mostra `string` mesmo digitando só números | É assim mesmo: o `prompt` **sempre** devolve texto. |
 
 > Apareceu `${nome}` escrito na tela, em vez do nome? Você usou aspas no lugar das crases.
+
+> **O programa parou de perguntar?** Foi a caixa de impedir novas janelas do Firefox (veja a [aula 05](../aula-05-variaveis/README.md#o-programa-parou-de-perguntar)). Feche a aba e abra a página de novo.

@@ -71,3 +71,18 @@ Total do lanche: 9
 | O console mostra uma linha em branco | Você clicou em **OK** com o campo vazio: a variável guarda um texto vazio. |
 | `ReferenceError: Prompt is not defined` | `prompt` foi escrito com `P` maiúsculo. O JavaScript diferencia maiúsculas de minúsculas. |
 | `SyntaxError: redeclaration of let nome` | A mesma variável foi criada duas vezes com `let`. Para mudar o valor, use só o nome. |
+
+### O programa parou de perguntar
+
+Na **segunda janela seguida**, o Firefox acrescenta uma caixa de seleção logo acima dos botões: **"Impedir que esta página crie caixas de diálogo adicionais"** (o texto em português pode ser outro) **(conferir na tela)**. **Não marque.** Se marcar, o que acontece (testado no Firefox):
+
+| O que acontece | Detalhe |
+|---|---|
+| A janela atual funciona normalmente | A resposta dela é guardada. |
+| As janelas seguintes **não aparecem** | Cada `prompt` devolve `null` na hora e o programa continua até o fim, **sem mensagem de erro**. No console aparecem `null` no lugar das respostas. |
+| Continua assim ao clicar em **Executar de novo** | A página recarrega, mas a aba é a mesma. |
+| Continua assim com `F5` e ao abrir outra página nessa mesma aba | O bloqueio vale para a **aba**, não para o arquivo. |
+| Em outra aba, as janelas voltam | Vale também para a mesma página e para páginas de outras pastas. |
+| Ao fechar o Firefox e abrir de novo, as janelas voltam | Nada fica guardado no computador. |
+
+**Como desfazer:** feche a aba (`Ctrl + W`) e abra o `index.html` de novo numa aba nova (ou clique duas vezes no arquivo no gerenciador de arquivos). Não existe botão para desmarcar na própria aba.
