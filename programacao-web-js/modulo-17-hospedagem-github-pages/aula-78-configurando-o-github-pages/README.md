@@ -9,10 +9,11 @@ Publicar o seu currículo (módulo 16) no GitHub Pages: criar o repositório, en
 ## Antes de começar
 
 - A pasta `meu-curriculo` com o currículo pronto (aulas 74 e 75), funcionando **sem erro** no console.
-- A sua conta do GitHub (aula 42) e o Git Bash no VS Code (aulas 43 e 44).
-- O nome e o e-mail do Git configurados (aula 43).
+- A sua conta do GitHub (aula 42) e o Git configurado no computador (aula 43), com o terminal integrado do VS Code (aula 44).
+- A [folha de consulta do token](../../modulo-09-git-e-github/folha-de-consulta-token.md) aberta ao lado: ela resume como criar, usar e apagar o token.
+- O navegador em **janela privativa** (`Ctrl + Shift + P` no Firefox) **(conferir no laboratório)**, com a sua conta do GitHub aberta nela.
 
-> Se você **já enviou** a pasta `meu-curriculo` para um repositório seu no GitHub (por exemplo, para guardar o trabalho no módulo 16), pule as partes 2 e 3: confira só se o repositório é **público** e vá direto para a parte 4.
+> Se você **já enviou** a pasta `meu-curriculo` para um repositório seu no GitHub (por exemplo, para guardar o trabalho no módulo 16), pule as partes 3 e 4: confira só se o repositório é **público** e vá direto para a parte 5.
 
 ## Passo a passo
 
@@ -27,62 +28,65 @@ Publicar o seu currículo (módulo 16) no GitHub Pages: criar o repositório, en
 >
 > Abra o seu `script.js` e confira o objeto `curriculo` linha por linha antes do primeiro `git push`.
 
-> **O e-mail do Git também aparece:** cada commit guarda o nome e o e-mail configurados no Git (aula 43), e o histórico de um repositório público pode ser visto por qualquer pessoa. Se não quiser mostrar o seu e-mail, o GitHub oferece, nas configurações de e-mail da conta, a opção de manter o e-mail privado e um endereço substituto, terminado em `users.noreply.github.com`, para usar no `git config` **(conferir na tela)**. Peça ajuda ao professor se quiser usar essa opção.
+> **O e-mail do Git também aparece:** cada commit guarda o nome e o e-mail configurados no projeto (aula 45), e o histórico de um repositório público pode ser visto por qualquer pessoa. Se não quiser mostrar o seu e-mail, o GitHub oferece, nas configurações de e-mail da conta, a opção de manter o e-mail privado e um endereço substituto, terminado em `users.noreply.github.com`, para usar no `git config` **(conferir na tela)**. Peça ajuda ao professor se quiser usar essa opção.
 
-### Parte 2 · Criar o repositório no GitHub
+### Parte 2 · Criar o repositório no GitHub (antes do token)
 
-1. Entre na sua conta do GitHub no navegador.
+O token da parte 4 vale **só para um repositório**, e esse repositório precisa **já existir** para aparecer na lista. Por isso, o repositório vem primeiro.
+
+1. Na janela privativa, entre na sua conta do GitHub.
 2. Crie um **novo repositório** (botão **+** ou **New**) **(conferir na tela)**, como na aula 43:
    - **Nome:** `meu-curriculo`;
    - **Visibilidade:** **Public** (público): na conta gratuita, o Pages só funciona com repositório público;
    - **não marque** a opção de adicionar README, `.gitignore` ou licença: o repositório precisa nascer **vazio** **(conferir na tela)**.
 3. Clique no botão de criar o repositório **(conferir na tela)**.
 
-### Parte 3 · Enviar a pasta com o Git
+### Parte 3 · Preparar e registrar a pasta
 
-4. No VS Code, abra a pasta `meu-curriculo` (**Arquivo → Abrir Pasta**) e o terminal **Git Bash** (aula 44).
-5. Confira o nome e o e-mail do Git (aula 43). Se aparecer outro nome, configure de novo com os seus dados:
+4. No VS Code, abra a pasta `meu-curriculo` (**File → Open Folder**, ou **Arquivo → Abrir Pasta** se estiver em português) **(conferir na tela)** e o terminal integrado (aula 44).
+5. **Verificação do início da aula.** Confira o nível global do Git e a pasta:
 
 ```bash
-git config --global user.name
+git config --global --list
 ```
 
 ```text
-Ana Souza
+init.defaultbranch=main
+core.editor=nano
 ```
 
+Só essas linhas. Se aparecer `user.name`, `user.email` ou `credential.helper`, apague (por exemplo, `git config --global --unset user.name`): o seu nome e o seu e-mail ficam **só no projeto**.
+
 ```bash
-git config --global user.email
+pwd
 ```
 
 ```text
-ana.souza@exemplo.com
+/home/aluno/meu-curriculo
 ```
 
-6. Crie o repositório na pasta e prepare os arquivos (aula 45):
+O caminho muda conforme o usuário do computador.
+
+6. Crie o repositório na pasta e grave o seu nome e o seu e-mail **só neste projeto** (sem `--global`), com os **seus** dados e o mesmo e-mail da conta do GitHub (aula 45):
 
 ```bash
 git init
 ```
 
 ```text
-Initialized empty Git repository in C:/Users/aluno/Documents/meu-curriculo/.git/
+Initialized empty Git repository in /home/aluno/meu-curriculo/.git/
 ```
 
-O caminho muda de acordo com o lugar da sua pasta.
+```bash
+git config user.name "Ana Souza"
+git config user.email "ana.souza@exemplo.com"
+```
+
+7. Prepare os arquivos e veja o estado (aula 45):
 
 ```bash
 git add .
 ```
-
-```text
-warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'script.js', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'style.css', LF will be replaced by CRLF the next time Git touches it
-```
-
-Os avisos não são erro (aula 45) e podem não aparecer.
 
 ```bash
 git status
@@ -102,7 +106,11 @@ Changes to be committed:
 
 ```
 
-7. Registre o commit e envie (aula 46). No `git remote add`, use o **seu** usuário:
+### Parte 4 · Commit, token e envio
+
+Antes de enviar, **repita** a conferência de privacidade da parte 1 no seu `script.js`: depois do `git push`, a página fica pública.
+
+8. Registre o commit (aula 46). Use sempre o `-m`, para o Git não abrir um editor:
 
 ```bash
 git commit -m "Primeiro commit: meu currículo"
@@ -118,6 +126,8 @@ git commit -m "Primeiro commit: meu currículo"
 ```
 
 O código (`3f9c2d1`) e a quantidade de linhas serão diferentes no seu computador.
+
+9. Ligue ao repositório do GitHub. No endereço, use o **seu** usuário:
 
 ```bash
 git remote add origin https://github.com/SEU-USUARIO/meu-curriculo.git
@@ -136,6 +146,23 @@ origin	https://github.com/SEU-USUARIO/meu-curriculo.git (push)
 git branch -M main
 ```
 
+10. **Crie o token** na janela privativa, como na aula 46 e na folha de consulta **(conferir na tela)**: *Settings*, *Developer settings*, *Personal access tokens*, *Fine-grained tokens*, e o botão de gerar um token novo:
+    - **Token name:** `aula-78`;
+    - **Expiration:** **1 dia**;
+    - **Repository access:** *Only select repositories*, e **somente** `meu-curriculo`;
+    - **Permissions:** **Contents** como **Read and write**, e mais nada;
+    - gere o token e **copie** o texto (`Ctrl + C`): o GitHub o mostra uma única vez.
+
+    **Nunca** escreva o token em arquivo do projeto, em mensagem de commit ou no chat.
+
+11. Peça ao Git para guardar o token **só na memória**, por 1 hora. Vale só para este projeto:
+
+```bash
+git config credential.helper 'cache --timeout=3600'
+```
+
+12. Envie. O Git faz **duas perguntas**: o **usuário** do GitHub (não o e-mail) e o **token** no lugar da senha (cole com `Ctrl + V` no terminal do VS Code; nada aparece na tela):
+
 ```bash
 git push -u origin main
 ```
@@ -152,46 +179,38 @@ To https://github.com/SEU-USUARIO/meu-curriculo.git
 branch 'main' set up to track 'origin/main'.
 ```
 
-Se for o primeiro envio neste computador, o login é feito pelo navegador, como na aula 46 **(conferir no laboratório)**.
+13. Atualize a página do repositório no GitHub: os quatro arquivos estão lá.
 
-8. Atualize a página do repositório no GitHub: os quatro arquivos estão lá.
+### Parte 5 · Ligar o GitHub Pages
 
-### Parte 4 · Ligar o GitHub Pages
+14. Na página do repositório `meu-curriculo`, abra **Settings** (configurações) **(conferir na tela)**.
+15. No menu da esquerda, clique em **Pages** **(conferir na tela)**.
+16. Em **Build and deployment**, no campo **Source**, escolha **Deploy from a branch** **(conferir na tela)**.
+17. Em **Branch**, escolha **main** e a pasta **/ (root)**, e clique em **Save** **(conferir na tela)**.
+18. Espere a publicação. Pode levar **alguns minutos** **(conferir no laboratório)**. Atualize a página de configurações do Pages (`F5`) de tempos em tempos: quando o site estiver no ar, aparece uma mensagem com o endereço e um botão para visitar o site **(conferir na tela)**.
 
-9. Na página do repositório `meu-curriculo`, abra **Settings** (configurações) **(conferir na tela)**.
-10. No menu da esquerda, clique em **Pages** **(conferir na tela)**.
-11. Em **Build and deployment**, no campo **Source**, escolha **Deploy from a branch** **(conferir na tela)**.
-12. Em **Branch**, escolha **main** e a pasta **/ (root)**, e clique em **Save** **(conferir na tela)**.
-13. Espere a publicação. Pode levar **alguns minutos** **(conferir no laboratório)**. Atualize a página de configurações do Pages (`F5`) de tempos em tempos: quando o site estiver no ar, aparece uma mensagem com o endereço e um botão para visitar o site **(conferir na tela)**.
+### Parte 6 · Acessar
 
-### Parte 5 · Acessar
-
-14. Abra o endereço do seu site. O formato é este **(conferir no laboratório)**:
+19. Abra o endereço do seu site. O formato é este **(conferir no laboratório)**:
 
 ```text
 https://SEU-USUARIO.github.io/meu-curriculo/
 ```
 
-15. Confira a página publicada:
+20. Confira a página publicada:
     - o seu nome, o objetivo, a formação, os cursos e as habilidades aparecem;
     - os três botões funcionam;
     - o console (`F12`) não mostra erro.
-16. Abra o mesmo endereço no celular: a página funciona em qualquer aparelho com internet.
+21. Abra o mesmo endereço no celular: a página funciona em qualquer aparelho com internet.
 
-### Parte 6 · Atualizar o site
+### Parte 7 · Atualizar o site
 
-17. Mude algo no seu currículo (por exemplo, acrescente uma habilidade), salve e teste no computador.
-18. Envie a mudança com o ciclo do módulo 09:
+22. Mude algo no seu currículo (por exemplo, acrescente uma habilidade), salve e teste no computador.
+23. Envie a mudança com o ciclo do módulo 09. Desta vez o Git **não pergunta** o usuário nem o token: ele ainda os tem na memória (1 hora). Se já passou esse tempo, ele pergunta de novo, e você usa o mesmo token (que vale até amanhã).
 
 ```bash
 git add .
 ```
-
-```text
-warning: in the working copy of 'script.js', LF will be replaced by CRLF the next time Git touches it
-```
-
-(O aviso pode não aparecer; está certo das duas formas.)
 
 ```bash
 git commit -m "Acrescenta habilidade no currículo"
@@ -217,7 +236,7 @@ To https://github.com/SEU-USUARIO/meu-curriculo.git
    3f9c2d1..8b1e4a7  main -> main
 ```
 
-19. Espere alguns minutos e atualize a página publicada: a mudança aparece **(conferir no laboratório)**. Se a página antiga continuar aparecendo, atualize com `Ctrl + F5`.
+24. Espere alguns minutos e atualize a página publicada: a mudança aparece **(conferir no laboratório)**. Se a página antiga continuar aparecendo, atualize com `Ctrl + F5`.
 
 ## Resultado esperado
 
@@ -239,20 +258,27 @@ To https://github.com/SEU-USUARIO/meu-curriculo.git
 
 ## Computador compartilhado: antes de sair
 
-O computador do laboratório é usado por outras turmas. No fim da aula:
+O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode ver a sua pasta de trabalho e, se o login não foi encerrado, enviar arquivos para o **seu** GitHub. No fim da aula, **nesta ordem**:
 
-1. **Saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, recuse.
-2. **Apague o seu nome e o seu e-mail do Git** neste computador:
-
-```bash
-git config --global --unset user.name
-git config --global --unset user.email
-```
-
-3. **Apague o login do GitHub guardado pelo Git:**
+1. **Encerre o cache de credenciais** (o token fica na memória do computador por até 1 hora depois do primeiro `git push`):
 
 ```bash
-printf "protocol=https\nhost=github.com\n\n" | git credential reject
+git credential-cache exit
 ```
 
-   Esse comando não mostra nada na tela. Outra forma: no Windows, abra o **Gerenciador de Credenciais**, em **Credenciais do Windows**, e remova a credencial que tem `git:https://github.com` no nome **(conferir na tela)** **(conferir no laboratório)**.
+   O comando não mostra nada na tela. Depois dele, o próximo `git push` pede o usuário e o token de novo.
+
+2. **Apague o token no GitHub**, na janela privativa e **antes** de fechá-la: *Settings*, *Developer settings*, *Personal access tokens*, *Fine-grained tokens*, e a opção de **apagar** (*Delete*) no token `aula-78` **(conferir na tela)**. Se você esquecer, ele deixa de valer sozinho no fim do prazo (1 dia), mas até lá quem tiver o texto do token consegue enviar arquivos para o repositório `meu-curriculo`.
+3. **Feche a janela privativa** do navegador (o **X** da janela, ou `Ctrl + Shift + W`) **(conferir na tela)**. Isso encerra a sua sessão no GitHub.
+4. **Confira que o Git da máquina não guarda nada seu.** O seu nome e o seu e-mail ficam **só na pasta do projeto** (aula 45), por isso não há o que apagar no Git da máquina. Mas confira o nível global:
+
+```bash
+git config --global --list
+```
+
+```text
+init.defaultbranch=main
+core.editor=nano
+```
+
+   Só essas linhas. Se aparecer `user.name`, `user.email` ou `credential.helper`, apague com `git config --global --unset user.name` (e o mesmo para as outras).

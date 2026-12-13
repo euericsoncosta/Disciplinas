@@ -32,7 +32,7 @@ protocolo    domínio          caminho
 
 ### Hospedagem
 
-**Hospedar** um site é guardar os arquivos dele num servidor, para que qualquer pessoa possa acessar. Até agora, as nossas páginas estavam só no seu computador: abrindo o `index.html` com dois cliques, a barra de endereço mostra algo como `file:///C:/Users/.../index.html`. O `file://` quer dizer **arquivo do seu computador**: ninguém mais consegue abrir esse endereço.
+**Hospedar** um site é guardar os arquivos dele num servidor, para que qualquer pessoa possa acessar. Até agora, as nossas páginas estavam só no seu computador: abrindo o `index.html` com dois cliques, a barra de endereço mostra algo como `file:///home/aluno/.../index.html`. O `file://` quer dizer **arquivo do seu computador**: ninguém mais consegue abrir esse endereço.
 
 Os sites são de dois tipos:
 

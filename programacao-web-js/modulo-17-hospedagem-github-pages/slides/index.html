@@ -77,7 +77,7 @@
     </header>
     <div class="slide-corpo">
       <div class="caixas">
-        <div class="caixa"><h3><code>file:///C:/Users/.../index.html</code></h3>arquivo do <strong>seu</strong> computador: ninguém mais abre esse endereço</div>
+        <div class="caixa"><h3><code>file:///home/aluno/meu-curriculo/index.html</code></h3>arquivo do <strong>seu</strong> computador: ninguém mais abre esse endereço</div>
         <div class="caixa forte"><h3><code>https://...</code></h3>arquivos guardados num <strong>servidor</strong>: qualquer pessoa acessa</div>
       </div>
       <p><strong>Hospedar</strong> um site é guardar os arquivos dele num servidor, para que qualquer pessoa possa acessar.</p>
@@ -183,10 +183,10 @@
     <div class="slide-corpo">
       <ul>
         <li>A pasta <code>meu-curriculo</code> com o currículo pronto (aulas 74 e 75), <strong>sem erro</strong> no console.</li>
-        <li>A sua conta do GitHub (aula 42) e o Git Bash no VS Code (aulas 43 e 44).</li>
-        <li>O nome e o e-mail do Git configurados (aula 43).</li>
+        <li>A sua conta do GitHub (aula 42), o Git configurado (aula 43) e o terminal do VS Code (aula 44).</li>
+        <li>A folha de consulta do token aberta ao lado e o navegador em <strong>janela privativa</strong>.</li>
       </ul>
-      <p class="suave">Já enviou a pasta para um repositório seu? Confira só se ele é <strong>público</strong> e vá direto para a parte 4 do README.</p>
+      <p class="suave">Já enviou a pasta para um repositório seu? Confira só se ele é <strong>público</strong> e vá direto para a parte 5 do README.</p>
     </div>
   </section>
 
@@ -228,7 +228,7 @@
     </header>
     <div class="slide-corpo">
       <ul>
-        <li>Cada commit guarda o <strong>nome</strong> e o <strong>e-mail</strong> configurados no Git (aula 43).</li>
+        <li>Cada commit guarda o <strong>nome</strong> e o <strong>e-mail</strong> configurados no projeto (aula 45).</li>
         <li>O histórico de um repositório público pode ser visto por qualquer pessoa.</li>
         <li>O GitHub tem uma opção para manter o e-mail privado. Se quiser usá-la, peça ajuda ao professor.</li>
       </ul>
@@ -238,7 +238,7 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 17 · Aula 78</p>
-      <h2>Parte 2 · Criar o repositório no GitHub</h2>
+      <h2>Parte 2 · Criar o repositório (antes do token)</h2>
     </header>
     <div class="slide-corpo">
       <ul>
@@ -246,6 +246,7 @@
         <li>Nome: <code>meu-curriculo</code>.</li>
         <li>Visibilidade: <strong>público</strong>.</li>
         <li>O repositório precisa nascer <strong>vazio</strong>: sem README, <code>.gitignore</code> ou licença.</li>
+        <li>O token vale só para um repositório que <strong>já existe</strong>: por isso o repositório vem primeiro.</li>
       </ul>
       <p class="suave">Os nomes exatos de cada opção da tela estão no README da aula 78.</p>
     </div>
@@ -258,26 +259,28 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
-        <div class="console-linha comando">git config --global user.name</div>
-        <div class="console-linha">Ana Souza</div>
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">git config --global --list</div>
+        <div class="console-linha">init.defaultbranch=main</div>
+        <div class="console-linha">core.editor=nano</div>
         <div class="console-linha comando">git init</div>
-        <div class="console-linha">Initialized empty Git repository in C:/Users/aluno/Documents/meu-curriculo/.git/</div>
+        <div class="console-linha">Initialized empty Git repository in /home/aluno/meu-curriculo/.git/</div>
+        <div class="console-linha comando">git config user.name "Ana Souza"</div>
         <div class="console-linha comando">git add .</div>
         <div class="console-linha comando">git status</div>
       </div>
-      <p class="suave">Confira o nome e o e-mail do Git antes de tudo. O caminho do <code>git init</code> muda de acordo com o lugar da sua pasta; os avisos de <code>LF</code> do <code>git add</code> não são erro.</p>
+      <p class="suave">Só essas duas linhas no nível global: o nome e o e-mail ficam <strong>só no projeto</strong> (sem <code>--global</code>). O caminho do <code>git init</code> muda conforme o usuário do computador.</p>
     </div>
   </section>
 
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 17 · Aula 78</p>
-      <h2>Parte 3 · Registrar e enviar</h2>
+      <h2>Parte 4 · Registrar, token e enviar</h2>
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git commit -m "Primeiro commit: meu currículo"</div>
         <div class="console-linha">[main (root-commit) 3f9c2d1] Primeiro commit: meu currículo</div>
         <div class="console-linha comando">git remote add origin https://github.com/SEU-USUARIO/meu-curriculo.git</div>
@@ -285,14 +288,14 @@
         <div class="console-linha comando">git push -u origin main</div>
         <div class="console-linha">branch 'main' set up to track 'origin/main'.</div>
       </div>
-      <p class="suave">No <code>git remote add</code>, use o <strong>seu</strong> usuário. O código do commit será diferente no seu computador. Depois, atualize a página do repositório: os quatro arquivos estão lá.</p>
+      <p class="suave">Antes do push, crie o <strong>token</strong> (só para este repositório, validade de 1 dia, <code>Contents</code> com leitura e escrita) e peça ao Git o cache em memória. O Git pergunta o usuário e o token. O código do commit muda no seu computador.</p>
     </div>
   </section>
 
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 17 · Aula 78</p>
-      <h2>Partes 4 e 5 · Ligar o Pages e acessar</h2>
+      <h2>Partes 5 e 6 · Ligar o Pages e acessar</h2>
     </header>
     <div class="slide-corpo">
       <div class="fluxo">
@@ -327,11 +330,11 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 17 · Aula 78</p>
-      <h2>Parte 6 · Atualizar o site</h2>
+      <h2>Parte 7 · Atualizar o site</h2>
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git add .</div>
         <div class="console-linha comando">git commit -m "Acrescenta habilidade no currículo"</div>
         <div class="console-linha">[main 8b1e4a7] Acrescenta habilidade no currículo</div>
@@ -368,14 +371,16 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
-        <div class="console-linha comando">git config --global --unset user.name</div>
-        <div class="console-linha comando">git config --global --unset user.email</div>
-        <div class="console-linha comando">printf "protocol=https\nhost=github.com\n\n" | git credential reject</div>
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">git credential-cache exit</div>
+        <div class="console-linha comando">git config --global --list</div>
+        <div class="console-linha">init.defaultbranch=main</div>
+        <div class="console-linha">core.editor=nano</div>
       </div>
       <ul>
-        <li>Saia da sua conta do GitHub no navegador e recuse salvar a senha.</li>
-        <li>Apague o seu nome e o seu e-mail do Git e o login guardado: os comandos acima não mostram nada na tela.</li>
+        <li>Encerre o cache de credenciais; depois, <strong>apague o token</strong> no GitHub (antes de fechar a janela privativa).</li>
+        <li>Feche a janela privativa: isso encerra a sua sessão no GitHub.</li>
+        <li>O nome e o e-mail ficam só no projeto: confira que o nível global não tem <code>user.*</code> nem <code>credential.helper</code>.</li>
       </ul>
     </div>
   </section>
