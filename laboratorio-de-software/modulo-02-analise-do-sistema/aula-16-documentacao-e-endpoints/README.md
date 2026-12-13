@@ -20,7 +20,7 @@ com o `curl`.
 ## 1. API e endpoint
 
 A **API** é a parte do sistema que recebe pedidos e devolve dados. As
-telas que você vai fazer em React (módulos 04 a 06) não falam com o
+telas que você vai fazer em React (módulos 04 a 07) não falam com o
 banco: elas pedem à API, e a API fala com o banco.
 
 Cada pedido vai para um **endpoint**: um **método** mais um **endereço**.

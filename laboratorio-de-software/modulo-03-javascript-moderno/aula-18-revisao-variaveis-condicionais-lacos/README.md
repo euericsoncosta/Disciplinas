@@ -231,6 +231,6 @@ Errou algum bloco do diagnóstico, ou quer praticar mais? O [`reforco.md`](refor
 - [ ] Você escreveu um `if`, um `else if` e um `else`.
 - [ ] Você escreveu um `for` e um `while` e sabe quando cada um para.
 
-**Onde isso aparece no React:** o `const` e o `let` guardam os dados de tudo o que a tela mostra; o `if` decide o que aparece na tela (aula 30); e o laço vira a lista de itens, que no React é feita com `map` (aula 29).
+**Onde isso aparece no React:** o `const` e o `let` guardam os dados de tudo o que a tela mostra; o `if` decide o que aparece na tela (aula 28); e o laço vira a lista de itens, que no React é feita com `map` (aula 26).
 
 Próxima aula: aula 19, revisão de funções, vetores e objetos.

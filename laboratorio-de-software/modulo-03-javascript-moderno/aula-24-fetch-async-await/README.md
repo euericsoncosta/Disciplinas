@@ -244,7 +244,7 @@ Três erros reais da API apareceram:
 | `/livro` (endereço errado) | 404 | `Rota não encontrada: GET /api/livro` |
 | `/livros` com um token que não vale | 401 | `Token inválido. Faça login novamente.` |
 
-A mensagem vem **da API** em `dados.erro`: a tela do módulo 05 vai mostrar esse texto ao usuário.
+A mensagem vem **da API** em `dados.erro`: a tela do módulo 06 vai mostrar esse texto ao usuário.
 
 ## 6. A API desligada: `try` e `catch`
 
@@ -355,6 +355,6 @@ dois arquivos: arrow functions, `map` e `filter`, desestruturação, spread, `im
 - [ ] Você usou `try/catch` para a API desligada.
 - [ ] Você sabe o que acontece quando se esquece o `await`.
 
-**Onde isso aparece no React:** o `useEffect` (aula 32) chama uma função `async` que faz `await fetch(...)` para buscar os livros da API; o `try/catch` mostra na tela o aviso de "API desligada"; e o token do login (aula 35) vai no cabeçalho `Authorization: Bearer`, exatamente como nos exemplos desta aula.
+**Onde isso aparece no React:** o `useEffect` (aula 29) chama uma função `async` que faz `await fetch(...)` para buscar os livros da API; o `try/catch` mostra na tela o aviso de "API desligada"; e o token do login (aula 35) vai no cabeçalho `Authorization: Bearer`, exatamente como nos exemplos desta aula.
 
 Próxima aula: módulo 04, a base do React (aula 25).

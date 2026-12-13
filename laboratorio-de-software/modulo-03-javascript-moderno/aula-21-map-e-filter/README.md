@@ -199,6 +199,6 @@ Os resultados são vetores; o `console.log` mostra o vetor inteiro, entre colche
 - [ ] Você sabe que `map` e `filter` **não mudam** o vetor original.
 - [ ] Você sabe o que acontece quando a arrow function tem chaves e não tem `return`.
 
-**Onde isso aparece no React:** a lista de livros que aparece na tela é um `map` (cada livro do vetor vira um item da página, aula 29); o `filter` aparece na busca e na hora de tirar um item da lista (aulas 30 e 40).
+**Onde isso aparece no React:** a lista de livros que aparece na tela é um `map` (cada livro do vetor vira um item da página, aula 26); o `filter` aparece na busca e na hora de tirar um item da lista (aulas 26 e 40).
 
 Próxima aula: aula 22, desestruturação e spread.

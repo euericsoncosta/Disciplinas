@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 04 · Base do React</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 04 · Base do React</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 25 a 30</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li><strong>ler</strong> um componente em JSX e dizer o que vai aparecer na tela;</li>
+        <li>usar <strong>props</strong> e montar listas com <code>map</code> e <code>key</code>;</li>
+        <li>guardar valores em <strong>estado</strong> com <code>useState</code> e reagir a cliques e digitação;</li>
+        <li>mostrar ou esconder partes da tela e ler um <strong>formulário controlado</strong>;</li>
+        <li>buscar dados da <strong>API</strong> com <code>useEffect</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Projeto com Vite, componente e JSX</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> preparar o projeto <code>app-react</code>, saber para que serve cada pasta e <strong>ler</strong> o primeiro componente.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>O formato de toda aula do módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>Ler</strong> um componente pronto e curto.</li>
+        <li><strong>Prever</strong> por escrito o que vai aparecer, antes de rodar.</li>
+        <li><strong>Rodar</strong> e comparar com a previsão.</li>
+        <li><strong>Alterar</strong> pequenas coisas no código pronto.</li>
+        <li><strong>Explicar</strong> com as suas palavras o que um trecho faz.</li>
+      </ol>
+      <div class="receita">Você <strong>não escreve componente do zero</strong> neste módulo. O objetivo é <strong>ler</strong> React: é o que a defesa oral do projeto vai pedir.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Preparar o projeto (uma vez só)</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Copie a pasta <code>app-react</code> para <code>meu-laboratorio</code>, abra-a no VS Code e, no terminal:</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">npm install</div>
+        <div class="console-linha">added 19 packages, and audited 20 packages in 7s</div>
+        <div class="console-linha comando">npm run dev</div>
+        <div class="console-linha">  VITE v8.4.2  ready in 195 ms</div>
+        <div class="console-linha">&nbsp;</div>
+        <div class="console-linha">  ➜  Local:   http://localhost:5173/</div>
+        <div class="console-linha">  ➜  Network: use --host to expose</div>
+      </div>
+      <p>Deixe esse terminal <strong>aberto</strong>. No Firefox: <code>http://localhost:5173</code>. Nas próximas aulas, só o <code>npm run dev</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Para que serve cada pasta</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Arquivo ou pasta</th><th>Para que serve</th><th>Edita?</th></tr>
+        <tr><td><code>index.html</code></td><td>a única página, com uma <code>div</code> vazia</td><td>não</td></tr>
+        <tr><td><code>src/main.jsx</code></td><td>liga o React à <code>div</code></td><td>não</td></tr>
+        <tr><td><code>src/App.jsx</code></td><td>o menu e a escolha da aula</td><td>não</td></tr>
+        <tr><td><code>src/aulas/</code></td><td>um arquivo por aula</td><td><strong>só o do dia</strong></td></tr>
+        <tr><td><code>src/dados.js</code> e <code>estilos.css</code></td><td>dados de exemplo e CSS pronto</td><td>não</td></tr>
+        <tr><td><code>node_modules/</code></td><td>as dependências instaladas</td><td>nunca</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Ler: um componente</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="25" data-lingua="jsx"><code>function CartaoLivro() {
+  return (
+    &lt;div className="cartao"&gt;
+      &lt;h2&gt;{livro.titulo}&lt;/h2&gt;
+      &lt;p&gt;Autor: {livro.autor}&lt;/p&gt;
+      &lt;p&gt;Ano: {livro.ano}&lt;/p&gt;
+      &lt;p&gt;Exemplares disponíveis: {livro.disponiveis}&lt;/p&gt;
+    &lt;/div&gt;
+  );</code></pre>
+      <ul>
+        <li><strong>Maiúscula</strong> no nome: é um componente.</li>
+        <li><code>className</code> no lugar de <code>class</code>.</li>
+        <li><code>{ }</code> pedem uma expressão JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Prever e alterar</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>O que aparece na linha do ano se você trocar <code>{livro.ano}</code> por <code>{livro.ano + 1}</code>?</li>
+        <li>O que aparece se você escrever <code>&lt;p&gt;Autor: livro.autor&lt;/p&gt;</code> (sem as chaves)?</li>
+      </ul>
+      <p>Depois, <strong>altere</strong> uma coisa de cada vez:</p>
+      <ul>
+        <li>Depois da linha do ano, acrescente <code>&lt;p&gt;Editora: {livro.editora_nome}&lt;/p&gt;</code>.</li>
+        <li>No cartão, troque <code>className="cartao"</code> por <code>className="cartao destaque"</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Escreveu <code>class="cartao"</code>:<span class="mensagem">Invalid DOM property `class`. Did you mean `className`?</span></div>
+        <div class="erro-item">Uma tag ficou sem fechar (aqui, <code>&lt;p&gt;</code> sem <code>&lt;/p&gt;</code>):<span class="mensagem">Expected corresponding JSX closing tag for 'p'</span></div>
+        <div class="erro-item">Componente escrito com letra minúscula (<code>&lt;cartaoLivro /&gt;</code>): o React acha que é uma tag HTML:<span class="mensagem">&lt;cartaoLivro /&gt; is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.</span></div>
+        <div class="erro-item">Rodou o <code>npm run dev</code> fora da pasta <code>app-react</code>:<span class="mensagem">npm error ... Could not read package.json</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 25</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-25-projeto-com-vite</div>
+      <ol>
+        <li>Prepare o projeto: copie a pasta, <code>npm install</code> e <code>npm run dev</code>.</li>
+        <li>Abra a <strong>Aula 25</strong> no menu e <strong>preveja</strong> o que está no cartão antes de olhar a tela.</li>
+        <li>Faça as 4 alterações, uma de cada vez, e escreva a explicação do componente.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Props e listas: <code>map</code> e <code>key</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> reutilizar um componente com dados diferentes (<strong>props</strong>) e montar uma lista a partir de um vetor.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Props: parâmetros de componente</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Você já conhece</th><th>Agora no React</th></tr>
+        <tr><td><code>function mostrar(titulo, autor)</code></td><td><code>function CartaoLivro({ titulo, autor })</code></td></tr>
+        <tr><td><code>mostrar("Contos", "Joana")</code></td><td><code>&lt;CartaoLivro titulo="Contos" autor="Joana" /&gt;</code></td></tr>
+        <tr><td>desestruturação (aula 22)</td><td>é o que está na primeira linha do componente</td></tr>
+        <tr><td><code>map</code> devolvendo um vetor (aula 21)</td><td><code>livros.map(...)</code> devolve um vetor de cartões</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Ler: props e lista</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="26" data-lingua="jsx"><code>function CartaoLivro({ titulo, autor, disponiveis }) {
+  return (
+    &lt;div className="cartao"&gt;</code></pre>
+      <pre class="miudo" data-aula="26" data-lingua="jsx"><code>{livros.map((livro) =&gt; (
+  &lt;CartaoLivro
+    key={livro.id}
+    titulo={livro.titulo}
+    autor={livro.autor}
+    disponiveis={livro.disponiveis}
+  /&gt;
+))}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Prever</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Quantos cartões aparecem na página, somando os três escritos à mão e os da lista?</li>
+        <li>Se no primeiro cartão escrito à mão você trocar <code>disponiveis={3}</code> por <code>disponiveis={5}</code>, quantos cartões passam a mostrar <code>5</code>?</li>
+        <li>Se a lista usar <code>livros.filter((livro) =&gt; livro.disponiveis &gt; 0).map(...)</code>, quantos cartões a lista mostra?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Faltou a <code>key</code> no cartão de dentro do <code>map</code>:<span class="mensagem">Each child in a list should have a unique "key" prop.</span></div>
+        <div class="erro-item">Usou <code>livro</code> fora do <code>map</code>, onde essa variável não existe:<span class="mensagem">ReferenceError: livro is not defined</span></div>
+        <div class="erro-item">A função recebeu as props <strong>sem as chaves</strong> (<code>function CartaoLivro(titulo, autor, disponiveis)</code>): <code>titulo</code> virou o objeto inteiro das props:<span class="mensagem">Objects are not valid as a React child (found: object with keys {titulo, autor, disponiveis})</span></div>
+        <div class="erro-item">Nome da prop diferente na chamada:<span class="mensagem">o campo some, sem mensagem</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 26</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-26-props-e-listas</div>
+      <ol>
+        <li>Abra a <strong>Aula 26</strong>. <strong>Preveja</strong> quantos cartões aparecem e o que mostra cada um.</li>
+        <li>Faça as 4 alterações: <code>ano</code> como prop, filtro, outra <code>key</code> e um valor novo.</li>
+        <li>Explique com as suas palavras: o que é uma prop e para que serve a <code>key</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Estado e eventos: <code>useState</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> fazer a tela <strong>mudar</strong> quando o usuário clica ou digita, guardando valores em <strong>estado</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Variável comum x estado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Você já conhece</th><th>Agora no React</th></tr>
+        <tr><td><code>let exemplares = 3</code>: a tela já desenhada não percebe</td><td><code>const [exemplares, setExemplares] = useState(3)</code></td></tr>
+        <tr><td>desestruturação de vetor (aula 22)</td><td>o <code>useState</code> devolve <code>[valor, função que muda o valor]</code></td></tr>
+        <tr><td>chamar uma função no clique</td><td><code>onClick={emprestar}</code>: o <strong>nome</strong>, sem parênteses</td></tr>
+        <tr><td>ler o texto de um campo</td><td><code>evento.target.value</code> no <code>onChange</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Ler: o estado e as funções</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="27" data-lingua="jsx"><code>function Exemplares() {
+  const [exemplares, setExemplares] = useState(3);
+
+  function emprestar() {
+    setExemplares(exemplares - 1);
+  }
+
+  function devolver() {
+    setExemplares(exemplares + 1);
+  }</code></pre>
+      <ul>
+        <li><code>exemplares</code> é o valor de agora; <code>setExemplares</code> é a <strong>única</strong> forma de mudá-lo.</li>
+        <li>Mudar o estado faz a tela ser <strong>desenhada de novo</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Ler: o que aparece e os botões</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="27" data-lingua="jsx"><code>&lt;div className="cartao"&gt;
+  &lt;h2&gt;Contos do Litoral&lt;/h2&gt;
+  &lt;p&gt;Exemplares disponíveis: {exemplares}&lt;/p&gt;
+  &lt;button className="botao" onClick={emprestar}&gt;Emprestar&lt;/button&gt;
+  &lt;button className="botao botao-secundario" onClick={devolver}&gt;Devolver&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <ul>
+        <li><code>{exemplares}</code> mostra o estado; <code>onClick={emprestar}</code> entrega a função ao botão.</li>
+        <li>Cada componente tem o <strong>seu</strong> estado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Prever</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>O que aparece em <code>Exemplares disponíveis</code> depois de clicar 3 vezes em <strong>Emprestar</strong>?</li>
+        <li>E depois de clicar 4 vezes em <strong>Emprestar</strong>?</li>
+        <li>O que aparece em <code>Favorito:</code> depois de clicar 2 vezes em <strong>Alternar favorito</strong>? E depois de 1 clique?</li>
+        <li>Você clica em <strong>Emprestar</strong>. O <code>Favorito</code> muda?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Escreveu <code>onClick={emprestar()}</code>: a função foi chamada ao desenhar a tela, mudou o estado, desenhou de novo, e assim por diante:<span class="mensagem">Too many re-renders. React limits the number of renders to prevent an infinite loop.</span></div>
+        <div class="erro-item">Tentou mudar o valor do estado direto (<code>exemplares = exemplares - 1;</code>) em vez de chamar <code>setExemplares</code>:<span class="mensagem">TypeError: invalid assignment to const 'exemplares'</span></div>
+        <div class="erro-item">Faltou a linha <code>import { useState } from 'react';</code> no começo do arquivo:<span class="mensagem">ReferenceError: useState is not defined</span></div>
+        <div class="erro-item">O campo tem <code>value</code> mas ficou sem <code>onChange</code>:<span class="mensagem">You provided a `value` prop to a form field without an `onChange` handler.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 27</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-27-estado-e-eventos</div>
+      <ol>
+        <li>Abra a <strong>Aula 27</strong>. <strong>Preveja</strong> o número depois de 3 cliques em <strong>Emprestar</strong> e depois de 4.</li>
+        <li>Faça as 4 alterações: valor inicial, botão <strong>Zerar</strong>, passo de 2 e contador de letras.</li>
+        <li>Explique: por que usar <code>useState</code> e não uma variável <code>let</code>?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Condições e formulário controlado</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> mostrar ou esconder partes da tela conforme uma condição e ler um formulário inteiro com estado.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Condição no JSX</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Você já conhece</th><th>Agora no React</th></tr>
+        <tr><td><code>if</code> e <code>else</code> (aula 18)</td><td>no JSX: <code>{condicao &amp;&amp; &lt;p&gt;...&lt;/p&gt;}</code></td></tr>
+        <tr><td><code>condicao ? a : b</code> (aula 18)</td><td>o mesmo ternário, dentro das chaves</td></tr>
+        <tr><td>juntar vetores à mão e <code>...</code> (aula 22)</td><td><code>setAlunos([...alunos, novo])</code></td></tr>
+        <tr><td>ler o formulário só no fim</td><td>formulário <strong>controlado</strong>: o campo mostra o estado, o <code>onChange</code> o atualiza</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Ler: enviar o formulário</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="28" data-lingua="jsx"><code>function enviar(evento) {
+  evento.preventDefault();
+  if (nome.trim() === '') {
+    setErro('Digite o nome do aluno.');
+    return;
+  }
+  setAlunos([...alunos, { id: alunos.length + 1, nome: nome.trim(), email: null }]);
+  setNome('');
+  setErro('');
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Prever</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Quantas vezes aparece a palavra <code>Disponível</code> e quantas vezes aparece <code>Sem exemplares</code>, nos seis livros?</li>
+        <li>Você clica em <strong>Cadastrar</strong> com o campo vazio. O que acontece?</li>
+        <li>Você digita <code>Elisa</code> e clica em <strong>Cadastrar</strong>. O que acontece com a lista e com o campo?</li>
+        <li>Você clica em <strong>Cadastrar</strong> com o campo vazio e, depois, digita <code>Elisa</code> e clica de novo. A mensagem de erro continua na tela?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">Tentou mostrar um <strong>objeto inteiro</strong> no JSX (<code>{aluno}</code>):<span class="mensagem">Objects are not valid as a React child (found: object with keys {id, nome, matricula, email, curso, serie})</span></div>
+        <div class="erro-item">Faltou `evento:<span class="mensagem">a página recarrega ao cadastrar e o aluno novo não aparece</span></div>
+        <div class="erro-item">O <code>&lt;input&gt;</code> tem <code>value</code>, mas ficou sem <code>onChange</code> (mesma situação da aula 27):<span class="mensagem">You provided a `value` prop to a form field without an `onChange` handler.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 28</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-28-condicoes-e-formulario</div>
+      <ol>
+        <li>Abra a <strong>Aula 28</strong>. <strong>Preveja</strong> o que aparece com o campo vazio e depois com <code>Elisa</code>.</li>
+        <li>Faça as 4 alterações, a última é <strong>incluir um campo novo</strong> (Matrícula).</li>
+        <li>Explique: o que significa o formulário ser controlado e para que serve o <code>preventDefault</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2><code>useEffect</code>: buscar dados da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> buscar os livros na <strong>API da Biblioteca</strong> quando a tela aparece e mostrar três situações: <strong>carregando</strong>, <strong>erro</strong> e <strong>dados</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Antes: a API ligada</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Dois terminais abertos, cada um na sua pasta:</p>
+      <div class="console terminal">
+        <div class="console-barra">Terminal 1: pasta api-biblioteca</div>
+        <div class="console-linha comando">npm run banco</div>
+        <div class="console-linha comando">npm start</div>
+      </div>
+      <div class="console terminal">
+        <div class="console-barra">Terminal 2: pasta meu-laboratorio/app-react</div>
+        <div class="console-linha comando">npm run dev</div>
+      </div>
+      <p>O botão <strong>+</strong> do terminal do VS Code abre o segundo terminal.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>O que você já conhece</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Você já conhece (aula 24)</th><th>Agora no React</th></tr>
+        <tr><td><code>async</code>, <code>await</code> e <code>fetch</code></td><td>o mesmo código, dentro da função <code>carregar</code></td></tr>
+        <tr><td><code>try</code> e <code>catch</code> para API desligada</td><td>o <code>catch</code> guarda a mensagem no estado <code>erro</code></td></tr>
+        <tr><td><code>resposta.ok</code> separa 200 de 401</td><td>o mesmo <code>if</code> decide entre lista e erro</td></tr>
+        <tr><td><code>console.log</code> do resultado</td><td><code>setLivros(dados)</code>: o estado guarda, a tela mostra</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Ler: o login</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Dentro do <code>useEffect</code>, a função <code>carregar</code> faz o login, como na aula 24:</p>
+      <pre class="miudo" data-aula="29" data-lingua="jsx"><code>const respostaLogin = await fetch(`${BASE}/login`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'paulo.sales@exemplo.com', senha: 'biblioteca123' }),
+});
+const { token } = await respostaLogin.json();</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Ler: a resposta da API</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="29" data-lingua="jsx"><code>const resposta = await fetch(`${BASE}/livros`, {
+  headers: { Authorization: `Bearer ${token}` },
+});
+const dados = await resposta.json();
+
+if (resposta.ok) {
+  setLivros(dados);
+} else {
+  setErro(dados.erro);
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Ler: o erro e o <code>[]</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="29" data-lingua="jsx"><code>    } catch (falha) {
+      setErro('Não foi possível falar com a API. Ela está ligada?');
+    }
+    setCarregando(false);
+  }
+
+  carregar();
+}, []);</code></pre>
+      <p>O <code>[]</code> no fim quer dizer: rode <strong>uma vez só</strong>, quando o componente aparece.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Prever</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Com a API ligada, o que aparece na tela depois de alguns instantes? Quantos livros?</li>
+        <li>Com a API <strong>desligada</strong>, o que aparece na tela?</li>
+        <li>Se você apagar a linha <code>headers: { Authorization: ... },</code> do segundo <code>fetch</code>, o que aparece?</li>
+        <li>O que acontece se você trocar <code>}, []);</code> por <code>});</code> (sem o <code>[]</code>)?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A API está desligada: ligue com <code>npm start</code> na pasta <code>api-biblioteca</code>:<span class="mensagem">Não foi possível falar com a API. Ela está ligada?</span></div>
+        <div class="erro-item">O segundo <code>fetch</code> foi sem o cabeçalho <code>Authorization</code> (resposta 401):<span class="mensagem">Token não enviado. Faça login e envie o cabeçalho Authorization: Bearer &lt;token&gt;.</span></div>
+        <div class="erro-item"><code>setLivros(dados)</code> guardou uma resposta de erro (um objeto) no lugar da lista, e o <code>map</code> só existe em vetor:<span class="mensagem">TypeError: livros.map is not a function</span></div>
+        <div class="erro-item">Escreveu `useEffect(async () =&gt; :<span class="mensagem">useEffect must not return anything besides a function, which is used for clean-up.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 29</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-29-useeffect-buscar-dados</div>
+      <ol>
+        <li>Ligue a API (terminal 1) e abra a <strong>Aula 29</strong>. <strong>Preveja</strong> as quatro situações, inclusive a API desligada.</li>
+        <li>Teste a API <strong>desligada</strong>: <code>Ctrl + C</code> no terminal 1 e F5 na página.</li>
+        <li>Faça as 4 alterações e explique por que o <code>fetch</code> fica dentro do <code>useEffect</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 30</p>
+      <h2>Atividade: ler, prever e alterar</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> juntar o módulo num <strong>painel de livros</strong>: ler o código, prever, fazer 5 alterações e <strong>explicar com as suas palavras</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 30</p>
+      <h2>O painel que você vai ler</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Props</strong>, <code>map</code> e <code>key</code>: o <code>CartaoLivro</code> e a lista.</li>
+        <li><strong>Estado</strong>: a caixa de seleção e o botão <strong>Curtir o acervo</strong>.</li>
+        <li><strong>Condição</strong>: o aviso <code>Sem exemplares</code> e o cartão apagado.</li>
+        <li><strong>Efeito</strong>: login e busca dos livros na API, com carregando e erro.</li>
+      </ul>
+      <div class="receita">Com a API ligada, o painel mostra <code>Mostrando 15 de 15 livros.</code> e 15 cartões.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 30</p>
+      <h2>As 5 tarefas</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>T1. Ano no cartão.</strong> Cada cartão deve mostrar <code>Ano: 2020</code> (o ano do livro).</li>
+        <li><strong>T2. Último exemplar.</strong> Os livros com <strong>exatamente 1</strong> exemplar disponível devem mostrar o aviso <code>Último exemplar</code> (sem ficar apagados).</li>
+        <li><strong>T3. Descurtir.</strong> Acrescente um botão <strong>Descurtir</strong> que diminui <code>Curtidas</code> em 1, mas <strong>nunca deixa passar de 0</strong>.</li>
+        <li><strong>T4. Editora.</strong> Cada cartão deve mostrar <code>Editora: </code> seguido do nome da editora (o campo <code>editora_nome</code> do livro).</li>
+        <li><strong>T5. Total de exemplares.</strong> Acrescente, abaixo do <code>Mostrando ... de ...</code>, a linha <code>Exemplares no acervo: 33</code>. O número vem da <strong>soma do campo <code>quantidade</code></strong> de todos os livros (use um <code>for</code> com um acumulador, como na aula 18).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 30</p>
+      <h2>Como será avaliado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que conta</th></tr>
+        <tr><td>Previsões</td><td>escritas <strong>antes</strong> de rodar; vale o raciocínio</td></tr>
+        <tr><td>Alterações</td><td>cada tarefa conferida pelo <strong>resultado na tela</strong></td></tr>
+        <tr><td>Explicações</td><td>com as <strong>suas palavras</strong>, sem copiar</td></tr>
+        <tr><td>Processo</td><td>uma alteração de cada vez, mensagem de erro lida antes de pedir ajuda</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Aula 30</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-04-base-do-react/aula-30-atividade-ler-e-alterar</div>
+      <ol>
+        <li>Ligue a API e o <code>npm run dev</code>. Abra a <strong>Aula 30</strong> e <strong>leia o painel inteiro</strong>.</li>
+        <li>Escreva as 5 previsões antes de rodar e compare.</li>
+        <li>Faça as tarefas T1 a T5, uma de cada vez, e escreva as 3 explicações no arquivo <code>aula-30-respostas.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 04 · Fechamento</p>
+      <h2>O que vimos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Componente e JSX</strong>: uma função com maiúscula que devolve um pedaço de tela.</li>
+        <li><strong>Props</strong>, <code>map</code> e <code>key</code>: o mesmo cartão com dados diferentes.</li>
+        <li><code>useState</code> e eventos: a tela muda quando o estado muda.</li>
+        <li><code>&amp;&amp;</code>, ternário e <strong>formulário controlado</strong>.</li>
+        <li><code>useEffect</code>: buscar na API com carregando, erro e dados.</li>
+      </ul>
+      <div class="receita"><strong>Próximo módulo:</strong> trabalhar com <strong>IA</strong>. Você vai pedir o código e usar o que aprendeu aqui para <strong>ler, testar e corrigir</strong> a resposta.</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

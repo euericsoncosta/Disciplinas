@@ -246,6 +246,6 @@ Errou algum bloco do diagnóstico, ou quer praticar mais? O [`reforco.md`](refor
 - [ ] Você leu e mudou propriedades de um objeto com o ponto.
 - [ ] Você percorreu um vetor de objetos com `for`.
 
-**Onde isso aparece no React:** tudo o que a API devolve é um vetor de objetos (os livros, os alunos); cada tela do React é uma função; e os dados que a tela recebe chegam num objeto (as props, aula 27).
+**Onde isso aparece no React:** tudo o que a API devolve é um vetor de objetos (os livros, os alunos); cada tela do React é uma função; e os dados que a tela recebe chegam num objeto (as props, aula 26).
 
 Próxima aula: aula 20, arrow function.

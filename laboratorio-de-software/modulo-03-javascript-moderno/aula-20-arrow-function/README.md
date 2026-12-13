@@ -179,6 +179,6 @@ Siga o [`exercicio.md`](exercicio.md). Copie o `exercicio.js` para a `meu-labora
 - [ ] Você passou uma função como argumento de outra função.
 - [ ] Você leu a mensagem `Cannot access ... before initialization`.
 
-**Onde isso aparece no React:** os componentes e quase todos os trechos de código do React usam arrow function; o `onClick={() => ...}` de um botão (aula 28) e a função do `map` (aula 29) são arrow functions.
+**Onde isso aparece no React:** os componentes e quase todos os trechos de código do React usam arrow function; o `onClick={() => ...}` de um botão (aula 27) e a função do `map` (aula 26) são arrow functions.
 
 Próxima aula: aula 21, `map` e `filter`.

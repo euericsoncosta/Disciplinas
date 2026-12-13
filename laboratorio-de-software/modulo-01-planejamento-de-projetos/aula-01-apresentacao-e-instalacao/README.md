@@ -27,10 +27,11 @@ as devoluções.
 | 01 | 01 a 09 | planejar: metodologias, tempo, equipe, plano de projeto e painel |
 | 02 | 10 a 17 | analisar o sistema da biblioteca e ver o banco e a API funcionando |
 | 03 | 18 a 24 | revisar JavaScript e aprender o JavaScript usado no React |
-| 04 | 25 a 33 | aprender a base do React |
-| 05 | 34 a 44 | fazer as telas do sistema da biblioteca |
-| 06 | 45 a 56 | fazer, em equipe, o projeto de vocês |
-| 07 | 57 a 60 | publicar e apresentar o projeto |
+| 04 | 25 a 30 | aprender a **ler** React |
+| 05 | 31 a 33 | trabalhar com IA: pedir, ler, testar e corrigir o código |
+| 06 | 34 a 44 | fazer as telas do sistema da biblioteca (projeto guiado) |
+| 07 | 45 a 56 | fazer, em equipe, o projeto de vocês |
+| 08 | 57 a 60 | publicar e apresentar o projeto |
 
 O sistema tem duas partes:
 

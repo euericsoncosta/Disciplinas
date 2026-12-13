@@ -159,6 +159,6 @@ Siga o [`exercicio.md`](exercicio.md).
 - [ ] Você rodou o `node principal.js` dentro da pasta com o `package.json`.
 - [ ] Você leu as mensagens `Cannot find module` e `does not provide an export named`.
 
-**Onde isso aparece no React:** cada componente do React fica num arquivo e termina com `export default`; o `main.jsx` o traz com `import`; e `import { useState } from 'react'` é um `import` com chaves, do mesmo jeito que o do exemplo (aulas 25 a 28).
+**Onde isso aparece no React:** cada componente do React fica num arquivo e termina com `export default`; o `main.jsx` o traz com `import`; e `import { useState } from 'react'` é um `import` com chaves, do mesmo jeito que o do exemplo (aulas 25 a 30).
 
 Próxima aula: aula 24, `fetch`, `async` e `await`.

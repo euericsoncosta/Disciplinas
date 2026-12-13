@@ -241,6 +241,6 @@ Siga o [`exercicio.md`](exercicio.md). Copie o `exercicio.js` para a `meu-labora
 - [ ] Você juntou dois vetores e copiou um objeto com `...`.
 - [ ] Você sabe a diferença entre mudar o original (`push`, `obj.campo = ...`) e criar uma cópia nova com `...`.
 
-**Onde isso aparece no React:** `const [contador, setContador] = useState(0)` é uma desestruturação de vetor (aula 28); `function Cartao({ titulo, autor })` desestrutura os dados que o componente recebe (aula 27); e `setLivros([...livros, novo])` e `{ ...aluno, serie }` atualizam o que a tela guarda **sem mudar o original** (aulas 29 e 31).
+**Onde isso aparece no React:** `const [contador, setContador] = useState(0)` é uma desestruturação de vetor (aula 27); `function Cartao({ titulo, autor })` desestrutura os dados que o componente recebe (aula 26); e `setLivros([...livros, novo])` e `{ ...aluno, serie }` atualizam o que a tela guarda **sem mudar o original** (aulas 28 e 39).
 
 Próxima aula: aula 23, `import` e `export`.

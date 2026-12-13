@@ -1,6 +1,6 @@
 # Laboratório de Software
 
-Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 03 entregues (aulas 01 a 24)**
+Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 04 entregues (aulas 01 a 30)**
 
 ## Visão geral
 
@@ -12,7 +12,7 @@ O caminho tem três partes:
 
 1. **Planejar** (módulo 01): metodologias, tempo, equipe, plano de projeto e painel.
 2. **Analisar** (módulo 02): briefing, requisitos, casos de uso, modelagem e dicionário de dados da biblioteca, até ver o banco e a API funcionando.
-3. **Construir** (módulos 03 a 07): JavaScript moderno, React e as telas do sistema, que conversam com a API pronta.
+3. **Construir** (módulos 03 a 08): JavaScript moderno, React, **trabalho com IA** e as telas do sistema, que conversam com a API pronta. Primeiro o aluno aprende a **ler** o código (módulos 03 e 04); depois a **pedir, ler, testar e corrigir** o código que a IA escreve (módulos 05 a 07).
 
 > **Princípios da disciplina**
 >
@@ -21,6 +21,7 @@ O caminho tem três partes:
 > - Cada aula usa só o que já foi ensinado (tabela [O que cada módulo pode usar](#o-que-cada-módulo-pode-usar)).
 > - React só com componentes de função e os hooks `useState` e `useEffect`. Sem classes, sem TypeScript, sem bibliotecas de estado, de componentes ou de CSS, sem rotas.
 > - Projeto React com Vite e o mínimo de instalações. A pasta `node_modules` nunca vai para o repositório.
+> - **IA:** só a partir do módulo 03, e com regras que mudam de módulo para módulo (seção [Uso de IA e avaliação](#uso-de-ia-e-avaliação)). Nos módulos 01 e 02, sem IA.
 
 ## Como usar
 
@@ -56,7 +57,7 @@ estado original (por exemplo, ao ser restaurado) ou de o aluno usar outra máqui
 
 Os tempos são **estimativas** e dependem da internet da escola. O
 `npm install` precisa de internet. A [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)
-tem o passo a passo da API; a aula 25 terá o do projeto React.
+tem o passo a passo da API; a [aula 25](modulo-04-base-do-react/aula-25-projeto-com-vite/) tem o do projeto React.
 
 ### Computadores do laboratório
 
@@ -79,6 +80,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 - Cada aula fica em `modulo-NN-tema/aula-NN-tema-curto/`, com numeração contínua (01 a 60).
 - As aulas dos módulos 01 e 02 são documentos: o aluno edita arquivos Markdown (`.md`) que copia para a pasta `meu-laboratorio`. Cada README de aula diz qual arquivo copiar e editar.
 - As aulas do módulo 03 são arquivos JavaScript (`.js`): o aluno copia o `exercicio.js` para a `meu-laboratorio` e roda com `node arquivo.js`, **sem** `npm install`. Só a aula 24 precisa da API ligada. As respostas ficam no repositório do professor.
+- As aulas do módulo 04 são um **único projeto React** (`modulo-04-base-do-react/app-react`, com menu de aulas): o aluno copia a pasta para `meu-laboratorio`, roda `npm install` **uma vez** e `npm run dev` em cada aula, e edita só o arquivo `src/aulas/AulaNN.jsx` do dia. As aulas 29 e 30 precisam da API ligada. Gabaritos e critérios ficam no repositório do professor.
 - [`modulo-02-analise-do-sistema/documentos-biblioteca/`](modulo-02-analise-do-sistema/documentos-biblioteca/) tem os documentos prontos do sistema da biblioteca (briefing, requisitos, modelos conceitual e lógico, dicionário de dados), que descrevem exatamente o que a API faz.
 - [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto, painel, briefing, requisitos e dicionário de dados).
 - [`api-biblioteca/`](api-biblioteca/) é a API pronta, usada do módulo 02 em diante. O README dela explica a instalação, todas as rotas e os erros.
@@ -102,7 +104,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 
 ### O que cada módulo pode usar
 
-Cada aula usa só o que já foi ensinado até ela:
+Cada aula usa só o que já foi ensinado até ela (a IA, quando escreve código, também só pode usar o que está nesta tabela: é uma das regras do `REGRAS-DO-PROJETO.md`):
 
 | Desde a aula | Recurso |
 |:---:|---|
@@ -115,13 +117,14 @@ Cada aula usa só o que já foi ensinado até ela:
 | 22 | desestruturação (objeto, vetor e parâmetro) e spread (`...`) de vetor e de objeto |
 | 23 | `import` e `export` (nomeado e `default`) e o `package.json` com `"type": "module"` (sem dependências) |
 | 24 | `fetch`, `async` e `await`, `.json()`, `JSON.stringify`, `try` e `catch`, `resposta.ok` e `resposta.status` |
-| 26 | componente de função e JSX, `className` com as classes prontas |
-| 27 | props |
-| 28 | `useState` e eventos (`onClick`, `onChange`) |
-| 29 | listas com `map` e `key` |
-| 30 | renderização condicional (`&&` e ternário no JSX) |
-| 31 | formulário controlado (`onSubmit`, `preventDefault`) |
-| 32 | `useEffect` para buscar dados |
+| 25 | projeto Vite: `npm install` (uma vez), `npm run dev`, `localhost:5173`; componente de função e JSX (`{ }` e `className`), só **leitura e alteração** de código pronto |
+| 26 | props (com desestruturação) e listas com `map` e `key` |
+| 27 | `useState` e eventos (`onClick`, `onChange`) |
+| 28 | renderização condicional (`&&` e ternário no JSX) e formulário controlado (`onSubmit`, `preventDefault`, spread no estado) |
+| 29 | `useEffect` com `[]` para buscar dados (login e rota protegida), estados `carregando`, `erro` e dados |
+| 30 | nada novo: atividade de leitura, previsão e alteração do módulo |
+| 31 | Gemini no navegador (conta Google institucional): pedido com contexto, regras e tamanho pequeno; `REGRAS-DO-PROJETO.md`; registro de pedidos |
+| 34 | o aluno passa a **pedir** à IA o código dos componentes (com as regras do projeto); continua valendo o que o módulo 04 permite em React |
 
 **Nunca usados** (fora do programa): componentes de classe, TypeScript,
 outros hooks além de `useState` e `useEffect`, bibliotecas de estado, de
@@ -134,6 +137,30 @@ Trechos que dependem da tela de um programa ou site, ou dos computadores da
 escola, estão marcados no texto como **(conferir na tela)** ou **(conferir
 no laboratório)**. A lista completa está no repositório privado do professor.
 
+## Uso de IA e avaliação
+
+**Ferramenta:** Gemini, no navegador (Firefox), com a conta Google institucional do aluno. Não se instala nada. Extensão de IA no VS Code **não faz parte** do material.
+
+| Módulos | Papel da IA |
+|---|---|
+| 01 e 02 | **Sem IA.** |
+| 03 e 04 | **Tutora:** o aluno pode pedir que ela **explique um trecho** que não entendeu ou mostre **um exemplo parecido**. **Não** pode pedir a resposta de um exercício, de uma previsão ou da atividade. |
+| 05 em diante | **Escreve o código**, com regras: pedido pequeno, com contexto, usando o `REGRAS-DO-PROJETO.md`; o aluno **lê, testa, acha o defeito e pede a correção certa**, e guarda um **registro de pedidos**. |
+
+**O que o aluno nunca cola na IA:** token, senha, o arquivo `.env`, dado pessoal real (de pessoas de verdade).
+
+**Por que assim:** sem a IA escrevendo código, uma turma sem base não termina os projetos no tempo da disciplina. O trabalho do aluno passa a ser **dizer com precisão o que quer, ler o que recebeu, testar e corrigir**. Por isso os módulos 03 e 04 treinam a **leitura** de JavaScript e React.
+
+**Avaliação dos projetos (sugestão):** em três partes.
+
+| Parte | Peso sugerido |
+|---|:---:|
+| Projeto funcionando, conferido pela tabela de testes | 40% |
+| Defesa oral individual (trecho sorteado e pequena alteração feita na hora) | 40% |
+| Processo (registro de pedidos, commits, participação) | 20% |
+
+Os pesos são só uma sugestão: valem os que o professor definir (veja a linha de avaliações na seção [As 60 aulas](#as-60-aulas)).
+
 ## Ementa e módulos
 
 | Conteúdo da ementa | Onde aparece |
@@ -143,12 +170,13 @@ no laboratório)**. A lista completa está no repositório privado do professor.
 | Análise do sistema (Sistema de Agendamento para Biblioteca): briefing, requisitos, casos de uso | Módulo 02 |
 | Modelagem conceitual e lógica, dicionário de dados | Módulo 02 |
 | Codificação: base de dados | Módulo 02 (o banco da biblioteca pronto, consultado com `SELECT`) |
-| Codificação: scripts | Módulo 03 (JavaScript moderno) e módulos 04 a 06 |
-| Codificação: páginas | Módulos 04 a 06 (React) |
-| Codificação: estilos | Módulos 05 e 06 (classes prontas, aplicadas com `className`) |
-| Codificação: integração | Módulos 05 e 06 (telas conversando com a API) |
-| Codificação: testes | Módulos 05 e 06 (tabelas de teste manual) |
-| Projeto em equipe e apresentação | Módulos 06 e 07 |
+| Codificação: scripts | Módulo 03 (JavaScript moderno) e módulos 04 a 07 |
+| Codificação: páginas | Módulos 04 a 07 (React: lido no 04, construído com IA do 06 em diante) |
+| Codificação: estilos | Módulos 06 e 07 (classes prontas, aplicadas com `className`) |
+| Codificação: integração | Módulos 04 (busca na API), 06 e 07 (telas conversando com a API) |
+| Codificação: testes | Módulos 06 e 07 (tabelas de teste manual) |
+| Uso responsável de IA no desenvolvimento | Módulos 03 a 07 (módulo 05: como pedir, ler, testar, corrigir, o que nunca colar e o registro de pedidos) |
+| Projeto em equipe e apresentação | Módulos 07 e 08 |
 
 ## Módulos
 
@@ -157,10 +185,11 @@ no laboratório)**. A lista completa está no repositório privado do professor.
 | 01 | Planejamento de projetos | 01 a 09 | [`modulo-01-planejamento-de-projetos`](modulo-01-planejamento-de-projetos/) | [abrir](modulo-01-planejamento-de-projetos/slides/index.html) |
 | 02 | Análise do sistema e API | 10 a 17 | [`modulo-02-analise-do-sistema`](modulo-02-analise-do-sistema/) | [abrir](modulo-02-analise-do-sistema/slides/index.html) |
 | 03 | JavaScript moderno | 18 a 24 | [`modulo-03-javascript-moderno`](modulo-03-javascript-moderno/) | [abrir](modulo-03-javascript-moderno/slides/index.html) |
-| 04 | Base do React | 25 a 33 | pendente | pendente |
-| 05 | Projeto Biblioteca | 34 a 44 | pendente | pendente |
-| 06 | Projeto das equipes | 45 a 56 | pendente | pendente |
-| 07 | Fechamento | 57 a 60 | pendente | pendente |
+| 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
+| 05 | Trabalhando com IA | 31 a 33 | pendente | pendente |
+| 06 | Projeto guiado Biblioteca | 34 a 44 | pendente | pendente |
+| 07 | Projeto das equipes | 45 a 56 | pendente | pendente |
+| 08 | Fechamento | 57 a 60 | pendente | pendente |
 
 ## As 60 aulas
 
@@ -192,42 +221,42 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [22](modulo-03-javascript-moderno/aula-22-desestruturacao-e-spread/) | Desestruturação e spread | 03 | Aula | entregue |
 | [23](modulo-03-javascript-moderno/aula-23-import-e-export/) | Módulos: `import` e `export` | 03 | Aula | entregue |
 | [24](modulo-03-javascript-moderno/aula-24-fetch-async-await/) | `fetch`, `async` e `await` | 03 | Atividade | entregue |
-| 25 | Projeto com Vite | 04 | Roteiro | pendente |
-| 26 | Componente e JSX | 04 | Aula | pendente |
-| 27 | Props | 04 | Aula | pendente |
-| 28 | Estado e eventos | 04 | Aula | pendente |
-| 29 | Listas: `map` e `key` | 04 | Aula | pendente |
-| 30 | Renderização condicional | 04 | Aula | pendente |
-| 31 | Formulário controlado | 04 | Aula | pendente |
-| 32 | `useEffect`: buscar dados | 04 | Aula | pendente |
-| 33 | Atividade e correção | 04 | Atividade e correção | pendente |
-| 34 | Tela de login | 05 | Aula | pendente |
-| 35 | Guardar e enviar o token | 05 | Aula | pendente |
-| 36 | Layout e painel inicial | 05 | Aula | pendente |
-| 37 | Alunos: listar | 05 | Aula | pendente |
-| 38 | Alunos: cadastrar | 05 | Aula | pendente |
-| 39 | Alunos: editar | 05 | Aula | pendente |
-| 40 | Alunos: excluir | 05 | Aula | pendente |
-| 41 | Atividade: livros, parte 1 | 05 | Atividade | pendente |
-| 42 | Atividade: livros, parte 2 | 05 | Atividade | pendente |
-| 43 | Correção: livros | 05 | Correção | pendente |
-| 44 | Ajustes, mensagens e testes | 05 | Aula | pendente |
-| 45 | Escolha da API | 06 | Projeto | pendente |
-| 46 | Plano e painel | 06 | Projeto | pendente |
-| 47 | Telas e login | 06 | Projeto | pendente |
-| 48 | Entrega parcial 1 | 06 | Projeto | pendente |
-| 49 | Listagens | 06 | Projeto | pendente |
-| 50 | Cadastros | 06 | Projeto | pendente |
-| 51 | Entrega parcial 2 | 06 | Projeto | pendente |
-| 52 | Edição e exclusão | 06 | Projeto | pendente |
-| 53 | Integração completa | 06 | Projeto | pendente |
-| 54 | Testes das telas | 06 | Projeto | pendente |
-| 55 | Ajustes finais | 06 | Projeto | pendente |
-| 56 | Entrega parcial 3 | 06 | Projeto | pendente |
-| 57 | Projeto no repositório | 07 | Roteiro | pendente |
-| 58 | Apresentações, parte 1 | 07 | Projeto | pendente |
-| 59 | Apresentações, parte 2 | 07 | Projeto | pendente |
-| 60 | Feedback e encerramento | 07 | Aula | pendente |
+| [25](modulo-04-base-do-react/aula-25-projeto-com-vite/) | Projeto com Vite, componente e JSX | 04 | Roteiro | entregue |
+| [26](modulo-04-base-do-react/aula-26-props-e-listas/) | Props e listas: `map` e `key` | 04 | Aula | entregue |
+| [27](modulo-04-base-do-react/aula-27-estado-e-eventos/) | Estado e eventos: `useState` | 04 | Aula | entregue |
+| [28](modulo-04-base-do-react/aula-28-condicoes-e-formulario/) | Renderização condicional e formulário controlado | 04 | Aula | entregue |
+| [29](modulo-04-base-do-react/aula-29-useeffect-buscar-dados/) | `useEffect`: buscar dados da API | 04 | Aula | entregue |
+| [30](modulo-04-base-do-react/aula-30-atividade-ler-e-alterar/) | Atividade: ler, prever e alterar | 04 | Atividade | entregue |
+| 31 | Como pedir à IA: contexto, regras e pedido pequeno | 05 | Aula | pendente |
+| 32 | Ler, testar e corrigir o que a IA escreveu | 05 | Aula | pendente |
+| 33 | O que nunca colar na IA e o registro de pedidos | 05 | Atividade | pendente |
+| 34 | Tela de login (demonstração do professor) | 06 | Aula | pendente |
+| 35 | Guardar e enviar o token | 06 | Aula | pendente |
+| 36 | Layout e painel inicial | 06 | Aula | pendente |
+| 37 | Alunos: listar | 06 | Aula | pendente |
+| 38 | Alunos: cadastrar | 06 | Aula | pendente |
+| 39 | Alunos: editar | 06 | Aula | pendente |
+| 40 | Alunos: excluir | 06 | Aula | pendente |
+| 41 | Atividade: livros, parte 1 | 06 | Atividade | pendente |
+| 42 | Atividade: livros, parte 2 | 06 | Atividade | pendente |
+| 43 | Correção: livros | 06 | Correção | pendente |
+| 44 | Ajustes, mensagens e testes | 06 | Aula | pendente |
+| 45 | Escolha da API | 07 | Projeto | pendente |
+| 46 | Plano e painel | 07 | Projeto | pendente |
+| 47 | Telas e login | 07 | Projeto | pendente |
+| 48 | Entrega parcial 1 | 07 | Projeto | pendente |
+| 49 | Listagens | 07 | Projeto | pendente |
+| 50 | Cadastros | 07 | Projeto | pendente |
+| 51 | Entrega parcial 2 | 07 | Projeto | pendente |
+| 52 | Edição e exclusão | 07 | Projeto | pendente |
+| 53 | Integração completa | 07 | Projeto | pendente |
+| 54 | Testes das telas | 07 | Projeto | pendente |
+| 55 | Ajustes finais | 07 | Projeto | pendente |
+| 56 | Entrega parcial 3 | 07 | Projeto | pendente |
+| 57 | Projeto no repositório | 08 | Roteiro | pendente |
+| 58 | Apresentações e defesa oral, parte 1 | 08 | Projeto | pendente |
+| 59 | Apresentações e defesa oral, parte 2 | 08 | Projeto | pendente |
+| 60 | Feedback e encerramento | 08 | Aula | pendente |
 
 ## Tipos de aula
 
@@ -236,3 +265,4 @@ Avaliações, pesos e datas: definidos pelo professor.
 - **Atividade:** enunciado, arquivos de partida e critérios do que precisa estar pronto.
 - **Atividade e correção:** enunciado e, abaixo, o roteiro da correção com a lista de conferência.
 - **Projeto:** cada equipe trabalha no próprio projeto, com um roteiro por aula.
+- **Demonstração (módulo 06):** o professor faz o ciclo completo com a IA no CRUD de Alunos, e os alunos repetem no de Livros.

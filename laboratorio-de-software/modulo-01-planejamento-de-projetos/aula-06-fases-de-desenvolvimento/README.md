@@ -35,9 +35,9 @@ se elas acontecem uma vez só (cascata) ou em ciclos curtos (ágil).
 | Levantamento de requisitos | módulo 02 (aulas 10 e 11) |
 | Análise | módulo 02 (aulas 11 e 12) |
 | Projeto | módulo 02 (aulas 13 e 14) |
-| Codificação | módulo 02 (banco e API, prontos) e módulos 03 a 06 (telas) |
-| Testes | módulos 05 e 06 (tabelas de teste) |
-| Implantação | módulo 07 (projeto no repositório e apresentação) |
+| Codificação | módulo 02 (banco e API, prontos) e módulos 03 a 07 (telas) |
+| Testes | módulos 06 e 07 (tabelas de teste) |
+| Implantação | módulo 08 (projeto no repositório e apresentação) |
 | Manutenção | depois da disciplina |
 
 ## 3. Por que a ordem importa

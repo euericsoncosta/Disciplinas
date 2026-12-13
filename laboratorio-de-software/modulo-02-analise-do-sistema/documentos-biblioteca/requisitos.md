@@ -62,7 +62,7 @@ requisito (a aula 16 explica como ler uma rota).
 | RNF02 | A senha é guardada com hash (bcrypt), nunca em texto, e nunca aparece nas respostas. |
 | RNF03 | Os dados vão e voltam em JSON. Todo erro tem a chave `erro`; erro de validação tem também a lista `detalhes`, com um item para cada problema. |
 | RNF04 | Datas no formato `AAAA-MM-DD`. "Hoje" é a data do relógio do banco de dados. |
-| RNF05 | As telas rodam no navegador, em `http://localhost:5173` ou `http://127.0.0.1:5173` (o endereço do projeto React dos módulos 04 a 06). Pelo navegador, só esses endereços podem chamar a API. |
+| RNF05 | As telas rodam no navegador, em `http://localhost:5173` ou `http://127.0.0.1:5173` (o endereço do projeto React dos módulos 04 a 07). Pelo navegador, só esses endereços podem chamar a API. |
 | RNF06 | Roda nos computadores do laboratório: Linux Mint, Node.js 22 ou mais novo e MariaDB. |
 | RNF07 | As mensagens são em português e dizem o que fazer. |
 | RNF08 | Os dados de exemplo são fictícios; e-mails de exemplo terminam em `@exemplo.com`. |
