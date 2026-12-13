@@ -1,10 +1,10 @@
-# Aula 41 – Sistemas de versionamento, GitHub e Git Bash
+# Aula 41 – Sistemas de versionamento, GitHub e terminal
 
 **Módulo 09 · Git e GitHub**
 
 ## Objetivo
 
-Entender o que é um sistema de controle de versões, para que servem o Git, o GitHub e o Git Bash, e conhecer as palavras que serão usadas no resto do módulo.
+Entender o que é um sistema de controle de versões, para que servem o Git, o GitHub e o terminal, e conhecer as palavras que serão usadas no resto do módulo.
 
 ## Conceito
 
@@ -30,13 +30,13 @@ Fica difícil saber qual é a versão certa, o que mudou de uma para outra e com
 - várias pessoas podem **trabalhar no mesmo projeto** sem uma apagar o trabalho da outra;
 - o projeto fica com uma **cópia de segurança** fora do seu computador.
 
-### Git, GitHub e Git Bash
+### Git, GitHub e terminal
 
 | Nome | O que é | Onde fica |
 |---|---|---|
 | **Git** | O programa de controle de versões. Registra o histórico do projeto. | No seu computador |
 | **GitHub** | Um site que guarda projetos do Git na internet, para ter cópia de segurança, compartilhar e trabalhar em equipe. É também um "portfólio" de quem programa. | Na internet ([github.com](https://github.com)) |
-| **Git Bash** | Um terminal para Windows que já vem com o Git. É nele que vamos digitar os comandos. | No seu computador (Windows) |
+| **Terminal** | A janela onde você digita comandos em vez de clicar. No Linux Mint, é o programa **Terminal**; o VS Code também tem um terminal dentro dele. O Git é usado por comandos digitados aqui. | No seu computador |
 
 Git e GitHub são coisas diferentes: o **Git** funciona sem internet, no seu computador; o **GitHub** é um dos sites onde você pode guardar o que o Git registrou.
 
@@ -48,13 +48,14 @@ Git e GitHub são coisas diferentes: o **Git** funciona sem internet, no seu com
 | **Commit** | Uma "foto" registrada do projeto, com uma mensagem dizendo o que mudou. |
 | **Remoto** | A cópia do repositório que fica no GitHub. |
 | **Push** | Enviar os commits do seu computador para o remoto (GitHub). |
+| **Token** | Um "código de acesso" que o GitHub gera para você, usado no lugar da senha quando o Git envia arquivos. Na aula 46, você cria um com prazo curto e só para um repositório. |
 | **Terminal** | Janela onde você digita comandos em vez de clicar. |
 
 ### Como vai ser o módulo
 
 1. **Aula 42:** criar a conta no GitHub.
-2. **Aula 43:** instalar e configurar o Git Bash e criar o primeiro repositório no GitHub.
-3. **Aula 44:** usar o terminal do VS Code com o Git.
+2. **Aula 43:** conferir o Git no terminal, configurar nome e e-mail e criar o primeiro repositório no GitHub.
+3. **Aula 44:** preparar a pasta do projeto e usar o terminal do VS Code com o Git.
 4. **Aulas 45 e 46:** registrar o projeto com o Git (`git init`, `git status`, `git add`, `git commit`) e enviar para o GitHub (`git remote`, `git push`).
 5. **Aulas 47 e 48:** atividade e correção: enviar uma atividade sua para o seu GitHub.
 
@@ -68,4 +69,4 @@ Esta aula não tem código. No caderno:
 
 ## Resultado esperado
 
-Ao fim da aula, você sabe explicar para que servem o Git, o GitHub e o Git Bash, e reconhece as palavras repositório, commit, remoto e push.
+Ao fim da aula, você sabe explicar para que servem o Git, o GitHub e o terminal, e reconhece as palavras repositório, commit, remoto, push e token.

@@ -20,7 +20,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 4. Abra o `index.html` no Firefox (dois cliques no arquivo) e o console (`F12`, ou `Ctrl + Shift + K`).
 5. Escreva **só no `script.js`**, seguindo os comentários numerados. Não mexa no `index.html` nem no `style.css`.
 6. A cada passo: salve (`Ctrl + S`) e veja o resultado no navegador. Nas aulas 01 a 04, atualize a página (`F5`). A partir da aula 05, clique no botão **Executar** (depois de executar, ele passa a dizer **Executar de novo**). Erro em vermelho no console? Leia a mensagem: o README da correção de cada módulo explica os mais comuns.
-7. No fim da aula, guarde o seu `script.js` (no seu GitHub, a partir do módulo 09, ou num pendrive): os computadores do laboratório são compartilhados.
+7. **Cópia de segurança (recomendada, não obrigatória em toda aula):** cada aluno usa sempre o mesmo computador, então a sua pasta de trabalho continua lá de uma aula para a outra. De vez em quando, guarde uma cópia do seu trabalho no seu GitHub (a partir do módulo 09) ou num pendrive, para o caso de o computador quebrar ou ser formatado. Outras turmas da mesma série podem usar o mesmo computador e a mesma conta de usuário **(conferir no laboratório)**: por isso, no módulo 09, o nome, o e-mail e o login do Git são apagados no fim da aula.
 
 **Projetos:**
 
@@ -38,7 +38,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 - [`_modelo/style.css`](_modelo/style.css) é a **fonte única** do visual: cada aula (e o projeto de cadastro) tem uma cópia idêntica. Para mudar o visual, edite o `_modelo/` e copie para todas as aulas; nunca edite a cópia de uma aula só. O **projeto Currículo** é a exceção: tem `style.css` próprio, porque vira a página pessoal do aluno.
 - [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base de uma aula nova.
 - O aluno **nunca** escreve HTML nem CSS. O `script.js` de partida tem comentários-guia numerados e **nenhuma resposta**.
-- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas nas aulas 01 a 12 foram conferidas no **Firefox**; nas aulas 13 a 80 ainda são as do Chromium, e serão refeitas no Firefox).
+- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas nas aulas 01 a 48 foram conferidas no **Firefox**; nas aulas 49 a 80 ainda são as do Chromium, e serão refeitas no Firefox).
 - **Gabaritos e soluções não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
 - **Ids:** nenhum `id` de elemento pode ter o mesmo nome de uma variável, parâmetro ou função usados na aula.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
@@ -90,6 +90,45 @@ Cada aula usa só o que já foi ensinado até ela:
 | 62 | `alert` (uma caixa de aviso, parecida com a janela do `prompt` que você já conhece) |
 
 **Nunca usados** (fora do programa): `innerHTML`, `confirm`, arrow functions (`=>`), funções anônimas, `addEventListener`, `new`, `Math`, `toFixed`, `parseInt`, `parseFloat`, `localStorage`, `JSON`, métodos de vetor além de `push`, `pop` e `shift`, `this`, `class`. `prompt` só vai até a aula 36; a partir da aula 37 a entrada é por **formulário**. A única exceção é o **extra opcional** da aula 71 (`createElement` e `appendChild`), marcado como fora do conteúdo cobrado.
+
+### Módulo 09: laboratório, Git e autenticação (professor)
+
+#### Preparação do laboratório (uma vez por máquina, antes da aula 43)
+
+Só duas coisas precisam de `sudo` (administrador): **instalar o Git** e **instalar o VS Code**. O aluno não tem `sudo` e nada do módulo exige isso: ele só confere `git --version` e chama você se faltar.
+
+1. Confira o que já existe, em cada computador: `git --version`, `code --version` e `nano --version`. Nada disso precisa de `sudo`.
+2. **Git**, se faltar: `sudo apt update` e depois `sudo apt install -y git` (simulado com `apt-get -s` no Ubuntu 24.04, que é a base do Linux Mint 22; o Mint 21 vem do Ubuntu 22.04, com o Git 2.34) **(conferir no laboratório)**.
+3. **VS Code**, se faltar, pelo repositório da Microsoft (a chave e o repositório foram baixados e a instalação foi simulada com `apt-get -s`, no Ubuntu 24.04: versão 1.150.0 e mais 38 pacotes de dependências):
+
+```bash
+sudo apt install -y wget gpg apt-transport-https
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/microsoft.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list
+sudo apt update
+sudo apt install -y code
+```
+
+4. **O Git não pode ter um guardador de senha ligado no sistema.** Confira, sem `sudo`, que `git config --system --get-all credential.helper` não mostra nada. Se mostrar algo (por exemplo `libsecret`), o login dos alunos ficaria guardado em disco ou no chaveiro, e a limpeza das aulas não bastaria **(conferir no laboratório)**.
+5. **Rede:** `github.com` (HTTPS, porta 443) precisa estar liberado no navegador e no `git push`. A porta 22 só é necessária para a alternativa com chave SSH **(conferir no laboratório)**.
+6. **Mesmo computador, mesma conta do Linux:** cada aluno usa sempre o mesmo computador, então a pasta `meu-projeto` continua lá de uma aula para a outra. Mas se outras turmas da mesma série usam as mesmas máquinas com a mesma conta, o nome, o e-mail e o login do Git de um aluno ficariam à vista dos outros: por isso as aulas mandam apagar tudo no fim **(conferir no laboratório: se outras turmas da mesma série usam as mesmas máquinas)**.
+7. **Antes da primeira aula**, faça o roteiro das aulas 42 a 46 inteiro com uma conta de teste (criar a conta, o repositório e o token, enviar, limpar). É a única parte que não pôde ser testada fora do laboratório: as telas do GitHub e o envio de verdade **(conferir na tela)**.
+
+#### Como o aluno entra no GitHub no `git push`
+
+O GitHub não aceita mais a senha da conta no `git push`. Opções reais para um laboratório com computadores compartilhados e alunos sem `sudo`:
+
+| Forma | O que o aluno faz | O que fica guardado na máquina | Como apagar no fim da aula | Risco se esquecer |
+|---|---|---|---|---|
+| **Token fino digitado como senha, com cache em memória (recomendada)** | Cria um token que vale para **um** repositório, só com **Contents: Read and write**, por **1 dia**, e cola quando o Git pergunta | Só a memória do processo `git credential-cache--daemon`, por até 1 hora. **Nenhum arquivo** guarda o token (testado: busca no disco depois do push) | `git credential-cache exit`, `git credential reject` e apagar o token no GitHub (testado: depois disso o `git push` pergunta de novo) | Quem usar a conta do Linux em até 1 hora (e souber o repositório) consegue enviar arquivos para **um** repositório; o token vence sozinho em 1 dia |
+| Login pelo VS Code (navegador) | Clica em entrar no GitHub dentro do VS Code e autoriza no navegador | O VS Code guarda um token no chaveiro do sistema ou, sem chaveiro, no próprio VS Code; o acesso é **amplo** (todos os repositórios da conta) | Sair da conta no VS Code (menu de contas) e no navegador | O acesso amplo continua entre aulas e turmas; o chaveiro pode pedir uma senha nova na primeira vez, o que confunde. Não testado aqui |
+| Chave SSH | Gera um par de chaves com `ssh-keygen`, cola a chave **pública** no GitHub e confere a impressão digital na primeira conexão | A chave **privada** fica no **disco** (`~/.ssh`), sem prazo | Apagar os dois arquivos e remover a chave no GitHub (a criação e o apagamento foram testados; o envio por SSH, não) | Quem usar a conta do Linux (e souber a senha da chave, se houver) envia para **todos** os repositórios do aluno, sem prazo. A porta 22 pode estar bloqueada |
+| GitHub CLI (`gh auth login`) | Precisa do `gh` instalado (`sudo`) e entra por código no navegador | Um token em arquivo (`~/.config/gh`) ou no chaveiro, com acesso amplo | `gh auth logout` | Acesso amplo e em disco; exige instalar mais um programa. Não testado |
+
+**Recomendação: token fino com cache em memória.** É o que menos deixa para trás (nada em disco, só um repositório, só 1 hora na memória e 1 dia de validade), funciona sem `sudo` e só usa o que o Git já traz. O custo é o aluno criar o token no site do GitHub (as telas mudam: marcadas para conferir) e colar o texto sem ver nada aparecer. **A alternativa documentada** é a chave SSH, no final do README da aula 46; só a libere se o token não funcionar (por exemplo, se o site de tokens for bloqueado), porque a chave privada fica no disco compartilhado.
+
+O texto do token nunca deve ir para um arquivo do projeto, uma mensagem de commit ou um chat. A lista de conferência da aula 47 manda buscar `github_pat_` nos repositórios entregues.
 
 ### Para conferir
 
@@ -205,9 +244,9 @@ O número da aula abre a pasta da aula. O número do módulo, quando tem link, a
 | [38](modulo-08-formularios/aula-38-email-password-number/) | [08](modulo-08-formularios/slides/index.html) | input email, password, number |  | entregue |
 | [39](modulo-08-formularios/aula-39-radio-data-file-textarea/) | [08](modulo-08-formularios/slides/index.html) | input radio, data e hora, file, textarea | A2 | entregue |
 | [40](modulo-08-formularios/aula-40-atividade-e-correcao/) | [08](modulo-08-formularios/slides/index.html) | Atividade e correção | A2 | entregue |
-| [41](modulo-09-git-e-github/aula-41-versionamento-github-gitbash/) | [09](modulo-09-git-e-github/slides/index.html) | Sistemas de versionamento, GitHub, Git no terminal |  | entregue |
+| [41](modulo-09-git-e-github/aula-41-versionamento-github-terminal/) | [09](modulo-09-git-e-github/slides/index.html) | Sistemas de versionamento, GitHub, Git no terminal |  | entregue |
 | [42](modulo-09-git-e-github/aula-42-conta-no-github/) | [09](modulo-09-git-e-github/slides/index.html) | Criando conta no GitHub |  | entregue |
-| [43](modulo-09-git-e-github/aula-43-git-bash-e-projeto/) | [09](modulo-09-git-e-github/slides/index.html) | Instalando o Git (apt), criando um projeto no GitHub |  | entregue |
+| [43](modulo-09-git-e-github/aula-43-git-instalacao-e-projeto/) | [09](modulo-09-git-e-github/slides/index.html) | Instalando o Git (apt), criando um projeto no GitHub |  | entregue |
 | [44](modulo-09-git-e-github/aula-44-git-no-vscode/) | [09](modulo-09-git-e-github/slides/index.html) | Git no VS Code |  | entregue |
 | [45](modulo-09-git-e-github/aula-45-init-status-add/) | [09](modulo-09-git-e-github/slides/index.html) | git init, git status, git add . | A2 | entregue |
 | [46](modulo-09-git-e-github/aula-46-commit-remote-push/) | [09](modulo-09-git-e-github/slides/index.html) | git commit, git remote, git push | A2 | entregue |

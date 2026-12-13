@@ -21,7 +21,7 @@ A conta do GitHub é onde ficarão os seus repositórios. Ela vai acompanhar voc
 
 Os nomes dos botões abaixo podem mudar, porque o site do GitHub é atualizado com frequência. Se algo estiver diferente, procure a opção com o mesmo sentido.
 
-1. Abra o navegador e acesse [github.com](https://github.com).
+1. Abra o Firefox e acesse [github.com](https://github.com).
 2. Clique na opção de **criar conta** (em inglês, algo como *Sign up*) **(conferir na tela)**.
 3. Informe o **e-mail**, a **senha** e o **nome de usuário**, seguindo as orientações de "Antes de começar".
 4. O GitHub pode pedir uma verificação para confirmar que você não é um robô (um pequeno desafio na tela) **(conferir na tela)**.

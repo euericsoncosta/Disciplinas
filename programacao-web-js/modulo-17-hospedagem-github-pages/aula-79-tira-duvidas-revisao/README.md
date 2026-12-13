@@ -83,7 +83,7 @@ Use só **dados fictícios** nos exercícios.
 
 ### Módulo 09 · Git e GitHub (aulas 41 a 48)
 
-1. Qual a diferença entre **Git** e **GitHub**? ([aula 41](../../modulo-09-git-e-github/aula-41-versionamento-github-gitbash/))
+1. Qual a diferença entre **Git** e **GitHub**? ([aula 41](../../modulo-09-git-e-github/aula-41-versionamento-github-terminal/))
 2. O que fazem `git init`, `git add .`, `git commit -m` e `git push`? ([aula 45](../../modulo-09-git-e-github/aula-45-init-status-add/), [aula 46](../../modulo-09-git-e-github/aula-46-commit-remote-push/))
 3. O que é preciso fazer no fim da aula num computador compartilhado? ([aula 46](../../modulo-09-git-e-github/aula-46-commit-remote-push/))
 

@@ -352,7 +352,7 @@ Resposta (401):
 ### POST /api/login
 
 Corpo: `email` e `senha`. A resposta de sucesso está na
-[seção 5](#com-o-curl-no-git-bash).
+[seção 5](#com-o-curl-no-terminal).
 
 Senha errada (ou e-mail que não existe):
 

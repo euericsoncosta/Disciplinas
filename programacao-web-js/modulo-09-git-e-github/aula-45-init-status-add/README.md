@@ -22,14 +22,14 @@ Os arquivos de um projeto com Git passam por três lugares:
 
 ## Passo a passo
 
-1. Abra a pasta `meu-projeto` no VS Code e o terminal integrado com o Git Bash (aula 44). Confira:
+1. Abra a pasta `meu-projeto` no VS Code e o terminal integrado (aula 44). Confira o nome e o e-mail do Git (aula 43) e a pasta:
 
 ```bash
 pwd
 ```
 
 ```text
-/c/Users/aluno/Desktop/meu-projeto
+/home/aluno/meu-projeto
 ```
 
 2. Crie o repositório:
@@ -39,10 +39,10 @@ git init
 ```
 
 ```text
-Initialized empty Git repository in C:/Users/aluno/Desktop/meu-projeto/.git/
+Initialized empty Git repository in /home/aluno/meu-projeto/.git/
 ```
 
-Em português: "repositório Git vazio criado em ...". O caminho muda conforme o computador.
+Em português: "repositório Git vazio criado em ...". O caminho muda conforme o usuário do computador.
 
 3. Veja o estado dos arquivos:
 
@@ -75,14 +75,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 git add .
 ```
 
-```text
-warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'script.js', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'style.css', LF will be replaced by CRLF the next time Git touches it
-```
-
-Esses avisos (*warning*) **não são erro**. Eles falam do jeito de marcar o fim de linha, que é diferente no Windows e no Linux, e o Git cuida disso sozinho **(conferir no laboratório)**. Dependendo dos arquivos, o `git add .` pode não mostrar nada, e também está certo.
+O comando **não mostra nada** na tela quando dá certo.
 
 5. Veja o estado de novo:
 
@@ -120,26 +113,20 @@ Agora os arquivos aparecem em **verde**, em `Changes to be committed` (mudanças
 | `fatal: pathspec 'scrpt.js' did not match any files` | O nome do arquivo no `git add` está errado. Use `git add .` para adicionar tudo. |
 | `git: 'stauts' is not a git command. See 'git --help'.` | Comando digitado errado. O Git sugere o certo logo abaixo, depois de `The most similar command is`. |
 | `git init` mostra `Reinitialized existing Git repository` | O repositório já existia: não tem problema, nada foi apagado. |
-| O `git status` mostra arquivos de outras pastas | O `git init` foi feito na pasta errada (por exemplo, na Área de Trabalho inteira). Peça ajuda ao professor antes de continuar. |
+| O `git status` mostra arquivos de outras pastas | O `git init` foi feito na pasta errada (por exemplo, na sua Pasta pessoal inteira). Peça ajuda ao professor antes de continuar. |
 
 ## Computador compartilhado: antes de sair
 
-O computador do laboratório é usado por outras turmas. No fim da aula:
+No fim da aula:
 
-1. **Saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, recuse.
-2. **Apague o seu nome e o seu e-mail do Git** neste computador:
+1. **Saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, **recuse**.
+2. **Apague o seu nome e o seu e-mail do Git** nesta máquina:
 
 ```bash
 git config --global --unset user.name
 git config --global --unset user.email
 ```
 
-3. **Apague o login do GitHub guardado pelo Git** (depois do primeiro `git push`, o Windows guarda o acesso para não pedir de novo):
+   Esses comandos não mostram nada na tela.
 
-```bash
-printf "protocol=https\nhost=github.com\n\n" | git credential reject
-```
-
-   Esse comando não mostra nada na tela. Outra forma: no Windows, abra o **Gerenciador de Credenciais**, em **Credenciais do Windows**, e remova a credencial que tem `git:https://github.com` no nome **(conferir na tela)** **(conferir no laboratório)**.
-
-Se você esquecer, o próximo aluno que usar o computador poderá enviar arquivos para o **seu** GitHub.
+O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode enviar arquivos com o **seu** nome ou para o **seu** GitHub.

@@ -30,22 +30,29 @@ O caminho tem três partes:
 2. Na tabela [As 60 aulas](#as-60-aulas), clique no número da aula e leia o `README.md` dela.
 3. Faça só o que a aula pede, **nos arquivos que ela indica**.
 4. Guarde o seu trabalho na sua pasta **`meu-laboratorio`** (veja a [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)), nunca dentro da pasta baixada: ela é substituída quando você baixa de novo.
-5. No fim de cada aula, salve a pasta `meu-laboratorio` no seu GitHub ou num pendrive.
+5. **Cópia de segurança (recomendada, não obrigatória em toda aula):** cada aluno usa sempre o mesmo computador, então a pasta `meu-laboratorio` continua lá de uma aula para a outra **(conferir no laboratório)**. De vez em quando, salve uma cópia no seu GitHub ou num pendrive, para o caso de o computador quebrar ou ser restaurado.
 
 **Dados pessoais:** em todos os exercícios e projetos, use dados **fictícios**. E-mails de exemplo terminam sempre em `@exemplo.com`.
 
-### Se o laboratório apaga os arquivos (conferir no laboratório)
+### Cópia de segurança e contingência (conferir no laboratório)
 
-Em alguns laboratórios, o computador volta ao estado original quando é
-desligado. Se for o caso:
+Cada aluno usa sempre o mesmo computador. A pasta de trabalho
+(`meu-laboratorio`), o Node.js instalado e a pasta `node_modules` **permanecem
+de uma aula para a outra**: não há nada para reinstalar no começo de cada aula.
+Outras turmas da mesma série podem usar as mesmas máquinas, com a mesma conta
+de usuário **(conferir no laboratório: se outras turmas da mesma série usam as
+mesmas máquinas)**; por isso, não guarde nada pessoal na pasta de trabalho.
+
+A tabela abaixo é só a **contingência**, para o caso de o computador voltar ao
+estado original (por exemplo, ao ser restaurado) ou de o aluno usar outra máquina:
 
 | Quando | O que fazer | Tempo estimado |
 |---|---|---|
-| Fim da aula | Copiar a pasta `meu-laboratorio` para o GitHub ou o pendrive, **sem** a pasta `node_modules` (a partir do módulo 04) | 2 minutos |
-| Começo da aula | Baixar o repositório da disciplina de novo e trazer a pasta `meu-laboratorio` do GitHub ou do pendrive | 3 a 5 minutos |
-| Começo da aula, se o `node -v` não funcionar mais | Instalar o Node.js de novo na pasta pessoal (parte 3 da aula 01) | 2 a 5 minutos |
-| Começo da aula, se for usar a API | Na pasta `api-biblioteca`: `cp .env.example .env` (e a senha do banco, se houver), `npm install`, `npm run banco` | 3 a 10 minutos |
-| Começo da aula, a partir do módulo 04 | Na pasta do projeto React: `npm install` | 2 a 10 minutos |
+| De vez em quando (recomendado) | Copiar a pasta `meu-laboratorio` para o GitHub ou o pendrive, **sem** a pasta `node_modules` (a partir do módulo 04) | 2 minutos |
+| Contingência: computador restaurado ou outra máquina | Baixar o repositório da disciplina de novo e trazer a pasta `meu-laboratorio` do GitHub ou do pendrive | 3 a 5 minutos |
+| Contingência, se o `node -v` não funcionar mais | Instalar o Node.js de novo na pasta pessoal (parte 3 da aula 01) | 2 a 5 minutos |
+| Contingência, se for usar a API | Na pasta `api-biblioteca`: `cp .env.example .env` (e a senha do banco, se houver), `npm install`, `npm run banco` | 3 a 10 minutos |
+| Contingência, a partir do módulo 04 | Na pasta do projeto React: `npm install` | 2 a 10 minutos |
 
 Os tempos são **estimativas** e dependem da internet da escola. O
 `npm install` precisa de internet. A [aula 01](modulo-01-planejamento-de-projetos/aula-01-apresentacao-e-instalacao/)

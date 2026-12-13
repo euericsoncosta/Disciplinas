@@ -46,7 +46,7 @@ Tudo o que você fizer na disciplina fica numa pasta só sua, chamada
 
 1. Abra o gerenciador de arquivos do Linux Mint (o **Arquivos**, também chamado **Nemo**) e entre na **Pasta pessoal** e depois em **Documentos** **(conferir na tela)**.
 2. Clique com o botão direito num espaço vazio, escolha a opção de criar uma **nova pasta** **(conferir na tela)** e dê o nome `meu-laboratorio` (sem acento e sem espaço).
-3. No fim de **toda** aula, copie essa pasta para o seu GitHub ou para um pendrive.
+3. De vez em quando, copie essa pasta para o seu GitHub ou para um pendrive: é a sua **cópia de segurança** (recomendada, não obrigatória em toda aula). Cada aluno usa sempre o mesmo computador, então a pasta continua lá de uma aula para a outra **(conferir no laboratório)**.
 
 A pasta da disciplina, que você baixa do GitHub, **não** é lugar de guardar
 trabalho: quando você baixar de novo, ela é substituída.
@@ -282,11 +282,11 @@ A resposta é o mesmo JSON, numa linha só.
 ## Parte 7 – Desligar e guardar
 
 1. No terminal da API, aperte `Ctrl + C`. A API desliga.
-2. Copie a sua pasta `meu-laboratorio` para o GitHub ou o pendrive (hoje ela ainda está vazia, mas crie o hábito).
+2. Se quiser, copie a sua pasta `meu-laboratorio` para o GitHub ou o pendrive (hoje ela ainda está vazia): a cópia de segurança é recomendada, mas não precisa ser feita em toda aula.
 
 Na próxima vez, para ligar a API basta abrir o terminal na pasta
 `api-biblioteca` e rodar `npm start`. O `npm install` e o `npm run banco`
-só precisam ser feitos de novo se a pasta for apagada (veja abaixo).
+só precisam ser feitos de novo se a pasta for apagada (veja abaixo): o Node.js, a `node_modules` e a sua pasta de trabalho continuam no computador de uma aula para a outra.
 
 ## Se o download ou o npm install falhar (conferir no laboratório)
 
@@ -349,18 +349,21 @@ tar -xzf ~/node_modules-api-biblioteca.tar.gz
 Esse comando cria a pasta `node_modules`. Depois, siga a parte 5 a partir do
 passo 3 (`npm run banco`).
 
-## Se o laboratório apaga os arquivos (conferir no laboratório)
+## Contingência: se o computador foi restaurado ou você mudou de máquina (conferir no laboratório)
 
-Se o computador volta ao estado original quando é desligado, no começo da
-aula em que for usar a API:
+Cada aluno usa sempre o mesmo computador, e o Node.js, a `node_modules` e a
+pasta de trabalho permanecem de uma aula para a outra: **não repita isto no
+começo de toda aula**. Só se o computador voltar ao estado original (por
+exemplo, ao ser restaurado) ou se você usar outra máquina, no começo da aula em
+que for usar a API:
 
 1. Se o `node -v` não funcionar mais, faça de novo os passos 1 a 4 da parte 3.
 2. Baixe o repositório da disciplina de novo (parte 5, item 1).
 3. Na pasta `api-biblioteca`, faça de novo os passos 1 a 4 da parte 5: `cp .env.example .env` (e a senha do banco), `npm install`, `npm run banco` e `npm start`.
 4. Traga a sua pasta `meu-laboratorio` do GitHub ou do pendrive.
 
-Tempo estimado: **5 a 15 minutos**, dependendo da internet. No fim da aula,
-salve a `meu-laboratorio` **sem** a pasta `node_modules`.
+Tempo estimado: **5 a 15 minutos**, dependendo da internet. Quando for guardar
+uma cópia de segurança, salve a `meu-laboratorio` **sem** a pasta `node_modules`.
 
 ## Erros comuns
 

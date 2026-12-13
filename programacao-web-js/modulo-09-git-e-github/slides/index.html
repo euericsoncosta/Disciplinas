@@ -22,7 +22,7 @@
         <li>criar a conta no GitHub e configurar o Git com o seu nome e e-mail;</li>
         <li>registrar o projeto com <code>git init</code>, <code>git add</code> e <code>git commit</code>;</li>
         <li>enviar para o GitHub com <code>git remote</code> e <code>git push</code>;</li>
-        <li>deixar o computador compartilhado limpo no fim da aula.</li>
+        <li>entrar no GitHub com um <strong>token</strong> de acesso e deixar o computador compartilhado limpo no fim da aula.</li>
       </ul>
     </div>
   </section>
@@ -30,10 +30,10 @@
   <section class="slide capa">
     <header class="slide-topo">
       <p class="rotulo">Módulo 09 · Aula 41</p>
-      <h2>Versionamento, GitHub e Git Bash</h2>
+      <h2>Versionamento, GitHub e terminal</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> entender o que é um sistema de controle de versões, para que servem o Git, o GitHub e o Git Bash, e conhecer as palavras do módulo.</p>
+      <p class="frase"><strong>Objetivo:</strong> entender o que é um sistema de controle de versões, para que servem o Git, o GitHub e o terminal, e conhecer as palavras do módulo.</p>
     </div>
   </section>
 
@@ -68,14 +68,14 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 09 · Aula 41</p>
-      <h2>Git, GitHub e Git Bash</h2>
+      <h2>Git, GitHub e terminal</h2>
     </header>
     <div class="slide-corpo">
       <table class="tabela">
         <tr><th>Nome</th><th>O que é</th><th>Onde fica</th></tr>
         <tr><td><strong>Git</strong></td><td>o programa que registra o histórico do projeto</td><td>no seu computador</td></tr>
         <tr><td><strong>GitHub</strong></td><td>site que guarda projetos do Git: cópia de segurança, equipe e portfólio</td><td>na internet</td></tr>
-        <tr><td><strong>Git Bash</strong></td><td>terminal para Windows que já vem com o Git</td><td>no seu computador</td></tr>
+        <tr><td><strong>Terminal</strong></td><td>janela onde você digita comandos; no Linux Mint e dentro do VS Code</td><td>no seu computador</td></tr>
       </table>
       <p class="suave">O Git funciona <strong>sem internet</strong>; o GitHub é um dos sites onde você guarda o que o Git registrou.</p>
     </div>
@@ -93,7 +93,7 @@
         <tr><td><strong>Commit</strong></td><td>uma "foto" registrada do projeto, com uma mensagem</td></tr>
         <tr><td><strong>Remoto</strong></td><td>a cópia do repositório que fica no GitHub</td></tr>
         <tr><td><strong>Push</strong></td><td>enviar os commits do computador para o remoto</td></tr>
-        <tr><td><strong>Terminal</strong></td><td>janela onde você digita comandos em vez de clicar</td></tr>
+        <tr><td><strong>Token</strong></td><td>código de acesso do GitHub, no lugar da senha, no <code>git push</code></td></tr>
       </table>
     </div>
   </section>
@@ -104,7 +104,7 @@
       <h2>Agora é com você</h2>
     </header>
     <div class="slide-corpo">
-      <div class="pasta">modulo-09-git-e-github/aula-41-versionamento-github-gitbash</div>
+      <div class="pasta">modulo-09-git-e-github/aula-41-versionamento-github-terminal</div>
       <p>Esta aula não tem código. No caderno:</p>
       <ol>
         <li>a diferença entre <strong>Git</strong> e <strong>GitHub</strong>, com suas palavras;</li>
@@ -194,10 +194,10 @@
   <section class="slide capa">
     <header class="slide-topo">
       <p class="rotulo">Módulo 09 · Aula 43</p>
-      <h2>Git Bash e o primeiro repositório no GitHub</h2>
+      <h2>Conferir o Git e criar o primeiro repositório</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> instalar e configurar o Git Bash no Windows e criar o primeiro repositório, vazio, no GitHub.</p>
+      <p class="frase"><strong>Objetivo:</strong> conferir que o Git está instalado, configurar nome e e-mail no Git e criar o primeiro repositório, vazio, no GitHub.</p>
     </div>
   </section>
 
@@ -208,16 +208,17 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git --version</div>
-        <div class="console-linha">git version 2.47.1.windows.1</div>
+        <div class="console-linha">git version 2.34.1</div>
         <div class="console-linha comando">git config --global user.name "Ana Souza"</div>
         <div class="console-linha comando">git config --global user.email "ana.souza@exemplo.com"</div>
         <div class="console-linha comando">git config --global init.defaultBranch main</div>
+        <div class="console-linha comando">git config --global core.editor nano</div>
         <div class="console-linha comando">git config --global user.name</div>
         <div class="console-linha">Ana Souza</div>
       </div>
-      <p class="suave">Use os <strong>seus</strong> dados, com aspas, e o <strong>mesmo e-mail</strong> da conta do GitHub. Os comandos de <code>config</code> não mostram nada quando dão certo.</p>
+      <p class="suave">Use os <strong>seus</strong> dados, com aspas, e o <strong>mesmo e-mail</strong> da conta do GitHub. Os comandos de <code>config</code> não mostram nada quando dão certo. Git não instalado? <strong>Chame o professor</strong>: instalar precisa de administrador.</p>
     </div>
   </section>
 
@@ -246,14 +247,13 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git config --global --unset user.name</div>
         <div class="console-linha comando">git config --global --unset user.email</div>
-        <div class="console-linha comando">printf "protocol=https\nhost=github.com\n\n" | git credential reject</div>
       </div>
       <ul>
         <li>Também: saia da conta do GitHub no navegador.</li>
-        <li>Se esquecer, o próximo aluno pode enviar arquivos para o <strong>seu</strong> GitHub.</li>
+        <li>Outras turmas podem usar o mesmo usuário do Linux: se esquecer, o próximo aluno herda o <strong>seu</strong> nome e e-mail.</li>
         <li>No começo de toda aula, confira o nome e o e-mail do Git.</li>
       </ul>
     </div>
@@ -266,7 +266,7 @@
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item"><code>bash: git: command not found</code>: o Git não está instalado, ou o terminal foi aberto antes do fim da instalação.</div>
+        <div class="erro-item"><code>Command 'git' not found</code>: o Git não está instalado. Chame o professor: instalar precisa de administrador.</div>
         <div class="erro-item"><code>user.name</code> mostra o nome de outro aluno: configure de novo com os seus dados.</div>
         <div class="erro-item">O nome aparece cortado (só <code>Ana</code>): faltaram as aspas.</div>
         <div class="erro-item">Repositório criado com README sem querer: apague e crie de novo, vazio, ou peça ajuda.</div>
@@ -280,10 +280,10 @@
       <h2>Agora é com você</h2>
     </header>
     <div class="slide-corpo">
-      <div class="pasta">modulo-09-git-e-github/aula-43-git-bash-e-projeto</div>
+      <div class="pasta">modulo-09-git-e-github/aula-43-git-instalacao-e-projeto</div>
       <ol>
-        <li>Parte 1: instalar o Git (no laboratório ele pode já estar instalado).</li>
-        <li>Parte 2: abrir o Git Bash, conferir a versão e configurar nome e e-mail.</li>
+        <li>Parte 1: abrir o Terminal e conferir a versão do Git (não instalado: chame o professor).</li>
+        <li>Parte 2: configurar nome, e-mail, branch inicial e editor.</li>
         <li>Parte 3: criar <code>meu-projeto</code> vazio no GitHub e anotar o endereço.</li>
         <li>No fim: a limpeza do computador compartilhado.</li>
       </ol>
@@ -296,7 +296,7 @@
       <h2>Git no VS Code</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> preparar a pasta do projeto, abri-la no VS Code e usar o Git Bash <strong>dentro</strong> do VS Code, já na pasta certa.</p>
+      <p class="frase"><strong>Objetivo:</strong> preparar a pasta do projeto, abri-la no VS Code e usar o terminal <strong>dentro</strong> do VS Code, já na pasta certa.</p>
     </div>
   </section>
 
@@ -307,16 +307,16 @@
     </header>
     <div class="slide-corpo">
       <ul>
-        <li>Copie a pasta de uma aula que você já fez para a Área de Trabalho, com o nome <code>meu-projeto</code>.</li>
-        <li>Abra a pasta no VS Code e um terminal novo, do tipo <strong>Git Bash</strong>.</li>
+        <li>Copie a pasta de uma aula que você já fez para a sua <strong>Pasta pessoal</strong>, com o nome <code>meu-projeto</code>.</li>
+        <li>Abra a pasta no VS Code e um <strong>terminal novo</strong>.</li>
         <li>O terminal integrado já abre <strong>dentro</strong> da pasta aberta no VS Code.</li>
       </ul>
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">pwd</div>
-        <div class="console-linha">/c/Users/aluno/Desktop/meu-projeto</div>
+        <div class="console-linha">/home/aluno/meu-projeto</div>
         <div class="console-linha comando">git --version</div>
-        <div class="console-linha">git version 2.47.1.windows.1</div>
+        <div class="console-linha">git version 2.34.1</div>
       </div>
       <p class="suave">O começo do caminho muda conforme o computador; o importante é terminar em <code>meu-projeto</code>.</p>
     </div>
@@ -330,7 +330,7 @@
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item"><code>pwd</code> não termina em <code>meu-projeto</code>: o VS Code está com outra pasta aberta.</div>
-        <div class="erro-item">O terminal mostra <code>PS C:\...&gt;</code>: é o PowerShell, não o Git Bash. Troque o tipo de terminal.</div>
+        <div class="erro-item"><code>git config --global user.name</code> não mostra nada: o nome foi apagado. Configure de novo (aula 43).</div>
         <div class="erro-item">A pasta tem espaço no nome (<code>meu projeto</code>): renomeie para <code>meu-projeto</code>.</div>
       </div>
       <p class="suave">O painel de controle de código-fonte do VS Code serve para <strong>acompanhar</strong>; os comandos, vamos digitar no terminal.</p>
@@ -346,7 +346,7 @@
       <div class="pasta">modulo-09-git-e-github/aula-44-git-no-vscode</div>
       <ol>
         <li>Prepare a pasta <code>meu-projeto</code> com os quatro arquivos.</li>
-        <li>Abra no VS Code com o terminal Git Bash.</li>
+        <li>Abra no VS Code com o terminal integrado.</li>
         <li>Confira <code>pwd</code>, <code>git --version</code> e o seu nome no Git.</li>
       </ol>
     </div>
@@ -393,9 +393,9 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git init</div>
-        <div class="console-linha">Initialized empty Git repository in C:/Users/aluno/Desktop/meu-projeto/.git/</div>
+        <div class="console-linha">Initialized empty Git repository in /home/aluno/meu-projeto/.git/</div>
         <div class="console-linha comando">git status</div>
         <div class="console-linha">On branch main</div>
         <div class="console-linha">&nbsp;</div>
@@ -418,9 +418,8 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git add .</div>
-        <div class="console-linha">warning: in the working copy of 'script.js', LF will be replaced by CRLF the next time Git touches it</div>
         <div class="console-linha comando">git status</div>
         <div class="console-linha">On branch main</div>
         <div class="console-linha">&nbsp;</div>
@@ -432,7 +431,7 @@
         <div class="console-linha">	new file:   script.js</div>
         <div class="console-linha">	new file:   style.css</div>
       </div>
-      <p class="suave">Os avisos <code>warning</code> <strong>não são erro</strong>. Os arquivos estão na área de preparação.</p>
+      <p class="suave">O <code>git add .</code> não mostra nada quando dá certo. Os arquivos estão na área de preparação.</p>
     </div>
   </section>
 
@@ -459,7 +458,7 @@
     <div class="slide-corpo">
       <div class="pasta">modulo-09-git-e-github/aula-45-init-status-add</div>
       <ol>
-        <li>Na pasta <code>meu-projeto</code>, com o Git Bash: <code>pwd</code>, <code>git init</code>, <code>git status</code>.</li>
+        <li>Na pasta <code>meu-projeto</code>, no terminal do VS Code: <code>pwd</code>, <code>git init</code>, <code>git status</code>.</li>
         <li><code>git add .</code> e <code>git status</code> de novo: quatro <code>new file</code>.</li>
         <li>No fim: a limpeza do computador compartilhado.</li>
       </ol>
@@ -483,7 +482,7 @@
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git commit -m "Primeiro commit: aula de funções"</div>
         <div class="console-linha">[main (root-commit) a781817] Primeiro commit: aula de funções</div>
         <div class="console-linha"> 4 files changed, 485 insertions(+)</div>
@@ -500,11 +499,30 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 09 · Aula 46</p>
+      <h2>O token: a senha do git push</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>Só um repositório</h3>o token vale só para <code>meu-projeto</code></div>
+        <div class="caixa forte"><h3>Só Contents</h3><strong>Read and write</strong> em Contents; mais nada</div>
+        <div class="caixa forte"><h3>Só 1 dia</h3>validade curta; apague no fim da aula</div>
+      </div>
+      <ul>
+        <li>O Git pergunta <code>Username</code> (o seu usuário, não o e-mail) e <code>Password</code> (cole o <strong>token</strong>); ao colar, <strong>nada aparece</strong>.</li>
+        <li>O token fica só na <strong>memória</strong> por 1 hora (<code>credential.helper</code> com <code>cache</code>): o segundo <code>git push</code> não pergunta.</li>
+        <li><strong>Nunca</strong> escreva o token em arquivo do projeto, em commit ou no caderno.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 09 · Aula 46</p>
       <h2>Ligar ao GitHub e enviar</h2>
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git remote add origin https://github.com/SEU-USUARIO/meu-projeto.git</div>
         <div class="console-linha comando">git branch -M main</div>
         <div class="console-linha comando">git push -u origin main</div>
@@ -514,7 +532,7 @@
       </div>
       <ul>
         <li>Use o <strong>seu</strong> endereço. <code>git remote add</code>: só uma vez por projeto.</li>
-        <li>Na primeira vez, o login no GitHub é feito <strong>pelo navegador</strong>, não com a senha no terminal.</li>
+        <li>No <code>git push</code>, o Git pergunta o <strong>usuário</strong> e o <strong>token</strong>: a senha da conta não vale.</li>
       </ul>
     </div>
   </section>
@@ -535,7 +553,7 @@
         <div class="caixa"><h3>4</h3><code>git push</code></div>
       </div>
       <div class="console terminal">
-        <div class="console-barra">Git Bash</div>
+        <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git commit -m "Adiciona comentário no script"</div>
         <div class="console-linha">[main a7138e5] Adiciona comentário no script</div>
         <div class="console-linha"> 1 file changed, 1 insertion(+)</div>
@@ -555,10 +573,31 @@
       <div class="erros">
         <div class="erro-item">Nome e e-mail não configurados: configure como na aula 43<span class="mensagem">Author identity unknown</span></div>
         <div class="erro-item">Faltou o <code>git remote add origin ...</code><span class="mensagem">fatal: No configured push destination.</span></div>
-        <div class="erro-item">O <code>git remote add</code> já foi feito<span class="mensagem">error: remote origin already exists.</span></div>
-        <div class="erro-item">Endereço errado ou outra conta no navegador<span class="mensagem">remote: Repository not found.</span></div>
-        <div class="erro-item">Commit sem <code>-m "mensagem"</code> abre um editor: veja no README como sair.</div>
+        <div class="erro-item">Usuário ou token errado, vencido ou apagado: crie outro token<span class="mensagem">fatal: Authentication failed for 'https://github.com/SEU-USUARIO/meu-projeto.git/'</span></div>
+        <div class="erro-item">Endereço errado ou token de outro repositório<span class="mensagem">remote: Repository not found.</span></div>
+        <div class="erro-item">Commit sem <code>-m</code> abre o nano: <code>Ctrl + X</code> sai.</div>
       </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 09 · Aula 46</p>
+      <h2>Fim da aula: limpar o computador</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">git credential-cache exit</div>
+        <div class="console-linha comando">printf "protocol=https\nhost=github.com\n\n" | git credential reject</div>
+        <div class="console-linha comando">git config --global --unset user.name</div>
+        <div class="console-linha comando">git config --global --unset user.email</div>
+      </div>
+      <ul>
+        <li><strong>Apague o token no GitHub</strong> (Settings, Developer settings, Fine-grained tokens).</li>
+        <li>Saia da conta do GitHub no navegador e recuse salvar a senha.</li>
+        <li>Depois da limpeza, o próximo <code>git push</code> pede o usuário e o token de novo.</li>
+      </ul>
     </div>
   </section>
 
@@ -570,10 +609,10 @@
     <div class="slide-corpo">
       <div class="pasta">modulo-09-git-e-github/aula-46-commit-remote-push</div>
       <ol>
-        <li>Primeiro commit, <code>git log --oneline</code>, <code>git remote add</code> e <code>git push -u origin main</code>.</li>
+        <li>Primeiro commit, <code>git log --oneline</code> e <code>git remote add</code>; crie o token e rode <code>git push -u origin main</code>.</li>
         <li>Mude algo no <code>script.js</code> e repita o ciclo: <code>add</code>, <code>commit</code>, <code>push</code>.</li>
         <li>No GitHub: os quatro arquivos e <strong>dois commits</strong>.</li>
-        <li>No fim: a limpeza do computador compartilhado.</li>
+        <li>No fim: a limpeza do computador compartilhado e o token apagado no GitHub.</li>
       </ol>
     </div>
   </section>
@@ -587,9 +626,10 @@
       <div class="pasta">modulo-09-git-e-github/aula-47-atividade</div>
       <ul>
         <li>Escolha uma atividade sua e publique num repositório <strong>público</strong> e <strong>vazio</strong>, com o nome pedido.</li>
+        <li>Um token novo só para este repositório (1 dia, Contents: Read and write).</li>
         <li>Primeiro commit com todos os arquivos, uma melhoria pequena e um segundo commit.</li>
         <li>Entregue o <strong>link</strong> do repositório ao professor.</li>
-        <li>No fim: a limpeza do computador compartilhado.</li>
+        <li>No fim: a limpeza do computador compartilhado e o token apagado.</li>
       </ul>
     </div>
   </section>
@@ -621,7 +661,8 @@
         <li>Uma vez por projeto: <code>git init</code> e <code>git remote add origin ...</code>.</li>
         <li>Sempre: editar, <code>git add .</code>, <code>git commit -m "..."</code>, <code>git push</code>.</li>
         <li><code>git status</code> quando tiver dúvida; mensagens de commit claras.</li>
-        <li>Computador compartilhado: sair do GitHub e apagar nome, e-mail e login.</li>
+        <li>Entrar no GitHub: token de 1 repositório e 1 dia, só na memória; nunca em arquivo.</li>
+        <li>Computador compartilhado: sair do GitHub e apagar nome, e-mail, login e token.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> vetores: guardar vários valores numa variável só.</p>
     </div>
