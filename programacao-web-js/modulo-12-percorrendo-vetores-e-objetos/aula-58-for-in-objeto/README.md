@@ -69,4 +69,4 @@ Num vetor, o `for in` devolve as posições como texto, não os valores. Isso co
 | Aparece `nome: nome`, `idade: idade` | Mostrou `chave` duas vezes, em vez de `chave` e `aluno[chave]`. |
 | Aparece `undefined` em todas as linhas e nenhuma chave | Usou `aluno["chave"]`, com aspas: isso procura o atributo chamado "chave". Sem aspas, `chave` é a variável. |
 | Aparecem `0`, `1`, `2` | O `for in` foi usado num **vetor**. Para vetor, use `for of`. |
-| Console: `Uncaught ReferenceError: chave is not defined` | Usou `chave` fora do laço: ela só existe dentro dele. |
+| Console: `ReferenceError: chave is not defined` | Usou `chave` fora do laço: ela só existe dentro dele. |

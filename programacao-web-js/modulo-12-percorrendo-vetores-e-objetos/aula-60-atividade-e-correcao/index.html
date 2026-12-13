@@ -25,12 +25,13 @@
         <li><strong>c)</strong> <code>totais</code>: <code>Total: 24 equipamentos, 20 funcionando</code>.</li>
       </ul>Chame <code>atualizarTela()</code> no fim do <code>script.js</code>.</li>
         <li><strong>Cadastrar (formulário):</strong> crie a função <code>cadastrarEquipamento()</code>, do botão. Ela lê os três campos e escreve na caixa <code>avisoCadastro</code>:      <ul>
-        <li>algum campo vazio: <code>Preencha todos os campos</code>;</li>
+        <li>nome vazio ou algum número vazio: <code>Preencha todos os campos</code>;</li>
+        <li>quantidade ou funcionando que não seja um número de 0 a 1000 (use a função <code>numeroValido</code>, da aula 38): <code>Digite números de 0 a 1000</code>;</li>
         <li>funcionando maior que a quantidade (converta com <code>Number()</code>): <code>Funcionando não pode ser maior que a quantidade</code>;</li>
         <li>tudo certo: adiciona um objeto <code>{ nome: nome, quantidade: quantidade, funcionando: funcionando }</code> ao vetor com <code>push</code> (com os números convertidos), escreve <code>Cadastrado: Webcam</code> e chama <code>atualizarTela()</code>.</li>
       </ul></li>
       </ol>
-      <p><strong>Teste:</strong> cadastrar com um campo vazio; cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.</p>
+      <p><strong>Teste:</strong> cadastrar com um campo vazio; cadastrar com um número negativo (<code>-1</code>); cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.</p>
     </section>
 
     <section class="cartao">
@@ -55,11 +56,11 @@
         </div>
         <div class="campo">
           <label for="quantidadeEquipamento">Quantidade</label>
-          <input type="number" id="quantidadeEquipamento" min="0">
+          <input type="number" id="quantidadeEquipamento" min="0" max="1000">
         </div>
         <div class="campo">
           <label for="funcionandoEquipamento">Quantos estão funcionando</label>
-          <input type="number" id="funcionandoEquipamento" min="0">
+          <input type="number" id="funcionandoEquipamento" min="0" max="1000">
         </div>
       </fieldset>
       <button type="button" id="botaoCadastrar" onclick="cadastrarEquipamento()">Cadastrar equipamento</button>

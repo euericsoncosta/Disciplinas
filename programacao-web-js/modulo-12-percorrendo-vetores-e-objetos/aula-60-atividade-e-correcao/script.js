@@ -34,12 +34,17 @@ let equipamentos = [
 // 3. cadastrarEquipamento() (botão "Cadastrar equipamento"): lê os campos
 //    "nomeEquipamento", "quantidadeEquipamento" e "funcionandoEquipamento".
 //    Caixa "avisoCadastro":
-//      algum campo vazio                         → "Preencha todos os campos"
+//      nome vazio ou algum número vazio          → "Preencha todos os campos"
+//      número fora de 0 a 1000 (numeroValido)    → "Digite números de 0 a 1000"
 //      funcionando maior que quantidade (Number) → "Funcionando não pode ser maior que a quantidade"
 //      tudo certo → push de um objeto { nome: nome, quantidade: quantidade, funcionando: funcionando }
 //                   (números convertidos),
 //                   "Cadastrado: Webcam" e atualizarTela().
 
 
-// Teste: campo vazio; funcionando maior que a quantidade; Webcam com 3 e 3;
-//        vetor com um equipamento só; vetor vazio.
+// 4. numeroValido(resposta, minimo, maximo): copie da aula 38 (ou do exemplo da
+//    página da aula 38) e use na questão 3.
+
+
+// Teste: campo vazio; número negativo (-1); funcionando maior que a quantidade;
+//        Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.

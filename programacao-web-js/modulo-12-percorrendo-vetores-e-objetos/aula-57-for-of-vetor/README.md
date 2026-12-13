@@ -63,4 +63,4 @@ for (let nome of nomes) {
 | Aparecem `0`, `1`, `2` em vez dos nomes | Escreveu `in` no lugar de `of`: `for in` percorre as posições (aula 58). Em vetor, use `of`. |
 | Todos os números da lista são `1` | O contador foi criado **dentro** do laço, ou não aumenta a cada volta. |
 | `Total do carrinho: R$ 0120...` (números grudados) | O total começou como texto (`let total = "";`). Comece com o número `0`. |
-| Console: `Uncaught TypeError: nomes is not iterable` | O `for of` recebeu algo que não é vetor (por exemplo, um número ou um objeto). |
+| Console: `TypeError: nomes is not iterable` | O `for of` recebeu algo que não é vetor (por exemplo, um número ou um objeto). |

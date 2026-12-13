@@ -51,12 +51,16 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });
 `console.log(alunos);` mostra:
 
 ```text
-(4) [{…}, {…}, {…}, {…}]
+Array(4) [ {…}, {…}, {…}, {…} ]
 ```
 
-Foi assim no Chrome usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir no laboratório)**.
+É assim que o **Firefox** mostra, com uma aparência que pode mudar um pouco na versão do laboratório **(conferir na tela)**.
 
-São 4 elementos, e cada `{…}` é um objeto "fechado". Clique na setinha ▸ do vetor para ver os índices (`0`, `1`, …) e depois na setinha de cada objeto para ver os atributos.
+Isso vale se você fizer só o passo 1 e atualizar a página: são 4 elementos. Depois que o passo 5 (o `push`) estiver no arquivo, o Firefox mostra `Array(5) [ {…}, {…}, {…}, {…}, {…} ]`: ele desenha a linha do console só **depois que o script termina**, já com o vetor no estado final **(conferir na tela)**.
+
+Cada `{…}` é um objeto "fechado". Clique na setinha ▸ do vetor para ver os índices (`0`, `1`, …) e, em cada linha, na setinha do objeto para ver os atributos. Ao abrir um objeto separadamente, os atributos aparecem em **ordem alfabética**, não na ordem em que você os escreveu, e no fim há uma linha `<prototype>` que você pode ignorar.
+
+Com **um** aluno só, o console mostra `Array [ {…} ]`; com o vetor vazio, `Array []` (o número entre parênteses só aparece a partir de 3 elementos).
 
 ### Na página: `[object Object]` de novo
 
@@ -83,8 +87,8 @@ Com um aluno só, o passo 3 dá erro no console (não existe o segundo aluno), e
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot read properties of undefined (reading 'nome')` | Pediu o atributo de um aluno que não existe (`alunos[1].nome` num vetor com um aluno só, ou `alunos[4]` com quatro). O `alunos[4]` é `undefined`, e `undefined` não tem atributos. |
+| Console: `TypeError: can't access property "nome", alunos[1] is undefined` | Pediu o atributo de um aluno que não existe (`alunos[1].nome` num vetor com um aluno só; com `alunos[4]` num vetor de quatro, a mensagem cita `alunos[4]`). Esse elemento é `undefined`, e `undefined` não tem atributos. |
 | Aparece `undefined` | Usou o atributo direto no **vetor** (`alunos.nome`): o vetor não tem `nome`, cada objeto tem. Use `alunos[1].nome` ou, no laço, `aluno.nome`. |
 | Aparece `[object Object]` | Escreveu o objeto inteiro (`aluno`) em vez dos atributos (`aluno.nome`). |
-| Console: `Uncaught SyntaxError: Unexpected token '{'` | Faltou a vírgula entre dois objetos do vetor: `{ ... }` seguido de `{ ... }`. |
+| Console: `SyntaxError: missing ] after element list` | Faltou a vírgula entre dois objetos do vetor: `{ ... }` seguido de `{ ... }`. |
 | `listaAtualizada` diz `4 alunos:`, mas lista cinco | O `push` foi feito depois da linha que usa `alunos.length`. A ordem importa: primeiro o `push`, depois o texto. |

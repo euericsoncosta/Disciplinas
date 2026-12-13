@@ -92,7 +92,7 @@ for (let nome of nomes) {
         <div class="erro-item"><code>undefined</code> em todas as linhas: usou <code>nomes[nome]</code>. A variável <strong>já é</strong> o valor.</div>
         <div class="erro-item">Aparecem <code>0</code>, <code>1</code>, <code>2</code>: escreveu <code>in</code> no lugar de <code>of</code>.</div>
         <div class="erro-item">Números grudados no total: o total começou como texto (<code>""</code>), não como <code>0</code>.</div>
-        <div class="erro-item">O <code>for of</code> recebeu algo que não é vetor<span class="mensagem">Uncaught TypeError: nomes is not iterable</span></div>
+        <div class="erro-item">O <code>for of</code> recebeu algo que não é vetor<span class="mensagem">TypeError: nomes is not iterable</span></div>
       </div>
     </div>
   </section>
@@ -187,7 +187,7 @@ for (let chave in aluno) {
         <div class="erro-item">Todos os valores <code>undefined</code>: usou <code>aluno.chave</code> no lugar de <code>aluno[chave]</code>.</div>
         <div class="erro-item">Aparece <code>nome: nome</code>: mostrou <code>chave</code> duas vezes.</div>
         <div class="erro-item"><code>aluno["chave"]</code>, com aspas, procura o atributo chamado "chave".</div>
-        <div class="erro-item">Usou <code>chave</code> fora do laço<span class="mensagem">Uncaught ReferenceError: chave is not defined</span></div>
+        <div class="erro-item">Usou <code>chave</code> fora do laço<span class="mensagem">ReferenceError: chave is not defined</span></div>
       </div>
     </div>
   </section>
@@ -269,8 +269,8 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });</code></pre
     </header>
     <div class="slide-corpo">
       <ul>
-        <li><code>console.log(alunos);</code> mostra a quantidade e um <code>{…}</code> para cada objeto, fechado.</li>
-        <li>A setinha do vetor mostra os índices; a de cada objeto, os atributos.</li>
+        <li><code>console.log(alunos);</code> mostra, no Firefox, <code>Array(4) [ {…}, {…}, {…}, {…} ]</code>: a quantidade e um <code>{…}</code> para cada objeto, fechado.</li>
+        <li>A setinha do vetor mostra os índices; a de cada objeto, os atributos (em ordem alfabética).</li>
         <li>Na página, o vetor inteiro vira um <code>[object Object]</code> para cada aluno, separados por vírgula.</li>
       </ul>
       <div class="saida"><span class="saida-titulo">Na página</span>[object Object],[object Object],[object Object],[object Object]</div>
@@ -285,9 +285,9 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });</code></pre
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Pediu o atributo de um aluno que não existe (<code>alunos[4]</code> com quatro)<span class="mensagem">Uncaught TypeError: Cannot read properties of undefined (reading 'nome')</span></div>
+        <div class="erro-item">Pediu o atributo de um aluno que não existe (<code>alunos[1]</code> num vetor com um aluno só)<span class="mensagem">TypeError: can't access property "nome", alunos[1] is undefined</span></div>
         <div class="erro-item">Aparece <code>undefined</code>: usou <code>alunos.nome</code>. O vetor não tem <code>nome</code>; cada objeto tem.</div>
-        <div class="erro-item">Faltou a vírgula entre dois objetos do vetor<span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item">Faltou a vírgula entre dois objetos do vetor<span class="mensagem">SyntaxError: missing ] after element list</span></div>
         <div class="erro-item">Diz <code>4 alunos:</code> e lista cinco: o <code>push</code> veio depois do <code>alunos.length</code>.</div>
       </div>
     </div>
@@ -319,7 +319,7 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });</code></pre
         <li>Vetor de objetos, <code>for of</code>, <code>if</code> e funções: a mesma estrutura do projeto do módulo 15.</li>
         <li>Uma função que <strong>devolve</strong> a descrição de um equipamento.</li>
         <li>Uma função que percorre o vetor e escreve as caixas.</li>
-        <li>Um formulário que cadastra um equipamento novo, com avisos.</li>
+        <li>Um formulário que cadastra um equipamento novo, conferindo antes de usar (<code>numeroValido</code>), com avisos.</li>
         <li>Faça todos os testes do enunciado, inclusive com o vetor vazio.</li>
       </ul>
     </div>
@@ -336,6 +336,7 @@ alunos.push({ nome: "Elisa", idade: 16, curso: "Administração" });</code></pre
         <li>a tela é atualizada no fim do arquivo <strong>e</strong> depois de cada cadastro;</li>
         <li>os totais começam em 0 <strong>dentro</strong> da função que atualiza a tela;</li>
         <li>o vetor declarado <strong>fora</strong> das funções;</li>
+        <li>a ordem no cadastro: campo vazio, <code>numeroValido</code>, comparação;</li>
         <li>números convertidos com <code>Number()</code> antes de comparar e antes do <code>push</code>;</li>
         <li>nenhum <code>id</code> com o mesmo nome de uma variável ou função.</li>
       </ul>

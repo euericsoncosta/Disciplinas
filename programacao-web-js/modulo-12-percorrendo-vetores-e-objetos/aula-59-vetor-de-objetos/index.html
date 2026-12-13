@@ -37,8 +37,9 @@ alunos[1].nome   // "Bruno"</code></pre>
     <section class="cartao">
       <h2>Lendo o console</h2>
       <p><code>console.log(alunos);</code> mostra:</p>
-<pre><code>(4) [{…}, {…}, {…}, {…}]</code></pre>
-      <p>São 4 elementos, e cada <code>{…}</code> é um objeto fechado. Clique na setinha ▸ do vetor e depois na de cada objeto para ver os atributos.</p>
+<pre><code>Array(4) [ {…}, {…}, {…}, {…} ]</code></pre>
+      <p>Se você fizer só o passo 1 e atualizar a página, são 4 elementos. Depois que o passo 5 (o <code>push</code>) estiver no arquivo, o Firefox mostra <code>Array(5)</code>: ele desenha a linha só depois que o script termina, já com o vetor no estado final.</p>
+      <p>Cada <code>{…}</code> é um objeto fechado. Clique na setinha ▸ do vetor para ver os índices (<code>0</code>, <code>1</code>, …) e, em cada linha, na setinha do objeto para ver os atributos. Ao abrir um objeto, os atributos aparecem em <strong>ordem alfabética</strong>, não na ordem em que você os escreveu.</p>
     </section>
 
     <section class="cartao">

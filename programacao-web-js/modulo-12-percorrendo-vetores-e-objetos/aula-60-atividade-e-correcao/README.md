@@ -19,11 +19,12 @@ Atividade sobre o módulo 12, juntando **vetor de objetos**, **`for of`**, **`if
 
    Chame `atualizarTela()` no fim do `script.js`.
 3. **Cadastrar (formulário):** crie a função `cadastrarEquipamento()`, do botão **Cadastrar equipamento**. Ela lê os campos `nomeEquipamento`, `quantidadeEquipamento` e `funcionandoEquipamento` e escreve na caixa `avisoCadastro`:
-   - algum campo vazio: `Preencha todos os campos`;
+   - nome vazio ou algum número vazio: `Preencha todos os campos`;
+   - quantidade ou funcionando que não seja um número de 0 a 1000 (use a função `numeroValido`, da aula 38): `Digite números de 0 a 1000`;
    - funcionando maior que a quantidade (converta com `Number()`): `Funcionando não pode ser maior que a quantidade`;
    - tudo certo: adiciona um objeto `{ nome: nome, quantidade: quantidade, funcionando: funcionando }` ao vetor com `push` (com os números convertidos), escreve `Cadastrado: Webcam` e chama `atualizarTela()`.
 
-**Teste:** cadastrar com um campo vazio; cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.
+**Teste:** cadastrar com um campo vazio; cadastrar com um número negativo (`-1`); cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.
 
 ## Correção
 
@@ -40,7 +41,8 @@ Atividade sobre o módulo 12, juntando **vetor de objetos**, **`for of`**, **`if
 - [ ] `atualizarTela` usa `for of` e é chamada no fim do arquivo **e** depois de cada cadastro.
 - [ ] Os totais começam em 0 **dentro** de `atualizarTela`, para não somar de novo a cada atualização.
 - [ ] O vetor `equipamentos` é declarado **fora** das funções.
-- [ ] No cadastro, os números são convertidos com `Number()` antes de comparar e antes do `push`.
+- [ ] No cadastro, a ordem é: campo vazio, depois `numeroValido`, depois a comparação entre os números.
+- [ ] Os números são convertidos com `Number()` antes de comparar e antes do `push`.
 - [ ] Nenhum id da página tem o mesmo nome de uma variável ou função.
 
 ### Erros mais comuns
@@ -52,5 +54,7 @@ Atividade sobre o módulo 12, juntando **vetor de objetos**, **`for of`**, **`if
 | Cadastra, mas as caixas não mudam | Faltou chamar `atualizarTela()` depois do `push`. |
 | A lista de conserto mostra todos os equipamentos | O `if` ficou fora do laço, ou a condição está invertida. |
 | Aparece `[object Object]` | Escreveu o objeto (`item`) em vez dos atributos (`item.nome`, …). |
+| Digitar `-1` cadastra o equipamento | Faltou conferir com `numeroValido` antes de comparar e de cadastrar. O `min="0"` do campo não impede isso: o formulário só avisa quando o usuário clica no botão do próprio formulário, e o seu botão chama a sua função. |
+| Letras ou vírgula no campo de número mostram `Preencha todos os campos` | No Firefox, o campo de número devolve `""` (vazio) para o que não é número válido, então cai na primeira conferência. É o esperado. |
 | `Funcionando não pode ser maior...` aparece com 3 e 20 | Comparou textos (`"3" > "20"` é verdadeiro, porque compara letra por letra). Converta com `Number()` antes de comparar. |
-| Ao clicar, o console mostra `Uncaught ReferenceError: cadastrarEquipamento is not defined` | A função não existe ou tem nome diferente do `onclick`. |
+| Ao clicar, o console mostra `ReferenceError: cadastrarEquipamento is not defined` | A função não existe ou tem nome diferente do `onclick`. |
