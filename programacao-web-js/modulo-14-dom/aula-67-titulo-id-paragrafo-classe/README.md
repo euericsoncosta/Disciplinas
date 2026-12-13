@@ -74,7 +74,7 @@ titulo.classList.toggle("destaque");     // alterna: liga se está desligada, de
 ## Passo a passo
 
 1. Abra a pasta `aula-67-titulo-id-paragrafo-classe` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
-2. Faça os passos 1 a 3 e confira o **console**.
+2. Faça os passos 1 a 3 e confira o **console**. Use os **nomes de variável** que o `script.js` pede: assim a mensagem de erro do console fica igual à da tabela de erros (com outro nome, a mensagem mostra o nome que você escolheu).
 3. Faça os passos 4 a 7 e confira a **página de exemplo**.
 4. **Teste:** clique no botão **Destacar parágrafos** várias vezes; faça o passo 6 sem o `remove` e veja o segundo parágrafo sumir.
 

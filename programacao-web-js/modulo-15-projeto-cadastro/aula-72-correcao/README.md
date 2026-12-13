@@ -25,7 +25,7 @@ Correção das partes 1 ([aula 70](../aula-70-atividade-parte-1/)) e 2 ([aula 71
 **Parte 2**
 
 - [ ] A validação vem **antes** do `push`, e com erro nada é cadastrado.
-- [ ] A idade `abc` é recusada (teste da faixa válida, não da inválida).
+- [ ] A idade `abc` é recusada (com `numeroValido`, que testa a faixa válida, não a inválida).
 - [ ] Remover com a lista vazia mostra a mensagem, sem erro no console.
 - [ ] A média não mostra `NaN` com a lista vazia.
 - [ ] Cada mensagem liga a classe certa **e desliga** a outra.
@@ -39,10 +39,10 @@ Correção das partes 1 ([aula 70](../aula-70-atividade-parte-1/)) e 2 ([aula 71
 | Cadastra aluno sem nome, idade e curso ao abrir a página | Parênteses na ligação: `.onclick = cadastrarAluno();` rodou a função ao abrir. |
 | Os campos aparecem sempre vazios no cadastro | Os campos foram lidos **fora** da função, ao abrir a página. |
 | A lista mostra `[object Object]` | Escreveu o objeto inteiro (`aluno`) no texto, e não os atributos (`aluno.nome`). |
-| A idade `abc` é aceita e aparece `NaN anos` | A validação testa a faixa inválida (`idade < 1 \|\| idade > 120`): com `NaN`, as duas comparações dão `false`. Teste a faixa **válida**. |
+| A idade `abc` é aceita e aparece `NaN anos` | A validação testa a faixa inválida (`idade < 1 \|\| idade > 120`), em vez de usar `numeroValido`: com `NaN`, as duas comparações dão `false`. Use `numeroValido` ou teste a faixa **válida**. |
 | `Média de idade: NaN` | Dividiu com a lista vazia (`0 / 0`), ou uma idade foi guardada como texto. |
 | A média sai enorme (com 16, 17 e 18: `53906`) | A soma começou como texto (`let soma = "";`) ou as idades foram guardadas como texto (faltou `Number()`): as idades se juntam, `"161718"`, em vez de somar. |
-| Remover com a lista vazia dá `Uncaught TypeError: Cannot read properties of undefined (reading 'nome')` | O `pop` de um vetor vazio devolve `undefined`. Teste o tamanho antes. |
+| Remover com a lista vazia dá `TypeError: can't access property "nome", removido is undefined` | O `pop` de um vetor vazio devolve `undefined`. Teste o tamanho antes. O Firefox mostra o **nome da variável** que ficou `undefined` (aqui, `removido`); no seu código pode ser outro. |
 | A mensagem de erro continua verde | Faltou desligar a outra classe com `classList.remove`. |
 | A mensagem troca de cor a cada clique, errada | Usou `classList.toggle`: aqui a classe precisa ficar ligada ou desligada, não alternar. |
 | As estatísticas não mudam ao remover | `mostrarEstatisticas()` não é chamada dentro de `mostrarLista()` (ou depois da remoção). |

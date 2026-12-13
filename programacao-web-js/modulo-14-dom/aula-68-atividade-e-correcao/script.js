@@ -21,11 +21,12 @@
 //    Dica: elemento.classList.contains("tema-escuro") dá true ou false.
 
 
-// 2. alternarDicas(): alterna "escondido" no "#blocoDicas".
+// 2. alternarDicas(): guarde o "#blocoDicas" na variável bloco e alterne "escondido" nela.
 //    Texto do botão "botaoDicas": "Esconder dicas" com as dicas aparecendo; "Mostrar dicas" escondidas.
 
 
-// 3. destacarPendentes(): for of nos itens ".pendente", alternando "destaque" em cada um.
+// 3. destacarPendentes(): guarde os itens ".pendente" na variável pendentes e use for of,
+//    alternando "destaque" em cada um.
 //    Caixa "resumoTarefas": "Pendentes: 2 de 4 tarefas" (.length de ".pendente" e de ".tarefa").
 
 

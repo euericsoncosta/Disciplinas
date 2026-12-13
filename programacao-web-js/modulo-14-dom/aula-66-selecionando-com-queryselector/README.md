@@ -51,7 +51,7 @@ Sem o `#` ou o ponto, o `querySelector` entende que é o **nome de uma tag**. Co
 ## Passo a passo
 
 1. Abra a pasta `aula-66-selecionando-com-queryselector` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
-2. O cartão **Página de exemplo** tem um `h2` com id e dois parágrafos com classe. Faça os passos 1 a 5 do `script.js`.
+2. O cartão **Página de exemplo** tem um `h2` com id e dois parágrafos com classe. Faça os passos 1 a 5 do `script.js`. Use os **nomes de variável** que o `script.js` pede: assim a mensagem de erro do console fica igual à da tabela de erros (com outro nome, a mensagem mostra o nome que você escolheu).
 3. **Teste:** tire o ponto de `".resumo"` no passo 2, leia o erro do console e volte ao certo.
 
 ## Resultado esperado na página

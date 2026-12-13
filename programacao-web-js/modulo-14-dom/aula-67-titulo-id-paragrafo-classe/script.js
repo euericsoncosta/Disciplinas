@@ -15,14 +15,17 @@
 //   <p class="paragrafo">Ele abre das 7h às 17h.</p>
 //   <button type="button" id="botaoDestacar">Destacar parágrafos</button>
 
-// 1. Selecione o título PELO ID com querySelector e mostre o texto dele no console (console.log).
+// 1. Selecione o título PELO ID com querySelector, guarde na variável titulo e mostre
+//    o texto dele no console (console.log).
 
 
-// 2. Selecione o parágrafo PELA CLASSE (".paragrafo") e mostre o texto no console.
+// 2. Selecione o parágrafo PELA CLASSE (".paragrafo"), guarde na variável primeiro e
+//    mostre o texto no console.
 //    Qual dos dois parágrafos apareceu?
 
 
-// 3. Selecione TODOS com document.querySelectorAll(".paragrafo"), percorra com for of
+// 3. Selecione TODOS com document.querySelectorAll(".paragrafo"), guarde na variável
+//    paragrafos, percorra com for of
 //    e mostre o texto de cada um no console. Depois mostre na caixa "quantidadeParagrafos":
 //    "Parágrafos com a classe paragrafo: 2" (use .length).
 

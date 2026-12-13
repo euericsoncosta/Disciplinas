@@ -26,7 +26,9 @@ Parte 2 do projeto: **deixar o cadastro confiável**. Continue no **mesmo** `scr
 
 ### Dicas
 
-- `Number("abc")` dá `NaN` (aula 38), e **toda** comparação com `NaN` dá `false`. Por isso, teste se a idade **está** na faixa válida (`idade >= 1 && idade <= 120`): `abc` não passa nesse teste. Já `idade < 1 || idade > 120` **deixa passar** o `abc`.
+- Confira a idade **antes** de usar, com `numeroValido(idadeTexto, 1, 120)`: copie a função da aula 38 (ou do exemplo da página da aula 38). Ela recusa `abc`, texto vazio e números fora da faixa. Por dentro, `Number("abc")` dá `NaN` e **toda** comparação com `NaN` dá `false`; por isso a função testa se o número **está** na faixa válida, e não se está fora dela.
+- Limite conhecido (já visto no módulo 05): `16.5` passa, porque é um número entre 1 e 120. Aqui isso é aceito.
+- O campo **Idade** é de texto (`type="text"`), então aceita qualquer caractere. Mesmo um campo de número aceita letras e vírgula no Firefox (aula 38): por isso a conferência com `numeroValido` é sempre necessária.
 - O `pop` devolve o elemento removido (aula 51): `let ultimo = vetor.pop();` guarda em `ultimo` o que saiu de `vetor`.
 - Média com a lista vazia é `0 / 0`, que dá `NaN` (aula 52): teste o tamanho antes de dividir.
 - A média pode ter muitas casas decimais (por exemplo, `16.333333333333332`). Está certo: a disciplina não usa arredondamento.

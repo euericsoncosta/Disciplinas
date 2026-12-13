@@ -40,10 +40,12 @@ let alunos = [];
 // 4. Validação em cadastrarAluno(), antes do push:
 //      campo vazio  → "Preencha nome, idade e curso"
 //      idade fora de 1 a 120, ou que não é número → "Idade inválida: digite um número de 1 a 120"
+//    Confira a idade com numeroValido(idadeTexto, 1, 120): copie a função da aula 38.
 //    Com erro, nada é cadastrado e os campos não são limpos.
 
 
-// 5. removerUltimo(), ligada ao botão "botaoRemover": remove o último com pop.
+// 5. removerUltimo(), ligada ao botão "botaoRemover": remove o último com pop
+//    (guarde o aluno removido na variável removido).
 //      lista vazia → "Não há aluno para remover"
 //      senão       → "Removido: Ana Souza"
 

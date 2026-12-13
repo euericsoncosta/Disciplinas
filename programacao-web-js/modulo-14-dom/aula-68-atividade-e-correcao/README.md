@@ -8,7 +8,7 @@ Atividade que junta **eventos** (módulo 13) e **DOM** (módulo 14): selecionar 
 
 1. Abra a pasta `aula-68-atividade-e-correcao` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
 2. A página tem um **painel de tarefas**: cinco botões, a lista `listaTarefas` (itens com a classe `tarefa`; os pendentes também têm a classe `pendente`) e o bloco `blocoDicas`, que começa escondido (classe `escondido`).
-3. **Ligue todos os botões pelo JavaScript**, sem parênteses: `document.getElementById("idDoBotao").onclick = nomeDaFuncao;`.
+3. **Ligue todos os botões pelo JavaScript**, sem parênteses: `document.getElementById("idDoBotao").onclick = nomeDaFuncao;`. Use os **nomes de variável** que o `script.js` pede (`bloco` e `pendentes`): assim a mensagem de erro do console fica igual à da tabela de erros (com outro nome, a mensagem mostra o nome que você escolheu).
 
 ### Enunciado
 

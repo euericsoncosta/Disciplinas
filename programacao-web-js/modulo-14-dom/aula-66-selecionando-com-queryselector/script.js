@@ -14,12 +14,12 @@
 //   <p class="resumo">Os jogos de futsal acontecem no ginásio da escola.</p>
 //   <p class="autor">Por: grêmio estudantil</p>
 
-// 1. Por id: selecione com document.querySelector("#manchete") e mostre o texto
-//    na caixa "textoManchete": "Manchete: ...".
+// 1. Por id: selecione com document.querySelector("#manchete"), guarde na variável
+//    elementoManchete e mostre o texto dela na caixa "textoManchete": "Manchete: ...".
 
 
-// 2. Por classe: selecione com document.querySelector(".resumo") e mostre na caixa
-//    "textoResumo": "Resumo: ...".
+// 2. Por classe: selecione com document.querySelector(".resumo"), guarde na variável
+//    elementoResumo e mostre o texto dela na caixa "textoResumo": "Resumo: ...".
 
 
 // 3. Por tag: selecione o "h1" e mostre na caixa "tituloDaAula": "Título da aula: ...".
