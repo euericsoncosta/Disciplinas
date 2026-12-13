@@ -51,7 +51,7 @@ Repare: vírgula **entre** os atributos e entre os itens de cada vetor; nenhuma 
 
 - `querySelector` usa o seletor do CSS: `"#nomePessoa"` com `#` para id (aula 66).
 - Uma função com parâmetros recebe valores diferentes a cada chamada (aula 34): `escreverLista(curriculo.cursos, "#listaCursos");`.
-- Para a questão 4, guarde numa variável a lista dos 8 itens, com `querySelectorAll(".habilidade")` (aula 67): cada item é acessado pela posição, como num vetor. Crie também um contador começando em `0`. Percorra as **habilidades** com `for of`: para cada uma, escreva o texto no item da posição do contador e some 1 no contador.
+- Para a questão 4, guarde numa variável chamada `espacos` a lista dos 8 itens, com `querySelectorAll(".habilidade")` (aula 67): cada item é acessado pela posição, como num vetor. Crie também um contador começando em `0`. Percorra as **habilidades** com `for of`: para cada uma, escreva o texto no item da posição do contador e some 1 no contador.
 - Itens sem texto não aparecem (o CSS esconde). Por isso, com 5 habilidades, só 5 itens aparecem.
 
 ### Teste

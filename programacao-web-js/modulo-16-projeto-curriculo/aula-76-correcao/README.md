@@ -37,19 +37,22 @@ Correção das partes 1 ([aula 74](../aula-74-atividade-parte-1/)) e 2 ([aula 75
 
 ## Erros mais comuns
 
+As mensagens abaixo são as do Firefox e citam o nome da variável do `script.js` pedido nas questões (`itens`, `detalhes`, `espacos`, `posicaoDestaque`). Se você usou outro nome, a mensagem mostra o **seu** nome.
+
 | O que acontece | O que costuma ser |
 |---|---|
-| `Uncaught SyntaxError: Unexpected identifier 'objetivo'` | Falta a vírgula depois do atributo anterior, no objeto. |
-| `Uncaught SyntaxError: Unexpected identifier 'Nogueira'` | Texto sem aspas: `nome: Lia Nogueira Campos`. |
+| `SyntaxError: missing } after property list` | Falta a vírgula depois do atributo anterior, no objeto. |
+| `SyntaxError: missing } after property list` (de novo) | Texto sem aspas: `nome: Lia Nogueira Campos`. Procure o texto sem aspas ou a vírgula que falta perto da linha indicada. |
 | A página fica vazia, sem erro | As funções não foram chamadas no fim do arquivo. |
-| `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | Seletor sem `#` (`"nomePessoa"`) ou id escrito diferente. |
+| `TypeError: document.querySelector(...) is null` | Seletor sem `#` (`"nomePessoa"`) ou id escrito diferente. |
 | O nome não aparece, e não há erro no console | Atributo escrito diferente do objeto: `curriculo.Nome`, com N maiúsculo, não existe (vale `undefined`). |
 | Os itens aparecem todos numa linha, separados por vírgula | Escreveu o vetor inteiro (`textContent = curriculo.cursos`), sem `for of`. |
 | Os itens aparecem grudados, sem quebra de linha | Faltou o `"\n"` depois de cada item. |
-| `Uncaught TypeError: itens is not iterable` (com o nome do seu parâmetro) ou `curriculo is not iterable` | Passou o objeto inteiro para `escreverLista(curriculo, ...)` ou fez `for of` no objeto: percorra o **vetor** (`curriculo.cursos`), não o objeto. |
+| `TypeError: itens is not iterable` (com o nome do seu parâmetro) ou `curriculo is not iterable` | Passou o objeto inteiro para `escreverLista(curriculo, ...)` ou fez `for of` no objeto: percorra o **vetor** (`curriculo.cursos`), não o objeto. |
 | Só a primeira habilidade aparece, com o texto da última | O contador da posição não muda (faltou `posicao = posicao + 1`). |
 | O botão mostra o texto trocado | Testou `contains` **antes** do `toggle`. |
-| `Uncaught TypeError: Cannot read properties of undefined (reading 'toggle')` | `classList` na lista do `querySelectorAll`, em vez de em cada seção. |
+| `TypeError: detalhes.classList is undefined` | `classList` na lista do `querySelectorAll`, em vez de em cada seção. |
+| `TypeError: can't access property "classList", espacos[posicaoDestaque] is undefined` | A posição passou da última habilidade (faltou voltar a `0`): há 8 espaços, de `0` a `7`. |
 | As habilidades vão ficando todas destacadas | Faltou tirar o destaque das outras com `classList.remove`. |
 | O destaque fica sempre na primeira habilidade | A variável da posição foi criada **dentro** da função: volta a 0 a cada clique. |
 | Depois da última habilidade, aparece `Em destaque: undefined` | Faltou voltar a posição para 0 depois da última. |

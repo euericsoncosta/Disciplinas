@@ -39,17 +39,17 @@ O projeto está na pasta [`projeto-curriculo`](../projeto-curriculo/), dentro de
 
 1. Abra a página do repositório da disciplina no GitHub.
 2. Clique no botão verde **Code** e depois em **Download ZIP** **(conferir na tela)**. O GitHub baixa o repositório inteiro num arquivo `.zip`: não há botão para baixar uma pasta só.
-3. Na pasta **Downloads**, clique com o botão direito no `.zip` e escolha **Extrair tudo**.
-4. Entre em `programacao-web-js/modulo-16-projeto-curriculo` e **copie** a pasta `projeto-curriculo` para a sua pasta de trabalho (por exemplo, **Documentos**).
-5. Renomeie a cópia para `meu-curriculo`.
+3. No gerenciador de arquivos do Linux Mint, abra a pasta **Downloads**, clique com o botão direito no `.zip` e escolha **Extrair aqui** **(conferir na tela)**.
+4. Entre em `programacao-web-js/modulo-16-projeto-curriculo` e **copie** a pasta `projeto-curriculo` (clique nela e use `Ctrl + C`) para a sua **pasta de trabalho**, a mesma onde está o material da disciplina (entre nela e use `Ctrl + V`).
+5. Renomeie a cópia para `meu-curriculo` (clique nela e aperte `F2`) **(conferir na tela)**.
 
-A partir daqui, você trabalha **só** na pasta `meu-curriculo`, nas aulas 74 e 75 e no módulo 17. É a única cópia do projeto: não copie de novo em outra aula. Guarde-a no fim de cada aula (no seu GitHub, como no módulo 09, ou num pendrive).
+A partir daqui, você trabalha **só** na pasta `meu-curriculo`, nas aulas 74 e 75 e no módulo 17. É a única cópia do projeto: não copie de novo em outra aula. Como você usa sempre o mesmo computador, a pasta continua lá de uma aula para a outra. De vez em quando, guarde uma **cópia de segurança** (no seu GitHub, como no módulo 09, ou num pendrive).
 
 **Por que copiar?** Diferente do projeto de cadastro (módulo 15), este projeto vira um repositório **seu** no GitHub, no módulo 17. Por isso ele sai da pasta da disciplina e ganha um nome próprio.
 
 ## Abrir no VS Code
 
-1. No VS Code: **Arquivo → Abrir Pasta** e escolha a pasta `meu-curriculo`.
+1. No VS Code: menu **File → Open Folder** (ou **Arquivo → Abrir Pasta**, se estiver em português) e escolha a pasta `meu-curriculo` **(conferir na tela)**.
 2. No painel da esquerda aparecem os quatro arquivos: `index.html`, `style.css`, `script.js` e `README.md`.
 3. Abra o `index.html` no navegador (dois cliques no arquivo) e o console (`F12`).
 

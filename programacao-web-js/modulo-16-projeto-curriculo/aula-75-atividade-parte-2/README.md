@@ -20,8 +20,8 @@ Parte 2: **eventos e classes**. Continue no **mesmo** `script.js` da pasta `meu-
 
 - Seletor do `body`: `document.querySelector("body")`.
 - Teste a classe **depois** do `toggle`, com `classList.contains` (aula 68).
-- `classList` funciona num elemento, não na lista do `querySelectorAll`: percorra a lista com `for of` (aula 67).
-- Na questão 8, guarde a posição numa variável criada **fora** da função, começando em `0`: ela precisa lembrar o valor entre um clique e outro, como o vetor `alunos` do módulo 15.
+- `classList` funciona num elemento, não na lista do `querySelectorAll`: guarde a lista numa variável chamada `detalhes` e percorra-a com `for of` (aula 67).
+- Na questão 8, guarde a posição numa variável chamada `posicaoDestaque`, criada **fora** da função, começando em `0`: ela precisa lembrar o valor entre um clique e outro, como o vetor `alunos` do módulo 15.
 - Para tirar o destaque de todas, percorra os itens com `for of` e use `classList.remove`.
 
 ### Teste
