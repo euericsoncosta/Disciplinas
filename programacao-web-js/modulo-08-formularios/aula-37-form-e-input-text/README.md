@@ -10,15 +10,44 @@ Conhecer as partes de um formulário e ler, com JavaScript, o que a pessoa digit
 
 O formulário já vem **pronto** no `index.html`: você **não escreve HTML** nesta disciplina. Os trechos abaixo são só para leitura, para entender o que cada parte faz.
 
+### Antes e agora: `prompt` e formulário
+
+Até a aula 36, o programa **perguntava com `prompt`**: uma janela por pergunta. A mesma tarefa, das duas formas:
+
+```js
+// Com prompt (aulas 05 a 36)
+let nome = prompt("Digite o nome:", "Ana");
+let turma = prompt("Digite a turma:", "2º ano de Informática");
+document.getElementById("inscricao").textContent = `Inscrição: ${nome} | Turma: ${turma}`;
+```
+
+```js
+// Com formulário (a partir de hoje)
+function mostrarInscricao() {
+  let nome = document.getElementById("nomeAluno").value;
+  let turma = document.getElementById("turmaAluno").value;
+  document.getElementById("inscricao").textContent = `Inscrição: ${nome} | Turma: ${turma}`;
+}
+```
+
+**Por que site de verdade usa formulário:**
+
+- **vários campos de uma vez:** a pessoa vê tudo na tela, em vez de uma janela por pergunta;
+- **corrige antes de enviar:** volta a qualquer campo e muda o que digitou;
+- **não trava a página:** o `prompt` congela a página até alguém responder; o formulário fica na página, como o resto;
+- **campos de vários tipos:** data, número, opções, arquivo e texto longo.
+
+**O que muda no botão:** antes, o botão **Executar** rodava o arquivo inteiro; agora o botão da página chama **uma função** que você escreve. Não há mais botão **Executar** nem `prompt` daqui em diante.
+
 ### `form`: o formulário
 
 ```html
-<form onsubmit="return false">
+<form onsubmit="return false" autocomplete="off">
   ...campos e botões...
 </form>
 ```
 
-Agrupa todos os campos. O `onsubmit="return false"` impede a página de **recarregar** se alguém apertar Enter num campo (sem ele, o navegador tentaria "enviar" o formulário e os resultados sumiriam).
+Agrupa todos os campos. O `onsubmit="return false"` impede a página de **recarregar** se alguém apertar Enter num campo (sem ele, o navegador tentaria "enviar" o formulário e os resultados sumiriam). O `autocomplete="off"` pede ao Firefox que **não preencha os campos de volta** quando você atualiza a página com `F5`: sem ele, o campo voltaria com o que estava digitado e atrapalharia o teste.
 
 ### `fieldset` e `legend`: moldura com título
 
@@ -86,8 +115,8 @@ function mostrarInscricao() {
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Ao clicar, o console mostra `Uncaught ReferenceError: mostrarInscricao is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'value')` | O id dentro de `getElementById` não existe na página. Confira no `index.html`. |
+| Ao clicar, o console mostra `ReferenceError: mostrarInscricao is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
+| Console: `TypeError: can't access property "value", document.getElementById(...) is null` | O id dentro de `getElementById` não existe na página. Confira no `index.html`. |
 | Aparece sempre vazio, mesmo depois de digitar | O `.value` foi lido **fora** da função, no começo do `script.js`: isso acontece quando a página abre, com os campos ainda vazios. Leia dentro da função. |
 | Ao apertar Enter num campo, nada acontece | Correto: o formulário foi feito para não enviar nem recarregar a página. Use os botões. |
 | Aparece `[object HTMLInputElement]` | Faltou o `.value`: `getElementById("nomeAluno")` sozinho é o **campo**, não o texto digitado. |

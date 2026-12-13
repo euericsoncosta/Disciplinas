@@ -42,7 +42,7 @@ Atividade curta (metade da aula) sobre as aulas [37](../aula-37-form-e-input-tex
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Ao clicar, o console mostra `Uncaught ReferenceError: conferirInscricao is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
+| Ao clicar, o console mostra `ReferenceError: conferirInscricao is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
 | Com a idade vazia aparece `Idade mínima: 14 anos` | A idade foi convertida antes de conferir o vazio: `Number("")` dá `0`, que é menor que 14. |
 | Só o nome preenchido já confirma a inscrição | Usou `&&` no lugar de `\|\|` na primeira condição: com `&&`, só avisa quando **os dois** estão vazios. |
 | Aparece sempre `Escolha um turno` | Usou `.value` no lugar de `.checked`, ou o id da opção está errado. |

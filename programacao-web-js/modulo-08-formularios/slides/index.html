@@ -20,7 +20,7 @@
       <ul>
         <li>reconhecer as partes de um formulário (que já vem pronto no HTML);</li>
         <li>ler o que a pessoa digitou com <code>.value</code>, na hora do clique;</li>
-        <li>converter texto em número com <code>Number()</code> e contar caracteres com <code>.length</code>;</li>
+        <li>rever <code>Number()</code> e <code>.length</code> com o texto do formulário e conferir antes de usar, com <code>numeroValido</code>;</li>
         <li>ler rádio (<code>.checked</code>), data, hora, arquivo e texto de várias linhas.</li>
       </ul>
     </div>
@@ -33,6 +33,40 @@
     </header>
     <div class="slide-corpo">
       <p class="frase"><strong>Objetivo:</strong> conhecer as partes de um formulário e ler, com JavaScript, o que a pessoa digitou, mostrando o resultado na página quando ela clica num botão.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Antes: prompt. Agora: formulário</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="37" data-lingua="js"><code><span class="comentario">// Com prompt (aulas 05 a 36)</span>
+let nome = prompt("Nome:", "Ana");
+let turma = prompt("Turma:", "2º ano");</code></pre>
+      <pre class="miudo" data-aula="37" data-lingua="js"><code><span class="comentario">// Com formulário (de hoje em diante)</span>
+function mostrarInscricao() {
+  let nome = document.getElementById("nomeAluno").value;
+  let turma = document.getElementById("turmaAluno").value;
+}</code></pre>
+      <p class="suave">Antes o botão <strong>Executar</strong> rodava o arquivo inteiro; agora o botão da página chama <strong>uma função</strong> que você escreve.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 37</p>
+      <h2>Por que site de verdade usa formulário</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Vários campos de uma vez:</strong> a pessoa vê tudo na tela, em vez de uma janela por pergunta.</li>
+        <li><strong>Corrige antes de enviar:</strong> volta a qualquer campo e muda o que digitou.</li>
+        <li><strong>Não trava a página:</strong> o <code>prompt</code> congela a página até alguém responder.</li>
+        <li><strong>Campos de vários tipos:</strong> data, número, opções, arquivo e texto longo.</li>
+      </ul>
+      <p class="suave">Daqui em diante não há mais <code>prompt</code> nem botão <strong>Executar</strong>.</p>
     </div>
   </section>
 
@@ -76,6 +110,7 @@
         <li>Ao ser clicado, o botão chama a função <code>mostrarInscricao</code>.</li>
         <li>Você escreve essa função no <code>script.js</code>, com o <strong>mesmo nome</strong>.</li>
         <li><code>type="button"</code>: o botão não envia o formulário.</li>
+        <li><code>autocomplete="off"</code> no formulário: o Firefox não preenche os campos de volta no <code>F5</code>.</li>
       </ul>
     </div>
   </section>
@@ -109,8 +144,8 @@
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Ao clicar: a função não existe ou tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarInscricao is not defined</span></div>
-        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'value')</span></div>
+        <div class="erro-item">Ao clicar: a função não existe ou tem outro nome no <code>script.js</code><span class="mensagem">ReferenceError: mostrarInscricao is not defined</span></div>
+        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">TypeError: can't access property "value", document.getElementById(...) is null</span></div>
         <div class="erro-item">Sempre vazio: o <code>.value</code> foi lido <strong>fora</strong> da função, quando a página abriu.</div>
         <div class="erro-item">Aparece <code>[object HTMLInputElement]</code>: faltou o <code>.value</code>.</div>
       </div>
@@ -138,7 +173,7 @@
       <h2>Formulário: email, password e number</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> ler campos de e-mail, senha e número, contar caracteres com <code>.length</code> e converter o texto em número com <code>Number()</code>.</p>
+      <p class="frase"><strong>Objetivo:</strong> ler campos de e-mail, senha e número, rever <code>Number()</code> e <code>.length</code> e conferir o valor antes de usar com <code>numeroValido</code>.</p>
     </div>
   </section>
 
@@ -160,7 +195,7 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 08 · Aula 38</p>
-      <h2>.value sempre devolve texto</h2>
+      <h2>Revisão: .value é texto</h2>
     </header>
     <div class="slide-corpo">
       <pre data-aula="38" data-lingua="js"><code>"2" + "3"                    // "23"  (juntou os textos)
@@ -176,6 +211,24 @@ Number("2") + Number("3")    // 5     (converteu e somou)</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 08 · Aula 38</p>
+      <h2>Conferir antes de usar: numeroValido com .value</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="38" data-lingua="js"><code>let texto = document.getElementById("primeiraNota").value;
+if (numeroValido(texto, 0, 10)) {
+<span class="comentario">  // pode converter e calcular</span>
+}</code></pre>
+      <ul>
+        <li>A <strong>mesma função</strong> da aula 34 serve: agora ela recebe o <code>.value</code>.</li>
+        <li>Campo vazio devolve <code>""</code>, e <strong>nunca</strong> <code>null</code> (o <code>null</code> era o Cancelar do <code>prompt</code>).</li>
+        <li>O teste <code>!== null</code> fica ali, sempre verdadeiro; o que importa é <code>!== ""</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 38</p>
       <h2>Erros comuns</h2>
     </header>
     <div class="slide-corpo">
@@ -184,7 +237,7 @@ Number("2") + Number("3")    // 5     (converteu e somou)</code></pre>
         <div class="erro-item"><code>Soma: 73</code> mesmo com <code>Number()</code>: converta <strong>cada</strong> nota, não o resultado.</div>
         <div class="erro-item">Campo vazio virou nota 0: faltou conferir o vazio antes de converter.</div>
         <div class="erro-item">Aparece <code>NaN</code>: <code>Number()</code> recebeu um texto que não é número.</div>
-        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarEmail is not defined</span></div>
+        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">ReferenceError: mostrarEmail is not defined</span></div>
       </div>
     </div>
   </section>
@@ -199,7 +252,7 @@ Number("2") + Number("3")    // 5     (converteu e somou)</code></pre>
       <ol>
         <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
         <li>No passo 3, faça primeiro <strong>sem</strong> <code>Number()</code> e veja o <code>73</code>. Depois corrija.</li>
-        <li>Teste: notas 7 e 3; 6.5 e 8; uma nota vazia; senha com 5 e com 10 caracteres.</li>
+        <li>Teste: notas 7 e 3; 6.5 e 8; uma nota vazia; 11 e -1; senha com 5 e com 10 caracteres.</li>
       </ol>
     </div>
   </section>
@@ -246,7 +299,7 @@ if (document.getElementById("manha").checked) {
         <tr><td><code>type="file"</code></td><td><code>C:\fakepath\plano-de-aula.pdf</code>: o caminho é falso de propósito</td></tr>
         <tr><td><code>textarea</code></td><td>texto com várias linhas; cada Enter vem como <code>"\n"</code></td></tr>
       </table>
-      <p class="suave">Sem nada escolhido, o <code>.value</code> vem vazio: <code>""</code>. O <code>fakepath</code> protege as pastas do seu computador.</p>
+      <p class="suave">Sem nada escolhido, o <code>.value</code> vem vazio: <code>""</code>. O <code>fakepath</code> protege as pastas do seu computador e aparece <strong>também no Linux</strong>.</p>
     </div>
   </section>
 
@@ -260,7 +313,7 @@ if (document.getElementById("manha").checked) {
         <div class="erro-item">O turno nunca aparece: foi usado <code>.value</code> no lugar de <code>.checked</code>.</div>
         <div class="erro-item">A data aparece como <code>2026-03-10</code>: correto, é o formato do campo.</div>
         <div class="erro-item">O arquivo aparece com <code>C:\fakepath\</code>: correto, é a proteção do navegador.</div>
-        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">Uncaught ReferenceError: mostrarTurno is not defined</span></div>
+        <div class="erro-item">Ao clicar, a função tem outro nome no <code>script.js</code><span class="mensagem">ReferenceError: mostrarTurno is not defined</span></div>
       </div>
     </div>
   </section>
@@ -321,7 +374,7 @@ if (document.getElementById("manha").checked) {
       <ul>
         <li>O formulário vem pronto; o botão chama a sua função (receita do <code>onclick</code>).</li>
         <li>Ler: <code>document.getElementById("id").value</code>, sempre dentro da função.</li>
-        <li><code>.value</code> é texto: <code>Number()</code> para contas, depois de conferir o vazio.</li>
+        <li><code>.value</code> é texto: <code>Number()</code> para contas, depois de conferir com <code>numeroValido</code>.</li>
         <li><code>.length</code> conta caracteres; <code>.checked</code> diz se a opção está marcada.</li>
         <li>Data em ano-mês-dia; arquivo com <code>C:\fakepath\</code>.</li>
       </ul>

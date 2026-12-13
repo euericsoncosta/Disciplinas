@@ -35,9 +35,10 @@
 //    DEPOIS converta cada nota com Number() e teste de novo.
 
 
-// 4. Crie a função calcularMedia(): se nota1 OU nota2 estiver vazia (=== ""),
-//    mostre "Preencha as duas notas" na caixa "mediaNotas".
-//    Senão, converta com Number(), calcule a média e mostre "Média: 5".
-//    Por que conferir o vazio ANTES de converter? (Dica: Number("") dá 0.)
+// 4. Crie a função numeroValido(resposta, minimo, maximo) (copie da aula 34 ou do exemplo da página).
+//    Crie a função calcularMedia(): leia os textos de "primeiraNota" e "segundaNota".
+//    Se as DUAS forem válidas (de 0 a 10), converta com Number(), calcule a média e mostre "Média: 5"
+//    na caixa "mediaNotas". Senão, mostre "Preencha as duas notas (de 0 a 10)".
+//    Por que conferir ANTES de converter? (Dica: Number("") dá 0.)
 
 

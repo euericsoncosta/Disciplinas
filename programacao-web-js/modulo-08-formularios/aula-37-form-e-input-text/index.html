@@ -15,6 +15,29 @@
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Aula</span>
+      <h2>Antes: prompt. Agora: formulário</h2>
+      <p>Até a aula 36, o programa <strong>perguntava com <code>prompt</code></strong>: uma janela por pergunta. A mesma tarefa, das duas formas:</p>
+<pre><code>// Com prompt (aulas 05 a 36)
+let nome = prompt("Digite o nome:", "Ana");
+let turma = prompt("Digite a turma:", "2º ano de Informática");
+document.getElementById("inscricao").textContent = `Inscrição: ${nome} | Turma: ${turma}`;</code></pre>
+<pre><code>// Com formulário (a partir de hoje)
+function mostrarInscricao() {
+  let nome = document.getElementById("nomeAluno").value;
+  let turma = document.getElementById("turmaAluno").value;
+  document.getElementById("inscricao").textContent = `Inscrição: ${nome} | Turma: ${turma}`;
+}</code></pre>
+      <p><strong>Por que site de verdade usa formulário:</strong></p>
+      <ul>
+        <li><strong>vários campos de uma vez:</strong> a pessoa vê tudo na tela, em vez de uma janela por pergunta;</li>
+        <li><strong>corrige antes de enviar:</strong> volta a qualquer campo e muda o que digitou;</li>
+        <li><strong>não trava a página:</strong> o <code>prompt</code> congela a página até alguém responder; o formulário fica na página, como o resto;</li>
+        <li><strong>campos de vários tipos:</strong> data, número, opções, arquivo e texto longo.</li>
+      </ul>
+      <p><strong>O que muda no botão:</strong> antes, o botão <strong>Executar</strong> rodava o arquivo inteiro; agora o botão da página chama <strong>uma função</strong> que você escreve. Não há mais botão <strong>Executar</strong> nem <code>prompt</code> daqui em diante.</p>
+    </section>
+
+    <section class="cartao">
       <h2>Formulário: as partes</h2>
       <ul>
         <li><code>&lt;form&gt;</code>: agrupa todos os campos do formulário.</li>
@@ -23,7 +46,7 @@
         <li><code>&lt;label for="nomeAluno"&gt;</code>: o texto que explica o campo. O <code>for</code> liga o texto ao campo de mesmo <code>id</code>: clicar no texto põe o cursor no campo.</li>
         <li><code>&lt;input type="text" id="nomeAluno"&gt;</code>: caixa para digitar uma linha de texto.</li>
       </ul>
-      <p>O formulário desta página já está pronto. Você <strong>não escreve HTML</strong>: só lê os campos no <code>script.js</code>.</p>
+      <p>O formulário desta página já está pronto. Você <strong>não escreve HTML</strong>: só lê os campos no <code>script.js</code>. O <code>autocomplete="off"</code> do <code>&lt;form&gt;</code> pede ao Firefox que <strong>não preencha os campos de volta</strong> quando você atualiza a página (<kbd>F5</kbd>): sem ele, o campo voltaria com o que estava digitado e atrapalharia o teste.</p>
     </section>
 
     <section class="cartao">

@@ -53,7 +53,7 @@ Nesta aula, só vamos mostrar o **nome** do arquivo escolhido, sem abrir o conte
 C:\fakepath\plano-de-aula.pdf
 ```
 
-O caminho `C:\fakepath\` é **falso de propósito**: por segurança, o navegador não conta para a página em que pasta do seu computador o arquivo está (isso revelaria, por exemplo, o seu nome de usuário). Só o nome do arquivo é verdadeiro. Isso acontece em qualquer computador, até no Linux ou no celular.
+O caminho `C:\fakepath\` é **falso de propósito**: por segurança, o navegador não conta para a página em que pasta do seu computador o arquivo está (isso revelaria, por exemplo, o seu nome de usuário). Só o nome do arquivo é verdadeiro. O `C:\fakepath\` **aparece também no Linux**: é um texto fixo que todos os navegadores usam, e não tem relação com o sistema do computador.
 
 ### `textarea`: texto com várias linhas
 
@@ -83,8 +83,8 @@ Diferente do `input`, a `textarea` tem tag de abertura e de fechamento e aceita 
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Ao clicar, o console mostra `Uncaught ReferenceError: mostrarTurno is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'value')` | O id dentro de `getElementById` não existe na página. Confira no `index.html`. |
+| Ao clicar, o console mostra `ReferenceError: mostrarTurno is not defined` | A função ainda não foi escrita, ou o nome no `script.js` é diferente do que está no `onclick` do botão. Maiúsculas e minúsculas contam. Abrir a página sem clicar não dá erro. |
+| Console: `TypeError: can't access property "value", document.getElementById(...) is null` | O id dentro de `getElementById` não existe na página. Confira no `index.html`. |
 | Aparece sempre vazio, mesmo depois de digitar | O `.value` foi lido **fora** da função, no começo do `script.js`: isso acontece quando a página abre, com os campos ainda vazios. Leia dentro da função. |
 | Ao apertar Enter num campo, nada acontece | Correto: o formulário foi feito para não enviar nem recarregar a página. Use os botões. |
 | O turno nunca aparece | Usou `.value` no lugar de `.checked`: o `.value` de uma opção é sempre o mesmo, marcada ou não. |

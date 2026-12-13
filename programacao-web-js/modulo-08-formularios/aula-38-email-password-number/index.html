@@ -24,7 +24,7 @@
     </section>
 
     <section class="cartao">
-      <h2>Atenção: .value sempre devolve texto</h2>
+      <h2>Revisão: .value sempre devolve texto</h2>
       <p>Mesmo num campo <code>type="number"</code>, o <code>.value</code> devolve <strong>texto</strong>. E <code>+</code> com texto <strong>junta</strong> em vez de somar:</p>
 <pre><code>"2" + "3"            // "23"  (juntou os textos)
 Number("2") + Number("3")   // 5  (converteu e somou)</code></pre>
@@ -32,9 +32,23 @@ Number("2") + Number("3")   // 5  (converteu e somou)</code></pre>
     </section>
 
     <section class="cartao">
-      <h2>Quantidade de caracteres: .length</h2>
+      <h2>Revisão: quantidade de caracteres, .length</h2>
       <p><code>texto.length</code> devolve quantos caracteres o texto tem. <code>"Horizonte".length</code> é <code>9</code>.</p>
       <p>Nesta aula, a senha é só um <strong>exemplo didático</strong>: vamos contar os caracteres, nunca mostrar a senha na página. Login de verdade é feito no servidor, com cuidados de segurança que não fazem parte desta disciplina.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Conferir antes de usar: numeroValido com .value</h2>
+      <p>A função da aula 34 serve aqui, agora recebendo o <code>.value</code> do campo:</p>
+<pre><code>function numeroValido(resposta, minimo, maximo) {
+  return resposta !== null &amp;&amp; resposta !== "" &amp;&amp; Number(resposta) &gt;= minimo &amp;&amp; Number(resposta) &lt;= maximo;
+}
+
+let texto = document.getElementById("primeiraNota").value;
+if (numeroValido(texto, 0, 10)) {
+  // pode converter e calcular
+}</code></pre>
+      <p><strong>A mesma função serve.</strong> Campo vazio devolve <code>""</code>, e <strong>nunca</strong> <code>null</code> (o <code>null</code> era o Cancelar do <code>prompt</code>). O teste <code>resposta !== null</code> continua ali, sempre verdadeiro, e não atrapalha; o que importa agora é <code>resposta !== ""</code>. Num campo <code>type="number"</code>, texto que não é número também vira <code>""</code>.</p>
     </section>
 
     <section class="cartao">
@@ -92,7 +106,7 @@ Number("2") + Number("3")   // 5  (converteu e somou)</code></pre>
       <ol>
         <li>Abra o arquivo <code>script.js</code> no VS Code e siga os comentários de 1 a 4.</li>
         <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>), atualize (<kbd>F5</kbd>), preencha os campos e clique nos botões.</li>
-        <li><strong>Teste:</strong> notas 7 e 3; notas 6.5 e 8; uma nota vazia; senha com 5 e com 10 caracteres.</li>
+        <li><strong>Teste:</strong> notas 7 e 3; notas 6.5 e 8; uma nota vazia; notas 11 e -1; senha com 5 e com 10 caracteres.</li>
       </ol>
     </section>
 
