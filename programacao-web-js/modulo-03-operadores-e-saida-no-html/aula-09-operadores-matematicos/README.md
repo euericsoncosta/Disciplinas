@@ -51,7 +51,7 @@ console.log("Com Number:", Number(a) + Number(b));    // Com Number: 5
 ## Passo a passo
 
 1. Abra a pasta `aula-09-operadores-matematicos` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
-2. No `script.js`, faça os passos 1 a 8, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 2 e 8 janelas de pergunta aparecem: clique em **OK** para aceitar o valor sugerido ou digite o seu.
+2. No `script.js`, faça os passos 1 a 8, salvando (`Ctrl + S`) e clicando em **Executar** a cada passo. Nos passos 2 e 8 janelas de pergunta aparecem: clique em **OK** para aceitar o valor sugerido ou digite o seu.
 3. Monte as frases com interpolação, usando as variáveis, e não os números escritos à mão.
 
 ## Resultado esperado no console

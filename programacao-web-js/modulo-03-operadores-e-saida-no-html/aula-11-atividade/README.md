@@ -13,7 +13,7 @@ Atividade sobre as aulas [09](../aula-09-operadores-matematicos/) e [10](../aula
    ```js
    document.getElementById("id-da-caixa").textContent = valor;
    ```
-5. Salve (`Ctrl + S`) e atualize a página (`F5`) depois de cada questão.
+5. Salve (`Ctrl + S`) e clique em **Executar** depois de cada questão.
 
 ## Enunciado
 

@@ -12,18 +12,24 @@
     <h1>Aula 20 · Atividade e correção: if e else</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Use <code>if</code> e <code>else</code> em todas as questões. Mostre cada resultado na caixa indicada.</p>
+      <p>Use <code>if</code> e <code>else</code> em todas as questões. Nas três perguntas, valide a entrada com a forma da aula 17 e escreva a mensagem de erro por cima do resultado.</p>
       <ol>
-        <li><strong>Situação:</strong> notas 6 e 7. Calcule a média. Com <code>if</code>/<code>else</code>: média 7 ou mais é <code>"Aprovado"</code>, senão <code>"Recuperação"</code>. Caixa <code>situacaoAluno</code>, formato <code>Média ...: ...</code></li>
-        <li><strong>Par ou ímpar:</strong> <code>numero</code> com o valor 38. Com <code>if</code>/<code>else</code> e o resto da divisão. Caixa <code>parImpar</code>, formato <code>... é par</code> ou <code>... é ímpar</code></li>
-        <li><strong>Pagamento na cantina:</strong> o lanche custou 13.5 e o aluno deu 10. Se o valor pago cobre o lanche, mostre <code>Troco: R$ ...</code>; senão, <code>Faltam R$ ...</code>. Caixa <code>pagamento</code>.</li>
-        <li><strong>Acesso ao sistema da escola:</strong> <code>senhaCorreta</code> é <code>"horizonte2026"</code> e <code>senhaDigitada</code> é <code>"horizonte2025"</code>. Mostre <code>"Acesso liberado"</code> ou <code>"Senha incorreta"</code> na caixa <code>acesso</code>.</li>
+        <li><strong>Situação:</strong> pergunte <code>"Digite a primeira nota (use ponto, exemplo 6):"</code> (sugerido <code>"6"</code>); a segunda nota é 7 e fica no código. Calcule a média. Com <code>if</code>/<code>else</code>: média 7 ou mais é <code>"Aprovado"</code>, senão <code>"Recuperação"</code>. Caixa <code>situacaoAluno</code>, formato <code>Média ...: ...</code>. Entrada inválida: <code>"Nota inválida"</code>.</li>
+        <li><strong>Par ou ímpar:</strong> pergunte <code>"Digite um número inteiro de 0 para cima (exemplo 38):"</code> (sugerido <code>"38"</code>). Com <code>if</code>/<code>else</code> e o resto da divisão. Caixa <code>parImpar</code>, formato <code>... é par</code> ou <code>... é ímpar</code>. Entrada inválida: <code>"Número inválido"</code>.</li>
+        <li><strong>Pagamento na cantina:</strong> o lanche custou 13.5 (no código). Pergunte <code>"Digite quanto o aluno pagou em reais (use ponto, exemplo 10):"</code> (sugerido <code>"10"</code>). Se o valor pago cobre o lanche, mostre <code>Troco: R$ ...</code>; senão, <code>Faltam R$ ...</code>. Caixa <code>pagamento</code>. Entrada inválida: <code>"Pagamento inválido"</code>.</li>
+        <li><strong>Acesso ao sistema da escola:</strong> <code>senhaCorreta</code> é <code>"horizonte2026"</code> e <code>senhaDigitada</code> é <code>"horizonte2025"</code> (os dois no código, sem pergunta). Mostre <code>"Acesso liberado"</code> ou <code>"Senha incorreta"</code> na caixa <code>acesso</code>.</li>
       </ol>
-      <p><strong>Teste:</strong> notas 8 e 7; número 41; aluno pagando 20; senha digitada igual à correta.</p>
+      <p><strong>Teste:</strong> notas 8, 7 e 6.9; números 41 e 0; aluno pagando 20 e 13.5; senha digitada igual à correta; e vírgula, vazio e Cancelar.</p>
     </section>
 
     <section class="cartao">
@@ -48,6 +54,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

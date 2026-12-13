@@ -12,17 +12,23 @@
     <h1>Aula 24 · Atividade e correção: switch</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Use <code>switch</code> em todas as questões, com <code>break</code> e <code>default</code>.</p>
+      <p>Use <code>switch</code> em todas as questões, com <code>break</code> e <code>default</code>. Valide as entradas com a forma da aula 17 e escreva a mensagem de erro por cima do resultado.</p>
       <ol>
-        <li><strong>Pedido na cantina:</strong> <code>codigo</code> com o valor 2. Código 1: <code>"Pastel - R$ 6"</code>; 2: <code>"Suco - R$ 4.5"</code>; 3: <code>"Tapioca - R$ 7"</code>; outro: <code>"Código inválido"</code>. Caixa <code>pedidoLanchonete</code>.</li>
-        <li><strong>Calculadora:</strong> <code>a</code> = 10, <code>b</code> = 4 e <code>operacao</code> = <code>"*"</code>. Com <code>switch (operacao)</code>, faça a conta para <code>"+"</code>, <code>"-"</code>, <code>"*"</code> e <code>"/"</code>. Caixa <code>calculadora</code>, formato <code>10 * 4 = ...</code>. Operação desconhecida: <code>"Operação inválida"</code>.</li>
-        <li><strong>Bimestre:</strong> <code>mes</code> com o valor 5. Meses 2, 3 e 4: <code>"1º bimestre"</code>; 5, 6 e 7: <code>"2º bimestre"</code>; 8 e 9: <code>"3º bimestre"</code>; 10, 11 e 12: <code>"4º bimestre"</code>; 1: <code>"Férias"</code>; outro: <code>"Mês inválido"</code>. Use cases juntos. Caixa <code>bimestreDoMes</code>.</li>
+        <li><strong>Pedido na cantina:</strong> pergunte <code>"Digite o código do pedido (1, 2 ou 3):"</code> (sugerido <code>"2"</code>) e guarde em <code>codigo</code>. Código 1: <code>"Pastel - R$ 6"</code>; 2: <code>"Suco - R$ 4.5"</code>; 3: <code>"Tapioca - R$ 7"</code>; outro número: <code>"Código inválido"</code>. Caixa <code>pedidoLanchonete</code>. Entrada que não é número: <code>"Digite um número"</code>.</li>
+        <li><strong>Calculadora:</strong> <code>a</code> = 10 e <code>b</code> = 4 no código. Pergunte <code>"Digite a operação (+, -, * ou /):"</code> (sugerido <code>"*"</code>) e guarde em <code>operacao</code>. Com <code>switch (operacao)</code>, faça a conta para <code>"+"</code>, <code>"-"</code>, <code>"*"</code> e <code>"/"</code>. Caixa <code>calculadora</code>, formato <code>10 * 4 = ...</code>. Outra operação: <code>"Operação inválida"</code>. Cancelar ou vazio: <code>"Digite +, -, * ou /"</code>.</li>
+        <li><strong>Bimestre:</strong> pergunte <code>"Digite o mês em número, de 1 a 12 (exemplo 5):"</code> (sugerido <code>"5"</code>) e guarde em <code>mes</code>. Meses 2, 3 e 4: <code>"1º bimestre"</code>; 5, 6 e 7: <code>"2º bimestre"</code>; 8 e 9: <code>"3º bimestre"</code>; 10, 11 e 12: <code>"4º bimestre"</code>; 1: <code>"Férias"</code>; outro número: <code>"Mês inválido"</code>. Use cases juntos. Caixa <code>bimestreDoMes</code>. Entrada que não é número: <code>"Digite um número"</code>.</li>
       </ol>
-      <p><strong>Teste:</strong> códigos 1, 3 e 9; operações <code>"+"</code>, <code>"-"</code>, <code>"/"</code> e <code>"x"</code>; meses 1, 3, 8, 11 e 13.</p>
+      <p><strong>Teste:</strong> códigos 1, 3 e 9; operações <code>"+"</code>, <code>"-"</code>, <code>"/"</code> e <code>"x"</code>; meses 1, 2, 4, 5, 7, 8, 9, 10, 12 e 13; e vírgula, vazio e Cancelar.</p>
     </section>
 
     <section class="cartao">
@@ -44,6 +50,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

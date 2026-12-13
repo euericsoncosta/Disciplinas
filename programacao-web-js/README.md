@@ -19,7 +19,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 3. Abra a **pasta da aula** no VS Code (menu **File → Open Folder**, ou **Arquivo → Abrir Pasta** se o VS Code estiver em português) **(conferir na tela)**. Nos projetos, abra a pasta do projeto (veja abaixo).
 4. Abra o `index.html` no Firefox (dois cliques no arquivo) e o console (`F12`, ou `Ctrl + Shift + K`).
 5. Escreva **só no `script.js`**, seguindo os comentários numerados. Não mexa no `index.html` nem no `style.css`.
-6. A cada passo: salve (`Ctrl + S`) e atualize a página no navegador (`F5`). Erro em vermelho no console? Leia a mensagem: o README da correção de cada módulo explica os mais comuns.
+6. A cada passo: salve (`Ctrl + S`) e veja o resultado no navegador. Nas aulas 01 a 04, atualize a página (`F5`). A partir da aula 05, clique no botão **Executar** (depois de executar, ele passa a dizer **Executar de novo**). Erro em vermelho no console? Leia a mensagem: o README da correção de cada módulo explica os mais comuns.
 7. No fim da aula, guarde o seu `script.js` (no seu GitHub, a partir do módulo 09, ou num pendrive): os computadores do laboratório são compartilhados.
 
 **Projetos:**

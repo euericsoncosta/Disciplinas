@@ -12,17 +12,23 @@
     <h1>Aula 18 · Atividade e correção: if</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Use só <code>if</code> (sem <code>else</code>). Resolva cada questão no <code>script.js</code> e mostre o resultado na caixa indicada.</p>
+      <p>Use só <code>if</code> (sem <code>else</code>). Em cada questão, <strong>valide a entrada com a forma da aula 17</strong> e escreva a mensagem de erro por cima do resultado.</p>
       <ol>
-        <li><strong>Frequência:</strong> o aluno tem 70% de frequência. Comece <code>situacao</code> com <code>"Frequência suficiente"</code> e use um <code>if</code>: frequência abaixo de 75 é <code>"Reprovado por falta"</code>. Caixa <code>situacaoAluno</code>, formato <code>Frequência ...%: ...</code></li>
-        <li><strong>Desconto por faixa:</strong> a compra foi de 230 reais. Comece o desconto em 0. Use dois <code>if</code>: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa <code>descontoCompra</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code></li>
-        <li><strong>Dia de laboratório:</strong> crie <code>dia</code> com o texto <code>"terça"</code>. Comece a mensagem com <code>"Hoje a aula é na sala"</code>. Use um <code>if</code>: se o dia for <code>"terça"</code>, a mensagem passa a ser <code>"Hoje tem aula no laboratório"</code>. Caixa <code>laboratorio</code>.</li>
+        <li><strong>Frequência:</strong> pergunte <code>"Digite a frequência do aluno em % (exemplo 70):"</code> (sugerido <code>"70"</code>). Comece <code>situacao</code> com <code>"Frequência suficiente"</code> e use um <code>if</code>: frequência abaixo de 75 é <code>"Reprovado por falta"</code>. Caixa <code>situacaoAluno</code>, formato <code>Frequência ...%: ...</code>. Entrada inválida: <code>"Frequência inválida"</code>.</li>
+        <li><strong>Desconto por faixa:</strong> pergunte <code>"Digite o valor da compra em reais (use ponto, exemplo 230):"</code> (sugerido <code>"230"</code>). Comece o desconto em 0. Use dois <code>if</code>: compra de 100 ou mais ganha 10%; compra de 200 ou mais ganha 20%. Calcule o valor final. Caixa <code>descontoCompra</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code>. Entrada inválida: <code>"Compra inválida"</code>.</li>
+        <li><strong>Dia de laboratório:</strong> pergunte <code>"Digite o dia da semana (exemplo terça):"</code> (sugerido <code>"terça"</code>) e guarde em <code>dia</code>. Comece a mensagem com <code>"Hoje a aula é na sala"</code>. Use um <code>if</code>: se o dia for <code>"terça"</code>, a mensagem passa a ser <code>"Hoje tem aula no laboratório"</code>. Caixa <code>laboratorio</code>. Entrada inválida (Cancelar ou vazio): <code>"Dia inválido"</code>.</li>
       </ol>
-      <p><strong>Teste:</strong> frequência 80 e 75; compras de 150 e de 80 reais; dia <code>"quarta"</code>.</p>
+      <p><strong>Teste:</strong> frequência 80, 75 e 74; compras de 150, 100, 99 e 200; dia <code>"quarta"</code>; e vírgula, vazio e Cancelar.</p>
     </section>
 
     <section class="cartao">
@@ -44,6 +50,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

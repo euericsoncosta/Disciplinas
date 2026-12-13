@@ -9,7 +9,7 @@ Esta aula é a correção da **[Aula 11 – Atividade: operadores e resultado na
 1. Abra a sua pasta `aula-11-atividade` no VS Code e o `index.html` no navegador, com o console aberto.
 2. Vamos resolver cada questão juntos, no projetor.
 3. Compare com o seu `script.js` e corrija o que for preciso.
-4. Salve e atualize a página: aceite os valores sugeridos (**OK**) e todas as caixas devem estar preenchidas e o console sem mensagens vermelhas. Depois teste de novo digitando outros valores.
+4. Salve e clique em **Executar**: aceite os valores sugeridos (**OK**) e todas as caixas devem estar preenchidas e o console sem mensagens vermelhas. Depois teste de novo digitando outros valores.
 
 ## Confira no seu código
 

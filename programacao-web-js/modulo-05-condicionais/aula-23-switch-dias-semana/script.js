@@ -3,14 +3,15 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
 // =============================================================
 
 
-// 1. Nome do dia com switch: crie let dia = 3; e let nomeDia = "";
+// 1. Nome do dia com switch: pergunte "Digite o dia da semana em número, de 1 a 7 (exemplo 3):", sugerido "3",
+//    com a validação das três linhas (respostaDia, dia e diaValido). Crie let nomeDia = "";
 //    Use switch (dia) com um case para cada dia de 1 a 7 e default "Dia inválido".
 //      1 "Domingo", 2 "Segunda-feira", 3 "Terça-feira", 4 "Quarta-feira",
 //      5 "Quinta-feira", 6 "Sexta-feira", 7 "Sábado"
@@ -18,7 +19,7 @@
 //    Compare com a aula 21: é o mesmo problema, escrito com else if.
 
 
-// 2. Experimente: troque dia para 4, apague o break do case 4, salve e atualize.
+// 2. Experimente: digite 4, apague o break do case 4, salve e clique em Executar de novo.
 //    O que aparece na caixa "diaDaSemana"? Por quê? Depois coloque o break de volta.
 
 
@@ -38,6 +39,10 @@
 //    Mostre na caixa "laboratorio".
 
 
-// 5. Teste: dia 1, 3, 4, 5, 7 e 0.
+// 5. Entrada inválida: DEPOIS de mostrar as três caixas, if (!diaValido):
+//    escreva "Digite um número de 1 a 7" nas três caixas.
+
+
+// 6. Teste: dias 1, 2, 3, 4, 5, 6, 7, 0 e 8; depois 3,5, abc, vazio e Cancelar.
 
 

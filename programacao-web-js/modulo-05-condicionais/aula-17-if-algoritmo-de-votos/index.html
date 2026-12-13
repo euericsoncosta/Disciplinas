@@ -12,6 +12,12 @@
     <h1>Aula 17 · Condição if: algoritmo de votos</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Aula</span>
@@ -24,6 +30,15 @@ if (nota &gt;= 6) {
   situacao = "Aprovado";
 }</code></pre>
       <p>Se a condição for <code>false</code>, o bloco entre <code>{ }</code> é pulado e a variável fica com o valor que já tinha.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Validar o que foi digitado (a forma que vamos usar sempre)</h2>
+      <p>O <code>prompt</code> pode devolver <code>null</code> (Cancelar), texto vazio ou texto que não é número. A partir de agora o programa confere isso <strong>sempre do mesmo jeito</strong>, com três linhas:</p>
+<pre><code>let respostaIdade = prompt("Digite sua idade em anos (exemplo 16):", "16");
+let idade = Number(respostaIdade);
+let idadeValida = respostaIdade !== null &amp;&amp; respostaIdade !== "" &amp;&amp; idade &gt;= 0;</code></pre>
+      <p>A variável <code>idadeValida</code> é <code>true</code> só quando a pessoa digitou um número. Depois de mostrar o resultado normal, um <code>if</code> escreve a mensagem de erro <strong>por cima</strong>: <code>if (!idadeValida) { ... }</code>.</p>
     </section>
 
     <section class="cartao">
@@ -42,9 +57,9 @@ if (nota &gt;= 6) {
       <h2>O que fazer</h2>
       <ol>
         <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
-        <li>Siga os comentários numerados de 1 a 4.</li>
-        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
-        <li><strong>Teste:</strong> troque os valores das variáveis no <code>script.js</code>, salve e atualize de novo.</li>
+        <li>Siga os comentários numerados de 1 a 6.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em <strong>Executar</strong>. Uma janela de pergunta aparece: <strong>OK</strong> aceita o valor sugerido, ou apague e digite o seu.</li>
+        <li><strong>Teste:</strong> clique em <strong>Executar de novo</strong> e digite outros valores (a lista de valores a testar está no roteiro).</li>
       </ol>
     </section>
 
@@ -52,13 +67,13 @@ if (nota &gt;= 6) {
       <h2>Resultados</h2>
       <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
 
-      <p><strong>Passo 1 · Pode votar?</strong> (id: <code>situacaoEleitor</code>)</p>
+      <p><strong>Passo 2 · Pode votar?</strong> (id: <code>situacaoEleitor</code>)</p>
       <p id="situacaoEleitor" class="saida"></p>
 
-      <p><strong>Passo 2 · Tipo de voto</strong> (id: <code>tipoEleitor</code>)</p>
+      <p><strong>Passo 3 · Tipo de voto</strong> (id: <code>tipoEleitor</code>)</p>
       <p id="tipoEleitor" class="saida"></p>
 
-      <p><strong>Passo 3 · Eleição do grêmio</strong> (id: <code>resultadoGremio</code>)</p>
+      <p><strong>Passo 5 · Eleição do grêmio</strong> (id: <code>resultadoGremio</code>)</p>
       <p id="resultadoGremio" class="saida"></p>
     </section>
   </main>
@@ -67,6 +82,25 @@ if (nota &gt;= 6) {
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

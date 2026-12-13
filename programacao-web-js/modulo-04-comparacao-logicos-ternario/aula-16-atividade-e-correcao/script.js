@@ -4,14 +4,15 @@
 // -------------------------------------------------------------
 // Resolva cada questão logo abaixo do comentário com o mesmo número.
 // O enunciado completo está na página (index.html) e no README.md.
-// Depois de cada questão: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada questão: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
 // =============================================================
 
 
-// 1. Senha: senhaDigitada e senhaCorreta com "horizonte2026". São iguais? (use ===)
+// 1. Senha: senhaCorreta é "horizonte2026". Pergunte a senhaDigitada ("Digite a senha:", valor sugerido
+//    "horizonte2026"). São iguais? (use ===)
 //    Caixa "senha", formato "Senha correta: ..."
 
 
@@ -19,11 +20,13 @@
 //    Caixa "comparacao", formato "Com ==: ... | Com ===: ..."
 
 
-// 3. Estágio: idade (17) e cursandoInformatica (true). Regra: 16 anos ou mais E cursando.
+// 3. Estágio: pergunte a idade ("Digite sua idade em anos (exemplo 17):", valor sugerido "17") e converta
+//    com Number(). cursandoInformatica = true. Regra: 16 anos ou mais E cursando.
 //    Caixa "estagio", formato "Pode fazer estágio: ..."
 
 
-// 4. Resultado da média: notas 6 e 7. Ternário: média >= 7 "Aprovado", senão "Em recuperação".
+// 4. Resultado da média: pergunte nota1 ("Digite a primeira nota (use ponto, exemplo 6):", valor sugerido "6")
+//    e converta com Number(). nota2 = 7. Ternário: média >= 7 "Aprovado", senão "Em recuperação".
 //    Caixa "resultado", formato "Média ...: ..."
 
 

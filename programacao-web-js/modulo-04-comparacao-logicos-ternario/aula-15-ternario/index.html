@@ -12,6 +12,12 @@
     <h1>Aula 15 · Operador ternário</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Aula</span>
@@ -29,11 +35,17 @@ let mensagem = idade &gt;= 16 ? "Pode votar" : "Ainda não pode votar";</code></
     </section>
 
     <section class="cartao">
+      <h2>Perguntar com prompt e Number()</h2>
+      <p>Nesta aula a idade, o número e a nota vêm de uma janela de pergunta. O <code>prompt</code> devolve texto; o <code>Number()</code> transforma em número (aula 09):</p>
+<pre><code>let idade = Number(prompt("Digite sua idade em anos (exemplo 16):", "16"));</code></pre>
+    </section>
+
+    <section class="cartao">
       <h2>O que fazer</h2>
       <ol>
         <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
         <li>Siga os comentários numerados de 1 a 5.</li>
-        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em <strong>Executar</strong>.</li>
       </ol>
     </section>
 
@@ -59,6 +71,25 @@ let mensagem = idade &gt;= 16 ? "Pode votar" : "Ainda não pode votar";</code></
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

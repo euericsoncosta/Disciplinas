@@ -54,7 +54,7 @@ O `console.log` continua valendo para conferir valores enquanto você programa, 
 ## Passo a passo
 
 1. Abra a pasta `aula-10-precedencia-e-imc` no VS Code e o `index.html` no navegador. As caixas azuis da página estão vazias.
-2. No `script.js`, faça os passos 1 a 4, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 1 e 4 janelas de pergunta aparecem (no total, três): clique em **OK** para aceitar o valor sugerido ou digite o seu.
+2. No `script.js`, faça os passos 1 a 4, salvando (`Ctrl + S`) e clicando em **Executar** a cada passo. Nos passos 1 e 4 janelas de pergunta aparecem (no total, três): clique em **OK** para aceitar o valor sugerido ou digite o seu.
 3. Copie a receita com cuidado: `getElementById` tem `I` maiúsculo e `d` minúsculo no final; `textContent` tem `C` maiúsculo.
 4. Deixe o console aberto (`F12`): se a receita tiver erro, a mensagem aparece lá. O Firefox pode escrever `Uncaught` na frente e mostra o arquivo e a linha ao lado **(conferir na tela)**.
 

@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Usar o `if` para executar um trecho de código só quando uma condição for verdadeira, montando um algoritmo que diz se uma pessoa pode votar, qual é o tipo de voto dela e quem venceu a eleição do grêmio.
+Usar o `if` para executar um trecho de código só quando uma condição for verdadeira, montando um algoritmo que diz se uma pessoa pode votar, qual é o tipo de voto dela e quem venceu a eleição do grêmio. A partir desta aula, o programa também **confere o que a pessoa digitou**.
 
 ## Conceito
 
@@ -20,37 +20,96 @@ if (nota >= 6) {
 
 - **Vários ifs:** quando há várias faixas, cada uma ganha o seu `if`. Cuidado para as faixas **não se sobreporem**.
 - **Regra do voto no Brasil (Constituição):** menos de 16 anos não vota; 16 e 17 anos, facultativo; de 18 a 70 anos, obrigatório; mais de 70 anos, facultativo.
-- **Entrada:** os dados ficam em variáveis no `script.js`. Para testar outro caso, **troque o valor, salve e atualize a página**.
+
+### Validar o que foi digitado (a forma que vamos usar sempre)
+
+Na aula 15 você viu que o programa não percebe uma vírgula, um campo vazio ou o **Cancelar**: ele só mostra um resultado estranho. Agora que existe o `if`, o programa pode conferir. **Esta é a única forma que usaremos, em todas as aulas daqui em diante:**
+
+```js
+let respostaIdade = prompt("Digite sua idade em anos (exemplo 16):", "16");
+let idade = Number(respostaIdade);
+let idadeValida = respostaIdade !== null && respostaIdade !== "" && idade >= 0;
+```
+
+`idadeValida` é um Boolean (aula 14) que junta três perguntas com `&&`:
+
+| Parte | Pega o quê |
+|---|---|
+| `respostaIdade !== null` | **Cancelar** (o `prompt` devolve `null`) |
+| `respostaIdade !== ""` | campo vazio |
+| `idade >= 0` | texto no lugar de número e vírgula decimal (viram `NaN`, e `NaN >= 0` é `false`), e também números negativos |
+
+| O que a pessoa faz | O que o programa vê | Passa na validação? |
+|---|---|:---:|
+| digita `16` | `"16"` → `16` | sim |
+| digita `16,5` (vírgula) | `"16,5"` → `NaN` (`NaN >= 0` é `false`) | não |
+| digita `abc` | `"abc"` → `NaN` | não |
+| deixa vazio e aperta **OK** | `""` | não (`resposta !== ""`) |
+| aperta **Cancelar** | `null` | não (`resposta !== null`) |
+| digita `-3` | `-3` (`-3 >= 0` é `false`) | não |
+
+Depois de mostrar o resultado normal, um `if` escreve a mensagem de erro **por cima**, na mesma caixa:
+
+```js
+if (!idadeValida) {
+  document.getElementById("situacaoEleitor").textContent = "Idade inválida";
+}
+```
+
+O `!` (aula 14) inverte: `!idadeValida` é `true` quando a idade **não** é válida.
+
+**Limite conhecido:** uma resposta só com espaços (`" "`) vira `0` e passa na validação. Não vamos tratar isso.
 
 ## Passo a passo
 
-1. Abra a pasta `aula-17-if-algoritmo-de-votos` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
-2. No `script.js`, faça os passos 1 a 3.
-3. **Teste com 15, 16, 18, 70 e 71 anos**: troque o valor de `idade`, salve e atualize a cada troca.
-4. Teste também os votos `9 x 11` e `12 x 12`.
+1. Abra a pasta `aula-17-if-algoritmo-de-votos` no VS Code e o `index.html` no navegador. O console fica aberto (`F12`) só para você ver erros; os resultados aparecem nas caixas.
+2. No `script.js`, faça os passos 1 a 5. Salve e clique em **Executar** a cada passo. O programa faz três perguntas: a idade e os votos de cada chapa.
+3. No passo 6, **clique em Executar de novo** para cada valor do roteiro abaixo.
 
 ## Resultado esperado na página
 
-| idade | `situacaoEleitor` | `tipoEleitor` |
-|:---:|---|---|
-| 15 | Ainda não pode votar | Não vota |
-| 16 | Pode votar | Voto facultativo |
-| 18 | Pode votar | Voto obrigatório |
-| 70 | Pode votar | Voto obrigatório |
-| 71 | Pode votar | Voto facultativo |
+Aceitando os valores sugeridos (**OK** nas três janelas):
 
-| Chapa A x Chapa B | `resultadoGremio` |
-|:---:|---|
-| 14 x 11 | Chapa A venceu |
-| 9 x 11 | Chapa B venceu |
-| 12 x 12 | Empate |
+| Caixa (id) | Aparece |
+|---|---|
+| `situacaoEleitor` | Pode votar |
+| `tipoEleitor` | Voto facultativo |
+| `resultadoGremio` | Chapa A venceu |
+
+### Roteiro de ramos a testar
+
+Cada linha atinge um caminho diferente do programa. Teste todas:
+
+| Idade digitada | `situacaoEleitor` | `tipoEleitor` | Ramo |
+|:---:|---|---|---|
+| 15 | Ainda não pode votar | Não vota | menos de 16 |
+| 16 | Pode votar | Voto facultativo | fronteira: começa a votar |
+| 17 | Pode votar | Voto facultativo | fim da faixa facultativa |
+| 18 | Pode votar | Voto obrigatório | fronteira: começa a obrigatoriedade |
+| 70 | Pode votar | Voto obrigatório | fronteira: último dia obrigatório |
+| 71 | Pode votar | Voto facultativo | mais de 70 |
+| `16,5` | Idade inválida | Idade inválida | vírgula |
+| `abc` | Idade inválida | Idade inválida | texto |
+| vazio + **OK** | Idade inválida | Idade inválida | vazio |
+| **Cancelar** | Idade inválida | Idade inválida | `null` |
+
+| Votos A e B digitados | `resultadoGremio` | Ramo |
+|:---:|---|---|
+| 14 e 11 | Chapa A venceu | A maior |
+| 9 e 11 | Chapa B venceu | B maior |
+| 12 e 12 | Empate | iguais |
+| `11,5` e 11 | Votos inválidos | vírgula |
+| **Cancelar** em um deles | Votos inválidos | `null` |
 
 ## Erros mais comuns
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught SyntaxError: Unexpected identifier 'idade'` | Faltaram os parênteses da condição: o certo é `if (idade >= 16) {`. |
-| Console: `Uncaught SyntaxError: Unexpected end of input` | Faltou fechar uma chave `}`. Cada `{` precisa do seu `}`. |
+| Console: `SyntaxError: missing ( before condition` | Faltaram os parênteses da condição: o certo é `if (idade >= 16) {`. |
+| Console: `SyntaxError: missing ) after condition` | Faltou fechar o parêntese: `if (idade >= 16 {`. |
+| Console: `SyntaxError: missing } in compound statement` | Faltou fechar uma chave `}`. Cada `{` precisa do seu `}`. |
 | A caixa mostra sempre o mesmo texto, para qualquer idade | A condição usa `=` (guardar) no lugar de `===` ou `>=`. |
 | Com 17 anos aparece "Voto obrigatório" | As faixas se sobrepõem ou o limite está errado (`>` no lugar de `>=`). Confira os limites de cada `if`. |
 | A caixa `tipoEleitor` fica vazia | Nenhum `if` foi verdadeiro para aquela idade: falta uma faixa. |
+| A mensagem "Idade inválida" nunca aparece | O `if (!idadeValida)` ficou **antes** de mostrar o resultado normal: o resultado normal escreve por cima. A mensagem de erro vem **depois**. |
+| Console: `ReferenceError: idadeValida is not defined` | Falta a linha que cria `idadeValida`, ou o nome foi escrito diferente. |

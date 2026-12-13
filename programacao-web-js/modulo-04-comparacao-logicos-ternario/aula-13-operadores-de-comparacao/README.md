@@ -33,9 +33,10 @@ document.getElementById("resultado").textContent = `Aprovado: ${aprovado}`;   //
 
 ## Passo a passo
 
-1. Abra a pasta `aula-13-operadores-de-comparacao` no VS Code e o `index.html` no navegador, com o console aberto (`F12`).
-2. No `script.js`, faça os passos 1 a 4. Monte os textos com interpolação, usando as variáveis.
-3. No passo 5, **teste**: troque os valores das variáveis, salve e atualize a página. As caixas mudam sozinhas.
+1. Abra a pasta `aula-13-operadores-de-comparacao` no VS Code e o `index.html` no navegador. Os resultados aparecem nas caixas da página; o console fica aberto (`F12`) para você ver erros.
+2. No `script.js`, faça os passos 1 a 4, salvando (`Ctrl + S`) e clicando em **Executar** a cada passo. Monte os textos com interpolação, usando as variáveis.
+3. No passo 5, **teste**: troque os valores das variáveis, salve e clique em **Executar de novo**. As caixas mudam sozinhas.
+4. Nesta aula os valores ficam escritos no código **de propósito**: o foco é entender cada operador, e digitar cada valor numa janela só atrapalharia.
 
 ## Resultado esperado na página
 
@@ -56,7 +57,7 @@ Com `numeroTexto = "6"`, o valor também fica diferente: `==` e `===` dão `fals
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught SyntaxError: Unexpected token '<'` | Foi escrito `=<` no lugar de `<=`. O sinal de igual vem **depois**: `<=` e `>=`. |
+| Console: `SyntaxError: expected expression, got '<'` | Foi escrito `=<` no lugar de `<=`. O sinal de igual vem **depois**: `<=` e `>=`. |
 | Aparece na caixa um texto estranho, como `nota => mediaMinima` | Foi escrito `=>` no lugar de `>=`. O JavaScript não mostra erro, mas não compara nada. |
 | A comparação deu um número ou texto, e não `true`/`false` | Foi usado `=` (guardar) no lugar de `===` (comparar). |
-| Console: `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | O `id` escrito no `script.js` não existe na página. Confira letra por letra. |
+| Console: `TypeError: can't access property "textContent", document.getElementById(...) is null` | O `id` escrito no `script.js` não existe na página. Confira letra por letra. |

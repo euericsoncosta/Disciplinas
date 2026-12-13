@@ -3,7 +3,7 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -31,7 +31,7 @@
 //    na caixa "diferenteEstrito", mostre numeroTexto !== numero, no formato: "5" !== 5: true
 
 
-// 5. Teste: troque nota para 5 e idade para 15, salve e atualize.
-//    Quais caixas mudaram? Depois troque numeroTexto para "6". O que acontece?
+// 5. Teste: troque nota para 5 e idade para 15, salve e clique em Executar de novo.
+//    Clique em Executar de novo. Quais caixas mudaram? Depois troque numeroTexto para "6". O que acontece?
 
 

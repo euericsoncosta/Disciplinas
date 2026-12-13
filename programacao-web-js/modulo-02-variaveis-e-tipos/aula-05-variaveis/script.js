@@ -3,7 +3,7 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 // =============================================================
 
 
@@ -28,7 +28,7 @@
 
 
 // 5. Tente dar um novo valor para escola (escola = "Outra escola";).
-//    Salve, atualize e leia o erro vermelho no console.
+//    Salve, clique em Executar e leia o erro vermelho no console.
 //    Depois coloque // no começo dessa linha para desativá-la.
 
 

@@ -22,7 +22,8 @@
         <li>escolher entre dois caminhos com <code>if</code> e <code>else</code>;</li>
         <li>escolher entre três ou mais caminhos com <code>else if</code>;</li>
         <li>comparar uma variável com vários valores com <code>switch</code>;</li>
-        <li>testar todos os caminhos, trocando os valores das variáveis.</li>
+        <li>conferir o que a pessoa digitou (Cancelar, vazio, texto e vírgula) antes de decidir;</li>
+        <li>testar todos os caminhos, digitando valores de cada ramo e das fronteiras.</li>
       </ul>
     </div>
   </section>
@@ -79,8 +80,36 @@ if (nota &gt;= 6) {
       </table>
       <ul>
         <li>Cada faixa ganha o seu <code>if</code>; cuidado com os <strong>limites</strong> (<code>&gt;</code> ou <code>&gt;=</code>).</li>
-        <li>Para testar outro caso: troque o valor, salve e atualize.</li>
+        <li>Para testar outro caso: digite outro valor e clique em <strong>Executar de novo</strong>.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 17</p>
+      <h2>Validar o que foi digitado: a forma que usaremos sempre</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre data-aula="17" data-lingua="js"><code>let respostaIdade = prompt("Digite sua idade em anos (exemplo 16):", "16");
+let idade = Number(respostaIdade);
+let idadeValida = respostaIdade !== null
+  &amp;&amp; respostaIdade !== ""
+  &amp;&amp; idade &gt;= 0;</code></pre>
+  </div>
+  <div>
+      <table class="tabela">
+        <tr><th>O que a pessoa faz</th><th>Passa?</th></tr>
+        <tr><td>digita <code>16</code></td><td class="sim">sim</td></tr>
+        <tr><td><code>16,5</code>, <code>abc</code> (viram <code>NaN</code>)</td><td class="nao">não</td></tr>
+        <tr><td>vazio + <strong>OK</strong></td><td class="nao">não</td></tr>
+        <tr><td><strong>Cancelar</strong> (<code>null</code>)</td><td class="nao">não</td></tr>
+      </table>
+  </div>
+      </div>
+      <p class="suave">Mostre o resultado normal e, <strong>depois</strong>, escreva a mensagem de erro por cima: <code>if (!idadeValida) { ... }</code>.</p>
     </div>
   </section>
 
@@ -91,8 +120,9 @@ if (nota &gt;= 6) {
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Condição sem parênteses (o certo é <code>if (idade &gt;= 16) {</code>)<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'idade'</span></div>
-        <div class="erro-item">Faltou fechar uma chave: cada <code>{</code> precisa do seu <code>}</code><span class="mensagem">Uncaught SyntaxError: Unexpected end of input</span></div>
+        <div class="erro-item">Condição sem parênteses (o certo é <code>if (idade &gt;= 16) {</code>)<span class="mensagem">SyntaxError: missing ( before condition</span></div>
+        <div class="erro-item">Faltou fechar uma chave: cada <code>{</code> precisa do seu <code>}</code><span class="mensagem">SyntaxError: missing } in compound statement</span></div>
+        <div class="erro-item">A mensagem "Idade inválida" nunca aparece: o <code>if (!idadeValida)</code> veio <strong>antes</strong> do resultado normal.</div>
         <div class="erro-item">Sempre o mesmo texto, para qualquer idade: <code>=</code> no lugar de <code>===</code> ou <code>&gt;=</code>.</div>
         <div class="erro-item">Caixa vazia: nenhum <code>if</code> foi verdadeiro, falta uma faixa.</div>
       </div>
@@ -107,9 +137,9 @@ if (nota &gt;= 6) {
     <div class="slide-corpo">
       <div class="pasta">modulo-05-condicionais/aula-17-if-algoritmo-de-votos</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
-        <li>Teste com <strong>15, 16, 18, 70 e 71</strong> anos: troque, salve e atualize.</li>
-        <li>Teste também os votos <code>9 x 11</code> e <code>12 x 12</code>.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 5</strong> e clique em <strong>Executar</strong>.</li>
+        <li>Teste com <strong>15, 16, 17, 18, 70 e 71</strong> anos, e com <code>16,5</code>, <code>abc</code>, vazio e <strong>Cancelar</strong>.</li>
+        <li>Teste também os votos <code>9</code> e <code>11</code>, <code>12</code> e <code>12</code>.</li>
       </ol>
     </div>
   </section>
@@ -125,8 +155,9 @@ if (nota &gt;= 6) {
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>3 questões curtas com <code>if</code> e valor padrão.</li>
-        <li>Teste com vários valores.</li>
+        <li>3 questões curtas com <code>if</code> e valor padrão, com perguntas.</li>
+        <li>Valide cada entrada com a forma da aula 17.</li>
+        <li>Teste cada ramo e as fronteiras (75, 100, 200).</li>
       </ul>
   </div>
   <div>
@@ -134,7 +165,8 @@ if (nota &gt;= 6) {
       <ul>
         <li>condição em <code>( )</code>, bloco em <code>{ }</code>;</li>
         <li>variável criada <strong>antes</strong> do <code>if</code>;</li>
-        <li>textos comparados iguais, com acento.</li>
+        <li>textos comparados iguais, com acento;</li>
+        <li>a mensagem de erro vem <strong>depois</strong> do resultado.</li>
       </ul>
   </div>
       </div>
@@ -186,7 +218,7 @@ if (nota &gt;= 6) {
       <h2>Testar os dois caminhos</h2>
     </header>
     <div class="slide-corpo">
-      <p>Com <code>if (nota &gt;= 6)</code>, troque o valor da nota, salve e atualize:</p>
+      <p>Com <code>if (nota &gt;= 6)</code>, digite outra nota e clique em <strong>Executar de novo</strong>:</p>
       <table class="tabela">
         <tr><th><code>nota</code></th><th><code>nota &gt;= 6</code></th><th>Roda o bloco</th><th><code>situacao</code></th></tr>
         <tr><td>5.9</td><td class="nao">false</td><td><code>else</code></td><td>"Reprovado"</td></tr>
@@ -218,9 +250,9 @@ if (nota &gt;= 6) {
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Algo entre o <code>}</code> do <code>if</code> e o <code>else</code><span class="mensagem">Uncaught SyntaxError: Unexpected token 'else'</span></div>
-        <div class="erro-item">Condição no <code>else</code>: <code>else (idade &lt; 16) {</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
-        <div class="erro-item">Variável criada de novo com <code>let</code>: altere a linha que já existe<span class="mensagem">Uncaught SyntaxError: Identifier 'situacaoVoto' has already been declared</span></div>
+        <div class="erro-item">Algo entre o <code>}</code> do <code>if</code> e o <code>else</code><span class="mensagem">SyntaxError: expected expression, got keyword 'else'</span></div>
+        <div class="erro-item">Condição no <code>else</code>: <code>else (idade &lt; 16) {</code><span class="mensagem">SyntaxError: unexpected token: '{'</span></div>
+        <div class="erro-item">Variável criada de novo com <code>let</code>: altere a linha que já existe<span class="mensagem">SyntaxError: redeclaration of let situacaoVoto</span></div>
       </div>
     </div>
   </section>
@@ -233,9 +265,9 @@ if (nota &gt;= 6) {
     <div class="slide-corpo">
       <div class="pasta">modulo-05-condicionais/aula-19-if-e-else</div>
       <ol>
-        <li>O <code>script.js</code> já vem com o algoritmo da aula 17.</li>
+        <li>O <code>script.js</code> já vem com o algoritmo da aula 17, com as perguntas e a validação.</li>
         <li>Faça os passos 1 a 3 da parte <strong>MELHORIAS DA AULA 19</strong>.</li>
-        <li>Teste: idade 15 e 16; <code>votou</code> <code>true</code> e <code>false</code>; votos 14 x 11 e 11 x 14.</li>
+        <li>Teste: idade 15, 16 e <code>abc</code>; <code>votou</code> <code>true</code> e <code>false</code>; votos 14 e 11, 11 e 14, 12 e 12.</li>
       </ol>
     </div>
   </section>
@@ -251,9 +283,9 @@ if (nota &gt;= 6) {
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>4 questões, cada uma com um <code>if</code> e um <code>else</code>.</li>
+        <li>4 questões, cada uma com um <code>if</code> e um <code>else</code>; 3 delas com pergunta.</li>
         <li>Cada resultado numa caixa da página.</li>
-        <li>Teste os <strong>dois caminhos</strong> de cada questão.</li>
+        <li>Teste os <strong>dois caminhos</strong> de cada questão e as entradas inválidas.</li>
       </ul>
   </div>
   <div>
@@ -363,8 +395,8 @@ if (nota &gt;= 6) {
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Chave fechada no lugar errado antes do <code>else if</code><span class="mensagem">Uncaught SyntaxError: Unexpected token 'else'</span></div>
-        <div class="erro-item"><code>elseif</code> ou <code>else If</code>: são duas palavras, minúsculas<span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
+        <div class="erro-item">Chave fechada no lugar errado antes do <code>else if</code><span class="mensagem">SyntaxError: expected expression, got keyword 'else'</span></div>
+        <div class="erro-item"><code>elseif</code> junto: são duas palavras, minúsculas<span class="mensagem">SyntaxError: unexpected token: '{'</span></div>
         <div class="erro-item"><code>dia === 1 || 7</code> vale para qualquer dia: cada lado precisa de comparação completa.</div>
       </div>
     </div>
@@ -378,9 +410,9 @@ if (nota &gt;= 6) {
     <div class="slide-corpo">
       <div class="pasta">modulo-05-condicionais/aula-21-else-if-dias-semana</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
-        <li>Teste com os dias <strong>1, 3, 7 e 9</strong>.</li>
-        <li>Teste os votos 14 x 11, 9 x 11 e 12 x 12.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong> e clique em <strong>Executar</strong>.</li>
+        <li>Teste os dias <strong>1, 2, 6, 7, 0 e 8</strong> e as entradas <code>3,5</code>, <code>abc</code>, vazio e <strong>Cancelar</strong>.</li>
+        <li>Teste os votos 14 e 11, 9 e 11, 12 e 12.</li>
       </ol>
     </div>
   </section>
@@ -396,9 +428,9 @@ if (nota &gt;= 6) {
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>3 questões com faixas de valores.</li>
+        <li>3 questões com faixas de valores, cada uma com pergunta.</li>
         <li>Cada resultado numa caixa da página.</li>
-        <li>Teste um valor de cada faixa.</li>
+        <li>Teste um valor de cada faixa e as <strong>fronteiras</strong>.</li>
       </ul>
   </div>
   <div>
@@ -407,7 +439,8 @@ if (nota &gt;= 6) {
         <li>a ordem das condições (de cima para baixo);</li>
         <li>valores na <strong>fronteira</strong> de cada faixa;</li>
         <li>o último caso no <code>else</code>, sem condição;</li>
-        <li>contas como nas aulas anteriores.</li>
+        <li>contas como nas aulas anteriores;</li>
+        <li>a validação da aula 17, com a mensagem por último.</li>
       </ul>
   </div>
       </div>
@@ -544,8 +577,8 @@ if (nota &gt;= 6) {
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item">Aparece o dia seguinte, ou sempre "Dia inválido": faltou um <code>break</code>.</div>
-        <div class="erro-item">Faltaram os dois-pontos (o certo é <code>case 3:</code>)<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'nomeDia'</span></div>
-        <div class="erro-item">Sempre cai no <code>default</code>: a variável é texto e o <code>case</code> é número, ou o contrário.</div>
+        <div class="erro-item">Faltaram os dois-pontos (o certo é <code>case 3:</code>)<span class="mensagem">SyntaxError: missing : after case label</span></div>
+        <div class="erro-item">Sempre cai no <code>default</code>: a variável é texto (faltou o <code>Number()</code>) e o <code>case</code> é número.</div>
       </div>
     </div>
   </section>
@@ -558,9 +591,9 @@ if (nota &gt;= 6) {
     <div class="slide-corpo">
       <div class="pasta">modulo-05-condicionais/aula-23-switch-dias-semana</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
-        <li>No passo 2, apague o <code>break</code> de propósito e observe. Depois ponha de volta.</li>
-        <li>Teste com os dias <strong>1, 3, 4, 5, 7 e 0</strong>.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 5</strong> e clique em <strong>Executar</strong>.</li>
+        <li>No passo 2, digite 4, apague o <code>break</code> de propósito e observe. Depois ponha de volta.</li>
+        <li>Teste os dias <strong>1 a 7, 0 e 8</strong> e as entradas <code>3,5</code>, <code>abc</code>, vazio e <strong>Cancelar</strong>.</li>
       </ol>
     </div>
   </section>
@@ -576,9 +609,9 @@ if (nota &gt;= 6) {
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>3 questões com <code>switch</code>, inclusive com textos e com cases juntos.</li>
+        <li>3 questões com <code>switch</code>, inclusive com textos e com cases juntos, cada uma com pergunta.</li>
         <li>Cada resultado numa caixa da página.</li>
-        <li>Teste todos os valores, também os inválidos.</li>
+        <li>Teste todos os valores, as fronteiras dos meses e as entradas inválidas.</li>
       </ul>
   </div>
   <div>
@@ -587,7 +620,8 @@ if (nota &gt;= 6) {
         <li><code>break</code> no fim de cada <code>case</code> (menos os juntados de propósito);</li>
         <li>um <code>default</code> em cada <code>switch</code>;</li>
         <li>o tipo do <code>case</code> igual ao da variável;</li>
-        <li>texto no <code>case</code> entre aspas.</li>
+        <li>texto no <code>case</code> entre aspas;</li>
+        <li>o <code>Number()</code> nas perguntas de número.</li>
       </ul>
   </div>
       </div>
@@ -621,6 +655,7 @@ if (nota &gt;= 6) {
         <li><code>else</code>: o outro caminho, sem condição.</li>
         <li><code>else if</code>: várias condições; para no primeiro <code>true</code>.</li>
         <li><code>switch</code>: valores exatos, com <code>break</code> e <code>default</code>.</li>
+        <li>Valide o que foi digitado: a mesma forma da aula 17, mensagem de erro por último.</li>
         <li>Teste todos os caminhos e os valores de fronteira.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> repetição (<code>while</code> e <code>for</code>): o programa repete uma tarefa sem copiar código.</p>

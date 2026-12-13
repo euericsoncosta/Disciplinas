@@ -83,7 +83,7 @@
 let aprovado = nota &gt;= 6;
 document.getElementById("resultado").textContent = `Aprovado: ${aprovado}`;</code></pre>
       <div class="saida"><span class="saida-titulo">Caixa resultado, na página</span>Aprovado: true</div>
-      <p class="suave">Troque <code>nota</code> para <code>5</code>, salve e atualize: a caixa muda sozinha para <code>Aprovado: false</code>.</p>
+      <p class="suave">Troque <code>nota</code> para <code>5</code>, salve e clique em <strong>Executar de novo</strong>: a caixa muda sozinha para <code>Aprovado: false</code>.</p>
     </div>
   </section>
 
@@ -94,10 +94,10 @@ document.getElementById("resultado").textContent = `Aprovado: ${aprovado}`;</cod
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item"><code>=&lt;</code> no lugar de <code>&lt;=</code> (o igual vem <strong>depois</strong>)<span class="mensagem">Uncaught SyntaxError: Unexpected token '&lt;'</span></div>
+        <div class="erro-item"><code>=&lt;</code> no lugar de <code>&lt;=</code> (o igual vem <strong>depois</strong>)<span class="mensagem">SyntaxError: expected expression, got '&lt;'</span></div>
         <div class="erro-item"><code>=&gt;</code> no lugar de <code>&gt;=</code>: aparece um texto estranho na caixa, sem erro.</div>
         <div class="erro-item"><code>=</code> no lugar de <code>===</code>: o resultado não é <code>true</code>/<code>false</code>.</div>
-        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+        <div class="erro-item"><code>id</code> que não existe na página<span class="mensagem">TypeError: can't access property "textContent", document.getElementById(...) is null</span></div>
       </div>
     </div>
   </section>
@@ -110,8 +110,8 @@ document.getElementById("resultado").textContent = `Aprovado: ${aprovado}`;</cod
     <div class="slide-corpo">
       <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-13-operadores-de-comparacao</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, com interpolação e as variáveis.</li>
-        <li>No passo 5, <strong>teste</strong>: troque os valores, salve e atualize.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, com interpolação e as variáveis, clicando em <strong>Executar</strong> a cada passo.</li>
+        <li>No passo 5, <strong>teste</strong>: troque os valores, salve e clique em <strong>Executar de novo</strong>. Os valores ficam no código de propósito.</li>
         <li>Confira cada caixa com a tabela do README.</li>
       </ol>
     </div>
@@ -196,7 +196,7 @@ let aprovado = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75;</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Um lado incompleto: <code>nota &gt;= 6 &amp;&amp; &gt;= 75</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '&gt;='</span></div>
+        <div class="erro-item">Um lado incompleto: <code>nota &gt;= 6 &amp;&amp; &gt;= 75</code><span class="mensagem">SyntaxError: expected expression, got '&gt;='</span></div>
         <div class="erro-item">Aparece <code>0</code> ou <code>1</code>: foi usado um <code>&amp;</code> só (ou um <code>|</code> só).</div>
         <div class="erro-item">Resultado ao contrário do esperado: troca entre <code>&amp;&amp;</code> e <code>||</code>. Leia em voz alta: "nota boa <strong>E</strong> frequência boa".</div>
       </div>
@@ -211,8 +211,8 @@ let aprovado = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75;</code></pre>
     <div class="slide-corpo">
       <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-14-operadores-logicos</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
-        <li>No passo 1, troque <code>a</code> e <code>b</code> e confira as quatro linhas da tabela verdade.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>, clicando em <strong>Executar</strong> a cada passo.</li>
+        <li>No passo 1, troque <code>a</code> e <code>b</code>, clique em <strong>Executar de novo</strong> e confira as quatro linhas da tabela verdade.</li>
         <li>No passo 5, teste os casos indicados no README.</li>
       </ol>
     </div>
@@ -253,11 +253,12 @@ let aprovado = nota &gt;= 6 &amp;&amp; frequencia &gt;= 75;</code></pre>
       <h2>Ternário na prática</h2>
     </header>
     <div class="slide-corpo">
-      <pre data-aula="15" data-lingua="js"><code>let idade = 16;
+      <pre class="miudo" data-aula="15" data-lingua="js"><code>let idade = Number(prompt("Digite sua idade em anos (exemplo 16):", "16"));
 let mensagem = idade &gt;= 16 ? "Pode votar" : "Ainda não pode votar";
 document.getElementById("resultado").textContent = mensagem;</code></pre>
-      <div class="saida"><span class="saida-titulo">Caixa resultado, na página</span>Pode votar</div>
+      <div class="saida"><span class="saida-titulo">Caixa resultado, com OK na janela (idade 16)</span>Pode votar</div>
       <ul>
+        <li>A idade vem de uma janela de pergunta; <code>Number()</code> converte o texto em número.</li>
         <li>Com lógicos: <code>nota &gt;= 6 &amp;&amp; frequencia &gt;= 75 ? "Aprovado" : "Reprovado"</code></li>
         <li>Par ou ímpar: <code>numero % 2 === 0 ? "par" : "ímpar"</code></li>
       </ul>
@@ -271,8 +272,8 @@ document.getElementById("resultado").textContent = mensagem;</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Faltou a parte do <code>:</code> (o valor para o caso falso)<span class="mensagem">Uncaught SyntaxError: Unexpected token ';'</span></div>
-        <div class="erro-item">Sempre o mesmo texto, para qualquer valor: <code>=</code> no lugar de <code>===</code> na condição.</div>
+        <div class="erro-item">Faltou a parte do <code>:</code> (o valor para o caso falso)<span class="mensagem">SyntaxError: missing : in conditional expression</span></div>
+        <div class="erro-item">Idade <code>16,5</code> (vírgula), vazia ou Cancelar: sempre <code>Ainda não pode votar</code>, <strong>sem erro</strong> (<code>NaN</code> ou <code>0</code>). Validar é no <code>if</code>, na aula 17.</div>
         <div class="erro-item"><code>48 é ímpar</code>: condição invertida ou os dois valores trocados de lugar.</div>
       </div>
     </div>
@@ -286,8 +287,8 @@ document.getElementById("resultado").textContent = mensagem;</code></pre>
     <div class="slide-corpo">
       <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-15-ternario</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
-        <li>No passo 5, teste cada caso trocando o valor da variável.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>: nos passos 1, 2 e 3 abrem janelas de pergunta (<strong>OK</strong> aceita o valor sugerido).</li>
+        <li>No passo 5, teste cada caso: clique em <strong>Executar de novo</strong> e digite outros valores.</li>
         <li>Confira com a tabela do README: as caixas mudam com os valores.</li>
       </ol>
     </div>
@@ -301,9 +302,9 @@ document.getElementById("resultado").textContent = mensagem;</code></pre>
     <div class="slide-corpo">
       <div class="pasta">modulo-04-comparacao-logicos-ternario/aula-16-atividade-e-correcao</div>
       <ul>
-        <li>Metade da aula: 5 questões curtas, cada resultado numa caixa da página.</li>
+        <li>Metade da aula: 5 questões curtas, cada resultado numa caixa da página. Três perguntam um valor numa janela.</li>
         <li>Comparações com <code>===</code>, lógicos com comparações completas e ternário com as três partes.</li>
-        <li>Ao terminar, <strong>teste</strong>: troque os valores e confira se as caixas mudam.</li>
+        <li>Ao terminar, <strong>teste</strong>: clique em <strong>Executar de novo</strong>, digite outros valores e confira se as caixas mudam.</li>
         <li>Na outra metade: correção no projetor.</li>
       </ul>
     </div>
@@ -320,6 +321,7 @@ document.getElementById("resultado").textContent = mensagem;</code></pre>
         <li>cada lado do <code>&amp;&amp;</code> e do <code>||</code> é uma comparação completa;</li>
         <li>ternário com condição, <code>?</code> valor e <code>:</code> valor;</li>
         <li>média calculada com parênteses <strong>antes</strong> de comparar;</li>
+        <li>o que vem do <code>prompt</code> e entra numa conta ou comparação de número passou por <code>Number()</code>;</li>
         <li>o resultado vem da comparação, não escrito à mão: trocou o valor, a caixa muda.</li>
       </ul>
     </div>
@@ -336,7 +338,7 @@ document.getElementById("resultado").textContent = mensagem;</code></pre>
         <li>Use <code>===</code> e <code>!==</code>; <code>=</code> guarda, <code>===</code> compara.</li>
         <li><code>&amp;&amp;</code>: os dois lados <code>true</code>. <code>||</code>: pelo menos um. <code>!</code>: inverte.</li>
         <li>Ternário: <code>condição ? valorSeVerdadeiro : valorSeFalso</code>.</li>
-        <li>Teste sempre trocando os valores das variáveis.</li>
+        <li>Teste sempre clicando em <strong>Executar de novo</strong> com outros valores.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> condicionais (<code>if</code>, <code>else</code>, <code>else if</code> e <code>switch</code>).</p>
     </div>

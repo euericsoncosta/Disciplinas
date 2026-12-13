@@ -9,7 +9,7 @@ Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../au
 1. Abra a sua pasta `aula-07-atividade` no VS Code e o `index.html` no navegador, com o console aberto.
 2. Vamos resolver cada questão juntos, no projetor.
 3. Compare com o seu `script.js` e corrija o que for preciso.
-4. Salve e atualize a página: o console deve mostrar todas as respostas e nenhuma mensagem vermelha.
+4. Salve e clique em **Executar**: o console deve mostrar todas as respostas e nenhuma mensagem vermelha.
 
 ## Confira no seu código
 
@@ -21,7 +21,7 @@ Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../au
 - [ ] Na concatenação, os espaços estão dentro das aspas.
 - [ ] Na interpolação, o texto está entre **crases**, e cada variável dentro de `${ }`.
 - [ ] Nas contas, foram usados os nomes das variáveis, não os números.
-- [ ] O arquivo foi salvo antes de atualizar a página.
+- [ ] O arquivo foi salvo antes de clicar em Executar.
 
 ## Erros mais comuns
 
@@ -36,6 +36,6 @@ Esta aula é a correção da **[Aula 07 – Atividade: variáveis e tipos](../au
 | O console mostra `null` no lugar do nome, da turma ou da cidade | Você clicou em **Cancelar**: sem resposta, o `prompt` devolve `null`. |
 | `${nome}` aparece escrito no console | Foram usadas aspas no lugar das crases. |
 | `Aluno:Maria` sem espaço | Faltou o espaço dentro das aspas na concatenação. |
-| Nada mudou na tela | O arquivo não foi salvo ou a página não foi atualizada. |
+| Nada mudou na tela | O arquivo não foi salvo ou o botão Executar não foi clicado de novo. |
 
 Próximo módulo: operadores matemáticos e saída no HTML.

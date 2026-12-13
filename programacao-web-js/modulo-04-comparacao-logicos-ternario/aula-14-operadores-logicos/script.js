@@ -3,7 +3,7 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -15,7 +15,7 @@
 //    Caixa "ouLogico", formato:  true || false = true
 //    Caixa "naoLogico", formato: !true = false
 //    Depois troque a e b para as quatro combinações da tabela da página
-//    (true/true, true/false, false/true, false/false) e confira cada linha.
+//    (true/true, true/false, false/true, false/false), clique em Executar de novo e confira cada linha.
 
 
 // 2. Aprovação: o aluno é aprovado se tiver nota maior ou igual a 6 E frequência maior ou igual a 75.

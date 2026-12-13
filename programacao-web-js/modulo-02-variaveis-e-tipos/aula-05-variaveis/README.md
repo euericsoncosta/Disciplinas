@@ -30,9 +30,14 @@ console.log(escola);              // EEEP
 ## Passo a passo
 
 1. Abra a pasta `aula-05-variaveis` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**).
-2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e atualizando (`F5`) a cada passo. Nos passos 1 e 4 uma janela de pergunta aparece: clique em **OK** para aceitar o valor sugerido ou apague e digite o seu.
+2. No `script.js`, faça os passos 1 a 7, salvando (`Ctrl + S`) e clicando em **Executar** a cada passo. Nos passos 1 e 4 uma janela de pergunta aparece: clique em **OK** para aceitar o valor sugerido ou apague e digite o seu.
 3. No passo 5 o erro é **de propósito**: leia a mensagem e depois desative a linha com `//`.
 4. A idade fica escrita no código (passos 2 e 3) porque vamos fazer uma conta com ela; o que vem do `prompt` é sempre texto, e a aula 06 mostra isso.
+
+> **Novo a partir desta aula:** o programa não roda mais quando a página abre. Ele roda quando você clica em **Executar**, no alto da página; depois o botão passa a dizer **Executar de novo**, para você testar outro valor. Como esse botão funciona você vai entender no módulo de funções e no de eventos.
+
+- O botão **Executar** recarrega a página e roda o programa; depois do clique, o endereço da página passa a terminar com `#executar` (conferir na tela).
+- O console é limpo a cada execução, então você só vê as mensagens da última (conferir no laboratório).
 
 ## Resultado esperado no console
 

@@ -12,19 +12,25 @@
     <h1>Aula 16 · Atividade e correção: comparação, lógicos e ternário</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Resolva cada questão no <code>script.js</code>, logo abaixo do comentário com o mesmo número. Use variáveis, operadores de comparação, lógicos e o ternário (aulas 13 a 15).</p>
+      <p>Resolva cada questão no <code>script.js</code>, logo abaixo do comentário com o mesmo número. Use variáveis, operadores de comparação, lógicos e o ternário (aulas 13 a 15). Três questões perguntam um valor numa janela.</p>
       <ol>
-        <li><strong>Senha:</strong> crie <code>senhaDigitada</code> e <code>senhaCorreta</code>, as duas com <code>"horizonte2026"</code>. Mostre se são iguais (use <code>===</code>). Caixa <code>senha</code>, formato <code>Senha correta: ...</code></li>
+        <li><strong>Senha:</strong> crie <code>senhaCorreta</code> com <code>"horizonte2026"</code> e <code>senhaDigitada</code> com o que a pessoa digitar (pergunta <code>"Digite a senha:"</code>, valor sugerido <code>"horizonte2026"</code>). Mostre se são iguais (use <code>===</code>). Caixa <code>senha</code>, formato <code>Senha correta: ...</code></li>
         <li><strong>== e ===:</strong> crie <code>idadeTexto</code> com <code>"16"</code> (texto) e <code>idadeNumero</code> com <code>16</code> (número). Compare as duas com <code>==</code> e com <code>===</code>. Caixa <code>comparacao</code>, formato <code>Com ==: ... | Com ===: ...</code></li>
-        <li><strong>Estágio:</strong> pode fazer estágio quem tem 16 anos ou mais <strong>e</strong> está cursando Informática. Crie <code>idade</code> (17) e <code>cursandoInformatica</code> (<code>true</code>). Caixa <code>estagio</code>, formato <code>Pode fazer estágio: ...</code></li>
-        <li><strong>Resultado da média:</strong> notas 6 e 7. Calcule a média e use o <strong>ternário</strong>: média 7 ou mais é <code>"Aprovado"</code>; abaixo de 7, <code>"Em recuperação"</code>. Caixa <code>resultado</code>, formato <code>Média ...: ...</code></li>
+        <li><strong>Estágio:</strong> pode fazer estágio quem tem 16 anos ou mais <strong>e</strong> está cursando Informática. Pergunte a <code>idade</code> (<code>"Digite sua idade em anos (exemplo 17):"</code>, valor sugerido <code>"17"</code>, convertida com <code>Number()</code>) e crie <code>cursandoInformatica</code> (<code>true</code>). Caixa <code>estagio</code>, formato <code>Pode fazer estágio: ...</code></li>
+        <li><strong>Resultado da média:</strong> pergunte a primeira nota (<code>"Digite a primeira nota (use ponto, exemplo 6):"</code>, valor sugerido <code>"6"</code>, convertida com <code>Number()</code>); a segunda nota é <code>7</code>, escrita no código. Calcule a média e use o <strong>ternário</strong>: média 7 ou mais é <code>"Aprovado"</code>; abaixo de 7, <code>"Em recuperação"</code>. Caixa <code>resultado</code>, formato <code>Média ...: ...</code></li>
         <li><strong>Entrada no laboratório:</strong> entra quem tem crachá <strong>ou</strong> está acompanhado de um professor. Crie <code>temCracha</code> (<code>false</code>) e <code>acompanhadoProfessor</code> (<code>true</code>). Use o <strong>ternário</strong> para mostrar <code>"Entrada liberada"</code> ou <code>"Entrada negada"</code> na caixa <code>laboratorio</code>.</li>
       </ol>
-      <p>Depois de terminar, <strong>teste</strong>: troque os valores das variáveis e veja se as caixas mudam corretamente.</p>
+      <p>Depois de terminar, <strong>teste</strong>: clique em <strong>Executar de novo</strong> e digite outros valores nas janelas, ou troque os valores escritos no código, e veja se as caixas mudam corretamente.</p>
     </section>
 
     <section class="cartao">
@@ -52,6 +58,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

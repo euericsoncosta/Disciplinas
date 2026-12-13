@@ -4,7 +4,7 @@
 // -------------------------------------------------------------
 // Resolva cada questão logo abaixo do comentário com o mesmo número.
 // O enunciado completo está na página (index.html) e no README.md.
-// Depois de cada questão: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada questão: salve (Ctrl + S) e clique em Executar.
 // =============================================================
 
 

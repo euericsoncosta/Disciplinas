@@ -12,17 +12,23 @@
     <h1>Aula 22 · Atividade e correção: else if</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Use <code>if</code>, <code>else if</code> e <code>else</code> em todas as questões. Mostre cada resultado na caixa indicada.</p>
+      <p>Use <code>if</code>, <code>else if</code> e <code>else</code> em todas as questões. Valide as três entradas com a forma da aula 17 e escreva a mensagem de erro por cima do resultado.</p>
       <ol>
-        <li><strong>Conceito do bimestre:</strong> notas 8 e 9. Calcule a média. Média 9 ou mais é conceito A; 7 ou mais, B; 5 ou mais, C; abaixo de 5, D. Caixa <code>conceitoAluno</code>, formato <code>Média ...: conceito ...</code></li>
-        <li><strong>Faixa de desconto:</strong> compra de 150 reais. Abaixo de 100: 0%; de 100 até menos de 200: 10%; 200 ou mais: 20%. Calcule o valor final. Caixa <code>descontoCompra</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code></li>
-        <li><strong>Classificação do IMC:</strong> peso 73.5 e altura 1.75. Calcule o IMC. Abaixo de 18.5: <code>"Abaixo do peso"</code>; abaixo de 25: <code>"Peso normal"</code>; abaixo de 30: <code>"Sobrepeso"</code>; 30 ou mais: <code>"Obesidade"</code>. Caixa <code>resultadoImc</code>, formato <code>IMC ...: ...</code></li>
+        <li><strong>Conceito do bimestre:</strong> pergunte <code>"Digite a primeira nota (use ponto, exemplo 8):"</code> (sugerido <code>"8"</code>); a segunda nota é 9 e fica no código. Calcule a média. Média 9 ou mais é conceito A; 7 ou mais, B; 5 ou mais, C; abaixo de 5, D. Caixa <code>conceitoAluno</code>, formato <code>Média ...: conceito ...</code>. Entrada inválida: <code>"Nota inválida"</code>.</li>
+        <li><strong>Faixa de desconto:</strong> pergunte <code>"Digite o valor da compra em reais (use ponto, exemplo 150):"</code> (sugerido <code>"150"</code>). Abaixo de 100: 0%; de 100 até menos de 200: 10%; 200 ou mais: 20%. Calcule o valor final. Caixa <code>descontoCompra</code>, formato <code>Desconto: ...% | Valor final: R$ ...</code>. Entrada inválida: <code>"Compra inválida"</code>.</li>
+        <li><strong>Classificação do IMC:</strong> pergunte <code>"Digite o peso em kg (use ponto, exemplo 73.5):"</code> (sugerido <code>"73.5"</code>); a altura é 1.75 e fica no código. Calcule o IMC. Abaixo de 18.5: <code>"Abaixo do peso"</code>; abaixo de 25: <code>"Peso normal"</code>; abaixo de 30: <code>"Sobrepeso"</code>; 30 ou mais: <code>"Obesidade"</code>. Caixa <code>resultadoImc</code>, formato <code>IMC ...: ...</code>. Entrada inválida: <code>"Peso inválido"</code>.</li>
       </ol>
-      <p><strong>Teste:</strong> notas 10 e 9, 5 e 6, 3 e 4; compras de 80 e 250; peso 40.5, 63 e 72 com altura 1.5.</p>
+      <p><strong>Teste:</strong> notas 10, 9, 5, 1 e 0; compras de 80, 99, 100, 200 e 250; pesos 56, 80 e 100; e vírgula, vazio e Cancelar.</p>
     </section>
 
     <section class="cartao">
@@ -44,6 +50,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

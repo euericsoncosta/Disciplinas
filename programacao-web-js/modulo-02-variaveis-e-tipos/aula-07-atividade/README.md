@@ -8,7 +8,7 @@ Atividade sobre as aulas [05](../aula-05-variaveis/) e [06](../aula-06-tipos-pri
 
 1. Abra a pasta `aula-07-atividade` no VS Code e o `index.html` no navegador, com o console aberto (`F12` → aba **Console**). Na questão 1 vão aparecer três janelas de pergunta: aceite o valor sugerido (**OK**) ou digite o seu.
 2. Resolva cada questão no `script.js`, logo abaixo do comentário com o mesmo número.
-3. Salve (`Ctrl + S`) e atualize a página (`F5`) depois de cada questão.
+3. Salve (`Ctrl + S`) e clique em **Executar** depois de cada questão.
 4. Use só o que vimos até agora: `console.log`, `prompt`, `let`, `const`, String, Number, Boolean, `typeof`, concatenação, interpolação e contas com `+`, `-` e `*`.
 
 ## Enunciado

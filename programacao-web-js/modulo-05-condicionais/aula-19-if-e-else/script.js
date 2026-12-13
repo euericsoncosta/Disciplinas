@@ -3,7 +3,7 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -12,10 +12,14 @@
 
 // -------------------------------------------------------------
 // PONTO DE PARTIDA: algoritmo de votos da aula 17 (já funcionando).
-// Abra a página: as três primeiras caixas já aparecem preenchidas.
+// Clique em Executar: as janelas de pergunta aparecem e as três
+// primeiras caixas ficam preenchidas.
 // -------------------------------------------------------------
 
-let idade = 16;
+let respostaIdade = prompt("Digite sua idade em anos (exemplo 16):", "16");
+let idade = Number(respostaIdade);
+let idadeValida = respostaIdade !== null && respostaIdade !== "" && idade >= 0;
+
 let situacaoVoto = "Ainda não pode votar";
 if (idade >= 16) {
   situacaoVoto = "Pode votar";
@@ -37,8 +41,17 @@ if (idade > 70) {
 }
 document.getElementById("tipoEleitor").textContent = tipoVoto;
 
-let votosChapaA = 14;
-let votosChapaB = 11;
+if (!idadeValida) {
+  document.getElementById("situacaoEleitor").textContent = "Idade inválida";
+  document.getElementById("tipoEleitor").textContent = "Idade inválida";
+}
+
+let respostaA = prompt("Digite os votos da Chapa A (exemplo 14):", "14");
+let votosChapaA = Number(respostaA);
+let votosAValidos = respostaA !== null && respostaA !== "" && votosChapaA >= 0;
+let respostaB = prompt("Digite os votos da Chapa B (exemplo 11):", "11");
+let votosChapaB = Number(respostaB);
+let votosBValidos = respostaB !== null && respostaB !== "" && votosChapaB >= 0;
 let resultado = "";
 if (votosChapaA > votosChapaB) {
   resultado = "Chapa A venceu";
@@ -50,6 +63,9 @@ if (votosChapaA === votosChapaB) {
   resultado = "Empate";
 }
 document.getElementById("resultadoGremio").textContent = resultado;
+if (!votosAValidos || !votosBValidos) {
+  document.getElementById("resultadoGremio").textContent = "Votos inválidos";
+}
 
 
 // -------------------------------------------------------------
@@ -63,7 +79,7 @@ document.getElementById("resultadoGremio").textContent = resultado;
 //    O resultado na página deve continuar igual. Teste com 15 e com 16.
 
 
-// 2. Presença na eleição: crie let votou = true;
+// 2. Presença na eleição: crie let votou = true; (este valor fica no código, sem pergunta)
 //    if (votou) → "Presença registrada"
 //    else → "Ausência: justifique em até 60 dias"
 //    Mostre na caixa "presenca".
@@ -74,10 +90,12 @@ document.getElementById("resultadoGremio").textContent = resultado;
 //    if votosChapaA for maior que a metade do total → "Chapa A tem maioria"
 //    else → "Chapa A não tem maioria"
 //    Mostre na caixa "maioria".
+//    Depois, se os votos forem inválidos (if (!votosAValidos || !votosBValidos)),
+//    escreva "Votos inválidos" na caixa "maioria".
 
 
 // 4. Para pensar: tente imaginar a eleição do grêmio com um if e um else só
-//    (Chapa A venceu / Chapa B venceu). O que apareceria com 12 x 12?
+//    (Chapa A venceu / Chapa B venceu). O que apareceria com 12 e 12?
 //    Na aula 21, o else if resolve esse caso. Por enquanto, deixe os três ifs.
 
 

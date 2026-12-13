@@ -366,3 +366,43 @@ button:hover {
 .rodape strong {
   color: var(--texto);
 }
+
+/* Botão "Executar" (aulas 05 a 36). Não é material de estudo. */
+.executar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+  background: var(--cartao);
+  border-bottom: 2px solid var(--borda);
+  padding: 0.6rem 1.4rem;
+}
+
+.executar button {
+  background: var(--primaria);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0.4rem;
+  padding: 0.55rem 1.3rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.executar button:hover {
+  background: #16304f;
+}
+
+.executar p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.executar .executar-console {
+  color: var(--texto);
+  font-weight: 600;
+}
