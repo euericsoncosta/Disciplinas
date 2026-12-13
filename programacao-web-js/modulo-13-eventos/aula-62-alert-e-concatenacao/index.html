@@ -26,6 +26,11 @@ alert(`Aluno: ${nome} | Turma: ${turma}`);       // interpolação</code></pre>
     </section>
 
     <section class="cartao">
+      <h2>O alert é parente do prompt</h2>
+      <p>Você usa o <code>prompt</code> desde a aula 05. O <code>alert</code> é do mesmo tipo: os dois são <strong>janelas do navegador que travam a página</strong> até você responder. O <code>prompt</code> <strong>pergunta</strong> e devolve a resposta; o <code>alert</code> só <strong>mostra</strong> a mensagem e espera o OK.</p>
+    </section>
+
+    <section class="cartao">
       <h2>O alert trava a página</h2>
       <p>Enquanto a caixa está aberta, a página fica <strong>parada</strong>: o resto do <code>script.js</code> só continua depois do OK, e não dá para clicar em nada na página.</p>
       <p>Por isso o <code>alert</code> é pouco usado em site de verdade: interrompe a pessoa e não dá para mudar a aparência da caixa. Sites mostram mensagens na própria página, como fazemos com <code>textContent</code>. Na aula, ele é ótimo para testar.</p>
@@ -33,7 +38,7 @@ alert(`Aluno: ${nome} | Turma: ${turma}`);       // interpolação</code></pre>
 
     <section class="cartao">
       <h2>Nesta aula, o alert aparece ao abrir a página</h2>
-      <p>Os <code>alert</code> desta aula estão soltos no <code>script.js</code>, então aparecem assim que a página abre (ou com <kbd>F5</kbd>), um depois do outro. É de propósito. Na aula 63, eles passam para dentro de funções e só aparecem com um clique. Dica: depois de testar um passo, comente o <code>alert</code> dele com <code>//</code> para não precisar clicar em OK várias vezes. Se o navegador oferecer, na caixa, a opção de impedir que a página crie mais caixas de diálogo, não marque <strong>(conferir no laboratório)</strong>.</p>
+      <p>Os <code>alert</code> desta aula estão soltos no <code>script.js</code>, então aparecem assim que a página abre (ou com <kbd>F5</kbd>), um depois do outro. É de propósito. Na aula 63, eles passam para dentro de funções e só aparecem com um clique. Dica: depois de testar um passo, comente o <code>alert</code> dele com <code>//</code> para não precisar clicar em OK várias vezes. A partir da segunda caixa seguida, o Firefox oferece uma caixa de seleção para impedir que a página abra mais caixas de diálogo: <strong>não marque</strong> <strong>(conferir na tela)</strong>. Se marcar sem querer, os próximos <code>alert</code> deixam de aparecer: feche a aba e abra o <code>index.html</code> de novo. São só seis caixas, de propósito.</p>
     </section>
 
     <section class="cartao">

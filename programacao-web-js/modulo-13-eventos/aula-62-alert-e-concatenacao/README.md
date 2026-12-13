@@ -27,6 +27,10 @@ alert(`Média de ${nome}: ${(nota1 + nota2) / 2}`);  // interpolação, com cont
 alert("Material da aula:\n- Caderno\n- Caneta");   // \n quebra a linha
 ```
 
+### O alert é parente do prompt
+
+Você usa o `prompt` desde a aula 05. O `alert` é do mesmo tipo: os dois são **janelas do navegador que travam a página** até você responder. O `prompt` **pergunta** e devolve a resposta; o `alert` só **mostra** uma mensagem e espera o **OK**.
+
 ### O alert trava a página
 
 Enquanto a caixa está aberta, a página fica **parada**: o resto do `script.js` só continua depois do **OK**, e não dá para clicar em nada na página. O passo 6 mostra isso: a caixa `depoisDoAlert` só é preenchida depois que você clica em OK.
@@ -39,7 +43,9 @@ Por isso o `alert` é **pouco usado em site de verdade**: interrompe a pessoa, t
 
 Dica: depois de testar um passo, comente o `alert` dele com `//`. Assim você não precisa clicar em OK em todos a cada `F5`.
 
-Quando aparecem várias caixas seguidas, o Chrome pode mostrar, dentro da própria caixa, uma opção para **impedir que a página crie mais caixas de diálogo** **(conferir no laboratório)**. Não marque essa opção. Se marcar sem querer, os próximos `alert` da página deixam de aparecer: feche a aba e abra o `index.html` de novo.
+**A janela no Firefox:** a página fica escurecida e, no meio, aparece uma caixa com o endereço da página no topo, a mensagem e o botão **OK** **(conferir na tela)**. A partir da segunda caixa seguida, o Firefox acrescenta, abaixo da mensagem, uma caixa de seleção para **impedir que a página abra mais caixas de diálogo** (no Firefox em inglês, o texto é "Don't allow this site to prompt you again") **(conferir na tela)**. **Não marque essa opção.** Se marcar sem querer, os próximos `alert` da página deixam de aparecer e o programa continua sem eles: feche a aba e abra o `index.html` de novo.
+
+O exemplo desta aula tem **só seis caixas**, de propósito: é um número pequeno, para você não ficar clicando em OK à toa.
 
 ## Passo a passo
 
@@ -70,8 +76,8 @@ Ao abrir a página (com todos os passos feitos), aparecem estas caixas de alert,
 | O que acontece | O que costuma ser |
 |---|---|
 | Com `alert("Nota:", nota1)`, a caixa mostra só `Nota:` | O `alert` mostra só o **primeiro** valor; o que vem depois da vírgula é ignorado. Junte com `+` ou com `${ }`. |
-| Console: `Uncaught ReferenceError: Alert is not defined` | `Alert` com A maiúsculo. O certo é `alert`, tudo minúsculo. |
-| Console: `Uncaught SyntaxError: Invalid or unexpected token` | Faltou fechar as aspas do texto. |
+| Console: `ReferenceError: Alert is not defined` | `Alert` com A maiúsculo. O certo é `alert`, tudo minúsculo. |
+| Console: `SyntaxError: "" string literal contains an unescaped line break` | Faltou fechar as aspas do texto. |
 | A caixa mostra `[object Object]` | Passou um objeto inteiro para o `alert` (aula 54). Mostre os atributos: `aluno.nome`. |
 | A caixa mostra `Média de Ana: (nota1 + nota2) / 2` | A conta ficou fora do `${ }` e virou texto. Coloque a conta **dentro** das chaves. |
 | As caixas aparecem toda vez que atualiza | Correto nesta aula: os `alert` estão soltos no arquivo. Comente os que já testou. |

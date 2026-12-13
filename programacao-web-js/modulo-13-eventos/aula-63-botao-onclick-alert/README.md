@@ -86,8 +86,8 @@ Ao abrir a página: **nenhum** alert.
 | O que acontece | O que costuma ser |
 |---|---|
 | O alert aparece ao abrir a página e o botão não funciona | Parênteses na ligação: `.onclick = mostrarHorario();`. Tire os parênteses. |
-| Console ao abrir: `Uncaught TypeError: Cannot set properties of null (setting 'onclick')` | O id está errado em `getElementById`: o botão não foi encontrado (`null`). Confira o id na página. |
-| Console ao abrir: `Uncaught ReferenceError: mostrarHorarios is not defined` | O nome da função na ligação é diferente do nome na declaração. |
-| Ao clicar em Boas-vindas: `Uncaught ReferenceError: darBoasVindas is not defined` | A função não existe ou tem outro nome: tem de ser igual ao do `onclick` do HTML. |
+| Console ao abrir: `TypeError: can't access property "onclick", document.getElementById(...) is null` | O id está errado em `getElementById`: o botão não foi encontrado (`null`). Confira o id na página. |
+| Console ao abrir: `ReferenceError: mostrarHorarios is not defined` | O nome da função na ligação é diferente do nome na declaração. |
+| Ao clicar em Boas-vindas: `ReferenceError: darBoasVindas is not defined` | A função não existe ou tem outro nome: tem de ser igual ao do `onclick` do HTML. |
 | Clica e nada acontece, sem erro | Escreveu `.onClick` (C maiúsculo) ou colocou o nome da função entre aspas (`= "mostrarHorario"`). O certo é `.onclick = mostrarHorario;`. |
 | `Cliques` fica sempre em 1 | `let cliques = 0;` ficou dentro da função. |

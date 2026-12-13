@@ -50,8 +50,8 @@ Atividade sobre o módulo 13: **eventos** no HTML e pelo JavaScript, **`alert`**
 | Ao abrir a página aparece o alert de fim de jogo | Parênteses na ligação: `.onclick = encerrarJogo();`. |
 | O placar já abre com `1 x 0` e o botão de gol não faz nada | Parênteses na ligação (`= golTimeA();`): a função rodou uma vez ao abrir a página. |
 | O botão não faz nada, sem erro | `.onClick` com C maiúsculo, ou o nome da função entre aspas. |
-| Console ao abrir: `Uncaught TypeError: Cannot set properties of null (setting 'onclick')` | O id do botão está errado no `getElementById`. |
+| Console ao abrir: `TypeError: can't access property "onclick", document.getElementById(...) is null` | O id do botão está errado no `getElementById`. |
 | O placar só aparece depois do primeiro gol | Faltou chamar `atualizarPlacar()` no fim do arquivo. |
 | O placar não muda com o gol, mas o gol conta no fim de jogo | Faltou chamar `atualizarPlacar()` dentro de `golTimeA` e `golTimeB`. |
 | O alert de regras mostra tudo numa linha só | Faltou o `\n` entre as duas linhas. |
-| Ao clicar em Regras: `Uncaught ReferenceError: mostrarRegras is not defined` | A função não existe ou tem nome diferente do `onclick` do HTML. |
+| Ao clicar em Regras: `ReferenceError: mostrarRegras is not defined` | A função não existe ou tem nome diferente do `onclick` do HTML. |

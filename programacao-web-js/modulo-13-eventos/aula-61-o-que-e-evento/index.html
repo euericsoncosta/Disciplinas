@@ -21,6 +21,22 @@
     </section>
 
     <section class="cartao">
+      <h2>O botão "Executar" também era um evento</h2>
+      <p>Nas aulas 05 a 36, o botão <strong>Executar</strong> era um <strong>evento de clique que chama uma função</strong>, como os botões do módulo 08. Você usou um evento sem saber. Versão simplificada e comentada do mecanismo, só para <strong>leitura</strong> (sem exercício):</p>
+<pre><code>// ELEMENTO: o botão que está no topo da página
+let botao = document.getElementById("botaoExecutar");
+
+// FUNÇÃO: o que acontece a cada clique
+function executarDeNovo() {
+  location.hash = "executar";  // anota "executar" no endereço da página
+  location.reload();           // recarrega; ao abrir com "executar" no endereço, roda o script.js
+}
+
+// EVENTO: quando houver um clique no botão, chame a função (aula 63: sem parênteses)
+botao.onclick = executarDeNovo;</code></pre>
+    </section>
+
+    <section class="cartao">
       <h2>Os eventos mais comuns</h2>
       <table>
         <tr><th>Evento</th><th>Atributo no HTML</th><th>Acontece quando…</th></tr>

@@ -66,6 +66,7 @@
         <tr><td><code>onclick</code></td><td>o atributo: "<strong>quando</strong> acontecer o click…"</td></tr>
         <tr><td><code>conferirNome()</code></td><td><strong>o que fazer</strong>: chamar a função, escrita no <code>script.js</code></td></tr>
       </table>
+      <p class="suave">O botão <strong>Executar</strong> das aulas 05 a 36 também era um clique que chama uma função: você usou um evento sem saber (leitura opcional no README).</p>
       <div class="receita"><strong>Ciclo fechado:</strong> no módulo 08, o <code>onclick</code> entrou como receita. Agora ele tem nome e explicação: <strong>quando</strong> clicar neste botão, <strong>chame</strong> a função <code>conferirNome</code>.</div>
     </div>
   </section>
@@ -132,7 +133,7 @@ function curtir() {
       <div class="erros">
         <div class="erro-item">A contagem fica sempre em <code>1</code>: a variável foi criada <strong>dentro</strong> da função.</div>
         <div class="erro-item">A caixa da Cidade não muda enquanto digita: correto, o <code>change</code> só acontece ao sair do campo.</div>
-        <div class="erro-item">A função foi apagada ou o nome mudou<span class="mensagem">Uncaught ReferenceError: curtir is not defined</span></div>
+        <div class="erro-item">A função foi apagada ou o nome mudou<span class="mensagem">ReferenceError: curtir is not defined</span></div>
         <div class="erro-item">Aparece <code>[object HTMLInputElement]</code>: faltou o <code>.value</code> ao ler o campo.</div>
       </div>
     </div>
@@ -184,6 +185,7 @@ alert("Material da aula:\n- Caderno\n- Caneta");   // \n quebra a linha</code></
       <h2>O alert trava a página</h2>
     </header>
     <div class="slide-corpo">
+      <p class="suave">O <code>alert</code> é parente do <code>prompt</code> (aula 05): os dois são janelas que travam a página. O <code>prompt</code> pergunta; o <code>alert</code> só mostra.</p>
       <div class="fluxo">
         <div class="caixa"><code>alert(...)</code>: a caixa abre</div>
         <div class="seta">↓</div>
@@ -208,7 +210,7 @@ alert("Material da aula:\n- Caderno\n- Caneta");   // \n quebra a linha</code></
         <li><strong>De propósito:</strong> os <code>alert</code> desta aula ficam soltos no <code>script.js</code> e aparecem a cada <code>F5</code>, um depois do outro.</li>
         <li>É a única aula em que isso acontece. Na aula 63, eles passam para dentro de funções.</li>
         <li>Dica: depois de testar um passo, comente o <code>alert</code> dele com <code>//</code>.</li>
-        <li>Se o navegador oferecer para impedir novas caixas de diálogo, não aceite. Se aceitar sem querer, feche a aba e abra o <code>index.html</code> de novo.</li>
+        <li>A partir da segunda caixa, o Firefox oferece uma caixa de seleção para impedir novas caixas de diálogo: não marque. Se marcar sem querer, feche a aba e abra o <code>index.html</code> de novo.</li>
       </ul>
     </div>
   </section>
@@ -221,8 +223,8 @@ alert("Material da aula:\n- Caderno\n- Caneta");   // \n quebra a linha</code></
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item">Com <code>alert("Nota:", nota1)</code>, a caixa mostra só <code>Nota:</code>: junte com <code>+</code> ou <code>${ }</code>.</div>
-        <div class="erro-item"><code>Alert</code> com A maiúsculo<span class="mensagem">Uncaught ReferenceError: Alert is not defined</span></div>
-        <div class="erro-item">Faltou fechar as aspas do texto<span class="mensagem">Uncaught SyntaxError: Invalid or unexpected token</span></div>
+        <div class="erro-item"><code>Alert</code> com A maiúsculo<span class="mensagem">ReferenceError: Alert is not defined</span></div>
+        <div class="erro-item">Faltou fechar as aspas do texto<span class="mensagem">SyntaxError: "" string literal contains an unescaped line break</span></div>
         <div class="erro-item">A conta aparece como texto: ficou fora do <code>${ }</code>.</div>
       </div>
     </div>
@@ -295,8 +297,8 @@ document.getElementById("botaoHorario").onclick = mostrarHorario();  // ERRADO</
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">O id está errado em <code>getElementById</code>: o botão não foi encontrado<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'onclick')</span></div>
-        <div class="erro-item">O nome da função na ligação é diferente da declaração<span class="mensagem">Uncaught ReferenceError: mostrarHorarios is not defined</span></div>
+        <div class="erro-item">O id está errado em <code>getElementById</code>: o botão não foi encontrado<span class="mensagem">TypeError: can't access property "onclick", document.getElementById(...) is null</span></div>
+        <div class="erro-item">O nome da função na ligação é diferente da declaração<span class="mensagem">ReferenceError: mostrarHorarios is not defined</span></div>
         <div class="erro-item">Clica e nada acontece, sem erro: <code>.onClick</code> (C maiúsculo) ou o nome entre aspas.</div>
         <div class="erro-item"><code>Cliques</code> fica sempre em 1: o <code>let</code> ficou dentro da função.</div>
       </div>
