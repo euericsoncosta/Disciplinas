@@ -76,12 +76,15 @@ chamada[4]                    // undefined: a posição 4 não existe</code></pr
       <h2>O vetor no console</h2>
     </header>
     <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Console do Firefox</div>
+        <div class="console-linha">Array(4) [ "Mouse", "Teclado", "Monitor", "Headset" ]</div>
+      </div>
       <ul>
-        <li><code>console.log(equipamentos);</code> mostra a <strong>quantidade</strong> de elementos e os elementos, na ordem.</li>
-        <li>Uma setinha ao lado abre o vetor e mostra o <strong>índice</strong> de cada elemento.</li>
-        <li>Um vetor vazio aparece como <code>[]</code>.</li>
+        <li><code>console.log(equipamentos);</code> mostra o tipo com a <strong>quantidade</strong> de elementos e os elementos, na ordem, com aspas duplas.</li>
+        <li>A setinha ▸ abre o vetor e mostra o <strong>índice</strong> de cada elemento. Vetor vazio: <code>Array []</code>.</li>
       </ul>
-      <p class="suave">A aparência exata muda um pouco de um navegador para outro.</p>
+      <p class="suave">A aparência exata pode mudar de uma versão do Firefox para outra.</p>
     </div>
   </section>
 
@@ -92,8 +95,8 @@ chamada[4]                    // undefined: a posição 4 não existe</code></pr
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Faltou a vírgula entre dois elementos: <code>["Mouse" "Teclado"]</code><span class="mensagem">Uncaught SyntaxError: Unexpected string</span></div>
-        <div class="erro-item">Faltaram as aspas num texto: <code>[Mouse, "Teclado"]</code><span class="mensagem">Uncaught ReferenceError: Mouse is not defined</span></div>
+        <div class="erro-item">Faltou a vírgula entre dois elementos: <code>["Mouse" "Teclado"]</code><span class="mensagem">SyntaxError: missing ] after element list</span></div>
+        <div class="erro-item">Faltaram as aspas num texto: <code>[Mouse, "Teclado"]</code><span class="mensagem">ReferenceError: Mouse is not defined</span></div>
         <div class="erro-item">Aparece <code>undefined</code>: posição que não existe.</div>
         <div class="erro-item">Aparece o segundo quando queria o primeiro: o primeiro é <code>[0]</code>.</div>
       </div>
@@ -255,7 +258,7 @@ if (i &lt; lista.length - 1) {
         <div class="erro-item">Sobra uma vírgula no fim (<code>Mouse, Teclado, </code>): junte só quando <code>i &lt; lista.length - 1</code>.</div>
         <div class="erro-item"><code>pop()</code> removeu o primeiro: trocou os métodos (<code>pop</code> tira do fim).</div>
         <div class="erro-item"><code>undefined</code> no lugar do removido: o método foi chamado duas vezes, ou não foi guardado.</div>
-        <div class="erro-item"><code>produtos</code> deixou de ser um vetor<span class="mensagem">Uncaught TypeError: produtos.pop is not a function</span></div>
+        <div class="erro-item"><code>produtos</code> deixou de ser um vetor<span class="mensagem">TypeError: produtos.pop is not a function</span></div>
       </div>
     </div>
   </section>
@@ -270,7 +273,7 @@ if (i &lt; lista.length - 1) {
       <ol>
         <li>O vetor <code>produtos</code> já está no começo do <code>script.js</code>.</li>
         <li>Faça os <strong>passos 1 a 5, na ordem</strong>: cada passo muda o vetor para o seguinte.</li>
-        <li>Use <code>console.log(produtos);</code> depois de cada mudança. Teste com o vetor vazio.</li>
+        <li>Mostre o vetor <strong>dentro de um texto</strong> no console: <code>console.log(`Depois do pop: ${produtos}`);</code>. Teste com o vetor vazio.</li>
       </ol>
     </div>
   </section>

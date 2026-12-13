@@ -32,7 +32,8 @@ produtos.push("Webcam");           // adiciona no FIM</code></pre>
 
     <section class="cartao">
       <h2>Lendo o console</h2>
-      <p>Use <code>console.log(produtos);</code> depois de cada mudança e compare: a quantidade entre parênteses e os elementos mudam a cada passo.</p>
+      <p>Mostre o vetor <strong>dentro de um texto</strong> depois de cada mudança: <code>console.log(`Depois do pop: ${produtos}`);</code>. O console escreve os elementos separados por vírgula, do jeito que estão naquele momento (<code>Mouse,Teclado,HD externo</code>).</p>
+      <p>Atenção: com <code>console.log(produtos);</code> (o vetor sozinho), o Firefox só desenha a linha depois que o programa termina de carregar. Se o vetor mudar nesse meio tempo, <strong>todas</strong> as linhas aparecem com o vetor já mudado, e fica difícil comparar os passos.</p>
     </section>
 
     <section class="cartao">

@@ -48,7 +48,7 @@ for (let i = 0; i < nomes.length; i = i + 1) {
 
 ### Lendo o console
 
-`console.log(nomes);` mostra `(3) ['Ana', 'Bruno', 'Carla']`: a quantidade entre parênteses e os elementos entre colchetes. A setinha ▸ abre o vetor com os índices.
+`console.log(nomes);` mostra `Array(3) [ "Ana", "Bruno", "Carla" ]`: o tipo com a quantidade entre parênteses e os elementos entre colchetes, com aspas duplas. A setinha ▸ abre o vetor com os índices.
 
 ## Passo a passo
 

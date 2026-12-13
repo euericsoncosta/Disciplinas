@@ -47,4 +47,4 @@ Atividade curta (metade da aula) sobre as aulas [49](../aula-49-vetores-elemento
 | Ao clicar, o nome adicionado some no clique seguinte | O vetor foi declarado **dentro** da função: a cada clique, ele é criado de novo com os três nomes. |
 | O nome entra na lista, mas a caixa não muda | Faltou chamar `mostrarChamada()` depois do `push()`. |
 | Ao remover, o aviso diz `undefined saiu da chamada` | O nome foi lido pelo índice **depois** do `shift()`, quando a lista já tinha andado. Guarde numa variável o que o `shift()` devolve. |
-| Ao clicar, o console mostra `Uncaught ReferenceError: adicionarAluno is not defined` | A função não existe ou tem nome diferente do `onclick`. |
+| Ao clicar, o console mostra `ReferenceError: adicionarAluno is not defined` | A função não existe ou tem nome diferente do `onclick`. |

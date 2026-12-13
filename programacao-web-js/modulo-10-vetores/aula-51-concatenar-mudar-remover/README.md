@@ -51,7 +51,15 @@ Vamos precisar do `push()` nas atividades, para acrescentar itens a uma lista.
 
 ### Lendo o console
 
-Use `console.log(produtos);` depois de cada mudança. A quantidade entre parênteses e os elementos mudam a cada passo: `(4) ['Mouse', 'Teclado', 'HD externo', 'Monitor']`, depois `(3) [...]`, e assim por diante.
+Mostre o vetor **dentro de um texto** depois de cada mudança, com o `${ }`:
+
+```js
+console.log(`Depois do pop: ${produtos}`);
+```
+
+O console escreve os elementos separados por vírgula, do jeito que estão **naquele momento**: `Depois do pop: Mouse,Teclado,HD externo`.
+
+> **Por que não `console.log(produtos);`?** O Firefox só desenha o vetor no console depois que o programa termina de carregar. Como o seu programa muda o vetor várias vezes nesse tempo, as linhas de `console.log(produtos);` aparecem **todas com o vetor já mudado** (o do final), e você não consegue comparar um passo com o outro **(conferir na tela)**. Dentro de um texto, cada linha guarda o vetor do momento em que foi escrita.
 
 ## Passo a passo
 
@@ -78,5 +86,5 @@ Com o vetor vazio, o passo 2 cria um vetor com **buracos**: escrever no índice 
 | Sobra uma vírgula no fim (`Mouse, Teclado, `) | O `", "` foi juntado depois de **todos** os elementos. Junte só quando `i < lista.length - 1`. |
 | Aparece `undefined` no lugar do produto removido | O `pop()` ou o `shift()` foi chamado duas vezes, ou não foi guardado numa variável antes de mostrar. |
 | O `pop()` removeu o primeiro | Trocou os métodos: `pop()` tira do **fim**, `shift()` tira do **início**. |
-| Console: `Uncaught TypeError: produtos.pop is not a function` | `produtos` não é um vetor (por exemplo, foi trocado por um texto: `produtos = "Mouse"`). |
+| Console: `TypeError: produtos.pop is not a function` | `produtos` não é um vetor (por exemplo, foi trocado por um texto: `produtos = "Mouse"`). |
 | A lista concatenada mostra `lista vazia` com produtos | A condição do vazio está errada: o certo é `lista.length === 0`. |
