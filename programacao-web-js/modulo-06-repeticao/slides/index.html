@@ -151,9 +151,7 @@ document.getElementById("contagem").textContent = texto;</code></pre>
       <h2>A pergunta vem antes do laço</h2>
     </header>
     <div class="slide-corpo">
-      <pre data-aula="25" data-lingua="js"><code>let quantos = Number(respostaQuantos);
-let quantosValido = respostaQuantos !== null &amp;&amp; respostaQuantos !== ""
-  &amp;&amp; quantos &gt;= 0 &amp;&amp; quantos &lt;= 100;
+      <pre data-aula="25" data-lingua="js"><code><span class="comentario">// quantosValido: resposta conferida (0 a 100)</span>
 if (quantosValido) {
   while (contador &lt;= quantos) {
 <span class="comentario">    // o laço</span>
