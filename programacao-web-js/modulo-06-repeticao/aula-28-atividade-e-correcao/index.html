@@ -12,17 +12,23 @@
     <h1>Aula 28 · Atividade e correção: for</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade e correção</span>
       <h2>Enunciado</h2>
-      <p>Use <code>for</code> em todas as questões.</p>
+      <p>Use <code>for</code> em todas as questões. Nas questões 1 e 3, <strong>pergunte e confira antes do laço</strong>, com o teto da aula 25.</p>
       <ol>
-        <li><strong>Lançamento do foguete da Mostra Científica:</strong> com <code>for</code>, mostre a contagem de 10 até 1, um número por linha, e depois <code>Lançamento!</code>. Caixa <code>regressiva</code>.</li>
-        <li><strong>Números ímpares:</strong> com <code>for</code>, mostre os ímpares de 1 a 30 na mesma linha, separados por espaço. Caixa <code>numerosImpares</code>.</li>
-        <li><strong>Múltiplos de 3:</strong> crie <code>limite</code> com o valor 30. Com <code>for</code> e <code>if</code>, some os números de 1 até o limite que são múltiplos de 3. Caixa <code>somaNumeros</code>, formato <code>Soma dos múltiplos de 3 até ...: ...</code></li>
+        <li><strong>Lançamento do foguete da Mostra Científica:</strong> pergunte <code>"Digite de quanto começa a contagem (de 0 a 100, exemplo 10):"</code> (sugerido <code>"10"</code>) e guarde em <code>inicio</code>. Com <code>for</code>, mostre a contagem de <code>inicio</code> até 1, um número por linha, e depois <code>Lançamento!</code>. Caixa <code>regressiva</code>. Entrada inválida: <code>"Contagem inválida"</code>.</li>
+        <li><strong>Números ímpares:</strong> com <code>for</code>, mostre os ímpares de 1 a 30 (valores escritos no código) na mesma linha, separados por espaço. Caixa <code>numerosImpares</code>.</li>
+        <li><strong>Múltiplos de 3:</strong> pergunte <code>"Digite o limite da soma (de 0 a 100, exemplo 30):"</code> (sugerido <code>"30"</code>) e guarde em <code>limite</code>. Com <code>for</code> e <code>if</code>, some os números de 1 até o limite que são múltiplos de 3. Caixa <code>somaNumeros</code>, formato <code>Soma dos múltiplos de 3 até ...: ...</code>. Entrada inválida: <code>"Limite inválido"</code>.</li>
       </ol>
-      <p><strong>Teste:</strong> na questão 3, troque o limite para 15.</p>
+      <p><strong>Teste:</strong> na questão 1, início 10, 1, 0 e 101; na questão 3, limite 30, 15, 2, 0 e 101; e vírgula, vazio e Cancelar.</p>
     </section>
 
     <section class="cartao">
@@ -44,6 +50,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

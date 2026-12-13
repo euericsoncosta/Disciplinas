@@ -12,6 +12,12 @@
     <h1>Aula 25 · while: criando um contador</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Aula</span>
@@ -41,11 +47,17 @@ document.getElementById("contagem").textContent = texto;</code></pre>
     </section>
 
     <section class="cartao">
+      <h2>A pergunta vem antes do laço</h2>
+      <p>Quando o limite do laço vem do <code>prompt</code>, <strong>pergunte antes</strong> e confira antes: o laço só roda se a resposta for válida.</p>
+      <p>A validação ganha um <strong>teto</strong> (<code>&amp;&amp; numero &lt;= 100</code>): sem ele, alguém digitando <code>1000000</code> faria o laço montar um texto gigante e a aba travar. Por isso, nos laços, a conferência vem <strong>antes</strong> do laço: <code>if (valido) { laço } else { aviso }</code>.</p>
+    </section>
+
+    <section class="cartao">
       <h2>Cuidado: laço infinito</h2>
       <p>Se a condição do <code>while</code> <strong>nunca</strong> ficar <code>false</code>, o laço não termina. Isso é um <strong>laço infinito</strong>.</p>
       <ul>
-        <li><strong>Como reconhecer:</strong> a página fica em branco ou "carregando", não responde a cliques e o navegador pode avisar que a página está lenta.</li>
-        <li><strong>Como sair:</strong> feche a aba (<kbd>Ctrl</kbd> + <kbd>W</kbd>). Antes de abrir de novo, <strong>conserte o código</strong> no VS Code e salve.</li>
+        <li><strong>Como reconhecer:</strong> a página <strong>para de responder</strong> (não rola e não clica), o computador esquenta e o ventilador acelera. O Firefox pode mostrar um aviso de que a página está deixando o navegador lento.</li>
+        <li><strong>Como sair:</strong> feche a aba (<kbd>Ctrl</kbd> + <kbd>W</kbd>); se o Firefox mostrar o aviso de página lenta, escolha <strong>parar</strong> a página. Antes de abrir de novo, <strong>conserte o código</strong> no VS Code e salve.</li>
         <li><strong>Causa mais comum:</strong> esquecer de mudar o contador dentro do laço.</li>
       </ul>
     </section>
@@ -54,9 +66,9 @@ document.getElementById("contagem").textContent = texto;</code></pre>
       <h2>O que fazer</h2>
       <ol>
         <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
-        <li>Siga os comentários numerados de 1 a 4.</li>
-        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
-        <li><strong>Teste:</strong> troque os valores das variáveis, salve e atualize de novo.</li>
+        <li>Siga os comentários numerados de 1 a 5.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em <strong>Executar</strong>. Uma janela de pergunta aparece: <strong>OK</strong> aceita o valor sugerido, ou apague e digite o seu.</li>
+        <li><strong>Teste:</strong> clique em <strong>Executar de novo</strong> e digite outros valores (a lista de valores a testar está no roteiro).</li>
       </ol>
     </section>
 
@@ -64,7 +76,7 @@ document.getElementById("contagem").textContent = texto;</code></pre>
       <h2>Resultados</h2>
       <p>Para mostrar um valor em uma caixa: <code>document.getElementById("id").textContent = valor;</code></p>
 
-      <p><strong>Passo 1 · Contador de 1 a 10</strong> (id: <code>contagem</code>)</p>
+      <p><strong>Passo 1 · Contagem</strong> (id: <code>contagem</code>)</p>
       <p id="contagem" class="saida"></p>
 
       <p><strong>Passo 2 · Contagem regressiva</strong> (id: <code>contagemRegressiva</code>)</p>
@@ -72,6 +84,9 @@ document.getElementById("contagem").textContent = texto;</code></pre>
 
       <p><strong>Passo 3 · Soma</strong> (id: <code>somaNumeros</code>)</p>
       <p id="somaNumeros" class="saida"></p>
+
+      <p><strong>Passo 4 · Convidados</strong> (id: <code>listaConvidados</code>)</p>
+      <p id="listaConvidados" class="saida"></p>
     </section>
   </main>
 
@@ -79,6 +94,25 @@ document.getElementById("contagem").textContent = texto;</code></pre>
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

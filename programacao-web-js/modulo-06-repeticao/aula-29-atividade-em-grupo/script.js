@@ -5,6 +5,7 @@
 // Resolvam cada parte logo abaixo do comentário com o mesmo número.
 // O enunciado completo está na página (index.html) e no README.md.
 // Troquem de papel (piloto, navegador, testador) a cada parte.
+// Depois de cada parte: salvem (Ctrl + S) e cliquem em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -14,8 +15,15 @@
 //
 
 
-// PARTE 1 · À vista: produto "Notebook", preco 2400, numeroParcelas 6.
-//   À vista: 10% de desconto. Caixa "aVista", formato "Notebook à vista: R$ ..."
+// ENTRADAS: três perguntas, cada uma com a sua conferência (a forma das aulas 17 a 25):
+//   "Digite o nome do produto (exemplo Notebook):", sugerido "Notebook"   → produto
+//   "Digite o preço em reais (use ponto, exemplo 2400):", sugerido "2400"   → preco (mínimo 1)
+//   "Digite o número de parcelas (exemplo 6):", sugerido "6"   → numeroParcelas (mínimo 1)
+//   Se alguma for inválida, as quatro caixas mostram "Dados inválidos" e nada é calculado:
+//   use if (todas as respostas válidas) { partes 1 a 4 } else { "Dados inválidos" nas quatro caixas }.
+
+
+// PARTE 1 · À vista: 10% de desconto. Caixa "aVista", formato "Notebook à vista: R$ ..."
 
 
 // PARTE 2 · Condição: até 3 parcelas sem juros; de 4 a 10, 5% de juros sobre o preço;
@@ -33,4 +41,4 @@
 //   (Com mais de 10 parcelas, esta caixa fica vazia.)
 
 
-// TESTES: 6, 3, 10 e 12 parcelas; outro produto e outro preço.
+// TESTES: as 12 linhas da tabela do README.md.

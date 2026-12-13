@@ -5,6 +5,7 @@
 // Resolvam cada parte logo abaixo do comentário com o mesmo número.
 // O enunciado completo está na página (index.html) e no README.md.
 // Troquem de papel (piloto, navegador, testador) a cada parte.
+// Depois de cada parte: salvem (Ctrl + S) e cliquem em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -14,8 +15,16 @@
 //
 
 
-// PARTE 1 · Resumo: nome "Ana", nota1 5, nota2 6, nota3 4, totalAulas 80, faltas 12.
-//   Média e frequência em % (aulas assistidas / total * 100).
+// ENTRADAS: nome "Ana", totalAulas 80 e faltas 12 ficam no código.
+//   Três perguntas, cada uma com a sua conferência (a forma das aulas 17 a 25, de 0 a 10):
+//   "Digite a primeira nota (use ponto, exemplo 5):", sugerido "5"   → nota1
+//   "Digite a segunda nota (use ponto, exemplo 6):", sugerido "6"   → nota2
+//   "Digite a terceira nota (use ponto, exemplo 4):", sugerido "4"   → nota3
+//   Se alguma for inválida, as quatro caixas mostram "Dados inválidos" e nada é calculado:
+//   use if (todas as notas válidas) { partes 1 a 4 } else { "Dados inválidos" nas quatro caixas }.
+
+
+// PARTE 1 · Resumo: média e frequência em % (aulas assistidas / total * 100).
 //   Caixa "resumo", formato "Ana: média ... | frequência ...%"
 
 
@@ -34,4 +43,4 @@
 //   Caixa "cronogramaEstudos". Sem atividades extras: "Sem atividades extras".
 
 
-// TESTES: notas 5, 6, 4 (12 faltas); 8, 7, 9; 8, 7, 9 com 30 faltas; 2, 3, 4; 6, 7, 6.5; outro aluno.
+// TESTES: as 13 linhas da tabela do README.md.

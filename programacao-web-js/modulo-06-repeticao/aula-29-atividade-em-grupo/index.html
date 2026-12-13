@@ -12,34 +12,34 @@
     <h1>Aula 29 · Atividade em grupo: simulador de parcelamento</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Atividade em grupo</span>
       <h2>Miniproblema: simulador de parcelamento</h2>
       <p>Uma loja de informática de Horizonte quer uma página que simule a compra de um notebook: preço à vista, total parcelado, valor de cada parcela e quanto o cliente paga a mais ao parcelar.</p>
-      <p>Vocês vão juntar tudo o que viram até aqui: variáveis, operadores, condicionais e repetição.</p>
+      <p>Vocês vão juntar tudo o que viram até aqui: variáveis, operadores, condicionais, repetição e a conferência do que foi digitado.</p>
     </section>
 
     <section class="cartao">
       <h2>Enunciado</h2>
       <ol>
-        <li><strong>Parte 1 · À vista (variáveis e operadores):</strong> crie <code>produto</code> (<code>"Notebook"</code>), <code>preco</code> (2400) e <code>numeroParcelas</code> (6). À vista, a loja dá 10% de desconto. Caixa <code>aVista</code>, formato <code>Notebook à vista: R$ ...</code></li>
+        <li><strong>Entradas:</strong> pergunte <code>"Digite o nome do produto (exemplo Notebook):"</code> (sugerido <code>"Notebook"</code>) em <code>produto</code>; <code>"Digite o preço em reais (use ponto, exemplo 2400):"</code> (sugerido <code>"2400"</code>) em <code>preco</code> (mínimo 1); e <code>"Digite o número de parcelas (exemplo 6):"</code> (sugerido <code>"6"</code>) em <code>numeroParcelas</code> (mínimo 1). Confira as três respostas com a forma das aulas 17 a 25. Se alguma for inválida, as quatro caixas mostram <code>Dados inválidos</code> e <strong>nada é calculado</strong>.</li>
+        <li><strong>Parte 1 · À vista (variáveis e operadores):</strong> à vista, a loja dá 10% de desconto. Caixa <code>aVista</code>, formato <code>Notebook à vista: R$ ...</code></li>
         <li><strong>Parte 2 · Condição (condicionais):</strong> até 3 parcelas, sem juros; de 4 a 10 parcelas, 5% de juros sobre o preço; mais de 10, não é permitido. Calcule o total parcelado. Caixa <code>condicao</code>, formato <code>6x com 5% de juros: total R$ ...</code> (ou <code>3x sem juros: total R$ ...</code>). Com mais de 10 parcelas, mostre <code>Parcelamento máximo: 10 vezes</code>.</li>
         <li><strong>Parte 3 · Parcelas (repetição):</strong> com um laço, liste cada parcela, uma por linha, no formato <code>Parcela 1: R$ ...</code>. Caixa <code>parcelas</code>.</li>
         <li><strong>Parte 4 · Diferença:</strong> mostre quanto o cliente paga a mais parcelando, em relação ao preço à vista. Caixa <code>diferencaPrecos</code>, formato <code>Parcelando, você paga R$ ... a mais</code>.</li>
       </ol>
-      <p>Com mais de 10 parcelas, as caixas <code>parcelas</code> e <code>diferencaPrecos</code> ficam <strong>vazias</strong>.</p>
     </section>
 
     <section class="cartao">
       <h2>Testes obrigatórios</h2>
-      <ul>
-        <li>6 parcelas (os valores do enunciado);</li>
-        <li>3 parcelas;</li>
-        <li>10 parcelas;</li>
-        <li>12 parcelas;</li>
-        <li>outro produto e outro preço, à escolha do grupo.</li>
-      </ul>
+      <p>A tabela de testes (o que digitar e o que deve aparecer) está no <code>README.md</code>. Façam as contas à mão <strong>antes</strong> de conferir na página e testem as 12 linhas.</p>
     </section>
 
     <section class="cartao">
@@ -47,7 +47,7 @@
       <ul>
         <li><strong>Piloto:</strong> é quem digita no VS Code. Só digita o que o grupo combinou.</li>
         <li><strong>Navegador:</strong> lê o enunciado em voz alta, confere nomes de variáveis, ids e formatos, e aponta erros.</li>
-        <li><strong>Testador:</strong> prepara a tabela de testes no caderno, troca os valores das variáveis e anota se cada caixa mostrou o esperado.</li>
+        <li><strong>Testador:</strong> digita os valores da tabela de testes nas janelas de pergunta e anota se cada caixa mostrou o esperado.</li>
         <li><strong>Em dupla:</strong> uma pessoa é piloto e a outra é navegadora e testadora. <strong>Troquem de papel a cada parte.</strong></li>
       </ul>
     </section>
@@ -74,6 +74,25 @@
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -21,6 +21,7 @@
         <li>repetir um trecho de código com <code>while</code> e com <code>for</code>;</li>
         <li>controlar o laço com um <strong>contador</strong> e juntar resultados num <strong>acumulador</strong>;</li>
         <li>mostrar várias linhas numa caixa com <code>"\n"</code>;</li>
+        <li>conferir o limite digitado <strong>antes</strong> do laço, com um teto;</li>
         <li>reconhecer e sair de um laço infinito;</li>
         <li>resolver um problema em grupo, juntando tudo o que vimos até aqui.</li>
       </ul>
@@ -147,12 +148,55 @@ document.getElementById("contagem").textContent = texto;</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 06 · Aula 25</p>
+      <h2>A pergunta vem antes do laço</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="25" data-lingua="js"><code>let quantos = Number(respostaQuantos);
+let quantosValido = respostaQuantos !== null &amp;&amp; respostaQuantos !== ""
+  &amp;&amp; quantos &gt;= 0 &amp;&amp; quantos &lt;= 100;
+if (quantosValido) {
+  while (contador &lt;= quantos) {
+<span class="comentario">    // o laço</span>
+  }
+} else {
+<span class="comentario">  // "Número inválido"</span>
+}</code></pre>
+      <ul>
+        <li>O <strong>teto</strong> (<code>&lt;= 100</code>): sem ele, <code>1000000</code> travaria a aba.</li>
+        <li>Nos laços, a conferência vem <strong>antes</strong>: o laço só roda se a resposta for válida.</li>
+        <li>Com <code>0</code> o laço <strong>não roda nenhuma vez</strong>: não é erro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 25</p>
+      <h2>Prompt dentro do laço: só neste exemplo</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="25" data-lingua="js"><code>let volta = 1;
+while (volta &lt;= 2) {
+  let nomeConvidado = prompt("Digite o nome do convidado:", "Ana");
+<span class="comentario">  // junta o nome na lista</span>
+}</code></pre>
+      <ul>
+        <li><strong>Uma janela abre a cada volta.</strong> Aqui são só 2, fixas no código.</li>
+        <li>Com um limite digitado, seriam dezenas de janelas em sequência.</li>
+        <li><strong>Regra:</strong> o <code>prompt</code> fica antes do laço; o laço usa a resposta.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 25</p>
       <h2>Laço infinito</h2>
     </header>
     <div class="slide-corpo">
       <div class="caixas">
         <div class="caixa"><h3>O que é</h3>a condição <strong>nunca</strong> fica <code>false</code></div>
-        <div class="caixa"><h3>Como reconhecer</h3>a página fica em branco ou "carregando" e não responde</div>
+        <div class="caixa"><h3>Como reconhecer</h3>a página <strong>para de responder</strong> e o computador esquenta</div>
         <div class="caixa forte"><h3>Como sair</h3>feche a aba (<code>Ctrl + W</code>), conserte e <strong>salve</strong> antes de abrir de novo</div>
       </div>
       <p>Causa mais comum: esquecer de mudar o contador dentro do laço, ou mudar no sentido errado.</p>
@@ -171,6 +215,7 @@ document.getElementById("contagem").textContent = texto;</code></pre>
         <div class="erro-item">Números grudados (<code>12345…</code>): faltou o <code>"\n"</code>.</div>
         <div class="erro-item"><code>\n</code> escrito na caixa: barra ao contrário (<code>/n</code>) ou fora das aspas.</div>
         <div class="erro-item">Caixa só com o último valor: o <code>getElementById</code> ficou <strong>dentro</strong> do laço.</div>
+        <div class="erro-item"><code>while contador &lt;= quantos) {</code>: faltou o parêntese de abertura.<span class="mensagem">SyntaxError: missing ( before condition</span></div>
       </div>
     </div>
   </section>
@@ -183,9 +228,9 @@ document.getElementById("contagem").textContent = texto;</code></pre>
     <div class="slide-corpo">
       <div class="pasta">modulo-06-repeticao/aula-25-while-contador</div>
       <ol>
-        <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
-        <li>Teste: no passo 3, <code>limite</code> 10; no passo 2, <code>segundos</code> 5.</li>
-        <li>No passo 4, só <strong>leia</strong> o código e descubra por que ele nunca termina.</li>
+        <li>No <code>script.js</code>, faça os <strong>passos 1 a 4</strong>.</li>
+        <li>Teste o passo 1 com <code>0</code>, <code>100</code>, <code>101</code>, <code>10,5</code>, vazio e Cancelar.</li>
+        <li>No passo 5, só <strong>leia</strong> o código e descubra por que ele nunca termina.</li>
       </ol>
     </div>
   </section>
@@ -201,13 +246,14 @@ document.getElementById("contagem").textContent = texto;</code></pre>
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>3 questões com <code>while</code>: sequências e uma meta.</li>
-        <li>Teste com outros valores.</li>
+        <li>3 questões com <code>while</code>: sequências e uma meta, cada uma com a sua pergunta.</li>
+        <li>Teste valores que fazem o laço <strong>não rodar</strong> e valores acima do teto.</li>
       </ul>
   </div>
   <div>
       <h3>Na correção, confira</h3>
       <ul>
+        <li>a pergunta e a conferência vêm <strong>antes</strong> do laço;</li>
         <li>algo muda <strong>dentro</strong> do laço;</li>
         <li>texto escrito <strong>depois</strong> do laço;</li>
         <li>sem número de voltas: a condição fala da meta.</li>
@@ -308,10 +354,11 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Vírgula no lugar de ponto e vírgula no <code>for</code><span class="mensagem">Uncaught SyntaxError: Identifier 'i' has already been declared</span></div>
-        <div class="erro-item">A página trava: passo no sentido errado (<code>i = i - 1</code> com <code>i &lt;= 10</code>).</div>
+        <div class="erro-item">Vírgula no lugar de ponto e vírgula no <code>for</code><span class="mensagem">SyntaxError: redeclaration of let i</span></div>
+        <div class="erro-item"><code>let texto</code> escrito duas vezes<span class="mensagem">SyntaxError: redeclaration of let texto</span></div>
+        <div class="erro-item">A página trava: passo no sentido errado (<code>i = i - 1</code>) ou limite sem teto.</div>
         <div class="erro-item">Conta de 1 a 9: <code>i &lt; 10</code> no lugar de <code>i &lt;= 10</code>.</div>
-        <div class="erro-item">O <code>if</code> não filtra nada: ele ficou fora do laço.</div>
+        <div class="erro-item">O <code>if</code> não filtra nada: ficou fora do laço.</div>
       </div>
     </div>
   </section>
@@ -325,7 +372,7 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
       <div class="pasta">modulo-06-repeticao/aula-27-for-contador</div>
       <ol>
         <li>No <code>script.js</code>, faça os <strong>passos 1 a 3</strong>.</li>
-        <li>Teste: troque <code>numero</code> para 5 no passo 3.</li>
+        <li>Teste: limite <code>0</code>, <code>100</code> e <code>101</code>; tabuada do <code>5</code>; vírgula, vazio e Cancelar.</li>
         <li>No passo 4, pense: o passo do <code>for</code> pode ser <code>i = i + 2</code>.</li>
       </ol>
     </div>
@@ -342,14 +389,14 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
   <div>
       <h3>Na atividade</h3>
       <ul>
-        <li>3 questões com <code>for</code>, uma delas com <code>if</code>.</li>
-        <li>Teste com outros limites.</li>
+        <li>3 questões com <code>for</code>; duas com pergunta.</li>
+        <li>Teste início <code>0</code> e limite <code>2</code>.</li>
       </ul>
   </div>
   <div>
       <h3>Na correção, confira</h3>
       <ul>
-        <li>três partes com ponto e vírgula;</li>
+        <li>conferência <strong>antes</strong> do laço;</li>
         <li>para trás: início, condição e passo juntos;</li>
         <li><code>if</code> <strong>dentro</strong> do <code>for</code>; soma começa em 0.</li>
       </ul>
@@ -367,9 +414,9 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
       <div class="pasta">modulo-06-repeticao/aula-29-atividade-em-grupo</div>
       <ul>
         <li>Dupla ou trio. Uma página que simula a compra de um produto: à vista, parcelado e a diferença.</li>
-        <li>4 partes, cada uma com um assunto: variáveis e operadores, condicionais, repetição e uma conta final.</li>
-        <li>Uma parte de cada vez: escrevam, salvem, atualizem e <strong>testem</strong> antes da próxima.</li>
-        <li>Testes obrigatórios no caderno: o que esperam ver, depois confiram na página.</li>
+        <li>3 perguntas (produto, preço, parcelas), conferidas <strong>antes</strong> de calcular.</li>
+        <li>4 partes: variáveis e operadores, condicionais, repetição e uma conta final.</li>
+        <li>Uma parte de cada vez: escrevam, salvem, cliquem em <strong>Executar</strong> e <strong>testem</strong> antes da próxima.</li>
       </ul>
     </div>
   </section>
@@ -395,6 +442,7 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
   <div>
       <ul>
         <li>Usem só o que já foi visto até a aula 28.</li>
+        <li>Cada resposta é conferida <strong>antes</strong> dos cálculos e do laço.</li>
         <li>A página travou? Laço infinito: fechem a aba, consertem e salvem.</li>
       </ul>
   </div>
@@ -405,17 +453,17 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
   <section class="slide atividade">
     <header class="slide-topo">
       <p class="rotulo">Módulo 06 · Aula 29</p>
-      <h2>A tabela de testes, no caderno</h2>
+      <h2>A tabela de testes: valores a digitar</h2>
     </header>
     <div class="slide-corpo">
       <table class="tabela">
-        <tr><th>Teste</th><th>O que esperamos ver</th><th>O que a página mostrou</th><th>Confere?</th></tr>
-        <tr><td>os valores do enunciado</td><td>(calculado pelo grupo, antes de rodar)</td><td></td><td></td></tr>
-        <tr><td>outro valor de teste</td><td></td><td></td><td></td></tr>
+        <tr><th>Digite (produto, preço, parcelas)</th><th>O que esperamos ver</th><th>O que a página mostrou</th><th>Confere?</th></tr>
+        <tr><td><strong>OK</strong>, <strong>OK</strong>, <strong>OK</strong></td><td>(calculado pelo grupo, antes de rodar)</td><td></td><td></td></tr>
+        <tr><td><strong>OK</strong>, <strong>OK</strong>, <code>11</code></td><td></td><td></td><td></td></tr>
       </table>
       <ul>
-        <li>Primeiro, o grupo escreve o que <strong>espera</strong>; depois, troca o valor no código e confere na página.</li>
-        <li>Os testes obrigatórios de cada atividade estão no README: façam todos, inclusive os de fronteira.</li>
+        <li>Primeiro, o grupo escreve o que <strong>espera</strong>; depois, digita os valores nas janelas e confere na página.</li>
+        <li>A tabela completa está no README: façam todas as linhas, inclusive fronteiras e entradas inválidas.</li>
       </ul>
     </div>
   </section>
@@ -446,11 +494,11 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
     </header>
     <div class="slide-corpo">
       <div class="fluxo">
-        <div class="caixa">Cada grupo abre a sua pasta e a tabela de testes do caderno</div>
+        <div class="caixa">Cada grupo abre a sua pasta e a tabela de testes do README</div>
         <div class="seta">↓</div>
         <div class="caixa">Resolvemos parte por parte no projetor; a cada parte, o grupo compara com o próprio código</div>
         <div class="seta">↓</div>
-        <div class="caixa">Rodamos juntos os testes obrigatórios</div>
+        <div class="caixa">Rodamos juntos os testes: digitamos os valores da tabela, inclusive os inválidos</div>
         <div class="seta">↓</div>
         <div class="caixa forte">Alguns grupos apresentam a parte de que mais gostaram ou a que deu mais trabalho</div>
       </div>
@@ -467,7 +515,7 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
   <div>
       <h3>Confira no código do grupo</h3>
       <ul>
-        <li>dados em variáveis no começo: trocar um valor muda todas as caixas;</li>
+        <li>respostas conferidas <strong>antes</strong> de calcular e de rodar o laço;</li>
         <li>contas com as variáveis, não com valores à mão;</li>
         <li>fronteiras das faixas testadas;</li>
         <li>o laço lista exatamente o número pedido de linhas.</li>
@@ -495,8 +543,9 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
       <ul>
         <li>Mesmos grupos e mesmos papéis da aula 29, trocando a cada parte.</li>
         <li>Uma página com o resumo de um aluno, a situação, um plano de recuperação e um cronograma.</li>
+        <li>3 perguntas (as notas, de 0 a 10), conferidas <strong>antes</strong> de calcular.</li>
         <li>4 partes: variáveis e operadores, condicionais, <code>while</code> e <code>for</code>.</li>
-        <li>Testes obrigatórios no caderno, com os casos de fronteira.</li>
+        <li>Tabela de testes no README, com fronteiras e entradas inválidas.</li>
       </ul>
     </div>
   </section>
@@ -514,6 +563,7 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
         <tr><td>Reprovado por falta</td><td>notas altas e muitas faltas</td></tr>
         <tr><td>Reprovado</td><td>notas baixas</td></tr>
         <tr><td>Fronteiras</td><td>frequência, média e limites <strong>exatos</strong></td></tr>
+        <tr><td>Entrada inválida</td><td>nota 11, vírgula, texto, vazio e Cancelar</td></tr>
       </table>
       <p class="suave">Os valores de cada teste obrigatório estão no README da aula 31. Escrevam o resultado esperado no caderno <strong>antes</strong> de rodar.</p>
     </div>
@@ -526,11 +576,11 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
     </header>
     <div class="slide-corpo">
       <div class="fluxo">
-        <div class="caixa">Cada grupo abre a sua pasta e a tabela de testes do caderno</div>
+        <div class="caixa">Cada grupo abre a sua pasta e a tabela de testes do README</div>
         <div class="seta">↓</div>
         <div class="caixa">Resolvemos parte por parte; a cada parte, o grupo compara com o próprio código</div>
         <div class="seta">↓</div>
-        <div class="caixa">Rodamos juntos os testes obrigatórios, um de cada situação</div>
+        <div class="caixa">Rodamos juntos os testes digitados, um de cada situação e as entradas inválidas</div>
         <div class="seta">↓</div>
         <div class="caixa forte">Alguns grupos apresentam uma parte</div>
       </div>
@@ -544,7 +594,8 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
     </header>
     <div class="slide-corpo">
       <ul>
-        <li>trocar notas ou faltas muda todas as caixas;</li>
+        <li>nota inválida: nada é calculado, as quatro caixas avisam;</li>
+        <li>trocar <code>faltas</code> no código muda todas as caixas;</li>
         <li>porcentagem de <strong>presença</strong>, não de faltas;</li>
         <li>a ordem das condições: o que vale "mesmo com média alta" é testado primeiro;</li>
         <li>fronteiras testadas com os valores exatos;</li>
@@ -581,6 +632,8 @@ for (let i = 1; i &lt;= 6; i = i + 1) {
         <li><code>for (início; condição; passo) { }</code>: quando se sabe o número de voltas.</li>
         <li>Contador muda a cada volta; acumulador junta os resultados.</li>
         <li>Várias linhas: junte com <code>"\n"</code> e escreva na caixa depois do laço.</li>
+        <li>Limite digitado: confira <strong>antes</strong> do laço, com teto; <code>0</code> não é erro, o laço só não roda.</li>
+        <li><code>prompt</code> dentro de laço: só no exemplo da aula 25, com 2 voltas fixas.</li>
         <li>Laço infinito: feche a aba, conserte e salve.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> funções: dar um nome a um trecho de código e usar quantas vezes quiser.</p>
