@@ -60,6 +60,8 @@ O `!` (aula 14) inverte: `!idadeValida` é `true` quando a idade **não** é vá
 
 **Limite conhecido:** uma resposta só com espaços (`" "`) vira `0` e passa na validação. Não vamos tratar isso.
 
+**Uma forma simplificada:** o programa ainda **calcula com o dado inválido** (por exemplo, compara `NaN` com 16) e só depois avisa por cima. Funciona para estas aulas, mas não é a forma definitiva: no módulo de funções (aula 34) você verá como **conferir antes de usar** o dado.
+
 ## Passo a passo
 
 1. Abra a pasta `aula-17-if-algoritmo-de-votos` no VS Code e o `index.html` no navegador. O console fica aberto (`F12`) só para você ver erros; os resultados aparecem nas caixas.

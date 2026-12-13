@@ -36,6 +36,8 @@ console.log(escola);              // EEEP
 
 > **Novo a partir desta aula:** o programa não roda mais quando a página abre. Ele roda quando você clica em **Executar**, no alto da página; depois o botão passa a dizer **Executar de novo**, para você testar outro valor. Como esse botão funciona você vai entender no módulo de funções e no de eventos.
 
+> **Atenção com o F5:** enquanto o endereço da página termina em `#executar`, atualizar a página (`F5`) **roda o programa de novo**. Para voltar ao estado inicial (nada executado), apague `#executar` do endereço, tecle `Enter` e aperte `F5`. *(conferir na tela)*
+
 - O botão **Executar** recarrega a página e roda o programa; depois do clique, o endereço da página passa a terminar com `#executar` (conferir na tela).
 - O console é limpo a cada execução, então você só vê as mensagens da última (conferir no laboratório).
 

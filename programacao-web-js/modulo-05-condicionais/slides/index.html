@@ -109,7 +109,7 @@ let valida = resposta !== null
       </table>
   </div>
       </div>
-      <p class="suave">Mostre o resultado normal e, <strong>depois</strong>, escreva a mensagem de erro por cima: <code>if (!idadeValida) { ... }</code>.</p>
+      <p class="suave">Mostre o resultado e <strong>depois</strong> escreva o aviso por cima: <code>if (!valida) { ... }</code>. É uma forma <strong>simplificada</strong>: o programa ainda calcula com o dado inválido antes de avisar. Na aula 34 você verá como conferir <strong>antes</strong> de usar.</p>
     </div>
   </section>
 
@@ -652,6 +652,7 @@ if (nota &gt;= 6) {
         <li><code>else if</code>: várias condições; para no primeiro <code>true</code>.</li>
         <li><code>switch</code>: valores exatos, com <code>break</code> e <code>default</code>.</li>
         <li>Valide o que foi digitado: a mesma forma da aula 17, mensagem de erro por último.</li>
+        <li><strong>Limites conhecidos:</strong> resposta só com espaços vira 0 e passa; número com ponto onde se espera inteiro (<code>3.5</code>) também passa.</li>
         <li>Teste todos os caminhos e os valores de fronteira.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> repetição (<code>while</code> e <code>for</code>): o programa repete uma tarefa sem copiar código.</p>

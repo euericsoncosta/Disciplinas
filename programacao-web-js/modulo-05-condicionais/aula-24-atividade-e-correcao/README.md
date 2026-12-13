@@ -72,4 +72,10 @@ Atividade curta (metade da aula) sobre a [aula 23](../aula-23-switch-dias-semana
 | Console: `SyntaxError: expected expression, got ':'` | `case +:` sem aspas. O certo é `case "+":`. |
 | Console: `ReferenceError: x is not defined` | Texto no `case` sem aspas, como `case x:`: o JavaScript procura uma variável chamada `x`. |
 
+## Resumo do Módulo 05
+
+- `if`, `else`, `else if` e `switch` escolhem o caminho do programa; teste um valor de cada ramo e as **fronteiras**.
+- Toda entrada digitada passa pela mesma validação (as três linhas da aula 17), com o aviso escrito **por cima** do resultado. É uma forma simplificada: o programa ainda calcula com o dado inválido antes de avisar. No módulo de funções você verá como conferir **antes** de usar.
+- **Limites conhecidos da validação:** uma resposta só com espaços vira `0` e passa; um número com ponto onde se espera inteiro (`3.5`, `38.5`) também passa.
+
 Próximo módulo: repetição (`while` e `for`).
