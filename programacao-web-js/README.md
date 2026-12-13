@@ -25,7 +25,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 **Projetos:**
 
 - **Cadastro (módulo 15):** uma pasta única, `modulo-15-projeto-cadastro/projeto-cadastro`, usada nas aulas 69 a 72. As pastas das aulas têm só o roteiro. Você continua o mesmo `script.js` de uma aula para a outra, sem copiar nada.
-- **Currículo (módulos 16 e 17):** na aula 73 você copia `modulo-16-projeto-curriculo/projeto-curriculo` **uma vez** para fora da pasta da disciplina, com o nome `meu-curriculo`, e trabalha sempre nessa cópia. No módulo 17 ela é publicada no GitHub Pages.
+- **Currículo (módulos 16 e 17):** na aula 73 você copia `modulo-16-projeto-curriculo/projeto-curriculo` **uma vez** para a sua pasta de trabalho, com o nome `meu-curriculo`, e trabalha sempre nessa cópia. Como você usa sempre o mesmo computador, a pasta continua lá de uma aula para a outra. No módulo 17 ela é publicada no GitHub Pages.
 
 **Dados pessoais:** nas atividades, use sempre dados **fictícios**. No currículo, que vai para a internet, siga as regras da [aula 73](modulo-16-projeto-curriculo/aula-73-explicando-o-projeto/): nada de telefone, endereço, documento, data de nascimento completa ou foto.
 
@@ -38,7 +38,7 @@ Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir
 - [`_modelo/style.css`](_modelo/style.css) é a **fonte única** do visual: cada aula (e o projeto de cadastro) tem uma cópia idêntica. Para mudar o visual, edite o `_modelo/` e copie para todas as aulas; nunca edite a cópia de uma aula só. O **projeto Currículo** é a exceção: tem `style.css` próprio, porque vira a página pessoal do aluno.
 - [`_modelo/`](_modelo/) tem também o `index.html` e o `script.js` base de uma aula nova.
 - O aluno **nunca** escreve HTML nem CSS. O `script.js` de partida tem comentários-guia numerados e **nenhuma resposta**.
-- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (as mensagens de erro citadas nas aulas 01 a 48 foram conferidas no **Firefox**; nas aulas 49 a 80 ainda são as do Chromium, e serão refeitas no Firefox).
+- Os README de aula têm: objetivo, conceito, passo a passo e resultado esperado. Atividades: enunciado, dicas e tabela de teste. Correções: roteiro, lista de conferência e tabela de erros comuns (todas as mensagens de erro citadas, das aulas 01 a 80, foram geradas no **Firefox** por um teste cada; se você usar outro nome de variável, a mensagem mostra o seu nome).
 - **Gabaritos e soluções não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
 - **Ids:** nenhum `id` de elemento pode ter o mesmo nome de uma variável, parâmetro ou função usados na aula.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
@@ -171,6 +171,8 @@ rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
 Se o aluno esquecer, quem usar a conta do Linux e souber a senha da chave envia arquivos para **todos** os repositórios dele, e não só para um. A criação da chave, o `cat`, o `git remote set-url` e o `rm` foram executados no teste do módulo; o envio por SSH ao GitHub, não.
 
 O texto do token nunca deve ir para um arquivo do projeto, uma mensagem de commit ou um chat. A lista de conferência da aula 47 manda buscar `github_pat_` nos repositórios entregues.
+
+**O programa parou de perguntar?** O Firefox oferece, a partir da segunda janela seguida, uma caixa para impedir novas janelas. Se ela for marcada, o `prompt` seguinte devolve `null` sem aparecer, e isso vale só para aquela aba. Para desfazer, feche a aba (`Ctrl + W`) e abra o `index.html` de novo. Detalhes na [aula 05](modulo-02-variaveis-e-tipos/aula-05-variaveis/README.md#o-programa-parou-de-perguntar).
 
 ### Para conferir
 
