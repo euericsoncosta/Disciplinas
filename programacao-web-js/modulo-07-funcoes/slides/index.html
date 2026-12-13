@@ -21,7 +21,8 @@
         <li>explicar o que é uma função e por que usar;</li>
         <li>declarar uma função com <code>function</code> e <strong>chamar</strong> a função;</li>
         <li>passar valores com <strong>parâmetros</strong>, na ordem certa;</li>
-        <li>devolver um valor com <code>return</code>.</li>
+        <li>devolver um valor com <code>return</code>;</li>
+        <li>conferir a resposta do <code>prompt</code> <strong>antes</strong> de usar, com a função <code>numeroValido</code>.</li>
       </ul>
     </div>
   </section>
@@ -89,15 +90,50 @@ mostrarSaudacao();</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>Você já usa uma função</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>O botão <strong>Executar</strong> das páginas é um exemplo: por dentro, ele chama uma <strong>função</strong> que roda o seu <code>script.js</code> quando você clica.</p>
+      <div class="caixas">
+        <div class="caixa"><h3>Clique</h3>no botão <strong>Executar</strong></div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Função (já pronta)</h3>roda o seu <code>script.js</code></div>
+        <div class="seta">→</div>
+        <div class="caixa"><h3>Resultado</h3>as caixas da página mudam</div>
+      </div>
+      <p class="suave">Ela veio pronta, e você nunca precisou escrever nada. Como um clique chama uma função: assunto do módulo de eventos.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
+      <h2>As perguntas ficam fora da função</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="33" data-lingua="js"><code>let respostaNota = prompt("Digite a nota:", "4");
+<span class="comentario">// ... conferir a resposta ...</span>
+mostrarMedia("Diego", Number(respostaNota), 5, "aluno4");</code></pre>
+      <ul>
+        <li>A função <strong>não</strong> chama <code>prompt</code>: ela só recebe valores.</li>
+        <li>A pergunta e a conferência ficam <strong>fora</strong>; a resposta entra como <strong>argumento</strong>.</li>
+        <li>A resposta chega como <strong>texto</strong>: converta com <code>Number()</code> ao chamar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 33</p>
       <h2>Erros comuns</h2>
     </header>
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item">Nada aparece e não há erro: a função não foi <strong>chamada</strong>, ou a chamada ficou sem <code>()</code>.</div>
-        <div class="erro-item">Nome diferente na chamada (um <code>s</code> a mais)<span class="mensagem">Uncaught ReferenceError: mostrarMedias is not defined</span></div>
-        <div class="erro-item"><code>Function</code> com F maiúsculo<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'mostrarSaudacao'</span></div>
-        <div class="erro-item">Declaração sem <code>()</code>: <code>function mostrarSaudacao {</code><span class="mensagem">Uncaught SyntaxError: Unexpected token '{'</span></div>
-        <div class="erro-item"><code>"idCaixa"</code> entre aspas dentro da função<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+        <div class="erro-item">Nome diferente na chamada (um <code>s</code> a mais)<span class="mensagem">ReferenceError: mostrarMedias is not defined</span></div>
+        <div class="erro-item"><code>Function</code> com F maiúsculo<span class="mensagem">SyntaxError: unexpected token: identifier</span></div>
+        <div class="erro-item">Declaração sem <code>()</code>: <code>function mostrarSaudacao {</code><span class="mensagem">SyntaxError: missing ( before formal parameters</span></div>
+        <div class="erro-item"><code>"idCaixa"</code> entre aspas dentro da função<span class="mensagem">TypeError: can't access property "textContent", document.getElementById(...) is null</span></div>
       </div>
     </div>
   </section>
@@ -112,7 +148,8 @@ mostrarSaudacao();</code></pre>
       <ol>
         <li>Passo 1: escreva a função <strong>sem</strong> a chamada e veja que nada aparece. Depois, chame.</li>
         <li>Passo 2: troque os três blocos repetidos por uma função e três chamadas.</li>
-        <li>Passos 3 e 4: um quarto aluno com uma linha só; mude a função e veja todos mudarem.</li>
+        <li>Passo 3: pergunte as duas notas do Diego <strong>fora</strong> da função e confira antes de chamar.</li>
+        <li>Passo 4: mude a função e veja todos mudarem. Depois, <strong>Executar de novo</strong> com outras notas.</li>
       </ol>
     </div>
   </section>
@@ -123,7 +160,7 @@ mostrarSaudacao();</code></pre>
       <h2>Funções sem parâmetros e com parâmetros</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> criar funções sem e com parâmetros, reaproveitar uma regra de aulas anteriores dentro de uma função e usar <code>return</code> para devolver um valor.</p>
+      <p class="frase"><strong>Objetivo:</strong> criar funções sem e com parâmetros, usar <code>return</code> para devolver um valor e conferir a resposta do <code>prompt</code> antes de usá-la, com uma função que devolve <code>true</code> ou <code>false</code>.</p>
     </div>
   </section>
 
@@ -183,6 +220,56 @@ let resultado = dobro(21);</code></pre>
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Conferir antes de usar: numeroValido</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="34" data-lingua="js"><code>function numeroValido(resposta, minimo, maximo) {
+  return resposta !== null &amp;&amp; resposta !== ""
+    &amp;&amp; Number(resposta) &gt;= minimo
+    &amp;&amp; Number(resposta) &lt;= maximo;
+}</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>Entra</h3>a resposta do <code>prompt</code> e os limites</div>
+        <div class="seta">→</div>
+        <div class="caixa forte"><h3>Devolve</h3><code>true</code> (pode usar) ou <code>false</code></div>
+      </div>
+      <p class="suave">A função <strong>não chama</strong> <code>prompt</code>: a pergunta fica fora, a resposta entra como argumento.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
+      <h2>Antes e agora, lado a lado</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <h3>Módulos 05 e 06: por cima</h3>
+      <pre class="miudo" data-aula="34" data-lingua="js"><code>let idade = Number(resposta);
+let valida = resposta !== null
+  &amp;&amp; resposta !== "" &amp;&amp; idade &gt;= 0;
+<span class="comentario">// calcula, mesmo com dado inválido</span>
+if (!valida) {
+<span class="comentario">  // avisa por cima</span>
+}</code></pre>
+  </div>
+  <div>
+      <h3>Daqui em diante: antes de usar</h3>
+      <pre class="miudo" data-aula="34" data-lingua="js"><code>if (numeroValido(resposta, 0, 120)) {
+<span class="comentario">  // só calcula se for válida</span>
+} else {
+<span class="comentario">  // avisa, sem calcular nada</span>
+}</code></pre>
+  </div>
+      </div>
+      <p class="suave"><strong>Esta é a forma a usar daqui em diante.</strong> Limites conhecidos: resposta só com espaços vira <code>0</code>; <code>16.5</code> passa como número.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 34</p>
       <h2>Erros comuns</h2>
     </header>
     <div class="slide-corpo">
@@ -190,7 +277,8 @@ let resultado = dobro(21);</code></pre>
         <div class="erro-item">Aparece <code>undefined</code> na caixa: faltou o <code>return</code>.</div>
         <div class="erro-item">Aparece <code>NaN</code>: faltou um argumento na chamada.</div>
         <div class="erro-item"><code>16 tem Ana anos</code>: argumentos na ordem errada.</div>
-        <div class="erro-item">Parâmetro usado <strong>fora</strong> da função<span class="mensagem">Uncaught ReferenceError: idade is not defined</span></div>
+        <div class="erro-item">Parâmetro usado <strong>fora</strong> da função<span class="mensagem">ReferenceError: idade is not defined</span></div>
+        <div class="erro-item">A função <code>numeroValido</code> não foi copiada<span class="mensagem">ReferenceError: numeroValido is not defined</span></div>
       </div>
     </div>
   </section>
@@ -204,8 +292,8 @@ let resultado = dobro(21);</code></pre>
       <div class="pasta">modulo-07-funcoes/aula-34-funcoes-com-parametros</div>
       <ol>
         <li>Passos 1 e 2 com o seu nome e a sua idade.</li>
-        <li>Passo 3: a regra do voto dentro de uma função. Teste com <strong>15, 16, 18, 70 e 71</strong>.</li>
-        <li>Passos 4 e 5: funções com <code>return</code>; quem mostra na página é o código de fora.</li>
+        <li>Passo 3: função com <code>return</code>; quem mostra na página é o código de fora.</li>
+        <li>Passos 4 e 5: pergunte a idade, o peso e a altura e use <code>numeroValido</code> antes de chamar. Teste idades <strong>15, 16, 18, 70 e 71</strong>.</li>
       </ol>
     </div>
   </section>
@@ -219,9 +307,10 @@ let resultado = dobro(21);</code></pre>
       <div class="pasta">modulo-07-funcoes/aula-35-atividade</div>
       <ul>
         <li>4 questões: uma função que escreve na página e três funções que <strong>devolvem</strong> com <code>return</code>.</li>
+        <li>Questão 1: três perguntas <strong>fora</strong> da função, conferidas com <code>numeroValido</code>.</li>
         <li>Regras das aulas anteriores (condições, faixas, laço) agora dentro de funções.</li>
         <li>Cada função é declarada e <strong>chamada</strong>; os resultados aparecem nas caixas.</li>
-        <li>Teste trocando os valores nas chamadas.</li>
+        <li>Teste: <strong>Executar de novo</strong> com outras notas e troque os valores escritos no código.</li>
       </ul>
     </div>
   </section>
@@ -235,6 +324,7 @@ let resultado = dobro(21);</code></pre>
       <p>Use a sua pasta <code>aula-35-atividade</code>. Confira no seu código:</p>
       <ul>
         <li>toda função declarada com <code>function</code> e chamada com o <strong>mesmo nome</strong>;</li>
+        <li>nenhuma função chama <code>prompt</code>; as respostas entram com <code>Number()</code>;</li>
         <li>parâmetro com o <code>id</code> usado <strong>sem aspas</strong> no <code>getElementById</code>;</li>
         <li>funções com <code>return</code> não escrevem na página: quem escreve é o código de fora;</li>
         <li>faixas testadas da maior para a menor;</li>
@@ -254,6 +344,7 @@ let resultado = dobro(21);</code></pre>
         <li>Declarar (<code>function nome() { }</code>) não executa; chamar (<code>nome();</code>) executa.</li>
         <li>Parâmetros recebem os argumentos <strong>na ordem</strong> e só existem dentro da função.</li>
         <li><code>return</code> devolve um valor e encerra a função.</li>
+        <li><code>numeroValido</code> confere a resposta <strong>antes</strong> de usar: devolve <code>true</code> ou <code>false</code>.</li>
         <li>Mudou a função, muda em todo lugar que a chama.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> formulários: o usuário digita os dados na página e o JavaScript lê.</p>

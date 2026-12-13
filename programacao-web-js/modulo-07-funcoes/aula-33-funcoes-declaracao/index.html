@@ -12,6 +12,12 @@
     <h1>Aula 33 · Funções: o que são e por que usar</h1>
   </header>
 
+  <!-- NÃO É MATERIAL DE ESTUDO: o botão "Executar" roda o seu script.js. -->
+  <div class="executar">
+    <button type="button" id="botaoExecutar">Executar</button>
+    <p>Escreva no <code>script.js</code>, salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em Executar.</p>
+  </div>
+
   <main class="conteudo">
     <section class="cartao">
       <span class="etiqueta">Aula</span>
@@ -39,6 +45,11 @@ nomeDaFuncao(valor1, valor2);   // chamada: executa a função</code></pre>
     </section>
 
     <section class="cartao">
+      <h2>Você já usa uma função</h2>
+      <p>O botão <strong>Executar</strong> desta página é um exemplo: por dentro, ele chama uma <strong>função</strong> que roda o seu <code>script.js</code> quando você clica. Ela já veio pronta, e você nunca precisou escrever nada para isso. Como um clique chama uma função vai ser assunto do módulo de eventos.</p>
+    </section>
+
+    <section class="cartao">
       <h2>Exemplo</h2>
 <pre><code>function mostrarSaudacao() {
   document.getElementById("saudacao").textContent = "Bem-vindos ao 2º ano de Informática!";
@@ -48,12 +59,17 @@ mostrarSaudacao();</code></pre>
     </section>
 
     <section class="cartao">
+      <h2>Os valores do prompt ficam fora da função</h2>
+      <p>A função <strong>não</strong> chama <code>prompt</code>. As perguntas ficam <strong>fora</strong>, antes da chamada, e as respostas entram na função como <strong>argumentos</strong>.</p>
+    </section>
+
+    <section class="cartao">
       <h2>O que fazer</h2>
       <ol>
         <li>Abra o arquivo <code>script.js</code> no VS Code.</li>
         <li>Siga os comentários numerados de 1 a 4.</li>
-        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e atualize esta página (<kbd>F5</kbd>).</li>
-        <li><strong>Teste:</strong> troque os valores passados para as funções, salve e atualize de novo.</li>
+        <li>Salve (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e clique em <strong>Executar</strong>. Quando houver pergunta, uma janela aparece: <strong>OK</strong> aceita o valor sugerido, ou apague e digite o seu.</li>
+        <li><strong>Teste:</strong> clique em <strong>Executar de novo</strong> e digite outros valores (a lista de valores a testar está no roteiro).</li>
       </ol>
     </section>
 
@@ -73,7 +89,7 @@ mostrarSaudacao();</code></pre>
       <p><strong>Aluno 3</strong> (id: <code>aluno3</code>)</p>
       <p id="aluno3" class="saida"></p>
 
-      <p><strong>Passo 3 · Aluno 4</strong> (id: <code>aluno4</code>)</p>
+      <p><strong>Passo 3 · Aluno 4 (notas digitadas)</strong> (id: <code>aluno4</code>)</p>
       <p id="aluno4" class="saida"></p>
     </section>
   </main>
@@ -82,6 +98,25 @@ mostrarSaudacao();</code></pre>
     Você só precisa editar o arquivo <strong>script.js</strong>. Deixe o console aberto (<kbd>F12</kbd>) para ver se há erros.
   </footer>
 
-  <script src="script.js"></script>
+  <!-- NÃO É MATERIAL DE ESTUDO: faz o botão "Executar" rodar o script.js (você vai entender este trecho nos módulos de funções e de eventos). -->
+  <script>
+    (function () {
+      var botao = document.getElementById("botaoExecutar");
+      var executou = location.hash === "#executar";
+      if (executou) { botao.textContent = "Executar de novo"; }
+      botao.onclick = function () { location.hash = "executar"; location.reload(); };
+      if (executou) {
+        window.addEventListener("load", function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              var s = document.createElement("script");
+              s.src = "script.js";
+              document.body.appendChild(s);
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

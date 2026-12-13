@@ -3,7 +3,7 @@
 // Programação Web com JavaScript
 // -------------------------------------------------------------
 // Escreva seu código logo abaixo de cada comentário numerado.
-// Depois de cada passo: salve (Ctrl + S) e atualize a página (F5).
+// Depois de cada passo: salve (Ctrl + S) e clique em Executar.
 //
 // RECEITA para mostrar um valor na página:
 //   document.getElementById("id-da-caixa").textContent = valor;
@@ -11,8 +11,8 @@
 
 
 // 1. Copie a função mostrarSaudacao do exemplo da página, SEM a linha da chamada.
-//    Salve e atualize: a caixa "saudacao" fica vazia. Por quê?
-//    Agora escreva a chamada mostrarSaudacao(); embaixo da função, salve e atualize.
+//    Salve e clique em Executar: a caixa "saudacao" fica vazia. Por quê?
+//    Agora escreva a chamada mostrarSaudacao(); embaixo da função, salve e clique em Executar de novo.
 
 
 // 2. O código abaixo calcula e mostra a média de três alunos. Ele já funciona,
@@ -37,7 +37,14 @@ document.getElementById("aluno3").textContent = `Carla: média ${mediaCarla}`;
 // ---- fim do código repetido ----
 
 
-// 3. Aluno novo: com UMA linha, mostre a média de "Diego", notas 4 e 5, na caixa "aluno4".
+// 3. Aluno novo, com notas digitadas. As perguntas ficam FORA da função (a função não chama prompt).
+//    Pergunte e confira antes de usar, como nas atividades do módulo 06 (de 0 a 10):
+//      let respostaPrimeira = prompt("Digite a primeira nota do Diego (de 0 a 10, use ponto, exemplo 4):", "4");
+//      let primeiraNota = Number(respostaPrimeira);
+//      let primeiraValida = respostaPrimeira !== null && respostaPrimeira !== "" && primeiraNota >= 0 && primeiraNota <= 10;
+//    e o mesmo para a segunda nota ("Digite a segunda nota do Diego (de 0 a 10, use ponto, exemplo 5):", sugerido "5").
+//    Se as duas forem válidas, chame mostrarMedia("Diego", primeiraNota, segundaNota, "aluno4");
+//    senão, escreva "Notas inválidas" na caixa "aluno4".
 
 
 // 4. A coordenação pediu para mostrar também a situação: média 7 ou mais é
