@@ -14,8 +14,8 @@ Esta aula é a correção da **[Aula 35 – Atividade: funções](../aula-35-ati
 ## Confira no seu código
 
 - [ ] Toda função foi declarada com `function` e **chamada** com o mesmo nome.
-- [ ] **Nenhuma função chama `prompt`**: as três perguntas estão fora, antes da chamada.
-- [ ] A conferência usa a função `numeroValido`, e o programa só chama `mostrarSituacao` para o Diego se ela devolver `true` para as três notas.
+- [ ] **Nenhuma função chama `prompt`**: as três perguntas (duas notas e o peso) estão fora, antes da chamada.
+- [ ] A conferência usa a função `numeroValido`, e o programa só chama `mostrarSituacao` para o Diego se ela devolver `true` para as duas notas, e o IMC só é calculado se o peso for válido.
 - [ ] As respostas entram na função convertidas com `Number()`, e não como texto.
 - [ ] Na questão 1, `idCaixa` é usado **sem aspas** dentro de `getElementById`.
 - [ ] Nas questões 2, 3 e 4, a função **devolve** com `return` e não escreve na página; quem escreve é o código de fora.
@@ -27,7 +27,7 @@ Esta aula é a correção da **[Aula 35 – Atividade: funções](../aula-35-ati
 | O que acontece | O que costuma ser |
 |---|---|
 | Aparece `undefined` no lugar do valor | A função não tem `return`, ou o `return` ficou dentro de um `if` que não foi executado. |
-| A média do Diego sai absurda (152 no lugar de 5) | As respostas foram passadas como **texto**: `"4" + "5" + "6"` vira `"456"`. Converta com `Number()` ao chamar a função. |
+| A média do Diego sai absurda (152 no lugar de 5) | As respostas foram passadas como **texto**: `"4" + "5" + 6` vira `"456"`. Converta com `Number()` ao chamar a função. |
 | A tabuada mostra só a primeira linha | O `return` ficou **dentro** do laço: ele encerra a função na primeira volta. |
 | Console: `TypeError: can't access property "textContent", document.getElementById(...) is null` | `"idCaixa"` entre aspas dentro da função, ou id errado na chamada. |
 | Console: `ReferenceError: numeroValido is not defined` | A função `numeroValido` não foi copiada, ou o nome foi escrito diferente na chamada. |

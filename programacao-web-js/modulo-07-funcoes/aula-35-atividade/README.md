@@ -20,7 +20,7 @@ Problemas que você já resolveu nos módulos anteriores (média, IMC, desconto,
 3. **Desconto por faixa (return):** crie `calcularPrecoFinal(valor)`, que devolve o preço com desconto: 200 ou mais, 20%; de 100 a 199.99, 10%; abaixo de 100, sem desconto. Na caixa `compras`, mostre duas compras (230 e 150, no código) e o total: `Compra 1: R$ 184 | Compra 2: R$ 135 | Total: R$ 319`.
 4. **Tabuada (return com laço):** crie `montarTabuada(numero)`, que devolve o texto da tabuada de 1 a 10, uma linha por conta (`9 x 1 = 9`). Mostre a tabuada do 9 na caixa `tabuada`.
 
-O programa faz **três perguntas**: as notas do Diego.
+O programa faz **três perguntas**: as duas primeiras notas do Diego e o peso.
 
 ## Resultado esperado na página
 
@@ -36,30 +36,43 @@ Aceitando os valores sugeridos (**OK** nas três janelas):
 
 ## Roteiro de testes
 
-**Questão 1: digite as três notas do Diego e clique em Executar de novo.**
+**Questão 1: digite as duas notas do Diego e clique em Executar de novo.** O peso fica no **OK**.
 
-| Digite (as três notas) | `aluno2` | Ramo |
+| Digite (as duas notas) | `aluno2` | Ramo |
 |:---:|---|---|
-| **OK**, **OK**, **OK** (4, 5 e 6) | Diego: média 5 (Recuperação) | 4 ou mais, abaixo de 7 |
-| `7`, `7`, `7` | Diego: média 7 (Aprovado) | fronteira: 7 aprova |
-| `4`, `4`, `4` | Diego: média 4 (Recuperação) | fronteira: 4 é recuperação |
-| `3`, `4`, `4` | Diego: média 3.6666666666666665 (Reprovado) | abaixo de 4 |
-| `0`, `0`, `0` | Diego: média 0 (Reprovado) | menores valores aceitos |
-| `10`, `10`, `10` | Diego: média 10 (Aprovado) | maiores valores aceitos |
-| `11`, **OK**, **OK** | Notas inválidas | passou de 10 |
-| `5,5` (vírgula), **OK**, **OK** | Notas inválidas | vírgula |
-| `abc`, **OK**, **OK** | Notas inválidas | texto |
-| **OK**, **OK**, vazio | Notas inválidas | vazio na terceira |
-| **OK**, **Cancelar** | Notas inválidas | `null` na segunda (as três janelas ainda abrem) |
+| **OK**, **OK** (4 e 5) | Diego: média 5 (Recuperação) | 4 ou mais, abaixo de 7 |
+| `9`, `8` | Diego: média 7.666666666666667 (Aprovado) | 7 ou mais |
+| `7`, `8` | Diego: média 7 (Aprovado) | fronteira: 7 aprova |
+| `4`, `2` | Diego: média 4 (Recuperação) | fronteira: 4 é recuperação |
+| `3`, `2` | Diego: média 3.6666666666666665 (Reprovado) | abaixo de 4 |
+| `0`, `0` | Diego: média 2 (Reprovado) | menores valores aceitos |
+| `10`, `10` | Diego: média 8.666666666666666 (Aprovado) | maiores valores aceitos |
+| `11`, **OK** | Notas inválidas | passou de 10 |
+| `5,5` (vírgula), **OK** | Notas inválidas | vírgula |
+| `abc`, **OK** | Notas inválidas | texto |
+| **OK**, vazio | Notas inválidas | vazio na segunda |
+| **Cancelar** na primeira | Notas inválidas | `null` (as três janelas ainda abrem) |
 
-**Questões 2, 3 e 4: troque os valores escritos no código e clique em Executar de novo.**
+**Questão 2: digite o peso (terceira janela) e clique em Executar de novo.** As notas ficam no **OK**.
+
+| Digite o peso | `resultadoImc` | Ramo |
+|:---:|---|---|
+| **OK** (73.5) | IMC 24: Peso normal | normal |
+| `50` | IMC 16.3265306122449: Abaixo do peso | abaixo de 18.5 |
+| `56.65625` | IMC 18.5: Peso normal | fronteira: IMC exato 18.5 |
+| `76.5625` | IMC 25: Sobrepeso | fronteira: IMC exato 25 |
+| `91.875` | IMC 30: Obesidade | fronteira: IMC exato 30 |
+| `20` | IMC 6.530612244897959: Abaixo do peso | menor peso aceito |
+| `300` | IMC 97.95918367346938: Obesidade | maior peso aceito |
+| `19` ou `301` | Peso inválido | fora do intervalo |
+| `73,5` (vírgula) | Peso inválido | vírgula |
+| `abc`, vazio ou **Cancelar** | Peso inválido | texto, vazio e `null` |
+
+**Questões 2 (altura), 3 e 4: troque os valores escritos no código e clique em Executar de novo.**
 
 | Troque por | Aparece |
 |---|---|
-| peso 50 e altura 1.8 | `IMC 15.432098765432098: Abaixo do peso` |
-| peso 56.65625 e altura 1.75 (IMC exato 18.5) | `IMC 18.5: Peso normal` |
-| peso 76.5625 e altura 1.75 (IMC exato 25) | `IMC 25: Sobrepeso` |
-| peso 91.875 e altura 1.75 (IMC exato 30) | `IMC 30: Obesidade` |
+| altura 1.8 (peso 50 digitado) | `IMC 15.432098765432098: Abaixo do peso` |
 | compras 80 e 100 | `Compra 1: R$ 80 \| Compra 2: R$ 90 \| Total: R$ 170` |
 | compras 200 e 99 | `Compra 1: R$ 160 \| Compra 2: R$ 99 \| Total: R$ 259` |
 | compras 199.99 e 100 | `Compra 1: R$ 179.991 \| Compra 2: R$ 90 \| Total: R$ 269.991` |
