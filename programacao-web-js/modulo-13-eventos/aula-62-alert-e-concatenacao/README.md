@@ -43,12 +43,15 @@ Por isso o `alert` é **pouco usado em site de verdade**: interrompe a pessoa, t
 
 Dica: depois de testar um passo, comente o `alert` dele com `//`. Assim você não precisa clicar em OK em todos a cada `F5`.
 
-**A janela no Firefox:** a página fica escurecida e, no meio, aparece uma caixa com o endereço da página no topo, a mensagem e o botão **OK** **(conferir na tela)**. A partir da segunda caixa seguida, o Firefox acrescenta, abaixo da mensagem, uma caixa de seleção para **impedir que a página abra mais caixas de diálogo** (no Firefox em inglês, o texto é "Don't allow this site to prompt you again") (o texto em português pode ser outro) **(conferir na tela)**. **Não marque essa opção.** Se marcar, o que acontece (testado no Firefox, igual ao do `prompt` da aula 05):
+**A janela no Firefox:** a página fica escurecida e, no meio, aparece uma caixa com o endereço da página no topo, a mensagem e o botão **OK** **(conferir na tela)**. A partir da segunda caixa seguida, o Firefox acrescenta, abaixo da mensagem, uma caixa de seleção para **impedir que a página abra mais caixas de diálogo** (no Firefox em inglês, o texto é "Don't allow this site to prompt you again") (o texto em português pode ser outro) **(conferir na tela)**. **Não marque essa opção.** Se marcar, o que foi testado no Firefox (com os `alert` desta aula) é:
 
 - A caixa atual fecha normalmente e **as próximas não aparecem**: o programa continua até o fim, sem mensagem de erro.
-- O bloqueio vale para a **aba**. Continua com `F5` e se você abrir outra página nessa mesma aba.
-- Em **outra aba**, ou depois de fechar e abrir o Firefox, as caixas voltam.
-- **Como desfazer:** feche a aba (`Ctrl + W`) e abra o `index.html` de novo numa aba nova.
+- O bloqueio **continua com `F5`** na mesma aba.
+- Numa **aba nova**, as caixas voltam.
+
+Com o bloqueio ligado, outra página aberta na mesma aba e a reabertura do Firefox também podem mantê-lo ou desfazê-lo: isso você confere na tela **(conferir na tela)**.
+
+**Como desfazer:** feche a aba (`Ctrl + W`) e abra o `index.html` de novo numa **aba nova**.
 
 O exemplo desta aula tem **só seis caixas**, de propósito: é um número pequeno, para você não ficar clicando em OK à toa.
 
