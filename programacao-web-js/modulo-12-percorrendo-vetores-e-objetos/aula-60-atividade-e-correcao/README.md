@@ -24,7 +24,13 @@ Atividade sobre o módulo 12, juntando **vetor de objetos**, **`for of`**, **`if
    - funcionando maior que a quantidade (converta com `Number()`): `Funcionando não pode ser maior que a quantidade`;
    - tudo certo: adiciona um objeto `{ nome: nome, quantidade: quantidade, funcionando: funcionando }` ao vetor com `push` (com os números convertidos), escreve `Cadastrado: Webcam` e chama `atualizarTela()`.
 
+**Limite conhecido:** o `numeroValido` aceita números com casas decimais: `2.5` passa, e o equipamento é cadastrado com quantidade 2.5. Fica como está na atividade principal.
+
 **Teste:** cadastrar com um campo vazio; cadastrar com um número negativo (`-1`); cadastrar com funcionando maior que a quantidade; cadastrar uma Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.
+
+### Desafio opcional
+
+Faça o `cadastrarEquipamento` **recusar** quantidade ou funcionando com casas decimais (`2.5`), com o aviso `Use números inteiros`, usando só o que você já aprendeu. **Dica:** o resto da divisão por 1 (`%`, aula 09) de um número inteiro é sempre `0`. Teste com `2.5`, `3` e `0`. Em que ordem entra essa conferência, em relação às outras?
 
 ## Correção
 

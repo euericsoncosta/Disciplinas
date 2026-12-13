@@ -46,5 +46,9 @@ let equipamentos = [
 //    página da aula 38) e use na questão 3.
 
 
+// DESAFIO opcional: recuse quantidade ou funcionando com casas decimais (2.5)
+//    com o aviso "Use números inteiros". Dica: o resto da divisão por 1 (%).
+
+
 // Teste: campo vazio; número negativo (-1); funcionando maior que a quantidade;
 //        Webcam com 3 e 3; vetor com um equipamento só; vetor vazio.
