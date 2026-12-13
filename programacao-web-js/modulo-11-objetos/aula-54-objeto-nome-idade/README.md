@@ -21,16 +21,16 @@ console.log(aluno);
 No console (`F12`, aba **Console**), aparece:
 
 ```text
-{nome: 'Ana', idade: 16}
+Object { nome: "Ana", idade: 16 }
 ```
 
-Foi assim no Chrome usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir no laboratório)**.
+Foi assim no Firefox usado para preparar a aula; em outra versão do navegador a aparência pode mudar um pouco **(conferir na tela)**.
 
 Como ler:
 
-- entre **chaves**, cada atributo com o seu valor, separados por vírgula;
-- textos aparecem entre **aspas simples** (`'Ana'`); números, sem aspas;
-- clicando na setinha ▸ à esquerda, o console mostra **um atributo por linha**.
+- `Object`: o tipo (objeto). Depois, entre **chaves**, cada atributo com o seu valor, separados por vírgula, na ordem em que foram escritos;
+- textos aparecem entre **aspas duplas** (`"Ana"`); números, sem aspas;
+- clicando na setinha ▸ à esquerda, o console mostra **um atributo por linha** (`idade: 16`, `nome: "Ana"`), em **ordem alfabética** (por isso a idade vem antes do nome), e uma linha `<prototype>: Object { … }`, que você pode ignorar.
 
 O `console.log` é o jeito certo de **ver a estrutura** de um objeto enquanto você programa.
 
@@ -58,7 +58,7 @@ document.getElementById("atributoNome").textContent = `Nome: ${aluno.nome}`;
 
 | Onde | Aparece |
 |---|---|
-| Console | `{nome: 'Ana', idade: 16}` |
+| Console | `Object { nome: "Ana", idade: 16 }` |
 | Caixa `objetoDireto` | `[object Object]` |
 | Caixa `atributoNome` | `Nome: Ana` |
 | Caixa `atributoIdade` | `Idade: 16` |
@@ -69,5 +69,5 @@ document.getElementById("atributoNome").textContent = `Nome: ${aluno.nome}`;
 |---|---|
 | Aparece `[object Object]` | O objeto inteiro foi escrito na caixa. Escreva os atributos: `aluno.nome`, `aluno.idade`. |
 | Aparece `Nome: undefined` | Nome do atributo errado (`aluno.Nome`, `aluno.nomes`). |
-| Console: `Uncaught ReferenceError: alunos is not defined` | Nome do **objeto** errado (aqui, com um `s` a mais). |
-| Console: `Uncaught SyntaxError: Unexpected identifier 'idade'` | Faltou a vírgula entre `nome: "Ana"` e `idade: 16`. |
+| Console: `ReferenceError: alunos is not defined` | Nome do **objeto** errado (aqui, com um `s` a mais). |
+| Console: `SyntaxError: missing } after property list` | Faltou a vírgula entre `nome: "Ana"` e `idade: 16`. |

@@ -41,7 +41,7 @@ O parâmetro `pessoa` recebe o objeto inteiro, e dentro da função `pessoa.nome
 
 - **`aluno.nome` e `nome` são a mesma coisa?** Não. `aluno.nome` é o atributo `nome` **do objeto** `aluno`. Uma variável `nome`, solta, é outra coisa.
 - **Por que aparece `[object Object]`?** Porque o objeto inteiro foi escrito na página. Escreva os atributos (aula 54).
-- **Posso mudar um objeto declarado com `const`?** Pode mudar os **atributos** (`aluno.idade = 17;` funciona). O que não pode é trocar o objeto inteiro (`aluno = { ... };` dá `Uncaught TypeError: Assignment to constant variable.`).
+- **Posso mudar um objeto declarado com `const`?** Pode mudar os **atributos** (`aluno.idade = 17;` funciona). O que não pode é trocar o objeto inteiro (`aluno = { ... };` dá `TypeError: invalid assignment to const 'aluno'`).
 - **E se eu fizer `aluno.curso = "Informática";` e o atributo `curso` não existir?** O atributo é **criado**. Cuidado com nomes errados: `aluno.idadee = 17;` cria um atributo novo e não muda a idade.
 - **Maiúsculas importam?** Sim. `aluno.Nome` é `undefined` se o atributo se chama `nome`.
 - **Quando usar vetor e quando usar objeto?** Vetor para uma **lista** de coisas do mesmo tipo; objeto para a **descrição** de uma coisa só (aula 53).
@@ -62,7 +62,7 @@ O parâmetro `pessoa` recebe o objeto inteiro, e dentro da função `pessoa.nome
 | `depoisAniversario` | `Depois do aniversário: Ana tem 17 anos` |
 | `doisAlunos` | `Ana tem 17 anos` e, na linha de baixo, `Bruno tem 17 anos` |
 
-No console, depois do passo 2: `{nome: 'Ana', idade: 17}`.
+No console, depois do passo 2: `Object { nome: "Ana", idade: 17 }`.
 
 ## Erros mais comuns
 
@@ -72,5 +72,5 @@ No console, depois do passo 2: `{nome: 'Ana', idade: 17}`.
 | `apresentacao` já mostra 17 | A mudança da idade foi escrita **antes** do passo 1. A ordem das linhas importa. |
 | Aparece `Ana tem 161 anos` | A idade virou texto em algum momento (por exemplo, `idade: "16"` com aspas), e o `+ 1` juntou em vez de somar. |
 | `doisAlunos` mostra a Ana duas vezes | Dentro da função foi usado `aluno.nome` em vez de `pessoa.nome`: a função ignora o objeto que recebeu. |
-| Console: `Uncaught TypeError: Cannot read properties of undefined (reading 'nome')` | Faltou passar o objeto na chamada: `apresentar()` em vez de `apresentar(colega)`. |
-| Console: `Uncaught TypeError: Assignment to constant variable.` | O objeto foi declarado com `const` e depois trocado inteiro (`aluno = {...}`). Mude só os atributos, ou use `let`. |
+| Console: `TypeError: can't access property "nome", pessoa is undefined` | Faltou passar o objeto na chamada: `apresentar()` em vez de `apresentar(colega)`. |
+| Console: `TypeError: invalid assignment to const 'aluno'` | O objeto foi declarado com `const` e depois trocado inteiro (`aluno = {...}`). Mude só os atributos, ou use `let`. |

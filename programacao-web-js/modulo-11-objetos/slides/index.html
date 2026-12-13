@@ -108,9 +108,9 @@ aluno.turma     // undefined: esse atributo não existe</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">Faltou a vírgula depois do atributo de cima<span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'memoria'</span></div>
-        <div class="erro-item">Usou <code>=</code> no lugar de <code>:</code> dentro do objeto<span class="mensagem">Uncaught SyntaxError: Invalid shorthand property initializer</span></div>
-        <div class="erro-item">Faltaram as aspas num valor de texto: <code>marca: Positivo</code><span class="mensagem">Uncaught ReferenceError: Positivo is not defined</span></div>
+        <div class="erro-item">Faltou a vírgula depois do atributo de cima<span class="mensagem">SyntaxError: missing } after property list</span></div>
+        <div class="erro-item">Usou <code>=</code> no lugar de <code>:</code> dentro do objeto<span class="mensagem">SyntaxError: missing : after property id</span></div>
+        <div class="erro-item">Faltaram as aspas num valor de texto: <code>marca: Positivo</code><span class="mensagem">ReferenceError: Positivo is not defined</span></div>
         <div class="erro-item">Aparece <code>undefined</code>: atributo escrito diferente (maiúscula, acento).</div>
       </div>
     </div>
@@ -149,12 +149,16 @@ aluno.turma     // undefined: esse atributo não existe</code></pre>
     <div class="slide-corpo">
       <pre data-aula="54" data-lingua="js"><code>let aluno = { nome: "Ana", idade: 16 };
 console.log(aluno);</code></pre>
+      <div class="console terminal">
+        <div class="console-barra">Console do Firefox</div>
+        <div class="console-linha">Object { nome: "Ana", idade: 16 }</div>
+      </div>
       <ul>
-        <li>O console mostra o objeto entre <strong>chaves</strong>, cada atributo com o seu valor.</li>
-        <li>Textos aparecem entre aspas; números, sem aspas.</li>
-        <li>Uma setinha ao lado abre o objeto e mostra <strong>um atributo por linha</strong>.</li>
+        <li>O console mostra <code>Object</code> e, entre <strong>chaves</strong>, cada atributo com o seu valor.</li>
+        <li>Textos aparecem entre aspas duplas; números, sem aspas.</li>
+        <li>A setinha ▸ abre o objeto e mostra <strong>um atributo por linha</strong>, em ordem alfabética.</li>
       </ul>
-      <p class="suave">A aparência exata muda um pouco de um navegador para outro. O <code>console.log</code> é o jeito certo de <strong>ver a estrutura</strong> enquanto você programa.</p>
+      <p class="suave">A aparência exata pode mudar de uma versão do Firefox para outra. O <code>console.log</code> é o jeito certo de <strong>ver a estrutura</strong> enquanto você programa.</p>
     </div>
   </section>
 
@@ -182,8 +186,8 @@ console.log(aluno);</code></pre>
       <div class="erros">
         <div class="erro-item">Aparece <code>[object Object]</code>: o objeto inteiro foi escrito na caixa.</div>
         <div class="erro-item">Aparece <code>Nome: undefined</code>: nome do atributo errado (<code>aluno.Nome</code>).</div>
-        <div class="erro-item">Nome do <strong>objeto</strong> errado (com um <code>s</code> a mais)<span class="mensagem">Uncaught ReferenceError: alunos is not defined</span></div>
-        <div class="erro-item">Faltou a vírgula entre <code>nome: "Ana"</code> e <code>idade: 16</code><span class="mensagem">Uncaught SyntaxError: Unexpected identifier 'idade'</span></div>
+        <div class="erro-item">Nome do <strong>objeto</strong> errado (com um <code>s</code> a mais)<span class="mensagem">ReferenceError: alunos is not defined</span></div>
+        <div class="erro-item">Faltou a vírgula entre <code>nome: "Ana"</code> e <code>idade: 16</code><span class="mensagem">SyntaxError: missing } after property list</span></div>
       </div>
     </div>
   </section>
@@ -276,7 +280,7 @@ apresentar(aluno);    // "Ana tem 16 anos"</code></pre>
         <div class="erro-item">A idade não muda, sem erro: nome do atributo errado na mudança.</div>
         <div class="erro-item">Aparece <code>Ana tem 161 anos</code>: a idade virou texto, e o <code>+ 1</code> juntou.</div>
         <div class="erro-item">A função ignora o objeto que recebeu: usou <code>aluno.nome</code> em vez de <code>pessoa.nome</code>.</div>
-        <div class="erro-item">Faltou passar o objeto na chamada: <code>apresentar()</code><span class="mensagem">Uncaught TypeError: Cannot read properties of undefined (reading 'nome')</span></div>
+        <div class="erro-item">Faltou passar o objeto na chamada: <code>apresentar()</code><span class="mensagem">TypeError: can't access property "nome", pessoa is undefined</span></div>
       </div>
     </div>
   </section>

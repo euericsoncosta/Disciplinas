@@ -66,7 +66,7 @@ Pense assim: "os alunos da turma" é uma **lista** (vetor); "a Ana, que tem 16 a
 | O que acontece | O que costuma ser |
 |---|---|
 | Aparece `undefined` | Atributo que não existe, ou escrito diferente: `computador.Marca` (maiúscula) ou `computador.memória` (acento). Tem de ser igual ao nome no objeto. |
-| Console: `Uncaught SyntaxError: Unexpected identifier 'memoria'` | Faltou a **vírgula** depois do atributo de cima (`marca: "Positivo"` sem vírgula). |
-| Console: `Uncaught SyntaxError: Invalid shorthand property initializer` | Usou `=` no lugar de `:` dentro do objeto (`marca = "Positivo"`). |
-| Console: `Uncaught ReferenceError: Positivo is not defined` | Faltaram as aspas num valor de texto: `marca: Positivo`. |
+| Console: `SyntaxError: missing } after property list` | Faltou a **vírgula** depois do atributo de cima (`marca: "Positivo"` sem vírgula). |
+| Console: `SyntaxError: missing : after property id` | Usou `=` no lugar de `:` dentro do objeto (`marca = "Positivo"`). |
+| Console: `ReferenceError: Positivo is not defined` | Faltaram as aspas num valor de texto: `marca: Positivo`. |
 | A caixa fica vazia, sem erro | O `undefined` foi escrito direto, sem texto em volta. Use `` `Processador: ${computador.processador}` ``. |
