@@ -103,11 +103,11 @@ Na **página**:
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'textContent')` | Faltou o `#` ou o ponto no seletor. |
+| Console: `TypeError: can't access property "textContent", titulo is null` | Faltou o `#` ou o ponto no seletor (o nome da variável que ficou `null` aparece na mensagem). |
 | Aparece `undefined` | Usou `.textContent` direto no resultado do `querySelectorAll`: a lista não tem texto. Percorra com `for of` e use em cada item. |
-| Console: `Uncaught TypeError: Cannot read properties of undefined (reading 'textContent')` | Índice que não existe: `paragrafos[2]` numa lista com dois. |
-| Console: `Uncaught TypeError: paragrafos is not iterable` | Usou `querySelector` (devolve um elemento só) no lugar de `querySelectorAll`: o `for of` precisa de uma lista. |
+| Console: `TypeError: can't access property "textContent", paragrafos[2] is undefined` | Índice que não existe: `paragrafos[2]` numa lista com dois. |
+| Console: `TypeError: paragrafos is not iterable` | Usou `querySelector` (devolve um elemento só) no lugar de `querySelectorAll`: o `for of` precisa de uma lista. |
 | A cor ou o tamanho não mudam, sem erro | Escreveu `fontsize` (com s minúsculo): o certo é `fontSize`. Ou o tamanho ficou sem unidade (`"28"`): use `"28px"`. |
-| Console: `Uncaught SyntaxError: Invalid left-hand side in assignment` | Escreveu `style.font-size` com hífen: o JavaScript lê como uma conta de menos. Use `fontSize`. |
+| Console: `SyntaxError: invalid assignment left-hand side` | Escreveu `style.font-size` com hífen: o JavaScript lê como uma conta de menos. Use `fontSize`. |
 | A classe não faz efeito | Escreveu a classe com ponto: `classList.add(".destaque")`. No `classList`, vai **sem** ponto. |
 | O botão destaca e não tira mais | Usou `add` no lugar de `toggle`. |

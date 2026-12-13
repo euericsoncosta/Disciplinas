@@ -69,8 +69,8 @@ Sem o `#` ou o ponto, o `querySelector` entende que é o **nome de uma tag**. Co
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'textContent')` | O seletor não achou nada: faltou o `#` ou o ponto, ou o nome está errado. |
-| Console: `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | O mesmo, mas ao **escrever** no elemento. |
+| Console: `TypeError: can't access property "textContent", elementoResumo is null` | O seletor não achou nada: faltou o `#` ou o ponto, ou o nome está errado. O Firefox mostra o **nome da variável** que ficou `null` (aqui, `elementoResumo`); no seu código pode ser outro. |
+| Console: `TypeError: can't access property "textContent", document.querySelector(...) is null` | O mesmo, quando o `querySelector` está direto na linha, sem variável. |
 | `getElementById("#manchete")` devolve `null` | No `getElementById`, o id vai **sem** `#`. O `#` é só do `querySelector`. |
 | Aparece outro texto, não o esperado | Pela tag ou pela classe, o `querySelector` devolve só o **primeiro** da página. |
-| Console: `Uncaught TypeError: document.querySelecter is not a function` | Escreveu `querySelector` com letra errada (aqui, `querySelecter`). A mensagem mostra o nome do jeito que foi escrito. |
+| Console: `TypeError: document.querySelecter is not a function` | Escreveu `querySelector` com letra errada (aqui, `querySelecter`). A mensagem mostra o nome do jeito que foi escrito. |

@@ -41,11 +41,11 @@ Atividade que junta **eventos** (módulo 13) e **DOM** (módulo 14): selecionar 
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'classList')` | Faltou o `#` ou o ponto no seletor, ou o nome está errado. |
-| Console: `Uncaught TypeError: Cannot read properties of undefined (reading 'toggle')` | Usou `classList` direto no resultado do `querySelectorAll`. A lista não tem `classList`: percorra com `for of` e use em cada item. |
+| Console: `TypeError: can't access property "classList", bloco is null` | Faltou o `#` ou o ponto no seletor, ou o nome está errado (o nome da variável que ficou `null` aparece na mensagem). |
+| Console: `TypeError: can't access property "toggle", pendentes.classList is undefined` | Usou `classList` direto no resultado do `querySelectorAll`. A lista não tem `classList`: percorra com `for of` e use em cada item. |
 | O tema escuro liga e não desliga | Usou `add` no lugar de `toggle`. |
 | O texto do botão não acompanha | O `if` com `contains` ficou antes do `toggle`, ou testa a classe no elemento errado. |
-| Ao clicar, o console mostra `Uncaught TypeError: ... is not iterable` | Usou `querySelector` (devolve um elemento só) no lugar de `querySelectorAll`: o `for of` precisa de uma lista. |
+| Ao clicar, o console mostra `TypeError: pendentes is not iterable` | Usou `querySelector` (devolve um elemento só) no lugar de `querySelectorAll`: o `for of` precisa de uma lista. |
 | A classe não faz efeito | Escreveu a classe com ponto no `classList` (`".destaque"`). |
 | A letra não muda | Faltou a unidade (`"26"`) ou escreveu `font-size`. |
 | As dicas aparecem ao abrir a página, ou um efeito já acontece sem clicar | Parênteses na ligação: `.onclick = alternarDicas();` roda a função ao abrir. |

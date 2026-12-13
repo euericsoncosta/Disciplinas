@@ -34,6 +34,8 @@ document
         │   ├── section class="cartao"  (cartão "O que é a DOM")
         │   ├── section class="cartao"  (cartão "A árvore desta página")
         │   ├── section class="cartao"  (cartão "O que você usa desde a aula 10, agora com n…")
+        │   ├── section class="cartao"  (cartão "Onde você já usou cada um")
+        │   ├── section class="cartao"  (cartão "Para ver a árvore no Firefox (opcional)")
         │   ├── section class="cartao"  (cartão "Onde a DOM é usada")
         │   ├── section id="exemploDom" class="cartao"
         │   │   ├── span class="etiqueta"
@@ -69,6 +71,20 @@ document.getElementById("frase").textContent = "Novo texto";
 | `.getElementById("frase")` | procura, na árvore inteira, o elemento com `id="frase"` e devolve o **elemento**. Se não encontrar, devolve **`null`** (nada) |
 | `.textContent` | o **texto** dentro do elemento. Dá para **ler** (`let t = elemento.textContent;`) e para **trocar** (`elemento.textContent = "...";`) |
 | `.value` | o que está **digitado no campo** (aula 37). Um `input` não tem texto dentro: o `textContent` dele é vazio (`""`) |
+
+### Onde você já usou cada um
+
+| Peça | Onde você já usou |
+|---|---|
+| `document.getElementById` | na **aula 10**, para achar a caixa onde escrever o resultado; na **aula 37**, para achar os campos do formulário; e no botão **Executar** (leitura opcional da aula 61), que achava o botão pelo id `botaoExecutar` |
+| `.textContent` | na **aula 10**, para escrever o resultado na página (e em todas as aulas depois dela); o botão **Executar** também o usava para trocar o texto para "Executar de novo" |
+| `.value` | na **aula 37**, para ler o que foi digitado no campo (e nas aulas 38 a 40 e 60) |
+
+Nada aqui é novo: agora você sabe o **nome** de cada peça e o que ela faz na árvore.
+
+### Para ver a árvore de verdade no Firefox (opcional)
+
+Abra as ferramentas com `F12` e clique na aba **Inspetor** (no Firefox em inglês, *Inspector*) **(conferir na tela)**. O painel da esquerda mostra a árvore da página: `<html>`, `<head>`, `<body>` e, dentro do `<body>`, o `<header>`, o `<main>`, o `<footer>` e o `<script>`. Cada setinha ▸ abre os filhos de um elemento. Algumas marcas ao lado dos elementos (como `event`, `scroll` ou `overflow`) são avisos do Firefox e você pode ignorá-las. O Inspetor também mostra os textos como nós; a árvore desta aula mostra só os elementos.
 
 ### Onde a DOM é usada
 
@@ -107,8 +123,7 @@ E a frase do cartão **Página de exemplo** passa a ser `Este texto foi trocado 
 
 | O que acontece | O que costuma ser |
 |---|---|
-| Console: `Uncaught TypeError: Cannot read properties of null (reading 'textContent')` | O id está errado ao **ler**: `getElementById` não achou o elemento e devolveu `null`. Confira maiúsculas e minúsculas. |
-| Console: `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | O id está errado ao **escrever** numa caixa. |
+| Console: `TypeError: can't access property "textContent", document.getElementById(...) is null` | O id está errado, ao **ler** ou ao **escrever**: `getElementById` não achou o elemento e devolveu `null`. Confira maiúsculas e minúsculas. A mensagem mostra a expressão que deu `null`. |
 | Aparece `Frase: [object HTMLParagraphElement]` | Faltou o `.textContent`: mostrou o **elemento**, não o texto dele. |
 | `Curso:` vazio | Usou `.textContent` no campo. Campo se lê com `.value`. |
 | Mudou a frase, deu `F5` e ela voltou | Correto: o JavaScript muda a DOM (a página na memória), não o arquivo. |

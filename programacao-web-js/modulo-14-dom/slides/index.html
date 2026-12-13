@@ -87,13 +87,12 @@
     <div class="slide-corpo">
       <pre data-aula="65" data-lingua="js"><code>document.getElementById("frase").textContent = "Novo texto";</code></pre>
       <table class="tabela">
-        <tr><th>Parte</th><th>O que é</th></tr>
-        <tr><td><code>document</code></td><td>a raiz da árvore: a página inteira</td></tr>
-        <tr><td><code>.getElementById("frase")</code></td><td>devolve o elemento com <code>id="frase"</code>, ou <code>null</code></td></tr>
-        <tr><td><code>.textContent</code></td><td>o <strong>texto</strong> dentro do elemento: dá para ler e para trocar</td></tr>
-        <tr><td><code>.value</code></td><td>o que está <strong>digitado no campo</strong> (<code>input</code>)</td></tr>
+        <tr><th>Parte</th><th>O que é</th><th>Já usei (aula)</th></tr>
+        <tr><td><code>document</code></td><td>a raiz da árvore: a página inteira</td><td></td></tr>
+        <tr><td><code>.getElementById("frase")</code></td><td>devolve o elemento com <code>id="frase"</code>, ou <code>null</code></td><td>10, 37, Executar</td></tr>
+        <tr><td><code>.textContent</code></td><td>o <strong>texto</strong> dentro do elemento: dá para ler e para trocar</td><td>10 em diante</td></tr>
+        <tr><td><code>.value</code></td><td>o que está <strong>digitado no campo</strong> (<code>input</code>)</td><td>37 em diante</td></tr>
       </table>
-      <div class="receita"><strong>Ciclo fechado:</strong> <code>getElementById</code> e <code>textContent</code> (receita do módulo 03), <code>.value</code> (módulo 08) e <code>onclick</code> (explicado no módulo 13): toda receita agora tem explicação.</div>
     </div>
   </section>
 
@@ -121,8 +120,7 @@
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">O id está errado ao <strong>ler</strong>: o elemento não foi achado<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'textContent')</span></div>
-        <div class="erro-item">O id está errado ao <strong>escrever</strong> numa caixa<span class="mensagem">Uncaught TypeError: Cannot set properties of null (setting 'textContent')</span></div>
+        <div class="erro-item">O id está errado ao <strong>ler</strong> ou ao <strong>escrever</strong>: o elemento não foi achado<span class="mensagem">TypeError: can't access property "textContent", document.getElementById(...) is null</span></div>
         <div class="erro-item">Aparece <code>[object HTMLParagraphElement]</code>: faltou o <code>.textContent</code>.</div>
         <div class="erro-item"><code>Curso:</code> vazio: campo se lê com <code>.value</code>, não com <code>.textContent</code>.</div>
       </div>
@@ -196,10 +194,10 @@ document.querySelector("#manchete")   // o mesmo, COM #</code></pre>
     </header>
     <div class="slide-corpo">
       <div class="erros">
-        <div class="erro-item">O seletor não achou nada: faltou o <code>#</code> ou o ponto<span class="mensagem">Uncaught TypeError: Cannot read properties of null (reading 'textContent')</span></div>
+        <div class="erro-item">O seletor não achou nada: faltou o <code>#</code> ou o ponto<span class="mensagem">TypeError: can't access property "textContent", elementoResumo is null</span></div>
         <div class="erro-item"><code>getElementById("#manchete")</code> devolve <code>null</code>: aí o id vai sem <code>#</code>.</div>
         <div class="erro-item">Aparece outro texto: pela tag ou pela classe, vem só o <strong>primeiro</strong>.</div>
-        <div class="erro-item">Nome do método escrito errado<span class="mensagem">Uncaught TypeError: document.querySelecter is not a function</span></div>
+        <div class="erro-item">Nome do método escrito errado<span class="mensagem">TypeError: document.querySelecter is not a function</span></div>
       </div>
     </div>
   </section>
@@ -292,8 +290,8 @@ titulo.classList.toggle("destaque");     // alterna</code></pre>
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item">Aparece <code>undefined</code>: <code>.textContent</code> direto na lista do <code>querySelectorAll</code>.</div>
-        <div class="erro-item">Usou <code>querySelector</code> (um elemento só) onde o <code>for of</code> precisa de uma lista<span class="mensagem">Uncaught TypeError: paragrafos is not iterable</span></div>
-        <div class="erro-item">Escreveu <code>style.font-size</code> com hífen<span class="mensagem">Uncaught SyntaxError: Invalid left-hand side in assignment</span></div>
+        <div class="erro-item">Usou <code>querySelector</code> (um elemento só) onde o <code>for of</code> precisa de uma lista<span class="mensagem">TypeError: paragrafos is not iterable</span></div>
+        <div class="erro-item">Escreveu <code>style.font-size</code> com hífen<span class="mensagem">SyntaxError: invalid assignment left-hand side</span></div>
         <div class="erro-item">A classe não faz efeito: <code>classList.add(".destaque")</code>, com ponto.</div>
       </div>
     </div>
