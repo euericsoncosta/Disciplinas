@@ -51,14 +51,15 @@ git --version
 git version 2.34.1
 ```
 
-6. Confira se o nome e o e-mail do Git são os seus (aula 43):
+6. Confira que o Git da máquina não tem identidade nem login guardados (aula 43):
 
 ```bash
-git config --global user.name
+git config --global --list
 ```
 
 ```text
-Ana Souza
+init.defaultbranch=main
+core.editor=nano
 ```
 
 ### Parte 3 · Conhecer o painel do Git
@@ -79,5 +80,5 @@ Ana Souza
 |---|---|
 | `pwd` não termina em `meu-projeto` | O VS Code está com outra pasta aberta. Abra a pasta `meu-projeto` (File, Open Folder). |
 | A pasta tem um espaço no nome (`meu projeto`) | Renomeie para `meu-projeto`. Espaços nos nomes complicam os comandos no terminal. |
-| `git config --global user.name` não mostra nada | O nome foi apagado (por você ou por outra pessoa). Configure de novo, como na aula 43. |
+| `git config --global --list` mostra `user.name`, `user.email` ou `credential.helper`, ou não mostra `init.defaultbranch` | Alguém mexeu no nível global. Apague o que não é seu com `git config --global --unset` e, se faltarem as duas linhas, repita os comandos da aula 43, Parte 2. |
 | O VS Code não aparece no menu do computador | Chame o professor: a instalação precisa de administrador **(conferir no laboratório)**. |

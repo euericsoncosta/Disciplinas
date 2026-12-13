@@ -22,7 +22,7 @@ Os arquivos de um projeto com Git passam por três lugares:
 
 ## Passo a passo
 
-1. Abra a pasta `meu-projeto` no VS Code e o terminal integrado (aula 44). Confira o nome e o e-mail do Git (aula 43) e a pasta:
+1. Abra a pasta `meu-projeto` no VS Code e o terminal integrado (aula 44). Confira o nível global do Git (`git config --global --list`, aula 43) e a pasta:
 
 ```bash
 pwd
@@ -43,6 +43,33 @@ Initialized empty Git repository in /home/aluno/meu-projeto/.git/
 ```
 
 Em português: "repositório Git vazio criado em ...". O caminho muda conforme o usuário do computador.
+
+Agora grave o seu nome e o seu e-mail **só neste projeto** (note que não há `--global`). Troque pelos seus dados, mantendo as aspas, e use o **mesmo e-mail** da conta do GitHub:
+
+```bash
+git config user.name "Ana Souza"
+git config user.email "ana.souza@exemplo.com"
+```
+
+Não mostram nada na tela quando dão certo. Confira:
+
+```bash
+git config user.name
+```
+
+```text
+Ana Souza
+```
+
+```bash
+git config user.email
+```
+
+```text
+ana.souza@exemplo.com
+```
+
+Eles ficam guardados dentro da pasta escondida `.git` do projeto, e valem só para ele. Repetiu o `git init` em outra pasta? Configure de novo lá.
 
 3. Veja o estado dos arquivos:
 
@@ -102,6 +129,7 @@ Agora os arquivos aparecem em **verde**, em `Changes to be committed` (mudanças
 ## Resultado esperado
 
 - O `git init` criou o repositório na pasta `meu-projeto`.
+- `git config user.name` e `git config user.email`, dentro da pasta, mostram os seus dados.
 - O último `git status` mostra os quatro arquivos como `new file`, em verde.
 - No painel de controle de código-fonte do VS Code, os arquivos aparecem com a letra **A** **(conferir na tela)**.
 
@@ -117,16 +145,21 @@ Agora os arquivos aparecem em **verde**, em `Changes to be committed` (mudanças
 
 ## Computador compartilhado: antes de sair
 
-No fim da aula:
+No fim da aula, **nesta ordem**:
 
-1. **Saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, **recuse**.
-2. **Apague o seu nome e o seu e-mail do Git** nesta máquina:
+1. **Feche a janela privativa** do navegador (no Firefox, o **X** da janela, ou `Ctrl + Shift + W`) **(conferir na tela)**. Isso encerra a sua sessão no GitHub.
+2. **Confira que o Git da máquina não guarda nada seu.** O seu nome e o seu e-mail ficam **só na pasta do seu projeto** (aula 45), por isso não há o que apagar no Git da máquina. Mas confira o nível global:
 
 ```bash
-git config --global --unset user.name
-git config --global --unset user.email
+git config --global --list
 ```
 
-   Esses comandos não mostram nada na tela.
+```text
+init.defaultbranch=main
+core.editor=nano
+```
 
-O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode enviar arquivos com o **seu** nome ou para o **seu** GitHub.
+   Só essas linhas (e, no máximo, outras que o professor tenha deixado). Se aparecer `user.name`, `user.email` ou `credential.helper`, apague: por exemplo, `git config --global --unset user.name`. Se o comando disser que o arquivo não existe, também está certo: não há nada guardado.
+
+
+O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode ver a sua pasta de trabalho e, se o login não foi encerrado, enviar arquivos para o **seu** GitHub.

@@ -19,6 +19,9 @@ A conta do GitHub é onde ficarão os seus repositórios. Ela vai acompanhar voc
 
 ## Passo a passo
 
+> **Janela privativa:** para entrar no GitHub nesta máquina, use sempre uma **janela privativa** do Firefox (`Ctrl + Shift + P`) **(conferir na tela)**. Quando você a fecha, o navegador esquece a sua sessão e não fica nada guardado para a próxima pessoa. Se o navegador oferecer para salvar a senha, **recuse**.
+
+
 Os nomes dos botões abaixo podem mudar, porque o site do GitHub é atualizado com frequência. Se algo estiver diferente, procure a opção com o mesmo sentido.
 
 1. Abra o Firefox e acesse [github.com](https://github.com).
@@ -46,4 +49,4 @@ Os nomes dos botões abaixo podem mudar, porque o site do GitHub é atualizado c
 
 ## Computador compartilhado: antes de sair
 
-No fim da aula, **saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, **recuse**.
+No fim da aula, **feche a janela privativa** do navegador (no Firefox, o **X** da janela, ou `Ctrl + Shift + W`) **(conferir na tela)**. Isso encerra a sua sessão no GitHub. Se o navegador oferecer para salvar a senha, **recuse**.

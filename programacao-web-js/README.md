@@ -110,9 +110,19 @@ sudo apt update
 sudo apt install -y code
 ```
 
-4. **O Git não pode ter um guardador de senha ligado no sistema.** Confira, sem `sudo`, que `git config --system --get-all credential.helper` não mostra nada. Se mostrar algo (por exemplo `libsecret`), o login dos alunos ficaria guardado em disco ou no chaveiro, e a limpeza das aulas não bastaria **(conferir no laboratório)**.
+4. **O Git não pode ter um guardador de senha ligado no sistema.** Confira, em cada computador e sem `sudo`:
+
+```bash
+git config --system --get credential.helper
+```
+
+   - **Não mostra nada** (e o comando termina sem erro): está certo.
+   - **Mostra algo** (por exemplo `libsecret`, `store` ou `cache`): o token dos alunos seria guardado por esse programa, em disco ou no chaveiro, e a limpeza das aulas não bastaria **(conferir no laboratório)**. Duas saídas:
+     1. **Tirar o guardador do sistema** (recomendada, precisa de `sudo`): `sudo git config --system --unset-all credential.helper`. Se a linha estiver em um arquivo de `/etc/gitconfig.d` ou em outro, apague a linha lá.
+     2. **Se ele precisa continuar** (política da escola), faça cada aluno zerar a lista **no projeto**, antes do passo do `credential.helper` da aula 46: `git config credential.helper ''` e depois `git config --add credential.helper 'cache --timeout=3600'`. A configuração vazia apaga a lista herdada do sistema (testado com um guardador `store` no sistema: o token **não** foi escrito em arquivo, e o `git credential fill` o devolveu pelo cache). Confira com `git config --show-origin --get-all credential.helper` dentro do projeto: depois da linha do sistema deve vir uma linha vazia e, por último, o `cache`.
+   - Confira também o nível do usuário: `git config --global --get-regexp '^(user|credential)\.'` não deve mostrar nada.
 5. **Rede:** `github.com` (HTTPS, porta 443) precisa estar liberado no navegador e no `git push`. A porta 22 só é necessária para a alternativa com chave SSH **(conferir no laboratório)**.
-6. **Mesmo computador, mesma conta do Linux:** cada aluno usa sempre o mesmo computador, então a pasta `meu-projeto` continua lá de uma aula para a outra. Mas se outras turmas da mesma série usam as mesmas máquinas com a mesma conta, o nome, o e-mail e o login do Git de um aluno ficariam à vista dos outros: por isso as aulas mandam apagar tudo no fim **(conferir no laboratório: se outras turmas da mesma série usam as mesmas máquinas)**.
+6. **Mesmo computador, mesma conta do Linux:** cada aluno usa sempre o mesmo computador, então a pasta `meu-projeto` continua lá de uma aula para a outra, **com o nome e o e-mail do aluno dentro dela** (configurados só no projeto, sem `--global`; não se apagam a cada aula). Mas se outras turmas da mesma série usam as mesmas máquinas com a mesma conta, o login do GitHub não pode ficar: por isso as aulas mandam, no fim, encerrar o cache de credenciais, apagar o token, fechar a janela privativa do navegador e conferir que não há identidade nem helper no nível global **(conferir no laboratório: se outras turmas da mesma série usam as mesmas máquinas)**.
 7. **Antes da primeira aula**, faça o roteiro das aulas 42 a 46 inteiro com uma conta de teste (criar a conta, o repositório e o token, enviar, limpar). É a única parte que não pôde ser testada fora do laboratório: as telas do GitHub e o envio de verdade **(conferir na tela)**.
 
 #### Como o aluno entra no GitHub no `git push`
@@ -121,12 +131,44 @@ O GitHub não aceita mais a senha da conta no `git push`. Opções reais para um
 
 | Forma | O que o aluno faz | O que fica guardado na máquina | Como apagar no fim da aula | Risco se esquecer |
 |---|---|---|---|---|
-| **Token fino digitado como senha, com cache em memória (recomendada)** | Cria um token que vale para **um** repositório, só com **Contents: Read and write**, por **1 dia**, e cola quando o Git pergunta | Só a memória do processo `git credential-cache--daemon`, por até 1 hora. **Nenhum arquivo** guarda o token (testado: busca no disco depois do push) | `git credential-cache exit`, `git credential reject` e apagar o token no GitHub (testado: depois disso o `git push` pergunta de novo) | Quem usar a conta do Linux em até 1 hora (e souber o repositório) consegue enviar arquivos para **um** repositório; o token vence sozinho em 1 dia |
+| **Token fino digitado como senha, com cache em memória (recomendada)** | Cria um token que vale para **um** repositório, só com **Contents: Read and write**, por **1 dia**, e cola quando o Git pergunta | Só a memória do processo `git credential-cache--daemon`, por até 1 hora. **Nenhum arquivo** guarda o token (testado: busca no disco depois do push) | `git credential-cache exit`, apagar o token no GitHub e fechar a janela privativa do navegador (testado: depois disso o `git push` pergunta de novo, e o nome e o e-mail do projeto continuam) | Quem usar a conta do Linux em até 1 hora (e souber o repositório) consegue enviar arquivos para **um** repositório; o token vence sozinho em 1 dia |
 | Login pelo VS Code (navegador) | Clica em entrar no GitHub dentro do VS Code e autoriza no navegador | O VS Code guarda um token no chaveiro do sistema ou, sem chaveiro, no próprio VS Code; o acesso é **amplo** (todos os repositórios da conta) | Sair da conta no VS Code (menu de contas) e no navegador | O acesso amplo continua entre aulas e turmas; o chaveiro pode pedir uma senha nova na primeira vez, o que confunde. Não testado aqui |
 | Chave SSH | Gera um par de chaves com `ssh-keygen`, cola a chave **pública** no GitHub e confere a impressão digital na primeira conexão | A chave **privada** fica no **disco** (`~/.ssh`), sem prazo | Apagar os dois arquivos e remover a chave no GitHub (a criação e o apagamento foram testados; o envio por SSH, não) | Quem usar a conta do Linux (e souber a senha da chave, se houver) envia para **todos** os repositórios do aluno, sem prazo. A porta 22 pode estar bloqueada |
 | GitHub CLI (`gh auth login`) | Precisa do `gh` instalado (`sudo`) e entra por código no navegador | Um token em arquivo (`~/.config/gh`) ou no chaveiro, com acesso amplo | `gh auth logout` | Acesso amplo e em disco; exige instalar mais um programa. Não testado |
 
-**Recomendação: token fino com cache em memória.** É o que menos deixa para trás (nada em disco, só um repositório, só 1 hora na memória e 1 dia de validade), funciona sem `sudo` e só usa o que o Git já traz. O custo é o aluno criar o token no site do GitHub (as telas mudam: marcadas para conferir) e colar o texto sem ver nada aparecer. **A alternativa documentada** é a chave SSH, no final do README da aula 46; só a libere se o token não funcionar (por exemplo, se o site de tokens for bloqueado), porque a chave privada fica no disco compartilhado.
+**Recomendação: token fino com cache em memória.** É o que menos deixa para trás (nada em disco, só um repositório, só 1 hora na memória e 1 dia de validade), funciona sem `sudo` e só usa o que o Git já traz. O custo é o aluno criar o token no site do GitHub (as telas mudam: marcadas para conferir) e colar o texto sem ver nada aparecer. **A alternativa de contingência** é a chave SSH, descrita abaixo **só para você**: ela não aparece no roteiro do aluno nem nos slides, e você a entrega por decisão sua (por exemplo, se o site de tokens for bloqueado), porque a chave privada fica no disco compartilhado.
+
+#### Contingência: chave SSH (só por decisão do professor)
+
+O Git entra no GitHub sem token, com uma chave guardada no computador. Só vale se a rede da escola permitir a conexão SSH (porta 22) **(conferir no laboratório)**. Passe estes passos ao aluno, no lugar do passo do token da aula 46 (o resto da aula não muda):
+
+1. Criar a chave. Quando o comando perguntar o arquivo, `Enter`; quando perguntar a senha da chave (*passphrase*), escrever uma frase só do aluno e repetir:
+
+```bash
+ssh-keygen -t ed25519 -C "ana.souza@exemplo.com"
+```
+
+2. Mostrar a chave **pública** (a que termina em `.pub`) e copiar o texto inteiro:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+3. No GitHub, em **Settings**, **SSH and GPG keys**, adicionar uma chave nova e colar o texto **(conferir na tela)**.
+4. Trocar o endereço do remoto para o formato SSH e enviar. Na primeira vez, o terminal mostra a impressão digital do GitHub e pergunta se quer continuar: confira com a impressão digital oficial do GitHub e responda `yes` **(conferir no laboratório)**:
+
+```bash
+git remote set-url origin git@github.com:SEU-USUARIO/meu-projeto.git
+git push
+```
+
+5. **No fim da aula, apagar a chave do computador** e remover a chave no GitHub (mesma página do passo 3) **(conferir na tela)**:
+
+```bash
+rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
+```
+
+Se o aluno esquecer, quem usar a conta do Linux e souber a senha da chave envia arquivos para **todos** os repositórios dele, e não só para um. A criação da chave, o `cat`, o `git remote set-url` e o `rm` foram executados no teste do módulo; o envio por SSH ao GitHub, não.
 
 O texto do token nunca deve ir para um arquivo do projeto, uma mensagem de commit ou um chat. A lista de conferência da aula 47 manda buscar `github_pat_` nos repositórios entregues.
 

@@ -166,7 +166,8 @@
     </header>
     <div class="slide-corpo">
       <div class="caixas">
-        <div class="caixa forte"><h3>No fim da aula</h3><strong>saia</strong> da sua conta do GitHub no navegador</div>
+        <div class="caixa forte"><h3>Use uma janela privativa</h3>no Firefox, <code>Ctrl + Shift + P</code>; ao fechar, o navegador esquece a sua sessão</div>
+        <div class="caixa forte"><h3>No fim da aula</h3><strong>feche</strong> a janela privativa</div>
         <div class="caixa forte"><h3>Se o navegador oferecer</h3>para salvar a senha: <strong>recuse</strong></div>
       </div>
       <div class="erros">
@@ -185,8 +186,9 @@
       <div class="pasta">modulo-09-git-e-github/aula-42-conta-no-github</div>
       <ol>
         <li>Siga o passo a passo do README da aula, com calma.</li>
+        <li>Faça o cadastro numa <strong>janela privativa</strong> do Firefox (<code>Ctrl + Shift + P</code>).</li>
         <li>Confira: o endereço <code>https://github.com/seu-usuario</code> abre o seu perfil.</li>
-        <li>No fim: saia da conta no navegador.</li>
+        <li>No fim: feche a janela privativa.</li>
       </ol>
     </div>
   </section>
@@ -197,28 +199,27 @@
       <h2>Conferir o Git e criar o primeiro repositório</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> conferir que o Git está instalado, configurar nome e e-mail no Git e criar o primeiro repositório, vazio, no GitHub.</p>
+      <p class="frase"><strong>Objetivo:</strong> conferir que o Git está instalado, fazer a configuração básica e criar o primeiro repositório, vazio, no GitHub.</p>
     </div>
   </section>
 
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 09 · Aula 43</p>
-      <h2>Quem é você para o Git</h2>
+      <h2>Configuração básica do Git</h2>
     </header>
     <div class="slide-corpo">
       <div class="console terminal">
         <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git --version</div>
         <div class="console-linha">git version 2.34.1</div>
-        <div class="console-linha comando">git config --global user.name "Ana Souza"</div>
-        <div class="console-linha comando">git config --global user.email "ana.souza@exemplo.com"</div>
         <div class="console-linha comando">git config --global init.defaultBranch main</div>
         <div class="console-linha comando">git config --global core.editor nano</div>
-        <div class="console-linha comando">git config --global user.name</div>
-        <div class="console-linha">Ana Souza</div>
+        <div class="console-linha comando">git config --global --list</div>
+        <div class="console-linha">init.defaultbranch=main</div>
+        <div class="console-linha">core.editor=nano</div>
       </div>
-      <p class="suave">Use os <strong>seus</strong> dados, com aspas, e o <strong>mesmo e-mail</strong> da conta do GitHub. Os comandos de <code>config</code> não mostram nada quando dão certo. Git não instalado? <strong>Chame o professor</strong>: instalar precisa de administrador.</p>
+      <p class="suave">Só duas configurações valem para a máquina toda, e <strong>nenhuma é sua</strong>. O seu <strong>nome e e-mail</strong> ficam só <strong>dentro do projeto</strong> (aula 45). Git não instalado? <strong>Chame o professor</strong>: instalar precisa de administrador.</p>
     </div>
   </section>
 
@@ -248,13 +249,14 @@
     <div class="slide-corpo">
       <div class="console terminal">
         <div class="console-barra">Terminal</div>
-        <div class="console-linha comando">git config --global --unset user.name</div>
-        <div class="console-linha comando">git config --global --unset user.email</div>
+        <div class="console-linha comando">git config --global --list</div>
+        <div class="console-linha">init.defaultbranch=main</div>
+        <div class="console-linha">core.editor=nano</div>
       </div>
       <ul>
-        <li>Também: saia da conta do GitHub no navegador.</li>
-        <li>Outras turmas podem usar o mesmo usuário do Linux: se esquecer, o próximo aluno herda o <strong>seu</strong> nome e e-mail.</li>
-        <li>No começo de toda aula, confira o nome e o e-mail do Git.</li>
+        <li>Feche a janela privativa do navegador.</li>
+        <li>Outras turmas podem usar o mesmo usuário do Linux: o login do GitHub não pode ficar.</li>
+        <li>Só devem aparecer essas duas linhas: nada de <code>user.*</code> nem <code>credential.*</code>.</li>
       </ul>
     </div>
   </section>
@@ -267,8 +269,7 @@
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item"><code>Command 'git' not found</code>: o Git não está instalado. Chame o professor: instalar precisa de administrador.</div>
-        <div class="erro-item"><code>user.name</code> mostra o nome de outro aluno: configure de novo com os seus dados.</div>
-        <div class="erro-item">O nome aparece cortado (só <code>Ana</code>): faltaram as aspas.</div>
+        <div class="erro-item"><code>git config --global --list</code> mostra <code>user.name</code> ou <code>credential.helper</code>: apague com <code>--unset</code>.</div>
         <div class="erro-item">Repositório criado com README sem querer: apague e crie de novo, vazio, ou peça ajuda.</div>
       </div>
     </div>
@@ -283,7 +284,7 @@
       <div class="pasta">modulo-09-git-e-github/aula-43-git-instalacao-e-projeto</div>
       <ol>
         <li>Parte 1: abrir o Terminal e conferir a versão do Git (não instalado: chame o professor).</li>
-        <li>Parte 2: configurar nome, e-mail, branch inicial e editor.</li>
+        <li>Parte 2: branch inicial e editor, e conferir o nível global.</li>
         <li>Parte 3: criar <code>meu-projeto</code> vazio no GitHub e anotar o endereço.</li>
         <li>No fim: a limpeza do computador compartilhado.</li>
       </ol>
@@ -330,7 +331,7 @@
     <div class="slide-corpo">
       <div class="erros">
         <div class="erro-item"><code>pwd</code> não termina em <code>meu-projeto</code>: o VS Code está com outra pasta aberta.</div>
-        <div class="erro-item"><code>git config --global user.name</code> não mostra nada: o nome foi apagado. Configure de novo (aula 43).</div>
+        <div class="erro-item"><code>git config --global --list</code> mostra <code>user.name</code> ou <code>credential.helper</code>: apague com <code>--unset</code>.</div>
         <div class="erro-item">A pasta tem espaço no nome (<code>meu projeto</code>): renomeie para <code>meu-projeto</code>.</div>
       </div>
       <p class="suave">O painel de controle de código-fonte do VS Code serve para <strong>acompanhar</strong>; os comandos, vamos digitar no terminal.</p>
@@ -347,7 +348,7 @@
       <ol>
         <li>Prepare a pasta <code>meu-projeto</code> com os quatro arquivos.</li>
         <li>Abra no VS Code com o terminal integrado.</li>
-        <li>Confira <code>pwd</code>, <code>git --version</code> e o seu nome no Git.</li>
+        <li>Confira <code>pwd</code>, <code>git --version</code> e <code>git config --global --list</code>.</li>
       </ol>
     </div>
   </section>
@@ -408,6 +409,27 @@
         <div class="console-linha">	style.css</div>
       </div>
       <p class="suave"><code>git init</code>: só uma vez por projeto. <code>Untracked files</code>: o Git vê os arquivos, mas ainda não guarda o histórico deles (em vermelho).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 09 · Aula 45</p>
+      <h2>Quem é você: só neste projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">git config user.name "Ana Souza"</div>
+        <div class="console-linha comando">git config user.email "ana.souza@exemplo.com"</div>
+        <div class="console-linha comando">git config user.name</div>
+        <div class="console-linha">Ana Souza</div>
+      </div>
+      <ul>
+        <li>Sem <code>--global</code>: o nome e o e-mail ficam dentro da pasta do projeto e <strong>não ficam no computador</strong>.</li>
+        <li>Use os <strong>seus</strong> dados e o <strong>mesmo e-mail</strong> da conta do GitHub (ou o e-mail privado que o GitHub oferece).</li>
+        <li>O e-mail aparece em cada commit; em repositório público, qualquer pessoa vê.</li>
+      </ul>
     </div>
   </section>
 
@@ -503,7 +525,7 @@
     </header>
     <div class="slide-corpo">
       <div class="caixas">
-        <div class="caixa forte"><h3>Só um repositório</h3>o token vale só para <code>meu-projeto</code></div>
+        <div class="caixa forte"><h3>Só um repositório</h3>o token vale só para <code>meu-projeto</code>, que já existe (aula 43)</div>
         <div class="caixa forte"><h3>Só Contents</h3><strong>Read and write</strong> em Contents; mais nada</div>
         <div class="caixa forte"><h3>Só 1 dia</h3>validade curta; apague no fim da aula</div>
       </div>
@@ -589,13 +611,13 @@
       <div class="console terminal">
         <div class="console-barra">Terminal</div>
         <div class="console-linha comando">git credential-cache exit</div>
-        <div class="console-linha comando">printf "protocol=https\nhost=github.com\n\n" | git credential reject</div>
-        <div class="console-linha comando">git config --global --unset user.name</div>
-        <div class="console-linha comando">git config --global --unset user.email</div>
+        <div class="console-linha comando">git config --global --list</div>
+        <div class="console-linha">init.defaultbranch=main</div>
+        <div class="console-linha">core.editor=nano</div>
       </div>
       <ul>
-        <li><strong>Apague o token no GitHub</strong> (Settings, Developer settings, Fine-grained tokens).</li>
-        <li>Saia da conta do GitHub no navegador e recuse salvar a senha.</li>
+        <li>Nesta ordem: <strong>1</strong> encerrar o cache; <strong>2</strong> apagar o token no GitHub (Settings, Developer settings, Fine-grained tokens); <strong>3</strong> fechar a janela privativa; <strong>4</strong> conferir o nível global.</li>
+        <li>O seu nome e e-mail <strong>ficam</strong> na pasta do projeto; o login <strong>não</strong>.</li>
         <li>Depois da limpeza, o próximo <code>git push</code> pede o usuário e o token de novo.</li>
       </ul>
     </div>
@@ -662,7 +684,7 @@
         <li>Sempre: editar, <code>git add .</code>, <code>git commit -m "..."</code>, <code>git push</code>.</li>
         <li><code>git status</code> quando tiver dúvida; mensagens de commit claras.</li>
         <li>Entrar no GitHub: token de 1 repositório e 1 dia, só na memória; nunca em arquivo.</li>
-        <li>Computador compartilhado: sair do GitHub e apagar nome, e-mail, login e token.</li>
+        <li>Computador compartilhado: nome e e-mail só no projeto; no fim, encerrar o cache, apagar o token e fechar a janela privativa.</li>
       </ul>
       <p class="suave"><strong>Próximo módulo:</strong> vetores: guardar vários valores numa variável só.</p>
     </div>

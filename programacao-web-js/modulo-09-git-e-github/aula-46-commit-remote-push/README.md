@@ -24,7 +24,7 @@ editar e salvar  →  git add .  →  git commit -m "..."  →  git push
 
 ## Passo a passo
 
-Continue de onde parou na aula 45: pasta `meu-projeto` aberta no VS Code, terminal integrado, arquivos preparados com `git add .`. Confira o nome e o e-mail do Git antes de começar (aula 43).
+Continue de onde parou na aula 45: pasta `meu-projeto` aberta no VS Code, terminal integrado, arquivos preparados com `git add .`. Confira, dentro da pasta, `git config user.name` e `git config user.email` (aula 45) e, fora do projeto, `git config --global --list` (aula 43).
 
 ### Parte 1 · Primeiro commit
 
@@ -93,7 +93,7 @@ git branch -M main
 
 ### Parte 3 · Criar o token e enviar
 
-5. No navegador, na sua conta do GitHub, crie o token **(conferir na tela)**:
+5. Na janela privativa do navegador, já com a sua conta do GitHub aberta, crie o token **(conferir na tela)**. O repositório `meu-projeto` **já existe** (você o criou na aula 43), e é por isso que ele aparece na lista do campo *Repository access* (item 5 abaixo). Se não aparecer, o repositório ainda não foi criado: volte à aula 43, crie-o e só depois gere o token: (os mesmos passos estão na [folha de consulta do token](../folha-de-consulta-token.md), para deixar aberta ao lado):
    1. Menu da sua foto, **Settings**, e no fim do menu da esquerda, **Developer settings**.
    2. **Personal access tokens**, depois **Fine-grained tokens**, e o botão de gerar um token novo (*Generate new token*).
    3. **Token name:** `aula-46`.
@@ -221,7 +221,7 @@ No GitHub, atualize a página: o `script.js` mostra a mudança, e o histórico t
 
 | O que acontece | O que fazer |
 |---|---|
-| `Author identity unknown` e `*** Please tell me who you are.` no `git commit` | O nome e o e-mail não estão configurados (alguém apagou, ou é outro computador). Configure como na aula 43 e repita o commit. |
+| `Author identity unknown` e `*** Please tell me who you are.` no `git commit` | O nome e o e-mail não estão configurados neste projeto. Configure dentro da pasta, como na aula 45 (sem `--global`), e repita o commit. |
 | `nothing added to commit but untracked files present` no `git commit` | Faltou o `git add .` antes do commit. |
 | O terminal abriu um editor de texto e não volta | Faltou o `-m "mensagem"` no commit. Veja "Se o Git abrir um editor", logo abaixo. |
 | `fatal: No configured push destination.` | Faltou o `git remote add origin ...`. |
@@ -241,57 +241,31 @@ Sem o `-m "mensagem"`, o `git commit` abre um editor de texto dentro do terminal
 
 ## Computador compartilhado: antes de sair
 
-No fim da aula:
+No fim da aula, **nesta ordem**:
 
-1. **Saia da sua conta do GitHub no navegador** (menu da sua foto, no canto da tela, opção de sair) **(conferir na tela)**. Se o navegador oferecer para salvar a senha, **recuse**.
-2. **Apague o seu nome e o seu e-mail do Git** nesta máquina:
-
-```bash
-git config --global --unset user.name
-git config --global --unset user.email
-```
-
-   Esses comandos não mostram nada na tela.
-3. **Apague o login guardado pelo Git** (o token fica na memória do computador por até 1 hora depois do primeiro `git push`):
+1. **Encerre o cache de credenciais** (o token fica na memória do computador por até 1 hora depois do primeiro `git push`):
 
 ```bash
 git credential-cache exit
-printf "protocol=https\nhost=github.com\n\n" | git credential reject
 ```
 
-   Os dois comandos não mostram nada na tela. Depois deles, o próximo `git push` pede o usuário e o token de novo.
-4. **Apague o token no GitHub:** no navegador, em **Settings**, depois **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, e use a opção de **apagar** (*Delete*) o token que você criou hoje **(conferir na tela)**. Se você esquecer, ele deixa de valer sozinho no fim do prazo (1 dia), mas até lá quem tiver o texto do token consegue enviar arquivos para o seu repositório.
+   O comando não mostra nada na tela. Depois dele, o próximo `git push` pede o usuário e o token de novo.
 
-O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode enviar arquivos com o **seu** nome ou para o **seu** GitHub.
-
-## Alternativa: chave SSH (só se o professor indicar)
-
-O caminho acima, com token, é o usado nas aulas. A alternativa é uma **chave SSH**: o Git entra no GitHub sem token, com uma chave guardada no computador. No laboratório, ela só vale se o professor liberar, porque a chave **fica no disco** do computador compartilhado e a rede da escola precisa permitir a conexão **(conferir no laboratório)**.
-
-1. Crie a chave (no terminal). Quando o comando perguntar o arquivo, aperte `Enter`; quando perguntar a senha da chave (*passphrase*), **escreva uma frase só sua** e repita:
+2. **Apague o token no GitHub** (na janela privativa, **antes** de fechá-la): em **Settings**, depois **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, use a opção de **apagar** (*Delete*) no token que você criou hoje **(conferir na tela)**. Se você esquecer, ele deixa de valer sozinho no fim do prazo (1 dia), mas até lá quem tiver o texto do token consegue enviar arquivos para o seu repositório.
+3. **Feche a janela privativa** do navegador (no Firefox, o **X** da janela, ou `Ctrl + Shift + W`) **(conferir na tela)**. Isso encerra a sua sessão no GitHub.
+4. **Confira que o Git da máquina não guarda nada seu.** O seu nome e o seu e-mail ficam **só na pasta do seu projeto** (aula 45), por isso não há o que apagar no Git da máquina. Mas confira o nível global:
 
 ```bash
-ssh-keygen -t ed25519 -C "ana.souza@exemplo.com"
+git config --global --list
 ```
 
-2. Mostre a chave **pública** (a que termina em `.pub`) e copie o texto inteiro:
-
-```bash
-cat ~/.ssh/id_ed25519.pub
+```text
+init.defaultbranch=main
+core.editor=nano
 ```
 
-3. No GitHub, em **Settings**, **SSH and GPG keys**, adicione uma chave nova e cole o texto **(conferir na tela)**.
-4. Troque o endereço do remoto para o formato SSH e envie. Na primeira vez, o terminal mostra a impressão digital do GitHub e pergunta se você quer continuar: confira com a que o professor mostrar e responda `yes` **(conferir no laboratório)**:
+   Só essas linhas (e, no máximo, outras que o professor tenha deixado). Se aparecer `user.name`, `user.email` ou `credential.helper`, apague: por exemplo, `git config --global --unset user.name`. Se o comando disser que o arquivo não existe, também está certo: não há nada guardado.
 
-```bash
-git remote set-url origin git@github.com:SEU-USUARIO/meu-projeto.git
-git push
-```
 
-5. No fim da aula, **apague a chave do computador** e remova a chave no GitHub (mesma página do passo 3, opção de apagar) **(conferir na tela)**:
+O computador do laboratório pode ser usado por outras turmas da mesma série, com a mesma conta de usuário do Linux **(conferir no laboratório)**. Se você esquecer, quem usar o computador depois pode ver a sua pasta de trabalho e, se o login não foi encerrado, enviar arquivos para o **seu** GitHub.
 
-```bash
-rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
-```
-
-Se você esquecer, quem usar a sua conta do Linux e souber a senha da chave consegue enviar arquivos para **todos** os seus repositórios, e não só para um.
