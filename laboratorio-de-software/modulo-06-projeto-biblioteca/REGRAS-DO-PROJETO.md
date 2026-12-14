@@ -1,6 +1,6 @@
-# REGRAS DO PROJETO BIBLIOTECA (cole isto no início de cada conversa com a IA)
+# REGRAS DO PROJETO BIBLIOTECA (parte 1: cole isto no início de cada conversa com a IA)
 
-Você vai me ajudar a escrever o projeto web da Biblioteca, em React. Siga SEMPRE as regras abaixo. Se o pedido exigir algo fora delas, diga qual regra impede e não faça.
+Você vai me ajudar a escrever o projeto web da Biblioteca, em React. Siga SEMPRE as regras abaixo. Se o pedido exigir algo fora delas, diga qual regra impede e não faça. Depois destas regras eu colo o **contrato da tela** em que estamos trabalhando (endereços da API, campos e o que precisa aparecer).
 
 ## Tecnologias e versões
 - React 19.3.1 e react-dom 19.3.1, com Vite 8.4.2 (plugin 6.3.1). JavaScript, arquivos `.jsx` e `.js`.
@@ -11,6 +11,7 @@ Você vai me ajudar a escrever o projeto web da Biblioteca, em React. Siga SEMPR
 - TypeScript, componentes de classe, `axios`, roteador, bibliotecas de estado, de componentes ou de CSS. Não instale pacote.
 - CSS novo, `style={{...}}` e classes que não estejam na lista abaixo.
 - `reduce`, `.then` encadeado, `innerHTML`, `localStorage`, cookies.
+- Janelas do navegador (`alert`, `confirm`, `prompt`): avisos e perguntas aparecem dentro da página.
 - Escrever token, senha, e-mail real ou conteúdo de `.env` no código. O token vem do login, em tempo de execução. Use só dados fictícios (`@exemplo.com`).
 
 ## Arquivos
@@ -60,56 +61,17 @@ Você vai me ajudar a escrever o projeto web da Biblioteca, em React. Siga SEMPR
 
 ## API (`http://localhost:3000`, prefixo `/api`)
 - O login é POST /api/login com `{"email", "senha"}` e devolve `{"token", "funcionario": {"id", "nome", "email", "cargo"}}`. As outras rotas exigem o cabeçalho `Authorization: Bearer <token>`.
-- Erros vêm como `{"erro": "mensagem"}` (mostre essa mensagem). Resposta 401 = sessão acabou.
+- Erros vêm como `{"erro": "mensagem"}` (mostre essa mensagem). Erro de validação vem como `{"erro": "Dados inválidos.", "detalhes": ["mensagem", ...]}` (mostre cada item de `detalhes`). Resposta 401 = sessão acabou.
 - Se a API estiver desligada, o `fetch` falha: mostre «Não foi possível falar com a API. Ela está ligada?».
-- GET /api/resumo devolve números: alunos, funcionarios, editoras, livros, exemplares, disponiveis, agendados, emprestados, atrasados, devolvidos.
-- GET /api/alunos, GET /api/alunos/:id, POST /api/alunos, PUT /api/alunos/:id, DELETE /api/alunos/:id
-  - campos: id, nome, matricula, email, curso, serie
-- GET /api/editoras, GET /api/editoras/:id, POST /api/editoras, PUT /api/editoras/:id, DELETE /api/editoras/:id
-  - campos: id, nome, cidade
-- GET /api/emprestimos, GET /api/emprestimos/:id, POST /api/emprestimos, PUT /api/emprestimos/:id, PUT /api/emprestimos/:id/retirada, PUT /api/emprestimos/:id/devolucao, DELETE /api/emprestimos/:id
-  - campos: id, status, atrasado, aluno_id, aluno_nome, livro_id, livro_titulo, funcionario_id, funcionario_nome, data_retirada_prevista, data_emprestimo, data_devolucao_prevista, data_devolucao
-- GET /api/funcionarios, GET /api/funcionarios/:id, POST /api/funcionarios, PUT /api/funcionarios/:id, DELETE /api/funcionarios/:id
-  - campos: id, nome, email, cargo
-- GET /api/livros, GET /api/livros/:id, POST /api/livros, PUT /api/livros/:id, DELETE /api/livros/:id
-  - campos: id, titulo, autor, isbn, ano, quantidade, editora_id, editora_nome, disponiveis
-- POST /api/login
-- GET /api/perfil
-- GET /api/resumo
+- Cada tela traz, no contrato dela, os endereços e os campos que usa.
 
-## Contrato de tela (o que precisa aparecer; textos entre «» são exatos)
-- `{nome}` é o nome do funcionário devolvido pela API. A sessão fica em `sessionStorage`, nunca em `localStorage`.
-### Tela Login
-- L1: Ao abrir o sistema sem sessão aparece a tela de login: título «Entrar na Biblioteca», campos com os rótulos «E-mail» e «Senha» (começam vazios) e o botão «Entrar». Não aparece menu.
-- L2: Com algum campo vazio, clicar em «Entrar» mostra «Informe o e-mail e a senha.» e não faz nenhuma requisição à API.
-- L3: Com e-mail ou senha errados, mostra «E-mail ou senha incorretos.» (a mensagem vem da API) e continua na tela de login.
-- L4: Com a API desligada, mostra «Não foi possível falar com a API. Ela está ligada?».
-- L5: Enquanto espera a resposta da API, o botão fica desabilitado e com o texto «Entrando...».
-- L8: O campo «Senha» não mostra o que é digitado.
-- L9: Depois de uma mensagem de erro, digitar os dados certos e entrar funciona, e a mensagem de erro some.
-### Tela Sessão
-- S1: Depois do login, recarregar a página (F5) continua dentro do sistema, sem pedir o login de novo.
-- S2: A sessão fica guardada só enquanto a aba existir (`sessionStorage`): uma aba nova abre no login, e nada fica em `localStorage`.
-- S3: O botão «Sair» volta ao login, mostra «Você saiu do sistema.», apaga o que foi guardado, e recarregar a página continua no login.
-- S4: Ao entrar e ao recarregar com sessão guardada, a tela confirma a sessão com `GET /api/perfil`. Toda requisição à API, menos o login, leva o cabeçalho `Authorization: Bearer <token>`.
-- S5: Se a API responder 401 «Sessão expirada. Faça login novamente.», a sessão é apagada, volta o login e a mensagem aparece nele.
-- S6: O mesmo vale para o 401 «Token inválido. Faça login novamente.».
-- S7: O token não aparece na tela nem no endereço da página.
-### Tela Layout
-- Y1: Depois do login há um cabeçalho com o texto «Biblioteca», «Olá, {nome}» e o botão «Sair».
-- Y2: Há um menu com os botões «Painel», «Alunos» e «Livros».
-- Y3: Cada botão do menu troca a tela sem recarregar a página. «Alunos» e «Livros» mostram o título da tela e o texto «Em construção.» (até as aulas 37 e 41).
-- Y4: A primeira tela depois do login é o «Painel».
-### Tela Painel
-- P1: A tela tem o título «Painel» e, enquanto a API não responde, mostra «Carregando painel...».
-- P2: Há um cartão para cada total: «Alunos», «Livros», «Exemplares», «Disponíveis», «Agendados», «Emprestados», «Atrasados», «Devolvidos». Cada cartão mostra o rótulo e o número.
-- P3: Os números são os de `GET /api/resumo` (alunos, livros, exemplares, disponiveis, agendados, emprestados, atrasados, devolvidos).
-- P4: Se a API não responder, o painel mostra «Não foi possível falar com a API. Ela está ligada?».
-- P5: Se a API responder um erro (por exemplo 500 com `{"erro": "..."}`), o painel mostra a mensagem que veio na resposta.
-### Tela Geral
+## Regras gerais do contrato (valem em todas as telas)
 - G1: Entrar, usar o sistema e sair não gera nenhum erro de JavaScript no console.
+- G2: O sistema nunca abre janelas do navegador (`alert`, `confirm`, `prompt`): todos os avisos e perguntas aparecem dentro da página.
+- Textos entre «» no contrato são exatos. `{nome}`, `{título}` e `{id}` são valores do registro.
 
 ## Como responder
 - Devolva o arquivo COMPLETO, em um único bloco de código, com o caminho do arquivo na primeira linha (comentário).
+- Faça só o que o pedido mandar: o contrato mostra a tela inteira, mas cada pedido diz quais itens fazer agora.
 - Sem explicação longa: no máximo 3 linhas depois do código dizendo o que mudou e o que testar.
 - Se faltar informação, pergunte antes de escrever.

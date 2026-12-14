@@ -16,16 +16,15 @@ Neste módulo você **constrói o sistema web da Biblioteca**, em React, falando
 | 34 | Projeto e tela de login | copiar a base, `npm install`, conferir a API; login com mensagens para erro e API desligada | professor demonstra, turma faz junto | [`aula-34-projeto-e-login`](aula-34-projeto-e-login/README.md) |
 | 35 | Guardar e enviar o token | `sessionStorage`, `Authorization`, Sair, 401 volta ao login | professor demonstra, turma faz junto | [`aula-35-guardar-e-enviar-token`](aula-35-guardar-e-enviar-token/README.md) |
 | 36 | Layout e painel inicial | cabeçalho, menu por estado, totais de `GET /api/resumo` | professor demonstra, turma faz junto | [`aula-36-layout-e-painel`](aula-36-layout-e-painel/README.md) |
-| 37 | Alunos: listar | tabela de alunos, busca, vazio e erro | professor demonstra, turma faz junto | em preparação |
-| 38 | Alunos: cadastrar | formulário controlado, validação, mensagens da API | professor demonstra, turma faz junto | em preparação |
-| 39 | Alunos: editar | o mesmo formulário preenchido, `PUT` | professor demonstra, turma faz junto | em preparação |
-| 40 | Alunos: excluir | confirmação antes de excluir, `DELETE`, erro de aluno com empréstimo | professor demonstra, turma faz junto | em preparação |
-| 41 | Atividade: Livros (parte 1) | listar e cadastrar livros, sozinhos | alunos sozinhos, com a sua IA | em preparação |
-| 42 | Atividade: Livros (parte 2) | editar e excluir livros, sozinhos | alunos sozinhos, com a sua IA | em preparação |
-| 43 | Correção da atividade de Livros | defeitos mais comuns e como pedir a correção | correção em conjunto | em preparação |
-| 44 | Ajustes, mensagens, testes e treino da defesa | tabela de testes completa, mensagens, explicar e alterar na hora | treino em duplas | em preparação |
+| 37 | Alunos: listar | tabela de alunos, busca, vazio e erro | professor demonstra, turma faz junto | [`aula-37-alunos-listar`](aula-37-alunos-listar/README.md) |
+| 38 | Alunos: cadastrar | formulário controlado, validação, mensagens da API | professor demonstra, turma faz junto | [`aula-38-alunos-cadastrar`](aula-38-alunos-cadastrar/README.md) |
+| 39 | Alunos: editar | o mesmo formulário preenchido, `PUT` | professor demonstra, turma faz junto | [`aula-39-alunos-editar`](aula-39-alunos-editar/README.md) |
+| 40 | Alunos: excluir | confirmação antes de excluir, `DELETE`, erro de aluno com empréstimo | professor demonstra, turma faz junto | [`aula-40-alunos-excluir`](aula-40-alunos-excluir/README.md) |
+| 41 | Atividade: Livros (parte 1) | listar e cadastrar livros, sozinhos | alunos sozinhos, com a sua IA | [`aula-41-atividade-livros-parte-1`](aula-41-atividade-livros-parte-1/README.md) |
+| 42 | Atividade: Livros (parte 2) | editar e excluir livros, sozinhos | alunos sozinhos, com a sua IA | [`aula-42-atividade-livros-parte-2`](aula-42-atividade-livros-parte-2/README.md) |
+| 43 | Correção da atividade de Livros | defeitos mais comuns e como pedir a correção | correção em conjunto | [`aula-43-correcao-livros`](aula-43-correcao-livros/README.md) |
+| 44 | Ajustes, mensagens, testes e treino da defesa | tabela de testes completa, mensagens, explicar e alterar na hora | treino em duplas | [`aula-44-ajustes-testes-e-defesa`](aula-44-ajustes-testes-e-defesa/README.md) |
 
-As aulas 34 a 36 estão prontas. As aulas 37 a 44 serão publicadas depois da aprovação do professor.
 
 ## O que vem pronto e o que a IA escreve
 
@@ -47,7 +46,8 @@ A pasta [`biblioteca-web`](biblioteca-web/README.md) é a base do projeto. A lin
 | Arquivo ou pasta | Para que serve |
 |---|---|
 | [`CONTRATO-DE-TELA.md`](CONTRATO-DE-TELA.md) | o que precisa existir em cada tela; é a base da sua **tabela de testes** |
-| [`REGRAS-DO-PROJETO.md`](REGRAS-DO-PROJETO.md) | você cola **no início de cada conversa** com a IA; já inclui o contrato |
+| [`REGRAS-DO-PROJETO.md`](REGRAS-DO-PROJETO.md) | as **regras gerais**: você cola **no início de cada conversa** com a IA |
+| [`contratos-de-tela/`](contratos-de-tela/README.md) | um arquivo curto **por tela** (endpoints, campos e itens do contrato): você cola **junto com as regras gerais** o da tela em que está trabalhando |
 | [`biblioteca-web/`](biblioteca-web/README.md) | a base do projeto, que você copia para a sua pasta de trabalho |
 | [`pontos-de-controle/`](pontos-de-controle/README.md) | o projeto ao fim de cada aula demonstrada, para quem se perdeu |
 | [`../modulo-05-trabalhando-com-ia/modelos/`](../modulo-05-trabalhando-com-ia/modelos/) | lista de leitura, tabela de testes, pedido de correção e **registro de pedidos** |
@@ -55,7 +55,7 @@ A pasta [`biblioteca-web`](biblioteca-web/README.md) é a base do projeto. A lin
 ## O que você precisa antes de começar
 
 - A API da Biblioteca ligada (`npm start`, na pasta `api-biblioteca`) e o MariaDB ligado.
-- O `REGRAS-DO-PROJETO.md` e o Gemini (janela privativa do Firefox, conta institucional), como na aula 31.
+- O `REGRAS-DO-PROJETO.md` (regras gerais), o **contrato da tela** em que vai trabalhar e o Gemini (janela privativa do Firefox, conta institucional), como na aula 31.
 - O **login de exemplo** que está no README da API. Você o **digita à mão** nos campos: nunca no código, nunca na conversa com a IA.
 
 ## Guardar o trabalho
@@ -68,4 +68,4 @@ Use o ponto de controle da aula anterior, **sem perder o que já fez**: veja [`p
 
 ## Se o Gemini não abrir
 
-As aulas 34 a 36 funcionam sem ele: o professor entrega a resposta pronta de cada passo, e você faz **ler**, **testar**, **corrigir** e **explicar** do mesmo jeito.
+As aulas 34 a 40 funcionam sem ele: o professor entrega a resposta pronta de cada passo, e você faz **ler**, **testar**, **corrigir** e **explicar** do mesmo jeito. Nas aulas 41 e 42 (Livros), o professor combina com a turma como seguir.

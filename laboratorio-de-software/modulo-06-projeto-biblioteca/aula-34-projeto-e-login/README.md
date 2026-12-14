@@ -67,7 +67,7 @@ O **login de exemplo** (`bibliotecaria@exemplo.com`, com a senha que está no RE
 
 ## 1. Pedidos sugeridos à IA
 
-Cole o `REGRAS-DO-PROJETO.md` **no início da conversa** e, em cada pedido, o **arquivo atual** (quando existir). Pedidos **pequenos, um por vez**. Estes são sugestão: você pode pedir de outro jeito, desde que o resultado cumpra o contrato.
+Cole **no início da conversa** as regras gerais (`REGRAS-DO-PROJETO.md`) **e** o contrato desta tela ([`contratos-de-tela/login-e-sessao.md`](../contratos-de-tela/login-e-sessao.md)) e, em cada pedido, o **arquivo atual** (quando existir). Pedidos **pequenos, um por vez**. Estes são sugestão: você pode pedir de outro jeito, desde que o resultado cumpra o contrato.
 
 **1. A tela, ainda sem API**
 

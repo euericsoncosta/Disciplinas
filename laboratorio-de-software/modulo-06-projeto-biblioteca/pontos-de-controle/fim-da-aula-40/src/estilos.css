@@ -1,0 +1,68 @@
+/* CSS pronto do projeto Biblioteca. Não é material de estudo: você só usa os nomes das classes.
+   A tabela de classes de cada aula está no README da aula. */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2933; }
+
+/* estrutura */
+.pagina { max-width: 880px; margin: 0 auto; padding: 24px; }
+.titulo { margin-top: 0; color: #102a43; }
+.subtitulo { margin: 24px 0 8px; color: #334e68; font-size: 18px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.lista { list-style: none; padding: 0; margin: 8px 0; }
+.lista li { padding: 8px 12px; background: #fff; border-bottom: 1px solid #d9e2ec; }
+
+/* cartão */
+.cartao { background: #fff; border: 1px solid #d9e2ec; border-radius: 8px; padding: 12px 16px; margin: 8px 0; }
+.cartao h2 { margin: 0 0 6px; font-size: 18px; }
+.cartao p { margin: 4px 0; }
+.destaque { border-color: #f0b429; background: #fffbea; }
+.esgotado { opacity: 0.6; }
+
+/* botões */
+.botao { padding: 8px 14px; margin: 6px 6px 6px 0; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer; font-size: 15px; }
+.botao-secundario { background: #829ab1; }
+
+/* formulário */
+.campo { display: block; margin: 8px 0; font-weight: bold; }
+.campo input, .campo select, .campo textarea { display: block; width: 100%; max-width: 360px; margin-top: 4px; padding: 8px; border: 1px solid #9fb3c8; border-radius: 6px; font-size: 15px; }
+.campo-marcar { display: block; margin: 8px 0; }
+
+/* avisos */
+.aviso { padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+.aviso-ok { background: #e3f9e5; color: #1b4332; }
+.aviso-erro { background: #ffe3e3; color: #8a1c1c; }
+.carregando { color: #627d98; font-style: italic; }
+
+/* cabeçalho e menu (telas do sistema) */
+.cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #102a43; color: #fff; }
+.cabecalho strong { font-size: 20px; }
+.cabecalho-usuario { display: flex; align-items: center; gap: 12px; }
+.menu { display: flex; gap: 8px; padding: 10px 24px; background: #243b53; flex-wrap: wrap; }
+.menu-botao { padding: 6px 14px; border: 0; border-radius: 6px; background: #486581; color: #fff; cursor: pointer; font-size: 15px; }
+.menu-botao-ativo { background: #f0b429; color: #1f2933; font-weight: bold; }
+
+/* login */
+.caixa-login { max-width: 380px; margin: 64px auto; padding: 24px; background: #fff; border: 1px solid #d9e2ec; border-radius: 8px; }
+
+/* painel */
+.painel-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 12px 0; }
+.painel-cartao { background: #fff; border: 1px solid #d9e2ec; border-radius: 8px; padding: 16px; text-align: center; }
+.painel-numero { margin: 0; font-size: 32px; font-weight: bold; color: #102a43; }
+.painel-rotulo { margin: 4px 0 0; color: #627d98; font-size: 14px; }
+
+/* formulários, tabelas e listas (telas de Alunos e Livros) */
+.formulario { background: #fff; border: 1px solid #d9e2ec; border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+.campo-erro { margin: 2px 0 0; color: #8a1c1c; font-size: 13px; font-weight: normal; }
+.botoes { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.botao-perigo { background: #d64545; }
+.tabela { width: 100%; border-collapse: collapse; background: #fff; }
+.tabela th, .tabela td { padding: 8px 10px; border-bottom: 1px solid #d9e2ec; text-align: left; }
+.tabela th { background: #e4ecf5; color: #102a43; }
+.tabela-acoes { white-space: nowrap; }
+.vazio { padding: 16px; text-align: center; color: #627d98; background: #fff; border: 1px dashed #bcccdc; border-radius: 8px; }
+.confirmacao { padding: 12px 16px; margin: 8px 0; background: #fff4e5; border: 1px solid #f0b429; border-radius: 8px; }
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 13px; background: #e4ecf5; }
+.etiqueta-ok { background: #e3f9e5; color: #1b4332; }
+.etiqueta-alerta { background: #ffe3e3; color: #8a1c1c; }
+.barra-busca { display: flex; gap: 8px; align-items: end; margin: 12px 0; }

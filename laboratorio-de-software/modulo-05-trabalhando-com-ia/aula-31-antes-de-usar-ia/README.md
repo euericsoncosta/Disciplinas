@@ -149,4 +149,4 @@ Nos dois casos, responda por escrito:
 | Você confia na explicação porque ela soa segura | o tom não é prova: confira no código |
 | Esqueceu de sair da conta no fim da aula | o próximo aluno do computador abre a sua conta |
 
-**Onde isso aparece no projeto (módulo 06):** todo pedido à IA no projeto da Biblioteca começa com o `REGRAS-DO-PROJETO.md` e tem as quatro partes. É a mesma regra do projeto da equipe, nos módulos 07 e 08.
+**Onde isso aparece no projeto (módulo 06):** todo pedido à IA no projeto da Biblioteca começa com as **regras gerais** (`REGRAS-DO-PROJETO.md`) **mais o contrato da tela** em que você está trabalhando (um arquivo curto por tela) e tem as quatro partes. O contexto passa a ser **duas partes coladas**, não uma só. É a mesma regra do projeto da equipe, nos módulos 07 e 08.

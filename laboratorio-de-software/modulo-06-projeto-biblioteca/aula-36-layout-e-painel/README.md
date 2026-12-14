@@ -14,7 +14,8 @@ Vale o [contrato de tela](../CONTRATO-DE-TELA.md). Itens que **passam a valer** 
 |---|---|
 | Y1 | Depois do login há um cabeçalho com o texto «Biblioteca», «Olá, {nome}» e o botão «Sair». |
 | Y2 | Há um menu com os botões «Painel», «Alunos» e «Livros». |
-| Y3 | Cada botão do menu troca a tela **sem recarregar a página**. «Alunos» e «Livros» mostram o título da tela e o texto «Em construção.» (até as aulas 37 e 41). |
+| Y3 | Cada botão do menu troca a tela **sem recarregar a página** e mostra o título da tela («Painel», «Alunos» ou «Livros»). |
+| Y5 | Enquanto a tela não existe, «Alunos» (até a aula 36) e «Livros» (até a aula 40) mostram só o título e o texto «Em construção.». |
 | Y4 | A primeira tela depois do login é o «Painel». |
 | P1 | A tela tem o título «Painel» e, enquanto a API não responde, mostra «Carregando painel...». |
 | P2 | Há um cartão para cada total: «Alunos», «Livros», «Exemplares», «Disponíveis», «Agendados», «Emprestados», «Atrasados», «Devolvidos». Cada cartão mostra o rótulo e o número. |
@@ -46,7 +47,7 @@ Substitua `SEU_EMAIL_DE_EXEMPLO` e `SUA_SENHA_DE_EXEMPLO` pelo login do README d
 
 ## 1. Pedidos sugeridos à IA
 
-Cole o `REGRAS-DO-PROJETO.md` **no início da conversa** e, em cada pedido, o **arquivo atual** (quando existir). Pedidos **pequenos, um por vez**. Estes são sugestão: você pode pedir de outro jeito, desde que o resultado cumpra o contrato.
+Cole **no início da conversa** as regras gerais (`REGRAS-DO-PROJETO.md`) **e** o contrato desta tela ([`contratos-de-tela/layout-e-painel.md`](../contratos-de-tela/layout-e-painel.md)) e, em cada pedido, o **arquivo atual** (quando existir). Pedidos **pequenos, um por vez**. Estes são sugestão: você pode pedir de outro jeito, desde que o resultado cumpra o contrato.
 
 **1. Cabeçalho e menu**
 

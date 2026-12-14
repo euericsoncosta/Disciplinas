@@ -2,7 +2,7 @@
 
 Cada pasta `fim-da-aula-NN` tem a pasta **`src`** completa do projeto como ela fica **ao fim da aula NN**. São das aulas **demonstradas**, para quem se perdeu poder partir dali na aula seguinte.
 
-Eles **não valem como resposta de atividade**: as aulas 41 a 43 (Livros) não têm ponto de controle.
+Eles **não valem como resposta de atividade**: as aulas 41 a 43 (Livros) são a atividade avaliada e **não têm ponto de controle**. Quem se perdeu na aula 41 parte do ponto de controle da aula 40.
 
 ## Como usar sem perder o que você já fez
 
@@ -21,5 +21,9 @@ Eles **não valem como resposta de atividade**: as aulas 41 a 43 (Livros) não t
 | `fim-da-aula-34` | 34: Projeto e tela de login |
 | `fim-da-aula-35` | 35: Guardar e enviar o token |
 | `fim-da-aula-36` | 36: Layout e painel inicial |
+| `fim-da-aula-37` | 37: Alunos: listar |
+| `fim-da-aula-38` | 38: Alunos: cadastrar |
+| `fim-da-aula-39` | 39: Alunos: editar |
+| `fim-da-aula-40` | 40: Alunos: excluir |
 
 Os nomes de arquivo do ponto de controle são os da referência do professor; o seu código pode ter outros nomes e **continuar certo**: quem decide é o contrato de tela.
