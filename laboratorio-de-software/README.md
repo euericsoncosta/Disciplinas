@@ -127,7 +127,7 @@ Cada aula usa só o que já foi ensinado até ela (a IA, quando escreve código,
 | 32 | lista de leitura, tabela de testes (com valores de fronteira) e pedido de correção; a IA passa a **escrever**, e o aluno confere a resposta antes de colar |
 | 33 | o ciclo completo (pedir, ler, testar, corrigir, registrar, explicar), registro de pedidos e treino da defesa oral |
 | 33 | nada novo na linguagem: atividade com o ciclo completo |
-| 34 | o aluno passa a **pedir** à IA o código dos componentes (com as regras do projeto); continua valendo o que o módulo 04 permite em React |
+| 34 | o aluno **pede** à IA o código dos componentes (com as regras do projeto) e confere pelo **contrato de tela**; entram `sessionStorage` (só na sessão, nunca `localStorage`) e o cabeçalho `Authorization: Bearer`; continua valendo o que o módulo 04 permite em React |
 
 **Nunca usados** (fora do programa): componentes de classe, TypeScript,
 outros hooks além de `useState` e `useEffect`, bibliotecas de estado, de
@@ -190,7 +190,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 03 | JavaScript moderno | 18 a 24 | [`modulo-03-javascript-moderno`](modulo-03-javascript-moderno/) | [abrir](modulo-03-javascript-moderno/slides/index.html) |
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
-| 06 | Projeto guiado Biblioteca | 34 a 44 | pendente | pendente |
+| 06 | Projeto guiado Biblioteca | 34 a 44 (34 a 36 prontas) | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
 | 07 | Projeto das equipes | 45 a 56 | pendente | pendente |
 | 08 | Fechamento | 57 a 60 | pendente | pendente |
 
@@ -233,9 +233,9 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [31](modulo-05-trabalhando-com-ia/aula-31-antes-de-usar-ia/) | Antes de usar a IA: regras, limites e o primeiro pedido | 05 | Aula | entregue |
 | [32](modulo-05-trabalhando-com-ia/aula-32-ler-testar-corrigir/) | Ler, testar e corrigir o que a IA escreveu | 05 | Aula | entregue |
 | [33](modulo-05-trabalhando-com-ia/aula-33-ciclo-e-registro/) | O ciclo completo e o registro de pedidos | 05 | Atividade | entregue |
-| 34 | Tela de login (demonstração do professor) | 06 | Aula | pendente |
-| 35 | Guardar e enviar o token | 06 | Aula | pendente |
-| 36 | Layout e painel inicial | 06 | Aula | pendente |
+| [34](modulo-06-projeto-biblioteca/aula-34-projeto-e-login/) | Projeto e tela de login | 06 | Aula | entregue |
+| [35](modulo-06-projeto-biblioteca/aula-35-guardar-e-enviar-token/) | Guardar e enviar o token | 06 | Aula | entregue |
+| [36](modulo-06-projeto-biblioteca/aula-36-layout-e-painel/) | Layout e painel inicial | 06 | Aula | entregue |
 | 37 | Alunos: listar | 06 | Aula | pendente |
 | 38 | Alunos: cadastrar | 06 | Aula | pendente |
 | 39 | Alunos: editar | 06 | Aula | pendente |

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 06 · Projeto guiado Biblioteca</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 06 · Projeto guiado Biblioteca</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 34 a 36</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>copiar a <strong>base</strong> do projeto e ligar a API;</li>
+        <li>pedir à IA a <strong>tela de login</strong> e testar cada caso do contrato;</li>
+        <li>guardar o <strong>token</strong> só enquanto a aba existir;</li>
+        <li>montar <strong>cabeçalho, menu e painel</strong> com os totais da API;</li>
+        <li>conferir tudo pelo <strong>contrato de tela</strong>, não pelo código da IA.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06</p>
+      <h2>Como o módulo funciona</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Aulas 34 a 40:</strong> o professor mostra o ciclo no projetor e você faz <strong>junto</strong>.</li>
+        <li><strong>Aulas 41 e 42:</strong> você repete <strong>sozinho</strong>, em Livros.</li>
+        <li>Cada aluno recebe <strong>um código diferente</strong> da IA.</li>
+      </ul>
+      <div class="receita">O que vale é o <strong>contrato de tela</strong>, não o código.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06</p>
+      <h2>O ciclo de cada aula</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Passo</th><th>O que você faz</th></tr>
+        <tr><td>1. Pedir</td><td>pedido pequeno, com o <code>REGRAS-DO-PROJETO.md</code></td></tr>
+        <tr><td>2. Ler</td><td>lista de leitura da aula</td></tr>
+        <tr><td>3. Testar</td><td>tabela de testes, com os casos de borda</td></tr>
+        <tr><td>4. Corrigir</td><td>um pedido de correção, de uma coisa só</td></tr>
+        <tr><td>5. Registrar</td><td>o registro de pedidos</td></tr>
+        <tr><td>6. Explicar e guardar</td><td>duas perguntas e um commit local</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06</p>
+      <h2>O que vem pronto e o que a IA escreve</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Pronto: ninguém muda</th><th>A IA escreve</th></tr>
+        <tr><td><code>package.json</code> e <code>vite.config.js</code></td><td><code>src/App.jsx</code></td></tr>
+        <tr><td><code>src/main.jsx</code> e <code>src/config.js</code></td><td><code>src/telas/</code></td></tr>
+        <tr><td><code>src/estilos.css</code> (todo o CSS)</td><td><code>src/componentes/</code></td></tr>
+        <tr><td>as pastas vazias</td><td><code>src/servicos/</code></td></tr>
+      </table>
+      <p>Por quê: configuração e CSS são o que a IA mais <strong>inventa</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Projeto e tela de login</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> copiar a base, instalar, conferir a API e fazer a IA escrever a <strong>tela de login</strong>, com as mensagens do contrato.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Preparação (uma vez no módulo)</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha comando">npm install</div>
+        <div class="console-linha comando">curl -s http://localhost:3000/api/resumo</div>
+        <div class="console-linha">{"erro":"Token não enviado. Faça login e envie o cabeçalho Authorization: Bearer &lt;token&gt;."}</div>
+      </div>
+      <p>A resposta é um erro <strong>de propósito</strong>: a API está ligada e pede o login.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Contrato desta aula: a tela de login</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>L1</td><td>Ao abrir o sistema sem sessão aparece a tela de login: título «Entrar na Biblioteca», campos com os rótulos «E-mail» e «Senha» (começam vazios) e o botão «Entrar». Não aparece menu.</td></tr>
+        <tr><td>L2</td><td>Com algum campo vazio, clicar em «Entrar» mostra «Informe o e-mail e a senha.» e <strong>não faz nenhuma requisição</strong> à API.</td></tr>
+        <tr><td>L3</td><td>Com e-mail ou senha errados, mostra «E-mail ou senha incorretos.» (a mensagem vem da API) e continua na tela de login.</td></tr>
+        <tr><td>L4</td><td>Com a API desligada, mostra «Não foi possível falar com a API. Ela está ligada?».</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Mais itens do contrato</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>L5</td><td>Enquanto espera a resposta da API, o botão fica desabilitado e com o texto «Entrando...».</td></tr>
+        <tr><td>L6</td><td>Com e-mail e senha certos, mostra «Login feito. Olá, {nome}!», onde {nome} é o nome do funcionário que a API devolveu.</td></tr>
+        <tr><td>L8</td><td>O campo «Senha» não mostra o que é digitado.</td></tr>
+        <tr><td>L9</td><td>Depois de uma mensagem de erro, digitar os dados certos e entrar funciona, e a mensagem de erro some.</td></tr>
+        <tr><td>G1</td><td>Entrar, usar o sistema e sair não gera nenhum erro de JavaScript no console.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Mensagens da tela de login</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Quando</th><th>O que aparece</th></tr>
+        <tr><td>campo vazio</td><td><span class="mensagem">Informe o e-mail e a senha.</span></td></tr>
+        <tr><td>e-mail ou senha errados</td><td><span class="mensagem">E-mail ou senha incorretos.</span></td></tr>
+        <tr><td>API desligada</td><td><span class="mensagem">Não foi possível falar com a API. Ela está ligada?</span></td></tr>
+        <tr><td>esperando a API</td><td><code>Entrando...</code> (botão desabilitado)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Os quatro pedidos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>1. A tela, ainda sem API</li>
+        <li>2. A conversa com a API</li>
+        <li>3. Ligar as duas peças</li>
+        <li>4. Mostrar o resultado</li>
+      </ul>
+      <p>Um pedido por vez, <strong>arquivo completo</strong>, sem mexer no que está pronto.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Ler: o que olhar neste código</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Há <strong>e-mail ou senha escritos no código</strong>? Não pode: o login de exemplo você digita à mão.</li>
+        <li>O campo «Senha» usa <code>type="password"</code>?</li>
+        <li>A validação de campo vazio acontece <strong>antes</strong> do <code>fetch</code>? (procure o <code>if</code> antes da chamada)</li>
+        <li>O <code>fetch</code> está dentro de <code>try</code> e <code>catch</code>, e o <code>catch</code> lança a mensagem da API desligada?</li>
+        <li>Importou algo além de <code>react</code> e arquivos do projeto? Usou <code>axios</code>, <code>.then</code>, <code>localStorage</code>?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Testar: os casos de borda</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Esperado</th></tr>
+        <tr><td>Clicar em «Entrar» com os dois campos vazios</td><td>«Informe o e-mail e a senha.» e nenhuma requisição (aba <strong>Rede</strong> do Firefox vazia)</td></tr>
+        <tr><td>Só o e-mail preenchido, senha vazia (fronteira)</td><td>a mesma mensagem</td></tr>
+        <tr><td>E-mail certo e senha errada</td><td>«E-mail ou senha incorretos.» e continua no login</td></tr>
+        <tr><td>E-mail que não existe</td><td>a mesma mensagem</td></tr>
+        <tr><td>Desligar a API (<code>Ctrl + C</code> no terminal dela) e clicar em «Entrar»</td><td>«Não foi possível falar com a API. Ela está ligada?»</td></tr>
+        <tr><td>Digitar na senha</td><td>só pontinhos, nunca as letras</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Corrigir: o que mais dá errado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que você vê</th><th>Pedido</th></tr>
+        <tr><td>A senha aparece em letras</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>A API é chamada com os campos vazios (aba <strong>Rede</strong> mostra o <code>POST login</code>)</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>Com a API desligada aparece <code>Failed to fetch</code> ou <code>NetworkError when attempting to fetch resource.</code></td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>A IA escreveu o e-mail e a senha no código</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Registrar, explicar e guardar</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Registro:</strong> pedido, resposta, teste e correção; quais itens do contrato passaram.</li>
+        <li><strong>Explicar:</strong> o que acontece do clique em «Entrar» até a mensagem.</li>
+        <li><strong>Guardar:</strong> <code>git init</code>, identidade <strong>só no projeto</strong> e o primeiro commit.</li>
+      </ul>
+      <div class="receita">Nunca <code>--global</code>: o computador é compartilhado.</div>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 34</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-06-projeto-biblioteca/aula-34-projeto-e-login</div>
+      <ol>
+        <li>Copie a base, rode o <code>npm install</code> e confira a API.</li>
+        <li>Faça os pedidos 1 a 4 e passe pela tabela de testes.</li>
+        <li>Anote cada pedido no registro e faça o commit.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Guardar e enviar o token</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> guardar o token <strong>só enquanto a aba existir</strong>, enviá-lo em toda requisição e voltar ao login quando a sessão acabar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Por que não guardar para sempre</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><code>localStorage</code> <strong>não acaba</strong> quando a aba ou o navegador fecha. No laboratório, o próximo aluno a usar o computador abriria o sistema <strong>já logado como você</strong>.</li>
+        <li><code>sessionStorage</code> acaba quando a <strong>aba</strong> fecha, e uma aba nova começa sem sessão.</li>
+        <li>Seja qual for, o token <strong>pode ser lido por qualquer código que rode na página</strong>: por isso nunca aparece na tela e nunca vai para o GitHub.</li>
+        <li>Se o computador for compartilhado: <strong>«Sair»</strong> antes de fechar e <strong>feche a aba</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Contrato desta aula: a sessão</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>S1</td><td>Depois do login, recarregar a página (F5) continua dentro do sistema, sem pedir o login de novo.</td></tr>
+        <tr><td>S2</td><td>A sessão fica guardada só enquanto a aba existir (<code>sessionStorage</code>): uma aba nova abre no login, e nada fica em <code>localStorage</code>.</td></tr>
+        <tr><td>S3</td><td>O botão «Sair» volta ao login, mostra «Você saiu do sistema.», apaga o que foi guardado, e recarregar a página continua no login.</td></tr>
+        <tr><td>S4</td><td>Ao entrar e ao recarregar com sessão guardada, a tela confirma a sessão com <code>GET /api/perfil</code>. <strong>Toda</strong> requisição à API, menos o login, leva o cabeçalho <code>Authorization: Bearer &lt;token&gt;</code>.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Mais itens do contrato</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>L7</td><td>Com e-mail e senha certos, a tela de login some e aparece «Olá, {nome}» (nome devolvido pela API) com o botão «Sair».</td></tr>
+        <tr><td>S5</td><td>Se a API responder 401 «Sessão expirada. Faça login novamente.», a sessão é apagada, volta o login e a mensagem aparece nele.</td></tr>
+        <tr><td>S6</td><td>O mesmo vale para o 401 «Token inválido. Faça login novamente.».</td></tr>
+        <tr><td>S7</td><td>O token não aparece na tela nem no endereço da página.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Mensagens da sessão</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Quando</th><th>O que aparece</th></tr>
+        <tr><td>clicou em «Sair»</td><td><span class="mensagem">Você saiu do sistema.</span></td></tr>
+        <tr><td>a API disse 401 (acabou o prazo)</td><td><span class="mensagem">Sessão expirada. Faça login novamente.</span></td></tr>
+        <tr><td>a API disse 401 (token estragado)</td><td><span class="mensagem">Token inválido. Faça login novamente.</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Os três pedidos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>1. Guardar a sessão</li>
+        <li>2. Enviar o token</li>
+        <li>3. Usar no App</li>
+      </ul>
+      <p>Sempre <code>sessionStorage</code>, <strong>nunca</strong> <code>localStorage</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Ler: o que olhar neste código</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>O token vai para <strong><code>sessionStorage</code></strong>? Procure <code>localStorage</code> e <code>cookie</code>: não pode aparecer.</li>
+        <li>A linha com <code>Authorization</code> e <code>Bearer</code> está <strong>dentro</strong> da função que todas as requisições usam?</li>
+        <li>O código trata o <strong>401</strong> num lugar só (e não em cada tela)? Ele apaga a sessão antes de avisar o <code>App</code>?</li>
+        <li>«Sair» apaga a sessão <strong>e</strong> troca de tela?</li>
+        <li>O token aparece em algum <code>console.log</code>, na tela ou no endereço? Não pode.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Testar: a sessão</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Esperado</th></tr>
+        <tr><td>Apertar <code>F5</code></td><td>continua dentro do sistema, sem pedir o login</td></tr>
+        <tr><td>Abrir <code>http://localhost:5173/</code> em <strong>outra aba</strong></td><td>abre no login (a sessão não passou para a aba nova)</td></tr>
+        <tr><td>Abrir <strong>Armazenamento</strong> (ferramentas do Firefox, <code>Ctrl + Shift + I</code>) <strong>(conferir na tela)</strong> e olhar <code>Local Storage</code> e <code>Session Storage</code></td><td>o <code>Local Storage</code> está vazio; a sessão está em <code>Session Storage</code></td></tr>
+        <tr><td>Clicar em «Sair»</td><td>volta ao login com «Você saiu do sistema.»</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Estragar o token de propósito</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Entre no sistema e abra as ferramentas do Firefox (<code>Ctrl + Shift + I</code>).</li>
+        <li>Procure o <strong>Armazenamento</strong>, depois <code>Session Storage</code> <strong>(conferir na tela)</strong>.</li>
+        <li>Troque algumas letras do token e aperte <code>F5</code>.</li>
+        <li>O sistema deve voltar ao login com a mensagem da <strong>API</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Corrigir: o que mais dá errado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que você vê</th><th>Pedido</th></tr>
+        <tr><td>Depois de «Sair» o <code>F5</code> volta para dentro do sistema</td><td>uma coisa só, citando o item do contrato</td></tr>
+        <tr><td>O token está em <code>Local Storage</code></td><td>uma coisa só, citando o item do contrato</td></tr>
+        <tr><td>A aba <strong>Rede</strong> mostra uma requisição sem <code>Authorization</code></td><td>uma coisa só, citando o item do contrato</td></tr>
+        <tr><td>O token estragado deixa a tela em branco ou mostra <code>undefined</code></td><td>uma coisa só, citando o item do contrato</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 35</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-06-projeto-biblioteca/aula-35-guardar-e-enviar-token</div>
+      <ol>
+        <li>Faça os pedidos 1 a 3 e passe pela tabela de testes.</li>
+        <li>Estrague o token e confira a volta ao login.</li>
+        <li>Registre, explique e faça o commit. No fim: <strong>«Sair» e feche a aba</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Layout e painel inicial</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> cabeçalho, menu que troca a tela <strong>por estado</strong> e painel com os totais de <code>GET /api/resumo</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Contrato desta aula: layout</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>Y1</td><td>Depois do login há um cabeçalho com o texto «Biblioteca», «Olá, {nome}» e o botão «Sair».</td></tr>
+        <tr><td>Y2</td><td>Há um menu com os botões «Painel», «Alunos» e «Livros».</td></tr>
+        <tr><td>Y3</td><td>Cada botão do menu troca a tela <strong>sem recarregar a página</strong>. «Alunos» e «Livros» mostram o título da tela e o texto «Em construção.» (até as aulas 37 e 41).</td></tr>
+        <tr><td>Y4</td><td>A primeira tela depois do login é o «Painel».</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Contrato desta aula: painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Cód.</th><th>O que precisa existir</th></tr>
+        <tr><td>P1</td><td>A tela tem o título «Painel» e, enquanto a API não responde, mostra «Carregando painel...».</td></tr>
+        <tr><td>P2</td><td>Há um cartão para cada total: «Alunos», «Livros», «Exemplares», «Disponíveis», «Agendados», «Emprestados», «Atrasados», «Devolvidos». Cada cartão mostra o rótulo e o número.</td></tr>
+        <tr><td>P3</td><td>Os números são os de <code>GET /api/resumo</code> (alunos, livros, exemplares, disponiveis, agendados, emprestados, atrasados, devolvidos).</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Os oito cartões do painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Rótulo</th><th>Campo da API</th></tr>
+        <tr><td>Alunos</td><td><code>alunos</code></td></tr>
+        <tr><td>Livros</td><td><code>livros</code></td></tr>
+        <tr><td>Exemplares</td><td><code>exemplares</code></td></tr>
+        <tr><td>Disponíveis</td><td><code>disponiveis</code></td></tr>
+        <tr><td>Agendados</td><td><code>agendados</code></td></tr>
+        <tr><td>Emprestados</td><td><code>emprestados</code></td></tr>
+        <tr><td>Atrasados</td><td><code>atrasados</code></td></tr>
+        <tr><td>Devolvidos</td><td><code>devolvidos</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Mensagens do painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Quando</th><th>O que aparece</th></tr>
+        <tr><td>esperando a API</td><td><span class="mensagem">Carregando painel...</span></td></tr>
+        <tr><td>API desligada</td><td><span class="mensagem">Não foi possível falar com a API. Ela está ligada?</span></td></tr>
+        <tr><td>Alunos ou Livros (por enquanto)</td><td><span class="mensagem">Em construção.</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Os três pedidos</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>1. Cabeçalho e menu</li>
+        <li>2. O painel</li>
+        <li>3. Juntar tudo no App</li>
+      </ul>
+      <p>Troca de tela <strong>por estado</strong>: sem roteador e sem <code>&lt;a href&gt;</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Ler: o que olhar neste código</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>A troca de tela é feita por <strong>estado</strong> (um valor guardado) e não por roteador nem por <code>&lt;a href&gt;</code>?</li>
+        <li>Os rótulos dos oito cartões estão escritos como no contrato (acentos incluídos)?</li>
+        <li>Os números vêm de <code>GET /api/resumo</code> e não estão escritos no código?</li>
+        <li>Só aparecem classes que existem no <code>estilos.css</code>? (compare com a lista do <code>REGRAS-DO-PROJETO.md</code>)</li>
+        <li>O painel trata os três casos: carregando, erro e sucesso?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Testar: o painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Ação</th><th>Esperado</th></tr>
+        <tr><td>Contar os cartões e ler os rótulos</td><td>oito: Alunos, Livros, Exemplares, Disponíveis, Agendados, Emprestados, Atrasados, Devolvidos</td></tr>
+        <tr><td>Comparar os números com <code>GET /api/resumo</code> (comando abaixo)</td><td>os mesmos números</td></tr>
+        <tr><td>Clicar em «Alunos», depois em «Livros», depois em «Painel»</td><td>a tela troca sem a página piscar (sem recarregar); «Alunos» e «Livros» mostram o título e «Em construção.»</td></tr>
+        <tr><td>Desligar a API e clicar em «Alunos» e depois em «Painel»</td><td>«Não foi possível falar com a API. Ela está ligada?» no painel</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Corrigir: o que mais dá errado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que você vê</th><th>Pedido</th></tr>
+        <tr><td>O painel mostra números iguais em todos os cartões ou <code>undefined</code></td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>Falta um rótulo, ou está sem acento (<code>Disponiveis</code>)</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>A página pisca ao trocar de tela</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+        <tr><td>A IA instalou ou importou um roteador</td><td>uma coisa só, com o texto exato do contrato</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Explicar</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Como o sistema decide qual tela mostrar? <strong>Onde</strong> essa informação fica guardada?</li>
+        <li>O painel passa por três situações (carregando, erro, sucesso). Quais variáveis do componente mudam em cada uma?</li>
+        <li>Se o professor pedir um nono total no painel, que partes do código você mudaria?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 06 · Aula 36</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-06-projeto-biblioteca/aula-36-layout-e-painel</div>
+      <ol>
+        <li>Faça os pedidos 1 a 3 e compare os cartões com o <code>GET /api/resumo</code>.</li>
+        <li>Teste a API desligada e a troca de telas sem recarregar.</li>
+        <li>Registre, explique e faça o commit. Próxima aula: <strong>Alunos</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

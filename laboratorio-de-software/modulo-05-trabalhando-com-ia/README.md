@@ -29,7 +29,7 @@ O **Gemini**, no navegador (Firefox), com a **conta Google institucional** do al
 | [`REGRAS-DO-PROJETO.md`](REGRAS-DO-PROJETO.md) | você cola **no início de cada conversa** com a IA: tecnologias, o que é proibido, classes de CSS e endereços da API |
 | [`REGRAS-DO-PROJETO-modelo-em-branco.md`](REGRAS-DO-PROJETO-modelo-em-branco.md) | o mesmo arquivo, em branco, para a sua equipe preencher no projeto das equipes |
 | [`modelos/`](modelos/) | lista de leitura, tabela de testes, pedido de correção e registro de pedidos |
-| [`respostas-prontas/`](respostas-prontas/README.md) | 17 respostas de IA simuladas para treinar a leitura e o teste |
+| [`respostas-prontas/`](respostas-prontas/README.md) | 18 respostas de IA simuladas para treinar a leitura e o teste |
 
 ## Se o Gemini não abrir
 

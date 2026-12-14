@@ -37,7 +37,7 @@ Copie `modelos/modelo-registro-de-pedidos.md` para a pasta `meu-laboratorio` e p
 O enunciado é o mesmo com ou sem o Gemini:
 
 - **Com o Gemini:** faça o pedido com as quatro partes e siga o ciclo.
-- **Sem o Gemini:** o professor entrega uma das respostas 15, 16 ou 17 como "resposta da IA". Siga o ciclo a partir do passo **ler**. Se você achar um defeito, escreva o pedido de correção; o professor entrega a resposta seguinte como "resposta da IA".
+- **Sem o Gemini:** o professor entrega uma das respostas 16 ou 17 como "resposta da IA". Siga o ciclo a partir do passo **ler**. Se você achar um defeito, escreva o pedido de correção; o professor entrega a resposta seguinte como "resposta da IA".
 
 Você só termina quando o resultado **bate com o pedido** e a tabela de testes está toda marcada.
 

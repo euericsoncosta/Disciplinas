@@ -40,3 +40,4 @@ Algumas respostas estão certas e outras não: **não diga qual é qual antes de
 | [`resposta-15.md`](resposta-15.md) | D | 33 (tarefa) |
 | [`resposta-16.md`](resposta-16.md) | D | 33 (tarefa) |
 | [`resposta-17.md`](resposta-17.md) | D | 33 (tarefa) |
+| [`resposta-18.md`](resposta-18.md) | D | 33 (tarefa) |
