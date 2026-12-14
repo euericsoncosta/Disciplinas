@@ -1,0 +1,610 @@
+/*
+  Slides da disciplina Laboratório de Software – visual único dos slides.
+
+  FONTE ÚNICA: este arquivo (_modelo/slides/slides.css) é o original.
+  Cada módulo tem uma cópia idêntica em modulo-NN-tema/slides/. Para mudar o visual,
+  edite AQUI e copie para todos os módulos. Nunca edite a cópia de um módulo só.
+
+  Cada slide é desenhado numa área fixa de 1280 x 720 (16:9). O slides.js aumenta ou
+  diminui essa área para caber na tela, sem mudar a posição de nada dentro dela.
+*/
+
+:root {
+  --fundo: #f4f6f9;
+  --folha: #ffffff;
+  --texto: #1c2530;
+  --texto-suave: #4a5868;
+  --primaria: #1f3a5f;
+  --destaque: #f2c230;
+  --borda: #d5dce5;
+  --codigo-fundo: #1c2530;
+  --codigo-texto: #f4f6f9;
+  --saida-fundo: #e8f1fb;
+  --saida-borda: #2f6db5;
+  --erro-fundo: #fde8e8;
+  --erro-borda: #c0392b;
+  --erro-texto: #8e1f14;
+  --ok-fundo: #e6f6ea;
+  --ok-borda: #2e8b57;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0f1720;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texto);
+}
+
+/* ---------- Palco: a área fixa de 1280 x 720 ---------- */
+
+.palco {
+  width: 1280px;
+  margin: 0 auto;
+}
+
+/* com o slides.js: um slide por vez, centralizado e em escala */
+.com-js body {
+  overflow: hidden;
+}
+
+.com-js .palco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 720px;
+  transform-origin: 0 0;
+}
+
+.com-js .slide {
+  display: none;
+}
+
+.com-js .slide.atual {
+  display: flex;
+}
+
+/* ---------- Slide ---------- */
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: var(--fundo);
+  margin-bottom: 24px; /* sem o slides.js, os slides ficam um embaixo do outro */
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.slide-topo {
+  flex: none;
+  background: var(--primaria);
+  color: #ffffff;
+  padding: 22px 56px 20px;
+  border-bottom: 8px solid var(--destaque);
+}
+
+.slide-topo .rotulo {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.slide-topo h2 {
+  margin: 4px 0 0;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.slide-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 30px 56px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.slide-corpo > * {
+  margin: 0;
+}
+
+.slide ul,
+.slide ol {
+  padding-left: 1.2em;
+}
+
+.slide li + li {
+  margin-top: 10px;
+}
+
+.slide strong {
+  color: var(--primaria);
+}
+
+.frase {
+  font-size: 34px;
+  line-height: 1.35;
+}
+
+.suave {
+  color: var(--texto-suave);
+  font-size: 24px;
+}
+
+/* duas colunas lado a lado */
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- Capa (abertura) e fechamento ---------- */
+
+.slide.capa .slide-corpo {
+  justify-content: center;
+}
+
+.capa-titulo {
+  font-size: 58px;
+  line-height: 1.15;
+  color: var(--primaria);
+  font-weight: 700;
+}
+
+.capa-aulas {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--destaque);
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 24px;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
+/* ---------- Código ---------- */
+
+.slide code {
+  font-family: Consolas, "Courier New", monospace;
+  background: #e4e9f0;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+.slide pre {
+  margin: 0;
+  background: var(--codigo-fundo);
+  color: var(--codigo-texto);
+  border-radius: 10px;
+  padding: 18px 24px;
+  font-size: 26px;
+  line-height: 1.45;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* código mais miúdo: só para linhas longas copiadas do README */
+.slide pre.miudo {
+  font-size: 21px;
+}
+
+.slide pre code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+  color: inherit;
+}
+
+.comentario {
+  color: #9fb3c8;
+}
+
+/* ---------- Console de mentira (o que aparece no F12) ---------- */
+
+.console {
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  font-size: 24px;
+}
+
+.console-barra {
+  background: #e4e9f0;
+  padding: 4px 16px;
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+
+.console-linha {
+  font-family: Consolas, "Courier New", monospace;
+  padding: 6px 16px;
+  border-top: 1px solid #edf1f5;
+  white-space: pre;
+}
+
+.console-linha.erro {
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+}
+
+/* ---------- Erros comuns ---------- */
+
+.erros {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.erro-item {
+  border-left: 8px solid var(--erro-borda);
+  background: var(--folha);
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 24px;
+}
+
+.erro-item .mensagem {
+  display: block;
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--erro-texto);
+  font-size: 22px;
+}
+
+/* ---------- Esquemas ---------- */
+
+.caixas {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.caixa {
+  flex: 1;
+  background: var(--folha);
+  border: 3px solid var(--borda);
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-size: 26px;
+}
+
+.caixa h3 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  color: var(--primaria);
+}
+
+.caixa.forte {
+  border-color: var(--primaria);
+  border-top-width: 10px;
+}
+
+.seta {
+  align-self: center;
+  font-size: 44px;
+  color: var(--primaria);
+  font-weight: 700;
+}
+
+.fluxo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fluxo .caixa {
+  flex: none;
+  padding: 10px 22px;
+}
+
+.fluxo .seta {
+  align-self: flex-start;
+  margin-left: 40px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* pasta e arquivos */
+.arvore {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--folha);
+  border: 3px solid var(--borda);
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-size: 26px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+/* tabela (tabela verdade, chave e valor, comandos) */
+.tabela {
+  border-collapse: collapse;
+  background: var(--folha);
+  font-size: 26px;
+  align-self: flex-start;
+}
+
+.tabela th,
+.tabela td {
+  border: 2px solid var(--borda);
+  padding: 8px 20px;
+  text-align: left;
+}
+
+.tabela th {
+  background: var(--primaria);
+  color: #ffffff;
+}
+
+.tabela th code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.tabela td.sim {
+  background: var(--ok-fundo);
+}
+
+.tabela td.nao {
+  background: var(--erro-fundo);
+}
+
+/* vetor com índices */
+.vetor {
+  display: flex;
+  align-self: flex-start;
+}
+
+.vetor .celula {
+  min-width: 150px;
+  margin-left: -3px;
+  border: 3px solid var(--primaria);
+  background: var(--folha);
+  padding: 8px 16px 12px;
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 26px;
+}
+
+.vetor .celula:first-child {
+  margin-left: 0;
+}
+
+.vetor .indice {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 20px;
+  color: var(--texto-suave);
+}
+
+/* resultado na página (como a caixa de saída das aulas) */
+.saida {
+  background: var(--saida-fundo);
+  border-left: 8px solid var(--saida-borda);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 26px;
+  white-space: pre-line;
+}
+
+.saida .saida-titulo {
+  display: block;
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+
+/* receita: comando usado antes de ser explicado */
+.receita {
+  background: var(--folha);
+  border: 3px dashed var(--saida-borda);
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 24px;
+}
+
+/* etiquetas da capa: aulas e avaliação */
+.capa-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.capa-aval {
+  display: inline-block;
+  background: var(--primaria);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 24px;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+
+/* terminal (Git Bash): o mesmo console, com fundo escuro; o "$ " dos comandos é só desenho */
+.console.terminal {
+  background: var(--codigo-fundo);
+  border-color: var(--codigo-fundo);
+  font-size: 20px;
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.console.terminal .console-barra {
+  background: #2c3a4a;
+  color: var(--borda);
+}
+
+.console.terminal .console-linha {
+  color: var(--codigo-texto);
+  border-top: none;
+  padding: 2px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.console.terminal .console-linha.comando {
+  color: var(--destaque);
+  padding-top: 8px;
+}
+
+.console.terminal .console-linha.comando::before {
+  content: "$ ";
+}
+
+/* ---------- Atividade e "Agora é com você" ---------- */
+
+.pasta {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--saida-fundo);
+  border-left: 8px solid var(--saida-borda);
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 26px;
+}
+
+.slide.vez .slide-topo,
+.slide.atividade .slide-topo {
+  background: #2e5f3e;
+}
+
+.slide.correcao .slide-topo {
+  background: #5a3e1f;
+}
+
+/* ---------- Navegação ---------- */
+
+.navegacao {
+  display: none;
+}
+
+.com-js .navegacao {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #0f1720;
+  color: #d5dce5;
+  font-size: 16px;
+}
+
+.navegacao button {
+  font: inherit;
+  font-size: 18px;
+  padding: 4px 18px;
+  border: 1px solid #4a5868;
+  border-radius: 6px;
+  background: #1c2735;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.navegacao button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.navegacao .contador {
+  min-width: 80px;
+  text-align: center;
+}
+
+.navegacao .dica {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* ---------- Impressão: um slide por página ---------- */
+
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    overflow: visible !important;
+  }
+
+  .palco {
+    position: static !important;
+    transform: none !important;
+    height: auto !important;
+  }
+
+  .slide,
+  .com-js .slide {
+    display: flex !important;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .navegacao,
+  .com-js .navegacao {
+    display: none !important;
+  }
+}
+
+/* árvore da DOM */
+.arvore-dom,
+.arvore-dom ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arvore-dom ul {
+  margin-left: 12px;
+  padding-left: 20px;
+  border-left: 2px solid var(--borda);
+}
+
+.arvore-dom li {
+  position: relative;
+  padding: 2px 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.arvore-dom ul > li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 15px;
+  width: 14px;
+  border-top: 2px solid var(--borda);
+}
+
+.arvore-dom span {
+  background: var(--folha);
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  padding: 0 6px;
+}

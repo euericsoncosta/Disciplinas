@@ -1,6 +1,6 @@
 # Laboratório de Software
 
-Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 04 entregues (aulas 01 a 30)**
+Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 05 entregues (aulas 01 a 33)**
 
 ## Visão geral
 
@@ -123,7 +123,10 @@ Cada aula usa só o que já foi ensinado até ela (a IA, quando escreve código,
 | 28 | renderização condicional (`&&` e ternário no JSX) e formulário controlado (`onSubmit`, `preventDefault`, spread no estado) |
 | 29 | `useEffect` com `[]` para buscar dados (login e rota protegida), estados `carregando`, `erro` e dados |
 | 30 | nada novo: atividade de leitura, previsão e alteração do módulo |
-| 31 | Gemini no navegador (conta Google institucional): pedido com contexto, regras e tamanho pequeno; `REGRAS-DO-PROJETO.md`; registro de pedidos |
+| 31 | o que nunca colar na IA, honestidade, entrar e sair do Gemini (conta Google institucional, janela privativa), pedido em quatro partes com o `REGRAS-DO-PROJETO.md`; a IA ainda só **explica** |
+| 32 | lista de leitura, tabela de testes (com valores de fronteira) e pedido de correção; a IA passa a **escrever**, e o aluno confere a resposta antes de colar |
+| 33 | o ciclo completo (pedir, ler, testar, corrigir, registrar, explicar), registro de pedidos e treino da defesa oral |
+| 33 | nada novo na linguagem: atividade com o ciclo completo |
 | 34 | o aluno passa a **pedir** à IA o código dos componentes (com as regras do projeto); continua valendo o que o módulo 04 permite em React |
 
 **Nunca usados** (fora do programa): componentes de classe, TypeScript,
@@ -186,7 +189,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 02 | Análise do sistema e API | 10 a 17 | [`modulo-02-analise-do-sistema`](modulo-02-analise-do-sistema/) | [abrir](modulo-02-analise-do-sistema/slides/index.html) |
 | 03 | JavaScript moderno | 18 a 24 | [`modulo-03-javascript-moderno`](modulo-03-javascript-moderno/) | [abrir](modulo-03-javascript-moderno/slides/index.html) |
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
-| 05 | Trabalhando com IA | 31 a 33 | pendente | pendente |
+| 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
 | 06 | Projeto guiado Biblioteca | 34 a 44 | pendente | pendente |
 | 07 | Projeto das equipes | 45 a 56 | pendente | pendente |
 | 08 | Fechamento | 57 a 60 | pendente | pendente |
@@ -227,9 +230,9 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [28](modulo-04-base-do-react/aula-28-condicoes-e-formulario/) | Renderização condicional e formulário controlado | 04 | Aula | entregue |
 | [29](modulo-04-base-do-react/aula-29-useeffect-buscar-dados/) | `useEffect`: buscar dados da API | 04 | Aula | entregue |
 | [30](modulo-04-base-do-react/aula-30-atividade-ler-e-alterar/) | Atividade: ler, prever e alterar | 04 | Atividade | entregue |
-| 31 | Como pedir à IA: contexto, regras e pedido pequeno | 05 | Aula | pendente |
-| 32 | Ler, testar e corrigir o que a IA escreveu | 05 | Aula | pendente |
-| 33 | O que nunca colar na IA e o registro de pedidos | 05 | Atividade | pendente |
+| [31](modulo-05-trabalhando-com-ia/aula-31-antes-de-usar-ia/) | Antes de usar a IA: regras, limites e o primeiro pedido | 05 | Aula | entregue |
+| [32](modulo-05-trabalhando-com-ia/aula-32-ler-testar-corrigir/) | Ler, testar e corrigir o que a IA escreveu | 05 | Aula | entregue |
+| [33](modulo-05-trabalhando-com-ia/aula-33-ciclo-e-registro/) | O ciclo completo e o registro de pedidos | 05 | Atividade | entregue |
 | 34 | Tela de login (demonstração do professor) | 06 | Aula | pendente |
 | 35 | Guardar e enviar o token | 06 | Aula | pendente |
 | 36 | Layout e painel inicial | 06 | Aula | pendente |

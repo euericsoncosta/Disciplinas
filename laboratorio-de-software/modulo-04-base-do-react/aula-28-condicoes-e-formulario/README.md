@@ -99,7 +99,10 @@ Faça **uma alteração de cada vez**, salve (`Ctrl + S`), veja o resultado na p
 3. Em `enviar`, troque a condição `nome.trim() === ''` por `nome.trim().length < 3`.
    **Resultado esperado:** Ao digitar `Al` e cadastrar, aparece `Digite o nome do aluno.` e a lista não muda. Com `Elisa`, cadastra normal.
 
-4. Inclua o campo **Matrícula**: (1) crie `const [matricula, setMatricula] = useState('');` depois do estado `nome`; (2) copie o `<label>` do nome para uma matrícula, usando `matricula` e `setMatricula`; (3) no objeto do novo aluno, acrescente `matricula: matricula.trim(),`; (4) depois de `setNome('');`, acrescente `setMatricula('');`; (5) na lista, troque `{aluno.nome}:` por `{aluno.nome} ({aluno.matricula}):`.
+4. **Campo novo, parte 1.** Crie o campo **Matrícula** na tela: (1) crie `const [matricula, setMatricula] = useState('');` depois do estado `nome`; (2) copie o `<label>` do nome logo abaixo dele, trocando o texto por `Matrícula` e `nome`/`setNome` por `matricula`/`setMatricula`.
+   **Resultado esperado:** Aparece o campo **Matrícula** abaixo do nome, e o que você digita nele fica escrito no campo. Ainda **não** aparece na lista nem é limpo ao cadastrar: isso é a parte 2.
+
+5. **Campo novo, parte 2.** Use o valor do campo: (3) no objeto do novo aluno, acrescente `matricula: matricula.trim(),`; (4) depois de `setNome('');`, acrescente `setMatricula('');`; (5) na lista, troque `{aluno.nome}:` por `{aluno.nome} ({aluno.matricula}):`.
    **Resultado esperado:** Os alunos da lista aparecem como `Ana Souza (2026001): ...`. Ao cadastrar `Elisa` com a matrícula `2026010`, a lista mostra `Elisa (2026010): sem e-mail cadastrado` e os dois campos ficam vazios.
 
 ## 5. Explicar

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 05 · Trabalhando com IA</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 05 · Trabalhando com IA</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 31 a 33</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>dizer <strong>o que nunca colar</strong> numa conversa com a IA;</li>
+        <li>montar um <strong>pedido com quatro partes</strong>;</li>
+        <li><strong>ler e testar</strong> o código que a IA escreve, inclusive os valores de fronteira;</li>
+        <li>escrever um <strong>pedido de correção</strong> de uma coisa só;</li>
+        <li>manter o <strong>registro de pedidos</strong> e explicar o que entregou.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Antes de usar a IA: regras, limites e o primeiro pedido</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> saber onde a IA erra, o que nunca colar, como entrar e sair do Gemini e como montar <strong>um bom pedido</strong>. Aqui a IA só <strong>explica</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>O que a IA faz bem e onde erra</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Faz bem</th><th>Erra assim</th></tr>
+        <tr><td>explicar um trecho em outras palavras</td><td><strong>inventa nomes</strong>: classe, endereço, campo</td></tr>
+        <tr><td>dar um exemplo parecido</td><td><strong>usa o que não foi pedido</strong></td></tr>
+        <tr><td>escrever um primeiro rascunho</td><td><strong>responde com segurança</strong> mesmo errada</td></tr>
+      </table>
+      <div class="receita">A resposta não termina o trabalho: <strong>ela começa o seu</strong>.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>O que nunca colar na IA</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Nunca cole</th><th>Por quê</th></tr>
+        <tr><td><strong>token</strong> do login</td><td>quem tem o token age como você</td></tr>
+        <tr><td><strong>senha</strong>, de qualquer conta</td><td>pode ser a mesma de outros lugares</td></tr>
+        <tr><td>conteúdo do <code>.env</code></td><td>senha do banco e segredo dos tokens</td></tr>
+        <tr><td><strong>dados pessoais</strong>, seus ou de colegas</td><td>a pessoa não autorizou</td></tr>
+        <tr><td>trabalho de <strong>outra equipe</strong></td><td>não é seu para compartilhar</td></tr>
+      </table>
+      <p>No lugar: dados de exemplo, como <code>ana.souza@exemplo.com</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Honestidade</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>O uso da IA é <strong>declarado</strong>: no registro de pedidos e na entrega.</li>
+        <li><strong>Quem entrega responde pelo código.</strong></li>
+        <li>Na defesa oral: explicar o trecho e fazer uma pequena alteração <strong>na hora</strong>.</li>
+      </ul>
+      <div class="receita">"A IA que escreveu" <strong>não é resposta</strong>.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Entrar e sair do Gemini</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>Firefox: <strong>janela privativa</strong>, <code>Ctrl + Shift + P</code> (conferir na tela).</li>
+        <li>Entrar com a <strong>conta institucional</strong>, nunca a pessoal.</li>
+        <li>No fim da aula: <strong>sair da conta</strong> e fechar a janela privativa.</li>
+      </ol>
+      <p>Se o Gemini não abrir: avise o professor e siga com as <strong>respostas prontas</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Anatomia de um bom pedido</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que colocar</th></tr>
+        <tr><td>1. Contexto</td><td>o <code>REGRAS-DO-PROJETO.md</code> inteiro</td></tr>
+        <tr><td>2. Arquivo atual</td><td>o conteúdo do arquivo que vai mudar</td></tr>
+        <tr><td>3. Tarefa</td><td><strong>uma</strong> coisa pequena e verificável; o que <strong>não</strong> mudar</td></tr>
+        <tr><td>4. Formato</td><td>arquivo completo, com o caminho, sem explicação longa</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>O mesmo pedido: mal e bem feito</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <p><strong>Mal feito</strong></p>
+      <pre data-aula="31" data-lingua="md"><code>faz uma tela de livros em react pra mim</code></pre>
+  </div>
+  <div>
+      <p><strong>Bem feito</strong></p>
+      <pre class="miudo" data-aula="31" data-lingua="md"><code>[1] REGRAS-DO-PROJETO.md
+[2] Treino.jsx atual
+[3] Só livros disponíveis,
+    com a linha "N livros".
+[4] Arquivo completo,
+    sem explicação longa.</code></pre>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Primeiro uso, ainda como tutora</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Na aula 26 você <strong>escreveu</strong> o que o <code>livros.map</code> faz. Agora compare com a IA:</p>
+      <ol>
+        <li>O que ela diz que você <strong>não</strong> disse?</li>
+        <li>O que você disse que ela <strong>não</strong> diz?</li>
+        <li>Há alguma frase que você acha <strong>errada</strong>? Como conferiria?</li>
+      </ol>
+      <p>Sem o Gemini: decida qual das <strong>duas explicações</strong> do README está certa, e por quê.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que acontece</th><th>Por quê</th></tr>
+        <tr><td>explicação longa demais</td><td>faltou o limite de linhas no pedido</td></tr>
+        <tr><td>a IA reescreve o código</td><td>faltou "NÃO reescreva nada"</td></tr>
+        <tr><td>confiar porque soa segura</td><td>o tom não é prova: confira no código</td></tr>
+        <tr><td>esqueceu de sair da conta</td><td>o próximo aluno abre a sua conta</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 31</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-trabalhando-com-ia/aula-31-antes-de-usar-ia</div>
+      <ol>
+        <li>Atividade 1: marque o que <strong>pode</strong> e o que <strong>não pode</strong> ser colado.</li>
+        <li>Atividade 2: reescreva o pedido ruim com as quatro partes.</li>
+        <li>Primeiro uso: compare a explicação da IA (ou a A e a B) com a sua da aula 26.</li>
+        <li>No fim: <strong>saia da conta</strong> e feche a janela privativa.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Ler, testar e corrigir o que a IA escreveu</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> aplicar uma <strong>lista de leitura</strong> e uma <strong>tabela de testes</strong> a uma resposta de IA, achar o defeito e escrever o pedido de correção.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Lista de leitura (antes de colar)</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>#</th><th>Pergunta</th></tr>
+        <tr><td>1</td><td>Usa só o que o projeto permite?</td></tr>
+        <tr><td>2</td><td>Cada nome em <code>className</code> existe?</td></tr>
+        <tr><td>3</td><td>Cada endereço <code>/api/...</code> e cada campo <code>livro.algo</code> existe?</td></tr>
+        <tr><td>4</td><td>Mexe só no que o pedido descreve?</td></tr>
+        <tr><td>5</td><td>Tem token, senha ou dado pessoal escritos no código?</td></tr>
+        <tr><td>6</td><td>Eu consigo explicar cada bloco?</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>A leitura não basta</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>A lista acha o que se vê <strong>lendo</strong>. Alguns defeitos só aparecem <strong>testando</strong>:</p>
+      <ul>
+        <li>o filtro usa <strong>outro campo</strong> e a tela parece certa;</li>
+        <li>a condição erra <strong>só na fronteira</strong> (5? 6?);</li>
+        <li>funciona com <code>React</code> e falha com <code>react</code>.</li>
+      </ul>
+      <div class="receita">Por isso: <strong>ler e testar</strong>, nesta ordem, sempre.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Tabela de testes: lanche de R$ 4,50, 10% acima de 5</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>#</th><th>Digitar</th><th>Esperado</th></tr>
+        <tr><td>1</td><td>1 unidade</td><td>R$ 4,50</td></tr>
+        <tr><td>2</td><td>5 unidades (fronteira: ainda sem desconto)</td><td>R$ 22,50</td></tr>
+        <tr><td>3</td><td>6 unidades (fronteira: primeiro com desconto)</td><td>R$ 24,30</td></tr>
+        <tr><td>4</td><td>0 unidades</td><td>R$ 0,00</td></tr>
+        <tr><td>5</td><td>campo vazio</td><td>uma mensagem pedindo a quantidade, sem "NaN" na tela</td></tr>
+        <tr><td>6</td><td>texto no lugar de número ("abc")</td><td>uma mensagem pedindo um número, sem "NaN" na tela</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Do erro ao pedido de correção</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>Exemplo</th></tr>
+        <tr><td>O que eu fiz</td><td>colei o arquivo e abri o item Treino</td></tr>
+        <tr><td>O que eu esperava</td><td>o preço de 5 unidades sem desconto</td></tr>
+        <tr><td>O que aconteceu</td><td>com 5 unidades apareceu R$ 20,25</td></tr>
+        <tr><td>Pedido</td><td>corrija <strong>só</strong> a condição; não mude mais nada</td></tr>
+      </table>
+      <p>Antes de enviar: apague token, senha e caminho que tenha o seu nome.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Quando parar de insistir</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Conversa <strong>nova</strong>, com o <code>REGRAS-DO-PROJETO.md</code> e um pedido <strong>menor</strong>, quando:</p>
+      <ul>
+        <li>3 pedidos de correção seguidos não melhoraram;</li>
+        <li>a IA começou a mexer no que estava certo;</li>
+        <li>a resposta ficou maior e mais confusa.</li>
+      </ul>
+      <p>Antes de colar uma resposta nova: <strong>guarde a anterior</strong> num arquivo de reserva.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Onde olhar quando algo dá errado</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Onde</th><th>O que mostra</th></tr>
+        <tr><td><strong>sobreposição vermelha</strong> do Vite</td><td>erro de escrita ou de importação, com arquivo e linha</td></tr>
+        <tr><td><strong>Console</strong> do Firefox</td><td>erros de execução e avisos (<code>Ctrl + Shift + K</code>)</td></tr>
+        <tr><td><strong>a própria página</strong></td><td>a API responde <code>{ "erro": "..." }</code> e a tela mostra</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>A prática: respostas prontas</h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Para cada resposta: <strong>ler</strong>, colar no <code>Treino.jsx</code>, <strong>testar</strong>, corrigir, registrar.</p>
+      <ul>
+        <li>Obrigatórias: respostas <strong>01, 02, 03, 05, 06, 08</strong>.</li>
+        <li>Desafio: 04, 07, 09, 10, 11, 12, 13, 14.</li>
+        <li>Certas e erradas têm <strong>o mesmo tom</strong>: não adivinhe, teste.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 32</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-trabalhando-com-ia/aula-32-ler-testar-corrigir</div>
+      <ol>
+        <li>Abra <code>respostas-prontas/resposta-01.md</code> e aplique a lista de leitura <strong>antes</strong> de colar.</li>
+        <li>Cole no <code>Treino.jsx</code> e faça a tabela de testes (com a fronteira).</li>
+        <li>Se achar um defeito, escreva o pedido de correção e registre.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>O ciclo completo e o registro de pedidos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> fazer uma tarefa pequena do começo ao fim, <strong>registrar</strong> o que aconteceu e treinar a <strong>defesa oral</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>O ciclo completo</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Passo</th><th>O que fazer</th></tr>
+        <tr><td><strong>1. Pedir</strong></td><td>as quatro partes: contexto, arquivo atual, tarefa pequena, formato</td></tr>
+        <tr><td><strong>2. Ler</strong></td><td>a lista de leitura, antes de colar</td></tr>
+        <tr><td><strong>3. Testar</strong></td><td>a tabela de testes, com a fronteira</td></tr>
+        <tr><td><strong>4. Corrigir</strong></td><td>um pedido de correção por vez, e só se houver defeito</td></tr>
+        <tr><td><strong>5. Registrar</strong></td><td>uma linha no registro de pedidos, na hora</td></tr>
+        <tr><td><strong>6. Explicar</strong></td><td>dizer com as suas palavras o que o código faz</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>O registro de pedidos</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>O que pedi</th><th>O que recebi</th><th>O que testei</th><th>O que corrigi</th></tr>
+        <tr><td>preço com desconto acima de 5</td><td>componente com <code>useState</code> e <code>if</code></td><td>1, 5, 6 e 0 unidades; vazio</td><td>com 5 aplicou desconto: pedi <code>&gt;</code> no lugar de <code>&gt;=</code></td></tr>
+      </table>
+      <p>Uma linha por pedido, <strong>na hora</strong>. Conta no processo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>A tarefa</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="receita">Na tela de livros (dados de <code>src/dados.js</code>), o cartão de um livro sem exemplares disponíveis deve ficar apagado e mostrar a palavra «Esgotado». Os outros cartões ficam como estão. Altere só o arquivo <code>src/treino/Treino.jsx</code>.</div>
+      <ul>
+        <li><strong>Com o Gemini:</strong> pedido com as quatro partes e o ciclo.</li>
+        <li><strong>Sem o Gemini:</strong> o professor entrega a “resposta da IA”; você segue do passo <strong>ler</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>Treino da defesa oral</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>O colega escolhe um <strong>trecho de 3 a 8 linhas</strong> do que você entregou.</li>
+        <li>Você <strong>explica com as suas palavras</strong>, sem ler o código.</li>
+        <li>O colega pede uma <strong>pequena alteração</strong>: você faz <strong>na hora</strong>, sem a IA.</li>
+        <li>Troquem os papéis (5 minutos cada).</li>
+      </ol>
+      <div class="receita">Não pode dizer “a IA que escreveu”.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>O que vem depois</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>Módulo 06:</strong> o professor mostra o ciclo no cadastro de <strong>Alunos</strong>; você repete no de <strong>Livros</strong>.</li>
+        <li><strong>Módulos 07 e 08:</strong> projeto da equipe, com registro, tabela de testes e defesa oral.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 05 · Aula 33</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-05-trabalhando-com-ia/aula-33-ciclo-e-registro</div>
+      <ol>
+        <li>Faça a <strong>tarefa</strong> com o ciclo completo e preencha o registro a cada pedido.</li>
+        <li>Treine a <strong>defesa oral</strong> com um colega.</li>
+        <li><strong>Saia da conta</strong> do Gemini e feche a janela privativa.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
