@@ -9,8 +9,7 @@ login com token, erros em JSON e exemplos de requisição. **Ninguém escreve ba
 | Estágios | [`estagios`](estagios/) | 3002 | `escola_estagios` |
 | Chamados de Suporte | [`chamados`](chamados/) | 3003 | `escola_chamados` |
 | Eventos Escolares | [`eventos`](eventos/) | 3004 | `escola_eventos` |
-
-A outra API (diário de notas) vai usar a porta 3005.
+| Diário de Notas | [`diario-de-notas`](diario-de-notas/) | 3005 | `escola_diario` |
 
 ## Regras que valem para todas
 

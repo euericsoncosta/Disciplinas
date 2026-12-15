@@ -1,0 +1,195 @@
+# Requisições de exemplo para a API do Diário de Notas.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+
+@api = http://localhost:3005/api
+@token = {{login.response.body.$.token}}
+
+### Qual API está respondendo? (não precisa de token) (esperado: 200)
+GET {{api}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "diario@exemplo.com",
+  "senha": "diario123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "diario@exemplo.com",
+  "senha": "errada"
+}
+
+### Quem sou eu? (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Resumo do painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+### Listar alunos (esperado: 200)
+GET {{api}}/alunos
+Authorization: Bearer {{token}}
+
+### Cadastrar aluno (esperado: 201)
+# @name novoAluno
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Gabriela Teles Moraes",
+  "matricula": "20260207",
+  "turma": "2º Informática A"
+}
+
+### Matrícula repetida (esperado: 409)
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Gabriela Teles Moraes",
+  "matricula": "20260207",
+  "turma": "2º Informática A"
+}
+
+### Excluir aluno sem notas (esperado: 204)
+DELETE {{api}}/alunos/{{novoAluno.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir aluno com notas (esperado: 409)
+DELETE {{api}}/alunos/1
+Authorization: Bearer {{token}}
+
+### Listar disciplinas (esperado: 200)
+GET {{api}}/disciplinas
+Authorization: Bearer {{token}}
+
+### Cadastrar disciplina (esperado: 201)
+# @name novaDisciplina
+POST {{api}}/disciplinas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Redes de Computadores",
+  "professor": "Marisa Tavares Leite"
+}
+
+### Excluir disciplina sem avaliações (esperado: 204)
+DELETE {{api}}/disciplinas/{{novaDisciplina.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar avaliações (com o peso de cada uma) (esperado: 200)
+GET {{api}}/avaliacoes
+Authorization: Bearer {{token}}
+
+### Avaliações de uma disciplina (esperado: 200)
+GET {{api}}/avaliacoes?disciplina_id=4
+Authorization: Bearer {{token}}
+
+### Nova avaliação: os pesos passam a somar 100 (esperado: 201)
+# @name novaAvaliacao
+POST {{api}}/avaliacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "disciplina_id": 4,
+  "nome": "Prova final",
+  "peso": 30
+}
+
+### Mais uma avaliação: os pesos passariam de 100 (esperado: 409)
+POST {{api}}/avaliacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "disciplina_id": 4,
+  "nome": "Extra",
+  "peso": 1
+}
+
+### Excluir avaliação sem notas (esperado: 204)
+DELETE {{api}}/avaliacoes/{{novaAvaliacao.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar notas (esperado: 200)
+GET {{api}}/notas
+Authorization: Bearer {{token}}
+
+### Notas de uma disciplina (esperado: 200)
+GET {{api}}/notas?disciplina_id=1
+Authorization: Bearer {{token}}
+
+### Lançar uma nota (a nota é número, com ponto) (esperado: 201)
+# @name novaNota
+POST {{api}}/notas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 5,
+  "avaliacao_id": 1,
+  "valor": 7.5
+}
+
+### Nota repetida (esperado: 409)
+POST {{api}}/notas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 5,
+  "avaliacao_id": 1,
+  "valor": 7.5
+}
+
+### Nota com duas casas decimais (esperado: 400)
+POST {{api}}/notas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 5,
+  "avaliacao_id": 2,
+  "valor": 7.25
+}
+
+### Alterar a nota (esperado: 200)
+PUT {{api}}/notas/{{novaNota.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": 8.0
+}
+
+### Boletim do aluno (esperado: 200)
+GET {{api}}/alunos/1/boletim
+Authorization: Bearer {{token}}
+
+### Excluir a nota (esperado: 204)
+DELETE {{api}}/notas/{{novaNota.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/notas
