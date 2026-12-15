@@ -4,8 +4,20 @@ Neste módulo cada equipe (3 ou 4 alunos) escolhe **uma** de cinco APIs e constr
 usando o método dos módulos 05 e 06 e aplicando o processo inteiro da disciplina: plano de projeto e painel, requisitos,
 regras do projeto, tabela de testes e registro de pedidos.
 
-> **Em construção.** Por enquanto está pronta a pasta [`apis`](apis/): as APIs que as equipes vão escolher. As aulas
-> 45 a 56 ainda não foram escritas (a tabela das 60 aulas do [README da disciplina](../README.md) continua mostrando-as como pendentes).
+> **Em construção.** Estão prontas as APIs ([`apis`](apis/)), a base do projeto ([`projeto-equipe`](projeto-equipe/)) e as aulas
+> **45 a 48**. As aulas 49 a 56 ainda não foram escritas (a tabela das 60 aulas do [README da disciplina](../README.md) continua mostrando-as como pendentes).
+
+## As aulas 45 a 48
+
+| Aula | Tema | Entrega |
+|:---:|---|---|
+| 45 | [Escolha da API, equipes e papéis](aula-45-api-equipes-e-papeis/README.md) | `EQUIPE.md` e um commit de cada integrante |
+| 46 | [Plano e painel](aula-46-plano-e-painel/README.md) | `docs/plano-de-projeto.md` e `docs/painel.md` |
+| 47 | [Requisitos e regras do projeto](aula-47-requisitos-e-regras/README.md) | requisitos, dicionário de dados e REGRAS-DO-PROJETO |
+| 48 | [Tabela de testes e primeira entrega parcial](aula-48-testes-e-primeira-entrega/README.md) | tabela de testes; o professor aprova requisitos e tabela |
+
+Material de apoio: [Convivência no repositório da equipe](CONVIVENCIA-NO-REPOSITORIO.md) e a pasta [`modelos`](modelos/)
+(equipe, papéis e rodízio, extras e uma tabela de testes por API). Slides em [`slides`](slides/index.html).
 
 ## O que existe
 

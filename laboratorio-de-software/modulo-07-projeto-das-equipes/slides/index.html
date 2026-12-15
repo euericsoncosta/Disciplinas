@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 07 · Projeto das equipes</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 07 · Projeto das equipes</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 45 a 48</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>formar <strong>equipes de 3 ou 4</strong> e escolher uma das cinco APIs;</li>
+        <li>combinar os <strong>quatro papéis</strong> que giram a cada entrega;</li>
+        <li>entrar no <strong>repositório da equipe</strong> com token fino de 1 dia;</li>
+        <li>escrever <strong>plano, painel e requisitos</strong> do projeto;</li>
+        <li>montar o <strong>dicionário de dados</strong> consultando o banco;</li>
+        <li>preparar a <strong>tabela de testes</strong> da primeira entrega.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Escolha da API, equipes e papéis</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> formar a equipe, <strong>escolher a API</strong>, dividir os papéis e fazer o <strong>primeiro envio</strong> ao repositório da equipe.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>As cinco APIs</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>API</th><th>Exige a mais</th></tr>
+        <tr><td>Reserva de Laboratórios</td><td>datas, horários e duas recusas</td></tr>
+        <tr><td>Estágios</td><td>limite por aluno e vaga que fecha</td></tr>
+        <tr><td>Chamados</td><td>mudança de situação</td></tr>
+        <tr><td>Eventos</td><td>fila de espera automática</td></tr>
+        <tr><td>Diário de Notas</td><td>nota com vírgula e média</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Como escolher</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>cada equipe escreve <strong>3 preferências</strong>;</li>
+        <li>o professor <strong>sorteia a ordem</strong> de escolha;</li>
+        <li>limite por tema: <strong>N ÷ 5, arredondado para cima</strong>;</li>
+        <li>trocar de tema só até a <strong>aula 48</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Os quatro papéis</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Papel</th><th>Puxa</th></tr>
+        <tr><td>Coordenação</td><td>plano, painel e prazos</td></tr>
+        <tr><td>Requisitos e testes</td><td>requisitos e tabela de testes</td></tr>
+        <tr><td>Código com a IA</td><td>a conversa e o registro de pedidos</td></tr>
+        <tr><td>Revisão e defesa</td><td>leitura, testes e defesa</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Todos fazem tudo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>os papéis <strong>giram</strong> a cada entrega parcial;</li>
+        <li>todo mundo faz <strong>commits</strong> e pedidos à IA;</li>
+        <li>na defesa, <strong>qualquer parte</strong> pode ser sorteada;</li>
+        <li>com 3 pessoas, a Coordenação fica com Requisitos e testes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Entrar no repositório</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>janela privativa</strong> e conta pessoal do GitHub;</li>
+        <li>aceitar o convite da organização (<em>conferir na tela</em>);</li>
+        <li>token com <strong>dono = a organização</strong>, só o repositório da equipe, 1 dia;</li>
+        <li><code>git clone</code>, identidade <strong>sem</strong> <code>--global</code> e cache em memória.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Envio recusado é esperado</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o colega enviou antes: <code>! [rejected] ... (fetch first)</code>;</li>
+        <li>nada se perdeu: <code>git pull --no-rebase --no-edit</code>;</li>
+        <li>conflito? <strong>você decide</strong> qual linha fica;</li>
+        <li>perdido? <code>git merge --abort</code> e chame o professor.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 45</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-45-api-equipes-e-papeis</div>
+      <ol>
+        <li>Preencha a <strong>sua linha</strong> do <code>EQUIPE.md</code> e envie.</li>
+        <li>Resolva o conflito da tabela com a equipe.</li>
+        <li>Faça a <strong>limpeza</strong> do fim da aula.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>Plano e painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escrever o <strong>plano</strong> e montar o <strong>painel</strong> do projeto real da equipe, com os modelos do Módulo 01.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>O plano da equipe</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>No projeto da equipe</th></tr>
+        <tr><td>Escopo</td><td>o contrato-base e os extras que pretendem</td></tr>
+        <tr><td>Fases</td><td>requisitos, telas, testes e defesa</td></tr>
+        <tr><td>Riscos</td><td>pelo menos três, com o que fazer</td></tr>
+        <tr><td>Entregas</td><td>as três entregas parciais</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>Riscos de um projeto com IA</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>a IA <strong>inventa</strong> campo ou rota;</li>
+        <li>a <strong>API errada</strong> ligada na porta;</li>
+        <li><strong>token ou senha</strong> colados por engano;</li>
+        <li>um integrante <strong>some</strong>;</li>
+        <li><strong>conflito</strong> no Git perde trabalho.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>O painel</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>um cartão por tela</strong> do contrato e um por extra;</li>
+        <li>cada cartão: quem puxa, o que conta como pronto e a data;</li>
+        <li>no máximo <strong>2 cartões</strong> em «Fazendo» por pessoa;</li>
+        <li>a Coordenação atualiza ao fim de cada aula.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-46-plano-e-painel</div>
+      <ol>
+        <li>Escreva <code>docs/plano-de-projeto.md</code> e <code>docs/painel.md</code>.</li>
+        <li>Cada integrante faz um commit.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 47</p>
+      <h2>Requisitos e regras do projeto</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escrever <strong>requisitos</strong>, montar o <strong>dicionário</strong> pelo banco e preparar o <strong>REGRAS-DO-PROJETO</strong> da equipe.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 47</p>
+      <h2>Requisitos da equipe</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>6 a 10</strong> funcionais e <strong>2 a 3</strong> não funcionais;</li>
+        <li>com as <strong>palavras da equipe</strong>, não cópia do contrato;</li>
+        <li>cada um precisa ser <strong>testável</strong>;</li>
+        <li>2 casos de uso da tela principal.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 47</p>
+      <h2>Dicionário pelo banco</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="console terminal">
+        <div class="console-barra">Terminal</div>
+        <div class="console-linha">mariadb -u biblioteca -p escola_estagios</div>
+        <div class="console-linha">SHOW TABLES;</div>
+        <div class="console-linha">DESCRIBE alunos;</div>
+        <div class="console-linha">EXIT;</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 47</p>
+      <h2>O que vai para a IA</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>regras gerais</strong> da API, sem mudar;</li>
+        <li>o <strong>contrato da tela</strong> em que você está;</li>
+        <li>o bloco do <strong>extra</strong>, se for um extra;</li>
+        <li>nunca <strong>token, senha ou .env</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 47</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-47-requisitos-e-regras</div>
+      <ol>
+        <li>Escreva requisitos e dicionário em <code>docs/</code>.</li>
+        <li>Confira o dicionário contra o <code>DESCRIBE</code>.</li>
+        <li>Copie as regras e os contratos da sua API.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>Tabela de testes e primeira entrega</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar a <strong>tabela de testes</strong> e fazer a <strong>primeira entrega parcial</strong>: o professor aprova requisitos e tabela.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>A tabela de testes</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Coluna</th><th>Quem escreve</th></tr>
+        <tr><td>O que o contrato exige</td><td>o material (não muda)</td></tr>
+        <tr><td>Ação</td><td>a equipe, <strong>antes</strong> de rodar</td></tr>
+        <tr><td>Resultado obtido</td><td>a equipe, depois</td></tr>
+        <tr><td>Extras</td><td>a equipe, com o resultado esperado</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>Casos de borda</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>campo <strong>vazio</strong>;</li>
+        <li>valor no <strong>limite</strong> e nos vizinhos;</li>
+        <li><strong>texto</strong> no lugar de número;</li>
+        <li>API <strong>desligada</strong> e <strong>pausada</strong>;</li>
+        <li>a regra de negócio dos <strong>dois lados</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>O que o professor aprova</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>requisitos</strong> testáveis, na linguagem da equipe;</li>
+        <li><strong>ação com valores</strong> em todos os itens;</li>
+        <li>extra sem «como conferir» <strong>não conta</strong>;</li>
+        <li><strong>todos</strong> aparecem no histórico de commits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>Fim da rodada</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>a Coordenação <strong>gira os papéis</strong>;</li>
+        <li>ajustes saem em <strong>até uma aula</strong>;</li>
+        <li>o código começa na <strong>aula 49</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 48</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-48-testes-e-primeira-entrega</div>
+      <ol>
+        <li>Complete <code>docs/tabela-de-testes.md</code> e <code>docs/extras.md</code>.</li>
+        <li>Confira a lista de autoavaliação.</li>
+        <li>Avise o professor.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>
