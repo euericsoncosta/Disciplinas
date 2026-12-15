@@ -60,6 +60,22 @@ As equipes escolhem livremente, então o esforço precisa ser parecido. Estes s�
 | Eventos Escolares | 3 | 45 | 22 | 6 | 5814 | lista de espera e promoção ao cancelar |
 | Diário de Notas | 4 | 43 | 20 | 8 | 6041 | média ponderada, faixas e nota decimal |
 
+### O que cada tema exige a mais
+
+Todas as cinco têm login, painel e um cadastro completo. A diferença está no que a tela precisa fazer **além disso**.
+Leia a coluna antes de escolher, para a equipe saber no que está entrando:
+
+| API | O que este tema exige a mais |
+|---|---|
+| Reserva de Laboratórios | **datas e horários** digitados em campos de texto, e duas recusas da API que a tela precisa mostrar com clareza (turma grande demais e horário já ocupado) |
+| Estágios | **limite por aluno** (no máximo 3 candidaturas ativas, sem repetir a vaga), vaga que fecha sozinha e ação de **aprovar** que muda outras candidaturas |
+| Chamados de Suporte | **mudança de situação** (aberto, em atendimento, resolvido): cada linha mostra só os botões que fazem sentido, e resolver pede uma solução por escrito |
+| Eventos Escolares | **fila automática**: quando o evento lota, a inscrição vira «Na espera», e cancelar uma inscrição promove a próxima da fila |
+| Diário de Notas | **nota com vírgula** (7,5 ou 7.5), conversão para número antes de enviar, média ponderada e a situação do aluno em um boletim |
+
+Nenhum tema é «o fácil»: o que muda é o tipo de cuidado. Quem tem mais segurança com formulários e textos tende a ir bem em Reservas
+ou Chamados; quem gosta de regras e contas, em Estágios, Eventos ou Diário.
+
 Cada contrato cabe, junto com as regras gerais (cerca de 5100 caracteres), em uma mensagem para a IA (menos de 14 mil caracteres).
 O que fica de fora do contrato-base vira **item extra**, que a equipe pode entregar além do mínimo.
 
