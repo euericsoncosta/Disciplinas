@@ -190,7 +190,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 03 | JavaScript moderno | 18 a 24 | [`modulo-03-javascript-moderno`](modulo-03-javascript-moderno/) | [abrir](modulo-03-javascript-moderno/slides/index.html) |
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
-| 06 | Projeto guiado Biblioteca | 34 a 44 (34 a 36 prontas) | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
+| 06 | Projeto guiado Biblioteca | 34 a 44 | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
 | 07 | Projeto das equipes | 45 a 56 | pendente | pendente |
 | 08 | Fechamento | 57 a 60 | pendente | pendente |
 
@@ -236,14 +236,14 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [34](modulo-06-projeto-biblioteca/aula-34-projeto-e-login/) | Projeto e tela de login | 06 | Aula | entregue |
 | [35](modulo-06-projeto-biblioteca/aula-35-guardar-e-enviar-token/) | Guardar e enviar o token | 06 | Aula | entregue |
 | [36](modulo-06-projeto-biblioteca/aula-36-layout-e-painel/) | Layout e painel inicial | 06 | Aula | entregue |
-| 37 | Alunos: listar | 06 | Aula | pendente |
-| 38 | Alunos: cadastrar | 06 | Aula | pendente |
-| 39 | Alunos: editar | 06 | Aula | pendente |
-| 40 | Alunos: excluir | 06 | Aula | pendente |
-| 41 | Atividade: livros, parte 1 | 06 | Atividade | pendente |
-| 42 | Atividade: livros, parte 2 | 06 | Atividade | pendente |
-| 43 | Correção: livros | 06 | Correção | pendente |
-| 44 | Ajustes, mensagens e testes | 06 | Aula | pendente |
+| [37](modulo-06-projeto-biblioteca/aula-37-alunos-listar/) | Alunos: listar | 06 | Aula | entregue |
+| [38](modulo-06-projeto-biblioteca/aula-38-alunos-cadastrar/) | Alunos: cadastrar | 06 | Aula | entregue |
+| [39](modulo-06-projeto-biblioteca/aula-39-alunos-editar/) | Alunos: editar | 06 | Aula | entregue |
+| [40](modulo-06-projeto-biblioteca/aula-40-alunos-excluir/) | Alunos: excluir | 06 | Aula | entregue |
+| [41](modulo-06-projeto-biblioteca/aula-41-atividade-livros-parte-1/) | Atividade: livros, parte 1 | 06 | Atividade | entregue |
+| [42](modulo-06-projeto-biblioteca/aula-42-atividade-livros-parte-2/) | Atividade: livros, parte 2 | 06 | Atividade | entregue |
+| [43](modulo-06-projeto-biblioteca/aula-43-correcao-livros/) | Correção: livros | 06 | Correção | entregue |
+| [44](modulo-06-projeto-biblioteca/aula-44-ajustes-testes-e-defesa/) | Ajustes, mensagens e testes | 06 | Aula | entregue |
 | 45 | Escolha da API | 07 | Projeto | pendente |
 | 46 | Plano e painel | 07 | Projeto | pendente |
 | 47 | Telas e login | 07 | Projeto | pendente |
