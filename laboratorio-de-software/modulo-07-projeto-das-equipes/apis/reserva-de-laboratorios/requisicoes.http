@@ -1,0 +1,213 @@
+# Requisições de exemplo para a API da Reserva de Laboratórios.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+# As reservas de exemplo usam datas de 2099, para nunca ficarem no passado.
+
+@api = http://localhost:3001/api
+@token = {{login.response.body.$.token}}
+
+### Qual API está respondendo? (não precisa de token) (esperado: 200)
+GET {{api}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "coordenacao@exemplo.com",
+  "senha": "reservas123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "coordenacao@exemplo.com",
+  "senha": "errada"
+}
+
+### Quem sou eu? (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Resumo do painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+### Listar laboratórios (esperado: 200)
+GET {{api}}/laboratorios
+Authorization: Bearer {{token}}
+
+### Buscar laboratórios por texto (esperado: 200)
+GET {{api}}/laboratorios?busca=redes
+Authorization: Bearer {{token}}
+
+### Cadastrar laboratório (esperado: 201)
+# @name novoLab
+POST {{api}}/laboratorios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Laboratório de Robótica",
+  "localizacao": "Bloco B, 1º andar",
+  "capacidade": 28
+}
+
+### Laboratório repetido (mesmo nome) (esperado: 409)
+POST {{api}}/laboratorios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Laboratório de Robótica",
+  "localizacao": "Bloco B, 1º andar",
+  "capacidade": 28
+}
+
+### Alterar laboratório (esperado: 200)
+PUT {{api}}/laboratorios/{{novoLab.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Laboratório de Robótica",
+  "localizacao": "Bloco C, térreo",
+  "capacidade": 30
+}
+
+### Excluir laboratório sem reservas (esperado: 204)
+DELETE {{api}}/laboratorios/{{novoLab.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir laboratório com reservas (esperado: 409)
+DELETE {{api}}/laboratorios/1
+Authorization: Bearer {{token}}
+
+### Listar turmas (esperado: 200)
+GET {{api}}/turmas
+Authorization: Bearer {{token}}
+
+### Cadastrar turma (esperado: 201)
+# @name novaTurma
+POST {{api}}/turmas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "3º Administração A",
+  "curso": "Administração",
+  "quantidade_alunos": 26
+}
+
+### Excluir turma sem reservas (esperado: 204)
+DELETE {{api}}/turmas/{{novaTurma.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar reservas (esperado: 200)
+GET {{api}}/reservas
+Authorization: Bearer {{token}}
+
+### Listar reservas de um laboratório (esperado: 200)
+GET {{api}}/reservas?laboratorio_id=1
+Authorization: Bearer {{token}}
+
+### Listar reservas canceladas (esperado: 200)
+GET {{api}}/reservas?status=cancelada
+Authorization: Bearer {{token}}
+
+### Reservar um laboratório (esperado: 201)
+# @name novaReserva
+POST {{api}}/reservas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "laboratorio_id": 3,
+  "turma_id": 6,
+  "data": "2099-03-10",
+  "hora_inicio": "10:00",
+  "hora_fim": "12:00",
+  "finalidade": "Aula de teste"
+}
+
+### Mesmo horário: conflito (esperado: 409)
+POST {{api}}/reservas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "laboratorio_id": 3,
+  "turma_id": 6,
+  "data": "2099-03-10",
+  "hora_inicio": "10:00",
+  "hora_fim": "12:00",
+  "finalidade": "Aula de teste"
+}
+
+### Turma que não cabe no laboratório (esperado: 409)
+POST {{api}}/reservas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "laboratorio_id": 2,
+  "turma_id": 1,
+  "data": "2099-03-10",
+  "hora_inicio": "10:00",
+  "hora_fim": "12:00",
+  "finalidade": "Aula de teste"
+}
+
+### Horário fora do funcionamento (esperado: 400)
+POST {{api}}/reservas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "laboratorio_id": 3,
+  "turma_id": 6,
+  "data": "2099-03-10",
+  "hora_inicio": "06:30",
+  "hora_fim": "08:00",
+  "finalidade": "Aula de teste"
+}
+
+### Alterar a reserva (esperado: 200)
+PUT {{api}}/reservas/{{novaReserva.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "laboratorio_id": 3,
+  "turma_id": 6,
+  "data": "2099-03-10",
+  "hora_inicio": "10:00",
+  "hora_fim": "12:00",
+  "finalidade": "Aula de teste (alterada)"
+}
+
+### Cancelar a reserva (esperado: 200)
+PUT {{api}}/reservas/{{novaReserva.response.body.$.id}}/cancelamento
+Authorization: Bearer {{token}}
+
+### Cancelar de novo (esperado: 409)
+PUT {{api}}/reservas/{{novaReserva.response.body.$.id}}/cancelamento
+Authorization: Bearer {{token}}
+
+### Excluir a reserva cancelada (esperado: 204)
+DELETE {{api}}/reservas/{{novaReserva.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/reservas

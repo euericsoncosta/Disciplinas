@@ -68,6 +68,11 @@ professor faz a **preparação do laboratório**, uma vez por máquina e com
 `sudo`: instala o MariaDB e cria o usuário `biblioteca` do banco. O passo a
 passo está na seção 1 do [README da API](api-biblioteca/README.md#preparação-do-laboratório-professor-uma-vez-por-máquina).
 
+Para o **projeto das equipes** (módulo 07), o mesmo usuário `biblioteca` precisa
+de permissão também nos bancos `escola_...` das APIs das equipes. É **um comando
+só**, feito uma vez por máquina, com `sudo` (o comando exato e a conferência com
+`SHOW GRANTS` estão na seção 1 do [README da API de reserva de laboratórios](modulo-07-projeto-das-equipes/apis/reserva-de-laboratorios/README.md#preparação-do-laboratório-professor-uma-vez-por-máquina)).
+
 **Não use o Node.js do `apt`:** ele é a versão 12 no Mint 21 e a 18 no
 Mint 22, e a API precisa da 22 ou mais nova. A aula 01 instala o Node.js 24
 na pasta pessoal do aluno, sem `sudo`. Se a rede da escola não deixar baixar,
@@ -84,6 +89,7 @@ a aula 01 tem o diagnóstico, a configuração do proxy e o plano B do pendrive.
 - [`modulo-02-analise-do-sistema/documentos-biblioteca/`](modulo-02-analise-do-sistema/documentos-biblioteca/) tem os documentos prontos do sistema da biblioteca (briefing, requisitos, modelos conceitual e lógico, dicionário de dados), que descrevem exatamente o que a API faz.
 - [`_modelo/documentos/`](_modelo/documentos/) tem os modelos dos documentos do projeto (plano de projeto, painel, briefing, requisitos e dicionário de dados).
 - [`api-biblioteca/`](api-biblioteca/) é a API pronta, usada do módulo 02 em diante. O README dela explica a instalação, todas as rotas e os erros.
+- [`modulo-07-projeto-das-equipes/apis/`](modulo-07-projeto-das-equipes/apis/) tem as APIs do projeto das equipes (uma por pasta, portas 3001 a 3005, um banco `escola_...` para cada uma), no mesmo padrão da API da biblioteca. Cada uma traz o seu contrato-base de tela e as regras para a IA.
 - **Gabaritos, exemplos preenchidos e critérios de correção não ficam neste repositório**, em nenhuma branch: estão no repositório privado do professor, com a mesma estrutura de pastas.
 - **Dados:** todos os exemplos usam pessoas e dados fictícios.
 
@@ -172,12 +178,12 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | Processo de desenvolvimento: fases e painel de desenvolvimento | Módulo 01 |
 | Análise do sistema (Sistema de Agendamento para Biblioteca): briefing, requisitos, casos de uso | Módulo 02 |
 | Modelagem conceitual e lógica, dicionário de dados | Módulo 02 |
-| Codificação: base de dados | Módulo 02 (o banco da biblioteca pronto, consultado com `SELECT`) |
+| Codificação: base de dados | Módulos 02 e 07: o banco **pronto** é estudado e consultado com `SELECT` (biblioteca no módulo 02; o banco da API escolhida pela equipe no módulo 07). Os alunos **não criam tabelas**: a criação do banco vem pronta nas APIs |
 | Codificação: scripts | Módulo 03 (JavaScript moderno) e módulos 04 a 07 |
 | Codificação: páginas | Módulos 04 a 07 (React: lido no 04, construído com IA do 06 em diante) |
 | Codificação: estilos | Módulos 06 e 07 (classes prontas, aplicadas com `className`) |
 | Codificação: integração | Módulos 04 (busca na API), 06 e 07 (telas conversando com a API) |
-| Codificação: testes | Módulos 06 e 07 (tabelas de teste manual) |
+| Codificação: testes | Módulos 06 e 07: **testes manuais**, com tabelas de teste (ação, resultado esperado, resultado obtido). Não há testes automatizados escritos pelos alunos: as APIs trazem os delas e o professor roda um verificador |
 | Uso responsável de IA no desenvolvimento | Módulos 03 a 07 (módulo 05: como pedir, ler, testar, corrigir, o que nunca colar e o registro de pedidos) |
 | Projeto em equipe e apresentação | Módulos 07 e 08 |
 
@@ -191,7 +197,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
 | 06 | Projeto guiado Biblioteca | 34 a 44 | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
-| 07 | Projeto das equipes | 45 a 56 | pendente | pendente |
+| 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) (em construção: as APIs) | pendente |
 | 08 | Fechamento | 57 a 60 | pendente | pendente |
 
 ## As 60 aulas
