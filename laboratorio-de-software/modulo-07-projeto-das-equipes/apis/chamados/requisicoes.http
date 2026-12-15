@@ -1,0 +1,171 @@
+# Requisições de exemplo para a API dos Chamados de Suporte.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+
+@api = http://localhost:3003/api
+@token = {{login.response.body.$.token}}
+
+### Qual API está respondendo? (não precisa de token) (esperado: 200)
+GET {{api}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "chamados@exemplo.com",
+  "senha": "chamados123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "chamados@exemplo.com",
+  "senha": "errada"
+}
+
+### Quem sou eu? (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Resumo do painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+### Listar solicitantes (esperado: 200)
+GET {{api}}/solicitantes
+Authorization: Bearer {{token}}
+
+### Cadastrar solicitante (esperado: 201)
+# @name novoSolicitante
+POST {{api}}/solicitantes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Úrsula Barbosa Pinto",
+  "setor": "Almoxarifado",
+  "ramal": "207"
+}
+
+### Ramal repetido (esperado: 409)
+POST {{api}}/solicitantes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Úrsula Barbosa Pinto",
+  "setor": "Almoxarifado",
+  "ramal": "207"
+}
+
+### Excluir solicitante sem chamados (esperado: 204)
+DELETE {{api}}/solicitantes/{{novoSolicitante.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir solicitante com chamados (esperado: 409)
+DELETE {{api}}/solicitantes/1
+Authorization: Bearer {{token}}
+
+### Listar categorias (esperado: 200)
+GET {{api}}/categorias
+Authorization: Bearer {{token}}
+
+### Cadastrar categoria (esperado: 201)
+# @name novaCategoria
+POST {{api}}/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Projetores",
+  "descricao": "Projetores e telas das salas de aula"
+}
+
+### Excluir categoria sem chamados (esperado: 204)
+DELETE {{api}}/categorias/{{novaCategoria.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar chamados (prioridade alta primeiro) (esperado: 200)
+GET {{api}}/chamados
+Authorization: Bearer {{token}}
+
+### Listar só os abertos (esperado: 200)
+GET {{api}}/chamados?status=aberto
+Authorization: Bearer {{token}}
+
+### Abrir um chamado (esperado: 201)
+# @name novoChamado
+POST {{api}}/chamados
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "solicitante_id": 4,
+  "categoria_id": 1,
+  "titulo": "Rede lenta no laboratório",
+  "descricao": "A internet do laboratório está muito lenta.",
+  "prioridade": "media"
+}
+
+### Chamado sem os campos (esperado: 400)
+POST {{api}}/chamados
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Resolver um chamado que ainda está aberto (esperado: 409)
+PUT {{api}}/chamados/{{novoChamado.response.body.$.id}}/resolucao
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "solucao": "Cabo trocado."
+}
+
+### Iniciar o atendimento (esperado: 200)
+PUT {{api}}/chamados/{{novoChamado.response.body.$.id}}/atendimento
+Authorization: Bearer {{token}}
+
+### Iniciar de novo (esperado: 409)
+PUT {{api}}/chamados/{{novoChamado.response.body.$.id}}/atendimento
+Authorization: Bearer {{token}}
+
+### Resolver sem a solução (esperado: 400)
+PUT {{api}}/chamados/{{novoChamado.response.body.$.id}}/resolucao
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Resolver o chamado (esperado: 200)
+PUT {{api}}/chamados/{{novoChamado.response.body.$.id}}/resolucao
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "solucao": "Cabo de rede trocado."
+}
+
+### Excluir chamado resolvido (esperado: 409)
+DELETE {{api}}/chamados/{{novoChamado.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir chamado aberto (esperado: 204)
+DELETE {{api}}/chamados/1
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/chamados
