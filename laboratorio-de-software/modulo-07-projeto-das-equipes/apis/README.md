@@ -6,8 +6,9 @@ login com token, erros em JSON e exemplos de requisição. **Ninguém escreve ba
 | API | Pasta | Porta | Banco |
 |---|---|:---:|---|
 | Reserva de Laboratórios | [`reserva-de-laboratorios`](reserva-de-laboratorios/) | 3001 | `escola_reservas` |
+| Estágios | [`estagios`](estagios/) | 3002 | `escola_estagios` |
 
-As outras quatro APIs (estágios, chamados de suporte, eventos escolares e diário de notas) vão usar as portas 3002 a 3005.
+As outras três APIs (chamados de suporte, eventos escolares e diário de notas) vão usar as portas 3003 a 3005.
 
 ## Regras que valem para todas
 

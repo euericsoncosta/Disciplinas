@@ -1,0 +1,202 @@
+# Requisições de exemplo para a API dos Estágios.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+
+@api = http://localhost:3002/api
+@token = {{login.response.body.$.token}}
+
+### Qual API está respondendo? (não precisa de token) (esperado: 200)
+GET {{api}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "estagios@exemplo.com",
+  "senha": "estagios123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "estagios@exemplo.com",
+  "senha": "errada"
+}
+
+### Quem sou eu? (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Resumo do painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+### Listar alunos (esperado: 200)
+GET {{api}}/alunos
+Authorization: Bearer {{token}}
+
+### Buscar alunos por texto (esperado: 200)
+GET {{api}}/alunos?busca=moura
+Authorization: Bearer {{token}}
+
+### Cadastrar aluno (esperado: 201)
+# @name novoAluno
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Camila Nogueira Reis",
+  "matricula": "20260301",
+  "curso": "Informática",
+  "habilidades": "html, css, javascript"
+}
+
+### Matrícula repetida (esperado: 409)
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Camila Nogueira Reis",
+  "matricula": "20260301",
+  "curso": "Informática",
+  "habilidades": "html, css, javascript"
+}
+
+### Excluir aluno sem candidaturas (esperado: 204)
+DELETE {{api}}/alunos/{{novoAluno.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir aluno com candidaturas (esperado: 409)
+DELETE {{api}}/alunos/1
+Authorization: Bearer {{token}}
+
+### Listar empresas (esperado: 200)
+GET {{api}}/empresas
+Authorization: Bearer {{token}}
+
+### Cadastrar empresa (esperado: 201)
+# @name novaEmpresa
+POST {{api}}/empresas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Oficina Mecânica Pista Livre",
+  "cidade": "Horizonte",
+  "area": "Mecânica"
+}
+
+### Excluir empresa sem vagas (esperado: 204)
+DELETE {{api}}/empresas/{{novaEmpresa.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar vagas (com situação e aprovações) (esperado: 200)
+GET {{api}}/vagas
+Authorization: Bearer {{token}}
+
+### Cadastrar vaga (esperado: 201)
+# @name novaVaga
+POST {{api}}/vagas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "empresa_id": 2,
+  "titulo": "Estágio em atendimento ao paciente",
+  "habilidades": "atendimento, organização",
+  "quantidade": 2
+}
+
+### Excluir vaga sem candidaturas (esperado: 204)
+DELETE {{api}}/vagas/{{novaVaga.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar candidaturas (esperado: 200)
+GET {{api}}/candidaturas
+Authorization: Bearer {{token}}
+
+### Listar candidaturas ativas (esperado: 200)
+GET {{api}}/candidaturas?status=ativa
+Authorization: Bearer {{token}}
+
+### Candidatar-se (esperado: 201)
+# @name novaCandidatura
+POST {{api}}/candidaturas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 3,
+  "vaga_id": 1
+}
+
+### Candidatura repetida (esperado: 409)
+POST {{api}}/candidaturas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 3,
+  "vaga_id": 1
+}
+
+### Vaga já preenchida (esperado: 409)
+POST {{api}}/candidaturas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 5,
+  "vaga_id": 3
+}
+
+### Aluno com 3 candidaturas ativas (esperado: 409)
+POST {{api}}/candidaturas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "aluno_id": 4,
+  "vaga_id": 1
+}
+
+### Aprovar a candidatura (esperado: 200)
+PUT {{api}}/candidaturas/{{novaCandidatura.response.body.$.id}}/aprovacao
+Authorization: Bearer {{token}}
+
+### Aprovar de novo (esperado: 409)
+PUT {{api}}/candidaturas/{{novaCandidatura.response.body.$.id}}/aprovacao
+Authorization: Bearer {{token}}
+
+### Cancelar candidatura aprovada (esperado: 409)
+PUT {{api}}/candidaturas/{{novaCandidatura.response.body.$.id}}/cancelamento
+Authorization: Bearer {{token}}
+
+### Cancelar candidatura ativa (esperado: 200)
+PUT {{api}}/candidaturas/4/cancelamento
+Authorization: Bearer {{token}}
+
+### Excluir candidatura cancelada (esperado: 204)
+DELETE {{api}}/candidaturas/4
+Authorization: Bearer {{token}}
+
+### Vagas recomendadas para um aluno (esperado: 200)
+GET {{api}}/alunos/3/vagas-recomendadas
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/candidaturas
