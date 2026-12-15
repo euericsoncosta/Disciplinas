@@ -1,0 +1,166 @@
+# Requisições de exemplo para a API dos Eventos Escolares.
+#
+# Como usar (VS Code com a extensão REST Client):
+#   1. Deixe a API rodando (npm start) em outro terminal.
+#   2. Clique em "Send Request" em cima do LOGIN primeiro.
+#      O token da resposta fica guardado e as outras requisições usam ele.
+#   3. Depois clique em "Send Request" na requisição que quiser testar.
+#
+# Em cada requisição, a linha ### diz o que ela faz e o status esperado.
+# Rodando de cima para baixo, com o banco recém-criado (npm run banco),
+# todas as respostas saem com o status esperado.
+
+@api = http://localhost:3004/api
+@token = {{login.response.body.$.token}}
+
+### Qual API está respondendo? (não precisa de token) (esperado: 200)
+GET {{api}}
+
+### Login: devolve o token (esperado: 200)
+# @name login
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "eventos@exemplo.com",
+  "senha": "eventos123"
+}
+
+### Login com senha errada (esperado: 401)
+POST {{api}}/login
+Content-Type: application/json
+
+{
+  "email": "eventos@exemplo.com",
+  "senha": "errada"
+}
+
+### Quem sou eu? (esperado: 200)
+GET {{api}}/perfil
+Authorization: Bearer {{token}}
+
+### Resumo do painel (esperado: 200)
+GET {{api}}/resumo
+Authorization: Bearer {{token}}
+
+### Listar eventos (com confirmadas e na espera) (esperado: 200)
+GET {{api}}/eventos
+Authorization: Bearer {{token}}
+
+### Cadastrar evento (esperado: 201)
+# @name novoEvento
+POST {{api}}/eventos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Mostra de Teatro",
+  "local": "Auditório",
+  "data": "2030-08-23",
+  "vagas": 30
+}
+
+### Título repetido (esperado: 409)
+POST {{api}}/eventos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Mostra de Teatro",
+  "local": "Auditório",
+  "data": "2030-08-23",
+  "vagas": 30
+}
+
+### Excluir evento sem inscrições (esperado: 204)
+DELETE {{api}}/eventos/{{novoEvento.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Excluir evento com inscrições (esperado: 409)
+DELETE {{api}}/eventos/1
+Authorization: Bearer {{token}}
+
+### Listar participantes (esperado: 200)
+GET {{api}}/participantes
+Authorization: Bearer {{token}}
+
+### Cadastrar participante (esperado: 201)
+# @name novoParticipante
+POST {{api}}/participantes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Isabela Torres Vaz",
+  "vinculo": "Aluno",
+  "email": "isabela.vaz@exemplo.com"
+}
+
+### Excluir participante sem inscrições (esperado: 204)
+DELETE {{api}}/participantes/{{novoParticipante.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Listar inscrições (esperado: 200)
+GET {{api}}/inscricoes
+Authorization: Bearer {{token}}
+
+### Só a fila de espera (esperado: 200)
+GET {{api}}/inscricoes?status=espera
+Authorization: Bearer {{token}}
+
+### Inscrever em evento com vaga (esperado: 201)
+# @name novaInscricao
+POST {{api}}/inscricoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "evento_id": 4,
+  "participante_id": 1
+}
+
+### Inscrição repetida (esperado: 409)
+POST {{api}}/inscricoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "evento_id": 4,
+  "participante_id": 1
+}
+
+### Inscrever em evento lotado (vai para a espera) (esperado: 201)
+POST {{api}}/inscricoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "evento_id": 1,
+  "participante_id": 6
+}
+
+### Inscrição sem os campos (esperado: 400)
+POST {{api}}/inscricoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Cancelar uma inscrição confirmada (promove o primeiro da fila) (esperado: 200)
+PUT {{api}}/inscricoes/1/cancelamento
+Authorization: Bearer {{token}}
+
+### Cancelar de novo (esperado: 409)
+PUT {{api}}/inscricoes/1/cancelamento
+Authorization: Bearer {{token}}
+
+### Excluir inscrição cancelada (esperado: 204)
+DELETE {{api}}/inscricoes/1
+Authorization: Bearer {{token}}
+
+### Excluir inscrição ativa (esperado: 409)
+DELETE {{api}}/inscricoes/2
+Authorization: Bearer {{token}}
+
+### Sem token (esperado: 401)
+GET {{api}}/inscricoes

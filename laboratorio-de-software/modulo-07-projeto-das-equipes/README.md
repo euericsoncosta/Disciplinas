@@ -15,6 +15,7 @@ regras do projeto, tabela de testes e registro de pedidos.
 | API 1: Reserva de Laboratórios (porta 3001) | [`apis/reserva-de-laboratorios`](apis/reserva-de-laboratorios/) |
 | API 2: Estágios (porta 3002), com vagas recomendadas por regras | [`apis/estagios`](apis/estagios/) |
 | API 3: Chamados de Suporte (porta 3003), com situações e prioridade | [`apis/chamados`](apis/chamados/) |
+| API 4: Eventos Escolares (porta 3004), com lista de espera | [`apis/eventos`](apis/eventos/) |
 
 Cada API traz o **contrato-base de tela** (o que toda equipe que a escolher precisa entregar) e as **regras do projeto**
 para colar na conversa com a IA, em duas partes: regras gerais e um contrato por tela. A equipe escreve, além disso, os
