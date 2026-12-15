@@ -6,6 +6,8 @@ Este é o **contrato-base** do projeto «Diário de Notas»: o que toda equipe q
 - A equipe escreve, **além** do contrato-base, os requisitos dela, a própria tabela de testes e os itens extras que quiser entregar, em linguagem comum.
 - Ideias de itens extras para esta API:
 - Telas «Alunos», «Disciplinas» e «Avaliações» (cadastro, edição e os pesos de cada disciplina)
+- Mostrar, na linha da disciplina com pesos incompletos, o aviso «Os pesos somam {soma} e não 100: a média ainda não vale.»
+- Atualizar o boletim sozinho quando uma nota é lançada, alterada ou excluída (sem clicar em «Ver boletim» de novo)
 - Mostrar, ao lado de cada disciplina, quanto falta para os pesos somarem 100
 - Mostrar a nota de cada avaliação dentro do boletim (a API devolve `avaliacoes` em cada disciplina)
 - Pintar a situação: verde para aprovado, amarelo para recuperação, vermelho para reprovado
@@ -20,6 +22,6 @@ Este é o **contrato-base** do projeto «Diário de Notas»: o que toda equipe q
 |---|---|---|
 | Login e sessão | [`login-e-sessao.md`](contratos-de-tela/login-e-sessao.md) | 2212 caracteres |
 | Layout e painel | [`layout-e-painel.md`](contratos-de-tela/layout-e-painel.md) | 1362 caracteres |
-| Notas | [`notas.md`](contratos-de-tela/notas.md) | 6381 caracteres |
+| Notas | [`notas.md`](contratos-de-tela/notas.md) | 6041 caracteres |
 
 As regras gerais têm 5128 caracteres. Regras gerais **mais** um contrato cabem numa mensagem de chat **(conferir no laboratório)**; se a conversa recusar, cole o contrato **numa segunda mensagem**.

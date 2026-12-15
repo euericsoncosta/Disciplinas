@@ -18,6 +18,51 @@ regras do projeto, tabela de testes e registro de pedidos.
 | API 4: Eventos Escolares (porta 3004), com lista de espera | [`apis/eventos`](apis/eventos/) |
 | API 5: Diário de Notas (porta 3005), com média ponderada e situação do aluno | [`apis/diario-de-notas`](apis/diario-de-notas/) |
 
+## Ligar só a API da sua equipe
+
+Cada equipe usa **uma** API. Não é preciso ligar as outras: cada API tem a sua pasta, a sua porta e o seu banco, e a da
+biblioteca (porta 3000) pode ficar desligada ou ligada, sem atrapalhar.
+
+| API | Pasta em [`apis`](apis/) | Porta | Banco |
+|---|---|:---:|---|
+| Reserva de Laboratórios | `reserva-de-laboratorios` | 3001 | `escola_reservas` |
+| Estágios | `estagios` | 3002 | `escola_estagios` |
+| Chamados de Suporte | `chamados` | 3003 | `escola_chamados` |
+| Eventos Escolares | `eventos` | 3004 | `escola_eventos` |
+| Diário de Notas | `diario-de-notas` | 3005 | `escola_diario` |
+
+1. Abra o terminal **na pasta da API da sua equipe** (por exemplo `apis/estagios`) e siga a seção 2 do `README.md` dela
+   (`.env`, `npm install`, `npm run banco`, `npm start`). Só a **sua** API precisa disso.
+2. Deixe esse terminal aberto. O front-end React da equipe fica em **outra pasta** e usa o endereço da sua API
+   (`http://localhost:` e a porta da tabela).
+3. Para ver qual API está respondendo em uma porta (sem token): `curl -s http://localhost:3002/api` (troque a porta pela da sua).
+
+**Se algo der errado:**
+
+| O que aparece | O que significa | O que fazer |
+|---|---|---|
+| `A porta 3002 já está em uso...` ao ligar | outro programa (talvez outro terminal com a mesma API) já usa a porta | feche o outro terminal com `Ctrl+C` e ligue de novo |
+| `GET /api` mostra outra API na porta da sua | ligaram a API errada nesta porta | pare essa API e ligue a da sua pasta |
+| `GET /api` pede token, ou não tem `api` na resposta | é a API da biblioteca (porta 3000) | confira a porta que o front-end usa |
+| o login não funciona | o usuário de uma API **não vale** em outra | use o usuário de exemplo do `README.md` da **sua** API |
+| `npm run banco` recusa o nome do banco | o `.env` aponta para um banco que não começa com `escola_` | volte o `DB_NOME` do `.env.example`: o script nunca apaga o banco da biblioteca |
+
+## As cinco APIs lado a lado
+
+As equipes escolhem livremente, então o esforço precisa ser parecido. Estes são os números do contrato-base de cada uma
+(a tela principal é a que mostra a regra de negócio):
+
+| API | Recursos | Itens do contrato-base | Itens da tela principal | Endpoints na tela principal | Maior contrato (caracteres) | A regra de negócio na tela |
+|---|:---:|:---:|:---:|:---:|:---:|---|
+| Reserva de Laboratórios | 3 | 45 | 22 | 7 | 6389 | conflito de horário e capacidade da turma |
+| Estágios | 4 | 45 | 22 | 7 | 6311 | no máximo 3 candidaturas ativas e vaga que fecha |
+| Chamados de Suporte | 3 | 45 | 22 | 7 | 6000 | transições de situação e prioridade |
+| Eventos Escolares | 3 | 45 | 22 | 6 | 5814 | lista de espera e promoção ao cancelar |
+| Diário de Notas | 4 | 43 | 20 | 8 | 6041 | média ponderada, faixas e nota decimal |
+
+Cada contrato cabe, junto com as regras gerais (cerca de 5100 caracteres), em uma mensagem para a IA (menos de 14 mil caracteres).
+O que fica de fora do contrato-base vira **item extra**, que a equipe pode entregar além do mínimo.
+
 Cada API traz o **contrato-base de tela** (o que toda equipe que a escolher precisa entregar) e as **regras do projeto**
 para colar na conversa com a IA, em duas partes: regras gerais e um contrato por tela. A equipe escreve, além disso, os
 requisitos e a tabela de testes dela, em linguagem comum.

@@ -34,5 +34,3 @@ Estamos trabalhando na tela «Notas». Faça só os itens do pedido de hoje.
 - N18: «Confirmar exclusão» envia `DELETE /api/notas/{id}`, mostra «Nota excluída com sucesso.» e a linha some da lista.
 - N19: Abaixo da lista há a seção «Boletim do aluno», com a seleção «Aluno do boletim» (começa em «Selecione o aluno») e o botão «Ver boletim». Enquanto nenhum aluno foi escolhido, mostra «Escolha um aluno para ver o boletim.». «Ver boletim» pede `GET /api/alunos/{id}/boletim`.
 - N20: O boletim é uma tabela com as colunas «Disciplina», «Soma dos pesos», «Média» e «Situação», uma linha por disciplina de `disciplinas`. A «Média» mostra o número com vírgula e uma casa decimal (`9.3` aparece «9,3»), ou «-» quando `media` é nulo. A «Situação» mostra «Aprovado», «Recuperação», «Reprovado», «Em andamento» ou «Pesos incompletos».
-- N21: Quando a situação é «Pesos incompletos», a linha mostra também o aviso «Os pesos somam {soma} e não 100: a média ainda não vale.» (com o valor de `soma_pesos`).
-- N22: Se um boletim está na tela, lançar, alterar ou excluir uma nota atualiza também o boletim (a média e a situação mudam sem a pessoa clicar em «Ver boletim» de novo).
