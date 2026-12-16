@@ -15,7 +15,7 @@
       <h2>Módulo 07 · Projeto das equipes</h2>
     </header>
     <div class="slide-corpo">
-      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 45 a 48</span></div>
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 45 a 56</span></div>
       <p>Ao final deste módulo, você vai saber:</p>
       <ul>
         <li>formar <strong>equipes de 3 ou 4</strong> e escolher uma das cinco APIs;</li>
@@ -23,7 +23,8 @@
         <li>entrar no <strong>repositório da equipe</strong> com token fino de 1 dia;</li>
         <li>escrever <strong>plano, painel e requisitos</strong> do projeto;</li>
         <li>montar o <strong>dicionário de dados</strong> consultando o banco;</li>
-        <li>preparar a <strong>tabela de testes</strong> da primeira entrega.</li>
+        <li>preparar a <strong>tabela de testes</strong> da primeira entrega;</li>
+        <li>construir o projeto com a IA, em <strong>passos pequenos</strong>, e fechar as entregas 2 e 3.</li>
       </ul>
     </div>
   </section>
@@ -119,14 +120,14 @@
   <section class="slide">
     <header class="slide-topo">
       <p class="rotulo">Módulo 07 · Aula 45</p>
-      <h2>Envio recusado é esperado</h2>
+      <h2>Primeiro envio: um de cada vez</h2>
     </header>
     <div class="slide-corpo">
       <ol>
-        <li>o colega enviou antes: <code>! [rejected] ... (fetch first)</code>;</li>
-        <li>nada se perdeu: <code>git pull --no-rebase --no-edit</code>;</li>
-        <li>conflito? <strong>você decide</strong> qual linha fica;</li>
-        <li>perdido? <code>git merge --abort</code> e chame o professor.</li>
+        <li>combinem a <strong>ordem</strong> (a da tabela do <code>EQUIPE.md</code>);</li>
+        <li>quem não é a primeira pessoa faz <code>git pull --no-rebase --no-edit</code> <strong>antes</strong> de editar;</li>
+        <li>só envia a próxima quando a anterior avisar <strong>«enviei»</strong>;</li>
+        <li>recusado mesmo assim? nada se perdeu: é o assunto do começo da aula 46.</li>
       </ol>
     </div>
   </section>
@@ -140,7 +141,7 @@
       <div class="pasta">modulo-07-projeto-das-equipes/aula-45-api-equipes-e-papeis</div>
       <ol>
         <li>Preencha a <strong>sua linha</strong> do <code>EQUIPE.md</code> e envie.</li>
-        <li>Resolva o conflito da tabela com a equipe.</li>
+        <li>Envie <strong>um de cada vez</strong>, na ordem combinada.</li>
         <li>Faça a <strong>limpeza</strong> do fim da aula.</li>
       </ol>
     </div>
@@ -149,10 +150,40 @@
   <section class="slide capa">
     <header class="slide-topo">
       <p class="rotulo">Módulo 07 · Aula 46</p>
-      <h2>Plano e painel</h2>
+      <h2>Conflito no Git, plano e painel</h2>
     </header>
     <div class="slide-corpo">
-      <p class="frase"><strong>Objetivo:</strong> escrever o <strong>plano</strong> e montar o <strong>painel</strong> do projeto real da equipe, com os modelos do Módulo 01.</p>
+      <p class="frase"><strong>Objetivo:</strong> resolver um <strong>conflito de propósito</strong> no <code>EQUIPE.md</code> e então escrever o <strong>plano</strong> e montar o <strong>painel</strong> do projeto real da equipe.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>Conflito de propósito</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>todos: <code>git pull --no-rebase --no-edit</code>;</li>
+        <li>duas pessoas acrescentam <strong>uma linha no fim</strong> do <code>EQUIPE.md</code>, sem avisar uma à outra;</li>
+        <li>a pessoa 1 envia; a pessoa 2 é <strong>recusada</strong> (<code>! [rejected]</code>);</li>
+        <li>a pessoa 2 faz o <code>pull</code>: <code>CONFLICT (content)</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 46</p>
+      <h2>Resolver o conflito</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>abra o arquivo: o <strong>seu</strong> fica entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> e <code>=======</code>;</li>
+        <li>deixe <strong>as duas linhas</strong> e apague as <strong>três marcas</strong>;</li>
+        <li><code>git add</code>, <code>git commit</code>, <code>git push</code>;</li>
+        <li>perdido? <code>git merge --abort</code> e chame o professor.</li>
+      </ol>
     </div>
   </section>
 
@@ -209,8 +240,9 @@
       <h2>Agora é com você</h2>
     </header>
     <div class="slide-corpo">
-      <div class="pasta">modulo-07-projeto-das-equipes/aula-46-plano-e-painel</div>
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-46-conflito-plano-e-painel</div>
       <ol>
+        <li>Faça o conflito de propósito e repita <strong>trocando os papéis</strong>.</li>
         <li>Escreva <code>docs/plano-de-projeto.md</code> e <code>docs/painel.md</code>.</li>
         <li>Cada integrante faz um commit.</li>
       </ol>
@@ -309,7 +341,7 @@
         <tr><td>O que o contrato exige</td><td>o material (não muda)</td></tr>
         <tr><td>Ação</td><td>a equipe, <strong>antes</strong> de rodar</td></tr>
         <tr><td>Resultado obtido</td><td>a equipe, depois</td></tr>
-        <tr><td>Extras</td><td>a equipe, com o resultado esperado</td></tr>
+        <tr><td>Extras (no máximo 2)</td><td>a equipe, com o resultado esperado</td></tr>
       </table>
     </div>
   </section>
@@ -340,6 +372,7 @@
         <li><strong>requisitos</strong> testáveis, na linguagem da equipe;</li>
         <li><strong>ação com valores</strong> em todos os itens;</li>
         <li>extra sem «como conferir» <strong>não conta</strong>;</li>
+        <li>teto de <strong>2 extras</strong>: só os declarados na aula 48 contam;</li>
         <li><strong>todos</strong> aparecem no histórico de commits.</li>
       </ol>
     </div>
@@ -370,6 +403,509 @@
         <li>Complete <code>docs/tabela-de-testes.md</code> e <code>docs/extras.md</code>.</li>
         <li>Confira a lista de autoavaliação.</li>
         <li>Avise o professor.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 49</p>
+      <h2>Base, login e sessão</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> ligar a <strong>base</strong> à API da equipe e fazer a IA escrever o <strong>login e a sessão</strong>, como na biblioteca.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 49</p>
+      <h2>A equipe trabalha sozinha</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o método é o <strong>mesmo</strong> dos Módulos 05 e 06;</li>
+        <li>a API é <strong>outra</strong>: o contrato muda, o ciclo não;</li>
+        <li>o professor <strong>circula</strong>, não conduz;</li>
+        <li>cada aula tem um <strong>ponto de conferência</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 49</p>
+      <h2>Um pedido por vez</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>1º: <strong>liste os arquivos</strong>, sem código;</li>
+        <li>depois: login, cliente da API, «Olá» e «Sair»;</li>
+        <li>por fim: token em <code>sessionStorage</code> e <strong>401</strong> volta ao login;</li>
+        <li>cole só as <strong>regras gerais</strong> e <strong>este</strong> contrato.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 49</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-49-base-login-e-sessao</div>
+      <ol>
+        <li>Escolha a API em <code>src/config.js</code>.</li>
+        <li>Faça o login e a sessão com a IA, um pedido por vez.</li>
+        <li>Mostre os itens L e S funcionando.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 50</p>
+      <h2>Layout, painel e listagem</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar <strong>layout</strong>, <strong>painel</strong> e a <strong>primeira listagem</strong> da tela principal, com filtro, lista vazia e erro de rede.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 50</p>
+      <h2>O que muda por API</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>API</th><th>Filtro da lista</th></tr>
+        <tr><td>Reservas</td><td>por <strong>data</strong> (texto)</td></tr>
+        <tr><td>Estágios</td><td>por situação</td></tr>
+        <tr><td>Chamados</td><td>por situação</td></tr>
+        <tr><td>Eventos</td><td>por situação, com a <strong>posição na fila</strong></td></tr>
+        <tr><td>Diário de Notas</td><td>por <strong>disciplina</strong> (select)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 50</p>
+      <h2>Testar o que dá errado</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>lista vazia</strong>: a mensagem do contrato;</li>
+        <li><strong>API desligada</strong>: «Não foi possível falar com a API.»;</li>
+        <li><strong>API pausada</strong> (<code>Ctrl + Z</code>): fica «Carregando...»;</li>
+        <li>a mensagem é a do contrato, <strong>palavra por palavra</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 50</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-50-layout-painel-e-listagem</div>
+      <ol>
+        <li>Layout, painel e a listagem com filtro.</li>
+        <li>Teste lista vazia, API desligada e API pausada.</li>
+        <li>Mostre o ponto de conferência.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 51</p>
+      <h2>Cadastro, edição e exclusão</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> fazer a IA escrever <strong>cadastro</strong>, <strong>edição</strong> (onde existe) e <strong>exclusão com confirmação na página</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 51</p>
+      <h2>Três cartões</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>cadastrar</strong>: formulário, selects da API, mensagens de campo;</li>
+        <li><strong>editar</strong> (ou alterar): o mesmo formulário preenchido;</li>
+        <li><strong>excluir</strong>: pergunta <strong>dentro da página</strong>;</li>
+        <li>um só em «Fazendo»; o seguinte só depois de <strong>testado</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 51</p>
+      <h2>Hoje não é dia da regra</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>capacidade, limite, duplicidade e fila ficam para a <strong>aula 54</strong>;</li>
+        <li>hoje: o formulário funciona com dados <strong>certos</strong>;</li>
+        <li>e mostra as mensagens de <strong>campo vazio</strong> e de <strong>formato</strong>;</li>
+        <li><code>window.confirm</code> e <code>alert</code> são proibidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 51</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-51-cadastro-edicao-exclusao</div>
+      <ol>
+        <li>Cadastro, edição (se houver) e exclusão do primeiro recurso.</li>
+        <li>Teste vazio, só espaços, cancelar e API desligada.</li>
+        <li>Mostre o ponto de conferência.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 52</p>
+      <h2>Entrega parcial 2</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> conferir e fechar o <strong>primeiro CRUD</strong> e entregar: hoje <strong>não se escreve tela nova</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 52</p>
+      <h2>O que a equipe entrega</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>login, sessão, layout, painel e <strong>um CRUD</strong> funcionando;</li>
+        <li>tabela de testes <strong>rodada</strong> nos itens das aulas 49 a 51;</li>
+        <li>os <strong>2 extras</strong> declarados, com o plano de cada um;</li>
+        <li>registro de pedidos e commits de <strong>todos</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 52</p>
+      <h2>Como o professor confere</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>verificador</strong>: lista do que passou e falhou, <strong>sem nota</strong>;</li>
+        <li>extras: <strong>à mão</strong>, só os 2 declarados;</li>
+        <li>tabela de testes: ações com <strong>valores</strong>;</li>
+        <li>itens das aulas 53 e 54 ainda <strong>não penalizam</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 52</p>
+      <h2>Depois da entrega</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>a Coordenação <strong>gira os papéis</strong> (rodada 3);</li>
+        <li>a <strong>ata</strong>: o que ficou pronto e o que atrasou;</li>
+        <li>o que falhou entra nas aulas <strong>53 a 55</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 52</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-52-entrega-parcial-2</div>
+      <ol>
+        <li>Teste item por item na tela e corrija um por vez.</li>
+        <li>Preencha «Resultado obtido» <strong>depois</strong> de testar.</li>
+        <li>Faça a autoavaliação e avise o professor.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 53</p>
+      <h2>Ações e demais recursos</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> escrever as <strong>ações de mudança de estado</strong> e os demais recursos da tela, e começar os <strong>2 extras</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 53</p>
+      <h2>Cada API tem as suas ações</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>API</th><th>Ações e recursos</th></tr>
+        <tr><td>Reservas</td><td>cancelar reserva</td></tr>
+        <tr><td>Estágios</td><td>aprovar e cancelar candidatura</td></tr>
+        <tr><td>Chamados</td><td>iniciar atendimento e resolver</td></tr>
+        <tr><td>Eventos</td><td>cancelar inscrição</td></tr>
+        <tr><td>Diário de Notas</td><td>o <strong>boletim</strong> do aluno</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 53</p>
+      <h2>A tela não decide</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o botão aparece só na <strong>situação certa</strong>;</li>
+        <li>a confirmação é <strong>dentro da página</strong>;</li>
+        <li>a situação nova vem <strong>da API</strong>: recarregue a lista;</li>
+        <li>se a API responder 409, mostre a mensagem e <strong>mantenha o item</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 53</p>
+      <h2>Contrato antes dos extras</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>o contrato-base <strong>vem antes</strong> de qualquer extra;</li>
+        <li>só os <strong>2 extras</strong> declarados contam;</li>
+        <li>um terceiro pode existir, mas <strong>não é conferido</strong>;</li>
+        <li>extra sem «como conferir» <strong>não conta</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 53</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-53-acoes-e-demais-recursos</div>
+      <ol>
+        <li>Os botões de ação e a confirmação na página.</li>
+        <li>A lista mostra o novo estado sem recarregar.</li>
+        <li>Só depois, comece os extras.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 54</p>
+      <h2>Regra de negócio na tela</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> fazer a tela <strong>mostrar a regra da API</strong>, inclusive nos <strong>casos de fronteira</strong>. A aula mais difícil do módulo.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 54</p>
+      <h2>A regra mora na API</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>a tela <strong>não calcula</strong> capacidade, limite, vaga nem fila;</li>
+        <li>ela <strong>envia</strong> e <strong>mostra</strong> a resposta;</li>
+        <li>recusa (400 ou 409): a <strong>mensagem da API</strong>, formulário aberto;</li>
+        <li>sucesso: <strong>recarregar a lista</strong>, porque outros itens mudam.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 54</p>
+      <h2>Casos de fronteira por API</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>API</th><th>Onde mais se erra</th></tr>
+        <tr><td>Reservas</td><td>terminar às 10:00 e começar às 10:00 <strong>não</strong> é conflito; turma com 1 aluno a mais</td></tr>
+        <tr><td>Estágios</td><td>a 3ª candidatura passa, a <strong>4ª não</strong>; a última aprovação fecha a vaga</td></tr>
+        <tr><td>Chamados</td><td>resolver sem solução; pular etapa dá <strong>409</strong></td></tr>
+        <tr><td>Eventos</td><td>cancelar confirmada <strong>promove</strong>; cancelar da espera <strong>não</strong></td></tr>
+        <tr><td>Diário de Notas</td><td>6,9 e 7,0 viram <strong>7,0</strong>; 5,0 é recuperação; 7,25 é recusado</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 54</p>
+      <h2>Os guias foram executados</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>cada caso do guia foi <strong>rodado contra a API de verdade</strong>;</li>
+        <li>use as <strong>mesmas ações</strong> na tela;</li>
+        <li>mostre também o caso <strong>contrário</strong> (o limite que passa);</li>
+        <li>regra escrita no front-end: <strong>apague</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 54</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-54-regras-de-negocio</div>
+      <ol>
+        <li>Abra o guia da <strong>sua</strong> API.</li>
+        <li>Um pedido por caso; a mensagem é a da API.</li>
+        <li>Mostre um caso sorteado ao professor.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 55</p>
+      <h2>Testes, mensagens e ajustes</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> rodar a tabela de testes <strong>inteira</strong>, corrigir mensagens e fazer a <strong>revisão cruzada</strong>. Sem tela nova.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 55</p>
+      <h2>Roteiro do dia</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>rode <strong>todos</strong> os itens, na ordem das telas;</li>
+        <li>compare cada <strong>mensagem</strong> com o contrato e com a API;</li>
+        <li>teste <strong>vazio</strong>, <strong>limite</strong>, API desligada e sessão expirada;</li>
+        <li>limpe: <code>console.log</code>, código comentado e segredos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 55</p>
+      <h2>Revisão cruzada</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>cada pessoa lê um arquivo que <strong>outra</strong> pediu à IA;</li>
+        <li>duas perguntas: «<strong>por que está aqui?</strong>» e «<strong>o que acontece se eu tirar?</strong>»;</li>
+        <li>na defesa, <strong>qualquer parte</strong> pode ser sorteada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 55</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-55-testes-e-ajustes</div>
+      <ol>
+        <li>Rode a tabela inteira e liste o que falta.</li>
+        <li>Corrija um item por pedido.</li>
+        <li>Cada pessoa explica um arquivo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 56</p>
+      <h2>Entrega parcial 3</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> fechar o <strong>projeto completo</strong>, a tabela de testes e o registro de pedidos, e entregar.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 56</p>
+      <h2>O que a equipe entrega</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o <strong>contrato-base inteiro</strong> e os <strong>2 extras</strong> declarados;</li>
+        <li>tabela de testes <strong>completa</strong>;</li>
+        <li>registro de pedidos de <strong>cada</strong> integrante;</li>
+        <li><strong>README de execução</strong>: outra pessoa sobe o projeto só com ele.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 56</p>
+      <h2>Como o professor confere</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li><strong>verificador</strong> em todos os itens: estrutura, tela e <strong>regras de negócio</strong>;</li>
+        <li>os 2 extras, <strong>à mão</strong>;</li>
+        <li>tabela de testes e pedidos <strong>coerentes</strong> com o que se viu;</li>
+        <li>histórico do Git: <strong>todos</strong> com commits.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 56</p>
+      <h2>Depois vem a defesa</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o <strong>Módulo 08</strong>: apresentação e defesa oral individual;</li>
+        <li>um item do contrato <strong>sorteado</strong> por pessoa;</li>
+        <li>nenhum segredo no repositório: <strong>confira antes</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 07 · Aula 56</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-07-projeto-das-equipes/aula-56-entrega-parcial-3</div>
+      <ol>
+        <li>Siga só o README em outro terminal.</li>
+        <li>Rode de novo o que falhou na aula 55.</li>
+        <li>Autoavaliação e entrega.</li>
       </ol>
     </div>
   </section>

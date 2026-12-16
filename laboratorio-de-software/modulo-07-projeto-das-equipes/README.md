@@ -4,17 +4,25 @@ Neste módulo cada equipe (3 ou 4 alunos) escolhe **uma** de cinco APIs e constr
 usando o método dos módulos 05 e 06 e aplicando o processo inteiro da disciplina: plano de projeto e painel, requisitos,
 regras do projeto, tabela de testes e registro de pedidos.
 
-> **Em construção.** Estão prontas as APIs ([`apis`](apis/)), a base do projeto ([`projeto-equipe`](projeto-equipe/)) e as aulas
-> **45 a 48**. As aulas 49 a 56 ainda não foram escritas (a tabela das 60 aulas do [README da disciplina](../README.md) continua mostrando-as como pendentes).
+> **Pronto:** as cinco APIs ([`apis`](apis/)), a base do projeto ([`projeto-equipe`](projeto-equipe/)) e as aulas **45 a 56**. As aulas 57 a 60 são do Módulo 08.
+> A tabela [`COBERTURA-DO-CONTRATO.md`](COBERTURA-DO-CONTRATO.md) mostra em que aula cada item do contrato-base é construído.
 
-## As aulas 45 a 48
+## As aulas 45 a 56
 
 | Aula | Tema | Entrega |
 |:---:|---|---|
 | 45 | [Escolha da API, equipes e papéis](aula-45-api-equipes-e-papeis/README.md) | `EQUIPE.md` e um commit de cada integrante |
-| 46 | [Plano e painel](aula-46-plano-e-painel/README.md) | `docs/plano-de-projeto.md` e `docs/painel.md` |
+| 46 | [Conflito no Git, plano e painel](aula-46-conflito-plano-e-painel/README.md) | conflito resolvido no `EQUIPE.md`, `docs/plano-de-projeto.md` e `docs/painel.md` |
 | 47 | [Requisitos e regras do projeto](aula-47-requisitos-e-regras/README.md) | requisitos, dicionário de dados e REGRAS-DO-PROJETO |
 | 48 | [Tabela de testes e primeira entrega parcial](aula-48-testes-e-primeira-entrega/README.md) | tabela de testes; o professor aprova requisitos e tabela |
+| 49 | [Base, login e sessão](aula-49-base-login-e-sessao/README.md) | login e sessão funcionando com a API da equipe |
+| 50 | [Layout, painel e a primeira listagem](aula-50-layout-painel-e-listagem/README.md) | layout, painel e a listagem da tela principal |
+| 51 | [Cadastro, edição e exclusão](aula-51-cadastro-edicao-exclusao/README.md) | o primeiro CRUD completo |
+| 52 | [Entrega parcial 2](aula-52-entrega-parcial-2/README.md) | login, sessão, layout, painel e um CRUD, com a tabela de testes rodada |
+| 53 | [Ações e demais recursos](aula-53-acoes-e-demais-recursos/README.md) | as ações de mudança de estado e o início dos 2 extras |
+| 54 | [Regra de negócio na tela](aula-54-regras-de-negocio/README.md) | os casos de fronteira da regra da API (um [guia por API](aula-54-regras-de-negocio/guias/)) |
+| 55 | [Testes, mensagens e ajustes](aula-55-testes-e-ajustes/README.md) | a tabela de testes inteira rodada e a revisão cruzada |
+| 56 | [Entrega parcial 3](aula-56-entrega-parcial-3/README.md) | o projeto completo, a tabela de testes e o registro de pedidos |
 
 Material de apoio: [Convivência no repositório da equipe](CONVIVENCIA-NO-REPOSITORIO.md) e a pasta [`modelos`](modelos/)
 (equipe, papéis e rodízio, extras e uma tabela de testes por API). Slides em [`slides`](slides/index.html).

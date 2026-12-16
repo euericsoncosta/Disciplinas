@@ -197,7 +197,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
 | 06 | Projeto guiado Biblioteca | 34 a 44 | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
-| 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) (em construção: as APIs) | pendente |
+| 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) | entregue |
 | 08 | Fechamento | 57 a 60 | pendente | pendente |
 
 ## As 60 aulas
@@ -250,18 +250,18 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [42](modulo-06-projeto-biblioteca/aula-42-atividade-livros-parte-2/) | Atividade: livros, parte 2 | 06 | Atividade | entregue |
 | [43](modulo-06-projeto-biblioteca/aula-43-correcao-livros/) | Correção: livros | 06 | Correção | entregue |
 | [44](modulo-06-projeto-biblioteca/aula-44-ajustes-testes-e-defesa/) | Ajustes, mensagens e testes | 06 | Aula | entregue |
-| 45 | Escolha da API | 07 | Projeto | pendente |
-| 46 | Plano e painel | 07 | Projeto | pendente |
-| 47 | Telas e login | 07 | Projeto | pendente |
-| 48 | Entrega parcial 1 | 07 | Projeto | pendente |
-| 49 | Listagens | 07 | Projeto | pendente |
-| 50 | Cadastros | 07 | Projeto | pendente |
-| 51 | Entrega parcial 2 | 07 | Projeto | pendente |
-| 52 | Edição e exclusão | 07 | Projeto | pendente |
-| 53 | Integração completa | 07 | Projeto | pendente |
-| 54 | Testes das telas | 07 | Projeto | pendente |
-| 55 | Ajustes finais | 07 | Projeto | pendente |
-| 56 | Entrega parcial 3 | 07 | Projeto | pendente |
+| [45](modulo-07-projeto-das-equipes/aula-45-api-equipes-e-papeis/) | Escolha da API, equipes e papéis | 07 | Aula | entregue |
+| [46](modulo-07-projeto-das-equipes/aula-46-conflito-plano-e-painel/) | Conflito no Git, plano e painel | 07 | Aula | entregue |
+| [47](modulo-07-projeto-das-equipes/aula-47-requisitos-e-regras/) | Requisitos e regras do projeto | 07 | Aula | entregue |
+| [48](modulo-07-projeto-das-equipes/aula-48-testes-e-primeira-entrega/) | Tabela de testes e entrega parcial 1 | 07 | Entrega | entregue |
+| [49](modulo-07-projeto-das-equipes/aula-49-base-login-e-sessao/) | Base, login e sessão | 07 | Projeto | entregue |
+| [50](modulo-07-projeto-das-equipes/aula-50-layout-painel-e-listagem/) | Layout, painel e a primeira listagem | 07 | Projeto | entregue |
+| [51](modulo-07-projeto-das-equipes/aula-51-cadastro-edicao-exclusao/) | Cadastro, edição e exclusão | 07 | Projeto | entregue |
+| [52](modulo-07-projeto-das-equipes/aula-52-entrega-parcial-2/) | Entrega parcial 2 | 07 | Entrega | entregue |
+| [53](modulo-07-projeto-das-equipes/aula-53-acoes-e-demais-recursos/) | Ações e demais recursos | 07 | Projeto | entregue |
+| [54](modulo-07-projeto-das-equipes/aula-54-regras-de-negocio/) | Regra de negócio na tela | 07 | Projeto | entregue |
+| [55](modulo-07-projeto-das-equipes/aula-55-testes-e-ajustes/) | Testes, mensagens e ajustes | 07 | Projeto | entregue |
+| [56](modulo-07-projeto-das-equipes/aula-56-entrega-parcial-3/) | Entrega parcial 3: o projeto completo | 07 | Entrega | entregue |
 | 57 | Projeto no repositório | 08 | Roteiro | pendente |
 | 58 | Apresentações e defesa oral, parte 1 | 08 | Projeto | pendente |
 | 59 | Apresentações e defesa oral, parte 2 | 08 | Projeto | pendente |

@@ -44,7 +44,7 @@ O que a IA recebe no início de cada conversa. Na pasta `docs/` do repositório 
 
 1. Copie o `contrato-base/REGRAS-DO-PROJETO.md` da sua API para `docs/REGRAS-DO-PROJETO.md`. **São as regras gerais**; não mude as regras de tecnologias, de proibições e de CSS.
 2. Copie a pasta `contratos-de-tela/` da sua API para `docs/contratos-de-tela/`. **Um arquivo por tela.**
-3. Se a equipe quer **extras**, escreva `docs/extras.md` com o [modelo de extras](../modelos/extras-da-equipe.md): um bloco por extra, com **como o professor confere**.
+3. Se a equipe quer **extras**, escreva `docs/extras.md` com o [modelo de extras](../modelos/extras-da-equipe.md): um bloco por extra, com **como o professor confere**. **Teto: 2 extras.** Só os 2 declarados na primeira entrega (aula 48) são conferidos e contam; fazer mais é permitido, mas não vale nota. **O contrato-base vem antes de qualquer extra.**
 
 Na conversa com a IA, cole **as regras gerais**, depois **o contrato da tela em que você está** e, se for um extra, **o bloco do extra**. Nunca todos de uma vez: o Gemini aceita menos texto do que parece **(conferir no laboratório)**.
 

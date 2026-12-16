@@ -53,6 +53,8 @@ O Git juntou os dois trabalhos e criou um commit de junção. Agora é só `git 
 
 ### Caso 2: o mesmo arquivo, nas mesmas linhas ou em linhas vizinhas (conflito)
 
+(Este é o exercício do **começo da aula 46**: faça-o ali, com calma, antes de acontecer de verdade.)
+
 ```text
 From https://github.com/NOME-DA-ORGANIZACAO/equipe-01
    a1b2c3d..e4f5a6b  main       -> origin/main
@@ -86,9 +88,9 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 ```markdown
 <<<<<<< HEAD
-| Aluno B | USUARIO-B | Requisitos e testes |
+- Combinado de Aluno B: testar cada tela antes de enviar
 =======
-| Aluno A | USUARIO-A | Coordenação |
+- Combinado de Aluno A: avisar o grupo antes de mexer em src/App.jsx
 >>>>>>> e4f5a6b4c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7
 ```
 

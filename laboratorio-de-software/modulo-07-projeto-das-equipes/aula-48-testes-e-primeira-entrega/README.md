@@ -33,7 +33,7 @@ Copie a tabela da **sua** API de [`modelos`](../modelos/) para `docs/tabela-de-t
 
 ## 2. Os extras
 
-Se a equipe prometeu extras, preencha, **no fim da tabela**, uma linha por extra: **ação** e **resultado esperado** (escritos **por vocês**, antes de rodar). Cada extra tem de estar descrito em `docs/extras.md`, com **como o professor confere**. **O que não está lá, não conta.**
+Se a equipe prometeu extras (**no máximo 2**, e só os declarados aqui contam), preencha, **no fim da tabela**, uma linha por extra: **ação** e **resultado esperado** (escritos **por vocês**, antes de rodar). Cada extra tem de estar descrito em `docs/extras.md`, com **como o professor confere**. **O que não está lá, não conta.**
 
 ## 3. A primeira entrega parcial
 
@@ -84,6 +84,7 @@ Tudo da tabela da seção 3, **commit de cada integrante** e o aviso ao professo
 | ação «testar o login» | genérica demais: escreva e-mail, senha e o que deve aparecer |
 | nenhum caso de borda | a tabela só tem o caso feliz: acrescente vazio, limite e API desligada |
 | extra sem «como conferir» | o professor não consegue conferir: ele **não conta** |
+| mais de 2 extras declarados | só **2** contam; a equipe escolhe quais, **por escrito**, antes de entregar |
 | só um integrante com commit | os outros não enviaram: veja a [Convivência](../CONVIVENCIA-NO-REPOSITORIO.md) |
 
 ## Onde isso aparece no projeto

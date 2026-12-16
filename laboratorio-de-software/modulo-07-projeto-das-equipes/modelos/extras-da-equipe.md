@@ -2,6 +2,8 @@
 
 **Extra** é o que a equipe entrega **além do contrato-base**. O contrato-base vale 100% do mínimo; o extra mostra o que a equipe consegue a mais. Combine o extra com o professor **na primeira entrega parcial**: o que não estiver aqui, **não conta**.
 
+**Teto de 2.** A equipe declara **até 2 extras** na primeira entrega parcial (aula 48), e **só esses 2 são conferidos e contam para a avaliação**. A equipe pode fazer mais, mas o que passar dos 2 declarados **não é conferido** e não conta. O contrato-base vem **antes**: extra só começa depois que o contrato-base daquela tela está de pé. Para trocar um extra declarado, combine com o professor.
+
 Um extra por bloco. Escreva em linguagem comum.
 
 ## Extra 1

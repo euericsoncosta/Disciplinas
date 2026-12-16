@@ -100,7 +100,13 @@ init.defaultbranch=main
 core.editor=nano
 ```
 
-### 5.6. Primeiro envio: cada pessoa na própria linha
+### 5.6. Primeiro envio: cada pessoa na própria linha, **uma de cada vez**
+
+Combinem a **ordem** (a da tabela do `EQUIPE.md`). **Só uma pessoa envia por vez**; a próxima só começa quando a anterior avisar «enviei». Quem não é a primeira, **antes de editar**, traz o que o colega já enviou:
+
+```bash
+git pull --no-rebase --no-edit
+```
 
 Abra o arquivo `EQUIPE.md` e preencha **a sua linha** da tabela (nome, usuário do GitHub e o papel da rodada 1). Depois:
 
@@ -124,7 +130,7 @@ To https://github.com/NOME-DA-ORGANIZACAO/equipe-01.git
 branch 'main' set up to track 'origin/main'.
 ```
 
-**Os próximos da equipe vão ter o envio recusado** (o colega enviou antes). Isso é **esperado**: faz parte da aula. Siga [Convivência no repositório da equipe](../CONVIVENCIA-NO-REPOSITORIO.md), a seção «Quando o envio é recusado», e resolva o conflito (duas linhas vizinhas da mesma tabela).
+Fazendo **um de cada vez**, o envio de todos passa. Se o Git **recusar** o seu envio mesmo assim (duas pessoas enviaram quase juntas), não se assuste: nada se perdeu. O assunto é o **começo da aula 46**; se acontecer agora, chame o professor ou siga [Convivência no repositório da equipe](../CONVIVENCIA-NO-REPOSITORIO.md), a seção «Quando o envio é recusado».
 
 ### 5.7. Limpeza do fim da aula
 
@@ -143,8 +149,8 @@ Você pode pedir ao Gemini ideias para **escolher entre dois temas** ou para **r
 |---|---|
 | `remote: Repository not found.` | o repositório está errado, ou o token não é da organização ou não inclui o repositório da equipe |
 | `fatal: Authentication failed` | token errado, vencido ou apagado; ou o token tem a sua conta como dono, e não a organização |
-| `! [rejected] ... (fetch first)` | um colega enviou antes: veja a [Convivência](../CONVIVENCIA-NO-REPOSITORIO.md) |
-| `CONFLICT (content): Merge conflict in EQUIPE.md` | duas pessoas mexeram nas linhas vizinhas: resolva o conflito |
+| `! [rejected] ... (fetch first)` | um colega enviou antes: faça `git pull --no-rebase --no-edit` e veja a [Convivência](../CONVIVENCIA-NO-REPOSITORIO.md) |
+| `CONFLICT (content): Merge conflict in EQUIPE.md` | duas pessoas mexeram no mesmo trecho: veja a [Convivência](../CONVIVENCIA-NO-REPOSITORIO.md), «Caso 2» (é o exercício do começo da aula 46) |
 | o repositório da equipe não aparece | o convite não foi aceito, ou você não está no time: avise o professor |
 
 ## Entrega da aula
