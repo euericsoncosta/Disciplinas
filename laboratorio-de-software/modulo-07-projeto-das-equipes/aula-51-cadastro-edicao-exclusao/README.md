@@ -11,7 +11,7 @@ Fazer a IA escrever o **formulário de cadastro**, a **edição** (onde a API te
 | API | Itens do contrato-base desta aula | Quantos |
 |---|---|---|
 | Reserva de Laboratórios | R6 a R9, R13 a R18, R21 | 11 |
-| Estágios | E6 a E8, E12 a E15, E21 | 8 |
+| Estágios | E6 a E8, E12 a E15, E20 | 8 |
 | Chamados de Suporte | C6 a C12, C19, C20 | 9 |
 | Eventos Escolares | V6 a V8, V10, V12 a V14, V20, V21 | 9 |
 | Diário de Notas | N6, N7, N11 a N18 | 10 |

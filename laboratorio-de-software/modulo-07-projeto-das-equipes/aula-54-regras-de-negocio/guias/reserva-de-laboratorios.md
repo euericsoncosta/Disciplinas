@@ -10,6 +10,8 @@ Como ler a tabela: **Na API** é o que a tela envia; **Resposta** é o código H
 
 **O que a tela deve mostrar:** A mensagem da API aparece dentro do formulário, que **continua aberto** com o que a pessoa digitou.
 
+**Limite conhecido da API:** ela confere só o **dia**, não a hora. Uma reserva para **hoje** em um horário que **já passou** é **aceita** (201). É assim de propósito neste projeto: a tela **não** deve recusar nem avisar, e isso **não** é defeito da equipe.
+
 | # | Na API | Resposta | O que está sendo testado |
 |:---:|---|---|---|
 | 1 | `POST /api/reservas`<br>`{"laboratorio_id": 1, "turma_id": 1, "data": "DATA", "hora_inicio": "10:00", "hora_fim": "10:00", "finalidade": "Aula prática"}` | 400 «depois da hora de início» | término igual ao início |

@@ -44,7 +44,7 @@ Como ler a tabela: **Na API** é o que a tela envia; **Resposta** é o código H
 
 ## A última aprovação fecha a vaga e recusa as outras
 
-**Regra:** Aprovar e fechar a vaga · **Itens do contrato:** E17, E18
+**Regra:** Aprovar e fechar a vaga · **Itens do contrato:** E17
 
 **O que a tela deve mostrar:** A linha aprovada vira «Aprovada»; **na mesma tela, sem recarregar**, as outras candidaturas ativas da vaga passam a «Recusada».
 
@@ -74,7 +74,7 @@ Como ler a tabela: **Na API** é o que a tela envia; **Resposta** é o código H
 
 ## Quando a exclusão é recusada
 
-**Regra:** Excluir só cancelada ou recusada · **Itens do contrato:** E22
+**Regra:** Excluir só cancelada ou recusada · **Itens do contrato:** E21
 
 **O que a tela deve mostrar:** A mensagem da API aparece na página e a candidatura **continua na lista**.
 

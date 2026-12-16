@@ -18,7 +18,7 @@ Fechar a **entrega parcial 3**: o **projeto completo** (contrato-base inteiro e 
 | Instruções para rodar (**como o professor liga** a API e o projeto) | `README.md` do repositório da equipe |
 | Commits de **todos** no histórico | `git log --oneline` |
 
-Itens do contrato-base (todos): **Reserva de Laboratórios**: 45; **Estágios**: 45; **Chamados de Suporte**: 45; **Eventos Escolares**: 45; **Diário de Notas**: 43
+Itens do contrato-base (todos): **Reserva de Laboratórios**: 45; **Estágios**: 44; **Chamados de Suporte**: 45; **Eventos Escolares**: 45; **Diário de Notas**: 43
 
 ## Como o professor confere
 

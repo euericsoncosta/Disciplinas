@@ -8,7 +8,7 @@ Gerada de `verificador07/apis/<api>.base.json` e dos itens de regra de negócio.
 | 50 | layout e painel (Y1 a Y4, P1 a P5) e a **listagem** da tela principal (os cinco primeiros itens dela) |
 | 51 | cadastro, edição e exclusão **básicos** da tela principal |
 | 52 | **Entrega parcial 2**: confere as aulas 49 a 51 |
-| 53 | as **ações** de mudança de estado e os demais recursos que a tela consome |
+| 53 | as **ações** de mudança de estado, o que falta da **tela principal** e o início dos **extras** |
 | 54 | as **regras de negócio** na tela (os casos de fronteira) |
 | 55 | testes, mensagens e ajustes: revisão de **todos** os itens |
 | 56 | **Entrega parcial 3**: confere todos os itens |
@@ -30,10 +30,10 @@ Gerada de `verificador07/apis/<api>.base.json` e dos itens de regra de negócio.
 |:---:|---|:---:|
 | 49 | L1 a L5, L8, L9, S1 a S7 | 14 |
 | 50 | E1 a E5, P1 a P5, Y1 a Y4 | 14 |
-| 51 | E6 a E8, E12 a E15, E21 | 8 |
-| 53 | E16, E19, E20 | 3 |
-| 54 | E9 a E11, E17, E18, E22 | 6 |
-| **Total** | | **45** |
+| 51 | E6 a E8, E12 a E15, E20 | 8 |
+| 53 | E16, E18, E19 | 3 |
+| 54 | E9 a E11, E17, E21 | 5 |
+| **Total** | | **44** |
 
 ## Chamados de Suporte
 

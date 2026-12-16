@@ -19,6 +19,6 @@ Este é o **contrato-base** do projeto «Estágios»: o que toda equipe que esco
 |---|---|---|
 | Login e sessão | [`login-e-sessao.md`](contratos-de-tela/login-e-sessao.md) | 2205 caracteres |
 | Layout e painel | [`layout-e-painel.md`](contratos-de-tela/layout-e-painel.md) | 1364 caracteres |
-| Candidaturas | [`candidaturas.md`](contratos-de-tela/candidaturas.md) | 6311 caracteres |
+| Candidaturas | [`candidaturas.md`](contratos-de-tela/candidaturas.md) | 6132 caracteres |
 
 As regras gerais têm 5114 caracteres. Regras gerais **mais** um contrato cabem numa mensagem de chat **(conferir no laboratório)**; se a conversa recusar, cole o contrato **numa segunda mensagem**.

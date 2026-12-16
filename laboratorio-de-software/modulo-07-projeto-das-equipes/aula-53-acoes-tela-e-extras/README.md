@@ -1,17 +1,17 @@
-# Aula 53: Ações e demais recursos
+# Aula 53: Ações de estado, tela principal e extras
 
 **Módulo 07 · Projeto das equipes** · Tipo: guia de trabalho
 
 ## Objetivo
 
-Fazer a IA escrever as **ações de mudança de estado** (cancelar, aprovar, iniciar, resolver) e os **demais recursos** que a tela consome, e **começar os 2 extras** declarados. O contrato-base vem **antes** de qualquer extra.
+Fazer a IA escrever as **ações de mudança de estado** (cancelar, aprovar, iniciar, resolver), completar o que falta da **tela principal** e **começar os 2 extras** declarados. O contrato-base vem **antes** de qualquer extra.
 
 ## O que esta aula cobre do contrato-base
 
 | API | Itens do contrato-base desta aula | Quantos |
 |---|---|---|
 | Reserva de Laboratórios | R19, R20 | 2 |
-| Estágios | E16, E19, E20 | 3 |
+| Estágios | E16, E18, E19 | 3 |
 | Chamados de Suporte | C14, C15, C17, C22 | 4 |
 | Eventos Escolares | V15 a V17 | 3 |
 | Diário de Notas | N19 | 1 |
@@ -62,7 +62,7 @@ Rodada 3 dos papéis (o rodízio gira depois da entrega parcial 2: veja `docs/pa
 | API | O que muda em relação à biblioteca |
 |---|---|
 | Reserva de Laboratórios | **«Cancelar reserva»** (R19, R20): pergunta dentro da página e `PUT /api/reservas/{id}/cancelamento`. A reserva cancelada continua na lista como «Cancelada», só com «Excluir». |
-| Estágios | **«Aprovar»** e **«Cancelar candidatura»** (E16, E19, E20): só a candidatura **ativa** tem os botões. Aprovar pode **recusar outras** candidaturas: a lista precisa mostrar isso (aula 54). |
+| Estágios | **«Aprovar»** e **«Cancelar candidatura»** (E16, E18, E19): só a candidatura **ativa** tem os botões. Aprovar pode **recusar outras** candidaturas: a lista precisa mostrar isso (aula 54). |
 | Chamados de Suporte | **«Iniciar atendimento»** e **«Resolver»** (C14, C15, C17): o botão depende da **situação** do chamado. Depois de qualquer ação, a lista **continua filtrada** (C22). |
 | Eventos Escolares | **«Cancelar inscrição»** (V15, V16, V17): só confirmada e na espera. Cancelar pode **promover** o primeiro da fila: a tela só mostra o que a API devolveu (aula 54). |
 | Diário de Notas | o **boletim** (N19): um **segundo recurso**, `GET /api/alunos/{id}/boletim`, abaixo da lista, com a seleção «Aluno do boletim». Os números que aparecem são **da API**, a tela só mostra. |
@@ -80,7 +80,7 @@ O contrato-base das aulas 49 a 54 está de pé? Então a equipe pode **começar 
 
 ## O que commitar e registrar
 
-- Um **commit por assunto**, com mensagem clara (`Aula 53: ações e demais recursos`). **Cada integrante** faz pelo menos um commit hoje, com o próprio trabalho.
+- Um **commit por assunto**, com mensagem clara (`Aula 53: ações de estado, tela principal e extras`). **Cada integrante** faz pelo menos um commit hoje, com o próprio trabalho.
 - **Registro de pedidos** em dia: uma linha por pedido, na hora (o que pediu, o que recebeu, o que testou, o que corrigiu).
 - A Coordenação **atualiza o painel** (`docs/painel.md`) antes de sair.
 - Antes de enviar: `git status`, `git pull --no-rebase --no-edit`, `git push`. Conflito: veja a [Convivência](../CONVIVENCIA-NO-REPOSITORIO.md).

@@ -19,7 +19,7 @@ regras do projeto, tabela de testes e registro de pedidos.
 | 50 | [Layout, painel e a primeira listagem](aula-50-layout-painel-e-listagem/README.md) | layout, painel e a listagem da tela principal |
 | 51 | [Cadastro, edição e exclusão](aula-51-cadastro-edicao-exclusao/README.md) | o primeiro CRUD completo |
 | 52 | [Entrega parcial 2](aula-52-entrega-parcial-2/README.md) | login, sessão, layout, painel e um CRUD, com a tabela de testes rodada |
-| 53 | [Ações e demais recursos](aula-53-acoes-e-demais-recursos/README.md) | as ações de mudança de estado e o início dos 2 extras |
+| 53 | [Ações de estado, tela principal e extras](aula-53-acoes-tela-e-extras/README.md) | as ações de mudança de estado e o início dos 2 extras |
 | 54 | [Regra de negócio na tela](aula-54-regras-de-negocio/README.md) | os casos de fronteira da regra da API (um [guia por API](aula-54-regras-de-negocio/guias/)) |
 | 55 | [Testes, mensagens e ajustes](aula-55-testes-e-ajustes/README.md) | a tabela de testes inteira rodada e a revisão cruzada |
 | 56 | [Entrega parcial 3](aula-56-entrega-parcial-3/README.md) | o projeto completo, a tabela de testes e o registro de pedidos |
@@ -75,7 +75,7 @@ As equipes escolhem livremente, então o esforço precisa ser parecido. Estes s�
 | API | Recursos | Itens do contrato-base | Itens da tela principal | Endpoints na tela principal | Maior contrato (caracteres) | A regra de negócio na tela |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | Reserva de Laboratórios | 3 | 45 | 22 | 7 | 6389 | conflito de horário e capacidade da turma |
-| Estágios | 4 | 45 | 22 | 7 | 6311 | no máximo 3 candidaturas ativas e vaga que fecha |
+| Estágios | 4 | 44 | 21 | 7 | 6132 | no máximo 3 candidaturas ativas e vaga que fecha |
 | Chamados de Suporte | 3 | 45 | 22 | 7 | 6000 | transições de situação e prioridade |
 | Eventos Escolares | 3 | 45 | 22 | 6 | 5814 | lista de espera e promoção ao cancelar |
 | Diário de Notas | 4 | 43 | 20 | 8 | 6041 | média ponderada, faixas e nota decimal |

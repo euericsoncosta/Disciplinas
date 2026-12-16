@@ -716,7 +716,7 @@ que registrou.
 
 1. Os campos precisam estar certos (400, com a lista `detalhes`).
 2. O horário precisa estar dentro do funcionamento, **das 07:00 às 22:00**, e o término precisa ser **depois** do início (400).
-3. A data não pode ser anterior a hoje (400).
+3. A data não pode ser anterior a hoje (400). **Limite conhecido:** a API só confere o **dia**, não a hora. Uma reserva para **hoje** em um horário que **já passou** (por exemplo, às 08:00, quando já são 15:00) é **aceita** (201). É assim de propósito neste projeto: não corrija na tela e não conte como defeito.
 4. O laboratório e a turma precisam existir (400).
 5. **Capacidade:** a turma precisa caber no laboratório. Turma com mais alunos do que a capacidade é recusada (409).
 6. **Conflito de horário:** o laboratório não pode ter outra reserva **ativa** que se sobreponha. Terminar às 10:00
@@ -741,7 +741,7 @@ Resposta (200), só os 2 primeiros de 9:
     "turma_nome": "3º Informática A",
     "funcionario_id": 1,
     "funcionario_nome": "Helena Prado Matos",
-    "data": "2026-12-12",
+    "data": "2026-12-13",
     "hora_inicio": "14:00",
     "hora_fim": "16:00",
     "finalidade": "Revisão para a prova"
@@ -755,7 +755,7 @@ Resposta (200), só os 2 primeiros de 9:
     "turma_nome": "2º Informática A",
     "funcionario_id": 1,
     "funcionario_nome": "Helena Prado Matos",
-    "data": "2026-12-15",
+    "data": "2026-12-16",
     "hora_inicio": "08:00",
     "hora_fim": "10:00",
     "finalidade": "Aula de programação"
@@ -782,7 +782,7 @@ Resposta (200):
     "turma_nome": "3º Redes A",
     "funcionario_id": 2,
     "funcionario_nome": "Ricardo Alves Neto",
-    "data": "2026-12-17",
+    "data": "2026-12-18",
     "hora_inicio": "13:00",
     "hora_fim": "15:00",
     "finalidade": "Montagem de cabos"
@@ -807,7 +807,7 @@ Resposta (200):
     "turma_nome": "3º Informática A",
     "funcionario_id": 2,
     "funcionario_nome": "Ricardo Alves Neto",
-    "data": "2026-12-19",
+    "data": "2026-12-20",
     "hora_inicio": "08:00",
     "hora_fim": "10:00",
     "finalidade": "Aula cancelada pela coordenação"

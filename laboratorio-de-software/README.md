@@ -258,7 +258,7 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [50](modulo-07-projeto-das-equipes/aula-50-layout-painel-e-listagem/) | Layout, painel e a primeira listagem | 07 | Projeto | entregue |
 | [51](modulo-07-projeto-das-equipes/aula-51-cadastro-edicao-exclusao/) | Cadastro, edição e exclusão | 07 | Projeto | entregue |
 | [52](modulo-07-projeto-das-equipes/aula-52-entrega-parcial-2/) | Entrega parcial 2 | 07 | Entrega | entregue |
-| [53](modulo-07-projeto-das-equipes/aula-53-acoes-e-demais-recursos/) | Ações e demais recursos | 07 | Projeto | entregue |
+| [53](modulo-07-projeto-das-equipes/aula-53-acoes-tela-e-extras/) | Ações de estado, tela principal e extras | 07 | Projeto | entregue |
 | [54](modulo-07-projeto-das-equipes/aula-54-regras-de-negocio/) | Regra de negócio na tela | 07 | Projeto | entregue |
 | [55](modulo-07-projeto-das-equipes/aula-55-testes-e-ajustes/) | Testes, mensagens e ajustes | 07 | Projeto | entregue |
 | [56](modulo-07-projeto-das-equipes/aula-56-entrega-parcial-3/) | Entrega parcial 3: o projeto completo | 07 | Entrega | entregue |

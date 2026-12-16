@@ -11,7 +11,7 @@ Fazer a tela **mostrar a regra de negócio da API**: as mensagens de recusa, a l
 | API | Itens do contrato-base desta aula | Quantos |
 |---|---|---|
 | Reserva de Laboratórios | R10 a R12, R22 | 4 |
-| Estágios | E9 a E11, E17, E18, E22 | 6 |
+| Estágios | E9 a E11, E17, E21 | 5 |
 | Chamados de Suporte | C13, C16, C18, C21 | 4 |
 | Eventos Escolares | V9, V11, V18, V19, V22 | 5 |
 | Diário de Notas | N8 a N10, N20 | 4 |
@@ -37,7 +37,7 @@ Fazer a tela **mostrar a regra de negócio da API**: as mensagens de recusa, a l
 | API | Itens | O que a regra envolve |
 |---|---|---|
 | Reserva de Laboratórios | R10 a R12, R22 | **horário** (07:00 a 22:00, término depois do início, data não passada), **capacidade** (turma que cabe e a que não cabe, no limite e um acima), **conflito** (encostar não é conflito; sobrepor é), e **cancelar antes de excluir**. |
-| Estágios | E9 a E11, E17, E18, E22 | **candidatura repetida**, **limite de 3 candidaturas ativas** (a terceira passa, a quarta não, cancelar libera), **vaga preenchida**, **aprovar** (a última aprovação fecha a vaga e recusa as outras) e **excluir só cancelada ou recusada**. |
+| Estágios | E9 a E11, E17, E21 | **candidatura repetida**, **limite de 3 candidaturas ativas** (a terceira passa, a quarta não, cancelar libera), **vaga preenchida**, **aprovar** (a última aprovação fecha a vaga e recusa as outras) e **excluir só cancelada ou recusada**. |
 | Chamados de Suporte | C13, C16, C18, C21 | **transições** (aberto, em atendimento, resolvido; pular etapa dá 409), **solução obrigatória** ao resolver (a situação é conferida **antes**) e **excluir só o chamado aberto**. |
 | Eventos Escolares | V9, V11, V18, V19, V22 | **inscrição repetida**, **lotação** (a última vaga e a primeira da fila), **promoção** ao cancelar uma confirmada, **cancelar da espera não promove**, vários cancelamentos seguidos e **voltar para o fim da fila**. |
 | Diário de Notas | N8 a N10, N20 | **nota como número** (vírgula só na tela; fora de 0 a 10 ou com duas casas é recusada), **nota duplicada**, as **faixas da situação** (6,95 vira 7,0; 4,9 reprova; 5,0 é recuperação), **em andamento** e **pesos que não somam 100**. |
