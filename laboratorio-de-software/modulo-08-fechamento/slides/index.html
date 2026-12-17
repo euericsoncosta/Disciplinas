@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 08 · Fechamento</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Laboratório de Software</p>
+      <h2>Módulo 08 · Fechamento</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 57 a 60</span></div>
+      <p>Ao final deste módulo, você vai saber:</p>
+      <ul>
+        <li>deixar o <strong>repositório da equipe</strong> completo e <strong>sem nenhum segredo</strong>;</li>
+        <li>fazer a <strong>apresentação</strong> em que todos falam;</li>
+        <li>explicar o <strong>seu trecho</strong> do projeto e fazer uma <strong>pequena alteração</strong> na hora;</li>
+        <li>dar e receber <strong>feedback</strong> e deixar o computador limpo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>Projeto no repositório</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar o que a equipe <strong>entrega</strong> no repositório privado e conferir que <strong>não há segredo</strong> nem dado pessoal real, nem no histórico.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>O que a equipe entrega</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Item</th><th>Onde</th></tr>
+        <tr><td>README de como rodar</td><td><code>README.md</code></td></tr>
+        <tr><td>Plano, painel, requisitos</td><td><code>docs/</code></td></tr>
+        <tr><td>Dicionário de dados</td><td><code>docs/dicionario-de-dados.md</code></td></tr>
+        <tr><td>Tabela de testes preenchida</td><td><code>docs/tabela-de-testes.md</code></td></tr>
+        <tr><td>Registro de pedidos</td><td><code>docs/registro-de-pedidos-NOME.md</code></td></tr>
+        <tr><td>Capturas de tela</td><td><code>docs/capturas/</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>Conferir antes de entregar</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>nenhum <strong>.env</strong> versionado, nem no <strong>histórico</strong>;</li>
+        <li>nenhum <strong>token</strong> (<code>github_pat_</code>, <code>ghp_</code>);</li>
+        <li>nenhuma <strong>senha</strong> escrita em arquivo;</li>
+        <li>e-mails só de exemplo (<code>@exemplo.com</code>);</li>
+        <li><code>.gitignore</code> com <code>.env</code> e <code>node_modules</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>Se aparecer alguma coisa</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li><strong>avise o professor</strong> antes de mexer;</li>
+        <li><strong>revogue</strong> o token ou <strong>troque</strong> a senha: é isso que resolve;</li>
+        <li><code>git rm --cached</code> tira do próximo commit, <strong>não</strong> do histórico;</li>
+        <li>não reescreva o histórico sozinho.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>O projeto não vai para o Pages</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>a tela depende de uma <strong>API local</strong> e do banco;</li>
+        <li>o que se entrega é o <strong>repositório</strong>, com o README de como rodar;</li>
+        <li>as <strong>capturas</strong> mostram o sistema funcionando.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 57</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-fechamento/aula-57-projeto-no-repositorio</div>
+      <ol>
+        <li>Siga o roteiro: README, capturas e a conferência de segredos.</li>
+        <li>Envie e faça a <strong>limpeza</strong> do fim da aula.</li>
+        <li>Espere ser chamado para a <strong>defesa</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 58</p>
+      <h2>Apresentações e defesa oral, parte 1</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> apresentar o projeto em <strong>6 minutos</strong>, com <strong>todos falando</strong>, e dar feedback aos colegas.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 58</p>
+      <h2>O roteiro de 6 minutos</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Tempo</th><th>O que mostrar</th></tr>
+        <tr><td>0:00 a 0:30</td><td>quem somos, qual API</td></tr>
+        <tr><td>0:30 a 3:30</td><td>demonstração ao vivo e uma regra de negócio</td></tr>
+        <tr><td>3:30 a 4:30</td><td>um dos 2 extras</td></tr>
+        <tr><td>4:30 a 5:30</td><td>como usamos a IA</td></tr>
+        <tr><td>5:30 a 6:00</td><td>o que faríamos diferente</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 58</p>
+      <h2>Todos falam</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>cada integrante fala <strong>45 segundos</strong> de verdade;</li>
+        <li>combinem <strong>quem fala o quê</strong> antes;</li>
+        <li>troquem quem <strong>opera o teclado</strong> a cada etapa;</li>
+        <li>quem assiste preenche a <strong>ficha de feedback</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 58</p>
+      <h2>O quadro de tempo</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Equipes</th><th>Apresentações</th></tr>
+        <tr><td>5</td><td>5 × 7 = 35 min</td></tr>
+        <tr><td>8</td><td>8 × 7 = 56 min</td></tr>
+        <tr><td>10</td><td>10 × 7 = 70 min</td></tr>
+        <tr><td>14</td><td>14 × 7 = 98 min</td></tr>
+        <tr><td>16</td><td>não cabe em duas aulas</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 58</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-fechamento/aula-58-apresentacoes-e-defesa-1</div>
+      <ol>
+        <li>Ensaie com o <strong>cronômetro</strong>.</li>
+        <li>Deixe o projeto <strong>rodando</strong> antes da sua vez.</li>
+        <li>Preencha a ficha de feedback nas outras apresentações.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 59</p>
+      <h2>Apresentações e defesa oral, parte 2</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> terminar as apresentações e fazer a <strong>defesa oral individual</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 59</p>
+      <h2>A defesa oral</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>o professor <strong>sorteia</strong> um item do contrato da sua API;</li>
+        <li>você <strong>localiza</strong> o trecho na tela e no código;</li>
+        <li>explica o que ele faz e o que <strong>quebraria</strong> se sumisse;</li>
+        <li>faz uma <strong>pequena alteração</strong> na hora, <strong>sem a IA</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 59</p>
+      <h2>Ninguém fica sem ser ouvido</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>a defesa tem <strong>4 ou 6 minutos</strong>, igual para a turma toda;</li>
+        <li>quem faltou faz a <strong>segunda chamada</strong> na aula 60;</li>
+        <li>avise o professor <strong>antes</strong>, se puder.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 59</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-fechamento/aula-59-apresentacoes-e-defesa-2</div>
+      <ol>
+        <li>Apresente se ainda não apresentou.</li>
+        <li>Esteja pronto quando for <strong>chamado</strong>.</li>
+        <li>Feche o repositório.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>Feedback e encerramento</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> receber o <strong>feedback</strong>, fazer as três avaliações e <strong>deixar o computador limpo</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>O que acontece hoje</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>O que é</th></tr>
+        <tr><td>Devolutiva por equipe</td><td>o que o verificador e a conferência dos extras mostraram</td></tr>
+        <tr><td>Autoavaliação</td><td>o seu processo</td></tr>
+        <tr><td>Avaliação por pares</td><td>como cada colega trabalhou</td></tr>
+        <tr><td>Avaliação da disciplina</td><td>sem nome</td></tr>
+        <tr><td>Segunda chamada</td><td>defesas de quem faltou</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>Avaliação (sugestão)</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Parte</th><th>Peso sugerido</th></tr>
+        <tr><td>Projeto funcionando</td><td>40%</td></tr>
+        <tr><td>Defesa oral individual</td><td>40%</td></tr>
+        <tr><td>Processo</td><td>20%</td></tr>
+      </table>
+      <p>Avaliações, pesos e datas: definidos pelo professor.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>Deixe tudo limpo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ol>
+        <li>revogue o <strong>token</strong> do GitHub;</li>
+        <li>encerre o cache: <code>git credential-cache exit</code>;</li>
+        <li>confira o nível global: <code>git config --global --list</code>;</li>
+        <li>feche a <strong>janela privativa</strong> e saia das contas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>O que fica com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>planejar um sistema e ler a API;</li>
+        <li>pedir código à IA em <strong>passos pequenos</strong>;</li>
+        <li><strong>ler, testar e corrigir</strong> o que ela escreveu;</li>
+        <li>a IA escreve, <strong>a pessoa responde</strong> pelo que foi escrito.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 08 · Aula 60</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-08-fechamento/aula-60-feedback-e-encerramento</div>
+      <ol>
+        <li>Faça as três avaliações.</li>
+        <li>Faça a <strong>limpeza</strong> do computador.</li>
+        <li>Espere a sua <strong>devolutiva</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

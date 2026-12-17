@@ -1,6 +1,6 @@
 # Laboratório de Software
 
-Curso Técnico em Informática · EEEP · 60 aulas · **em andamento: módulos 01 a 05 entregues (aulas 01 a 33)**
+Curso Técnico em Informática · EEEP · 60 aulas · **módulos 01 a 08 entregues (aulas 01 a 60)**
 
 ## Visão geral
 
@@ -198,7 +198,7 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
 | 06 | Projeto guiado Biblioteca | 34 a 44 | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
 | 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) | entregue |
-| 08 | Fechamento | 57 a 60 | pendente | pendente |
+| 08 | Fechamento | 57 a 60 | [`modulo-08-fechamento`](modulo-08-fechamento/) | entregue |
 
 ## As 60 aulas
 
@@ -262,10 +262,10 @@ Avaliações, pesos e datas: definidos pelo professor.
 | [54](modulo-07-projeto-das-equipes/aula-54-regras-de-negocio/) | Regra de negócio na tela | 07 | Projeto | entregue |
 | [55](modulo-07-projeto-das-equipes/aula-55-testes-e-ajustes/) | Testes, mensagens e ajustes | 07 | Projeto | entregue |
 | [56](modulo-07-projeto-das-equipes/aula-56-entrega-parcial-3/) | Entrega parcial 3: o projeto completo | 07 | Entrega | entregue |
-| 57 | Projeto no repositório | 08 | Roteiro | pendente |
-| 58 | Apresentações e defesa oral, parte 1 | 08 | Projeto | pendente |
-| 59 | Apresentações e defesa oral, parte 2 | 08 | Projeto | pendente |
-| 60 | Feedback e encerramento | 08 | Aula | pendente |
+| [57](modulo-08-fechamento/aula-57-projeto-no-repositorio/) | Projeto no repositório | 08 | Roteiro | entregue |
+| [58](modulo-08-fechamento/aula-58-apresentacoes-e-defesa-1/) | Apresentações e defesa oral, parte 1 | 08 | Projeto | entregue |
+| [59](modulo-08-fechamento/aula-59-apresentacoes-e-defesa-2/) | Apresentações e defesa oral, parte 2 | 08 | Projeto | entregue |
+| [60](modulo-08-fechamento/aula-60-feedback-e-encerramento/) | Feedback e encerramento | 08 | Aula | entregue |
 
 ## Tipos de aula
 

@@ -4,7 +4,7 @@ Neste módulo cada equipe (3 ou 4 alunos) escolhe **uma** de cinco APIs e constr
 usando o método dos módulos 05 e 06 e aplicando o processo inteiro da disciplina: plano de projeto e painel, requisitos,
 regras do projeto, tabela de testes e registro de pedidos.
 
-> **Pronto:** as cinco APIs ([`apis`](apis/)), a base do projeto ([`projeto-equipe`](projeto-equipe/)) e as aulas **45 a 56**. As aulas 57 a 60 são do Módulo 08.
+> **Pronto:** as cinco APIs ([`apis`](apis/)), a base do projeto ([`projeto-equipe`](projeto-equipe/)) e as aulas **45 a 56**. As aulas 57 a 60 são do [Módulo 08](../modulo-08-fechamento/).
 > A tabela [`COBERTURA-DO-CONTRATO.md`](COBERTURA-DO-CONTRATO.md) mostra em que aula cada item do contrato-base é construído.
 
 ## As aulas 45 a 56
