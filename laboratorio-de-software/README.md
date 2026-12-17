@@ -73,6 +73,18 @@ de permissão também nos bancos `escola_...` das APIs das equipes. É **um coma
 só**, feito uma vez por máquina, com `sudo` (o comando exato e a conferência com
 `SHOW GRANTS` estão na seção 1 do [README da API de reserva de laboratórios](modulo-07-projeto-das-equipes/apis/reserva-de-laboratorios/README.md#preparação-do-laboratório-professor-uma-vez-por-máquina)).
 
+Para o **repositório das equipes** (módulo 07), o professor cria uma
+**organização gratuita no GitHub**, convida os alunos como membros, cria um
+**time e um repositório privado por equipe** (o professor com acesso) e orienta o
+**token fino de 1 dia**, com dono igual à organização. O roteiro está nas notas
+do professor do módulo 07 (**conferir na tela**: os nomes das telas do GitHub).
+
+Para **usar a IA**, cada aluno precisa entrar no **Gemini** com a conta Google
+institucional, em janela privativa do Firefox. O professor **testa isso antes da
+aula 31**, em um computador de aluno e na rede da escola (**conferir no
+laboratório**). Sem Gemini, as aulas 31 a 33 têm plano B e as aulas 34 a 56 podem
+ser dadas com as respostas e os guias prontos (o limite está dito em cada aula).
+
 **Não use o Node.js do `apt`:** ele é a versão 12 no Mint 21 e a 18 no
 Mint 22, e a API precisa da 22 ou mais nova. A aula 01 instala o Node.js 24
 na pasta pessoal do aluno, sem `sudo`. Se a rede da escola não deixar baixar,
@@ -134,6 +146,10 @@ Cada aula usa só o que já foi ensinado até ela (a IA, quando escreve código,
 | 33 | o ciclo completo (pedir, ler, testar, corrigir, registrar, explicar), registro de pedidos e treino da defesa oral |
 | 33 | nada novo na linguagem: atividade com o ciclo completo |
 | 34 | o aluno **pede** à IA o código dos componentes (com as regras do projeto) e confere pelo **contrato de tela**; entram `sessionStorage` (só na sessão, nunca `localStorage`) e o cabeçalho `Authorization: Bearer`; continua valendo o que o módulo 04 permite em React |
+| 45 | Git no repositório da equipe: `git clone`, `git add`, `git commit`, `git pull --no-rebase --no-edit`, `git push`, resolver conflito; identidade **só do repositório** (nunca `--global`) e token fino de 1 dia em cache de memória |
+| 49 | o projeto da equipe segue as regras do módulo 06; a IA escreve, o aluno confere pelo contrato-base da API escolhida |
+| 57 | conferência de segredos antes de entregar: `ls`, `grep`, `git log --all`, `git grep` e `git rev-list --all` (só leitura) |
+| 58 a 60 | nada novo: apresentação, defesa oral, feedback e encerramento (revogar o token, `git credential-cache exit`, `git config --global --list`) |
 
 **Nunca usados** (fora do programa): componentes de classe, TypeScript,
 outros hooks além de `useState` e `useEffect`, bibliotecas de estado, de
@@ -150,11 +166,14 @@ no laboratório)**. A lista completa está no repositório privado do professor.
 
 **Ferramenta:** Gemini, no navegador (Firefox), com a conta Google institucional do aluno. Não se instala nada. Extensão de IA no VS Code **não faz parte** do material.
 
-| Módulos | Papel da IA |
-|---|---|
+| Módulo | Papel da IA |
+|:---:|---|
 | 01 e 02 | **Sem IA.** |
 | 03 e 04 | **Tutora:** o aluno pode pedir que ela **explique um trecho** que não entendeu ou mostre **um exemplo parecido**. **Não** pode pedir a resposta de um exercício, de uma previsão ou da atividade. |
-| 05 em diante | **Escreve o código**, com regras: pedido pequeno, com contexto, usando o `REGRAS-DO-PROJETO.md`; o aluno **lê, testa, acha o defeito e pede a correção certa**, e guarda um **registro de pedidos**. |
+| 05 | **Aprende-se a usar:** regras e limites primeiro, depois o primeiro pedido; respostas prontas **com defeito** para treinar a leitura e o teste. |
+| 06 | **Escreve o código** do projeto guiado (Biblioteca), com o `REGRAS-DO-PROJETO.md` e o contrato de tela; o aluno **lê, testa e corrige**, e guarda o **registro de pedidos**. |
+| 07 | **Escreve o código** do projeto da equipe, em passos pequenos; cada pessoa pede, lê, testa e registra. Na **defesa**, qualquer parte pode ser sorteada: quem pediu precisa saber explicar. |
+| 08 | **Fora da defesa:** na pequena alteração pedida na hora, o aluno **não usa a IA**. A apresentação inclui «como usamos a IA» (um pedido que deu certo, um que deu errado e a correção). |
 
 **O que o aluno nunca cola na IA:** token, senha, o arquivo `.env`, dado pessoal real (de pessoas de verdade).
 
@@ -197,8 +216,8 @@ Os pesos são só uma sugestão: valem os que o professor definir (veja a linha 
 | 04 | Base do React | 25 a 30 | [`modulo-04-base-do-react`](modulo-04-base-do-react/) | [abrir](modulo-04-base-do-react/slides/index.html) |
 | 05 | Trabalhando com IA | 31 a 33 | [`modulo-05-trabalhando-com-ia`](modulo-05-trabalhando-com-ia/) | [abrir](modulo-05-trabalhando-com-ia/slides/index.html) |
 | 06 | Projeto guiado Biblioteca | 34 a 44 | [`modulo-06-projeto-biblioteca`](modulo-06-projeto-biblioteca/) | [abrir](modulo-06-projeto-biblioteca/slides/index.html) |
-| 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) | entregue |
-| 08 | Fechamento | 57 a 60 | [`modulo-08-fechamento`](modulo-08-fechamento/) | entregue |
+| 07 | Projeto das equipes | 45 a 56 | [`modulo-07-projeto-das-equipes`](modulo-07-projeto-das-equipes/) | [abrir](modulo-07-projeto-das-equipes/slides/index.html) |
+| 08 | Fechamento | 57 a 60 | [`modulo-08-fechamento`](modulo-08-fechamento/) | [abrir](modulo-08-fechamento/slides/index.html) |
 
 ## As 60 aulas
 

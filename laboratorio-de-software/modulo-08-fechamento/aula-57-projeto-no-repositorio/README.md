@@ -42,7 +42,7 @@ Copie o [modelo](../modelos/modelo-readme-da-equipe.md) para `README.md` e preen
 
 ## 3. As capturas de tela
 
-Guarde em `docs/capturas/` uma captura de cada momento abaixo, com o **Firefox** mostrando o projeto e a API ligada. Use o programa **Captura de tela** do Linux Mint (ou a tecla `Print Screen`) (*conferir no laboratório*: o programa e a tecla).
+Guarde em `docs/capturas/` uma captura de cada momento abaixo, com o **Firefox** mostrando o projeto e a API ligada. Use o programa **Captura de tela** do Linux Mint (ou a tecla `Print Screen`) **(conferir no laboratório)**: o programa e a tecla.
 
 | Arquivo | O que mostra |
 |---|---|
@@ -104,7 +104,7 @@ grep -E '^(\.env|node_modules)$' .gitignore
 ### E se aparecer alguma coisa?
 
 1. **Não apague nada ainda e não use `git push --force`.** Avise o professor agora, mostrando a **saída do comando**. Não cole o segredo em conversa com a IA.
-2. **Token do GitHub:** revogue **agora**: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → **Delete** (*conferir na tela*). **Senha:** troque a senha. Um segredo já revogado ou trocado não serve mais para ninguém: é isso que resolve.
+2. **Token do GitHub:** revogue **agora**: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → **Delete** **(conferir na tela)**. **Senha:** troque a senha. Um segredo já revogado ou trocado não serve mais para ninguém: é isso que resolve.
 3. Tire o arquivo do projeto daqui para a frente: `git rm --cached .env`, confira o `.gitignore` e faça um commit. **Isso não apaga o segredo do histórico.**
 4. Quem **limpa o histórico** é o professor, junto com a equipe, depois: reescrever o histórico de um repositório compartilhado faz o clone de todo mundo parar de funcionar. **Não faça sozinho.**
 

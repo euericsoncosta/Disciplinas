@@ -40,7 +40,7 @@ Avaliações, pesos e datas: definidos pelo professor.
 
 Faça **todos**, no computador do laboratório:
 
-1. **Token do GitHub:** revogue o que ainda estiver valendo: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → **Delete** (*conferir na tela*).
+1. **Token do GitHub:** revogue o que ainda estiver valendo: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → **Delete** **(conferir na tela)**.
 2. **Cache de credenciais:** encerre o cache (`git credential-cache exit`) e confira que não ficou identidade nem ajudante de credencial no nível global:
 
 ```bash

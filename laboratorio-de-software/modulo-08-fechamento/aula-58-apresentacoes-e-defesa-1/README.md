@@ -37,7 +37,7 @@ O roteiro completo está em [`modelos/roteiro-da-apresentacao.md`](../modelos/ro
 
 ## O quadro de tempo
 
-As apresentações usam **7 minutos por equipe** (6 de fala e 1 de troca). As aulas 58 e 59 têm, juntas, **100 minutos** (duas aulas de 50; *conferir no laboratório* a duração real da aula).
+As apresentações usam **7 minutos por equipe** (6 de fala e 1 de troca). As aulas 58 e 59 têm, juntas, **100 minutos** (duas aulas de 50 **(conferir no laboratório)**: a duração real da aula).
 
 | Equipes | Tempo das apresentações (6 min + 1 de troca) | Cabe em duas aulas de 50 min? | O que fazer se não couber |
 |:---:|:---:|:---:|---|
