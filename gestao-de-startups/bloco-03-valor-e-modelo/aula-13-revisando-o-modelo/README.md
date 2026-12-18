@@ -51,19 +51,68 @@ O modelo de negócios revisado entra no portfólio. Cada equipe lista duas hipó
 
 ## Quadro de tempo por número de equipes
 
-O tempo de apresentação é de **30 minutos**. Use a linha que bate com o número de equipes da turma. **Fala** é o tempo de cada equipe; **Feedback** é o tempo para a turma comentar; **Folga** é o que sobra, para a troca de equipe.
+O tempo de apresentação é de **30 minutos**. Use a linha que bate com o número de equipes da turma. **Fala** é o tempo de cada equipe; **Feedback** é o tempo para a turma comentar; **Troca** é o tempo para uma equipe sair e a seguinte entrar (1 minuto por equipe); **Folga** é o que sobra, e o quadro só aceita linhas com **pelo menos 3 minutos** de folga.
 
-| Equipes | Fala de cada equipe | Feedback da turma | Total | Folga |
-|---:|---:|---:|---:|---:|
-| 4 | 3 min | 2 min | 20 min | 10 min |
-| 5 | 3 min | 2 min | 25 min | 5 min |
-| 6 | 3 min | 2 min | 30 min | 0 min |
-| 7 | 2 min | 2 min | 28 min | 2 min |
-| 8 | 2 min | 1 min | 24 min | 6 min |
-| 9 | 2 min | 1 min | 27 min | 3 min |
-| 10 | 2 min | 1 min | 30 min | 0 min |
+| Equipes | Fala de cada equipe | Feedback da turma | Troca (total) | Total | Folga |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 3 min | 2 min | 4 min | 24 min | 6 min |
+| 5 | 2 min | 2 min | 5 min | 25 min | 5 min |
+| 6 | formato alternativo | formato alternativo | formato alternativo | formato alternativo | formato alternativo |
+| 7 | formato alternativo | formato alternativo | formato alternativo | formato alternativo | formato alternativo |
+| 8 | formato alternativo | formato alternativo | formato alternativo | formato alternativo | formato alternativo |
+| 9 | formato alternativo | formato alternativo | formato alternativo | formato alternativo | formato alternativo |
+| 10 | formato alternativo | formato alternativo | formato alternativo | formato alternativo | formato alternativo |
 
-**Se atrasar:** corte primeiro o feedback oral (a folha escrita continua) e depois a fala para 2 minutos. Com menos de 4 ou mais de 10 equipes, este quadro não se aplica: combine outro formato com o professor.
+O formato «uma por vez» **cabe até 5 equipes**. Com mais, use o **formato alternativo** logo abaixo. Com menos de 4 equipes, combine outro formato com o professor.
+
+**Se atrasar:** corte primeiro o feedback oral (a folha escrita continua) e depois a fala para 2 minutos.
+
+## Formato alternativo: metade das equipes apresenta ao mesmo tempo
+
+**Quando usar:** o formato «uma por vez» cabe até **5 equipes** (quadro acima). Com **6 ou mais**, use este.
+
+**Como funciona:** a turma é dividida em **duas metades**. Na rodada 1, a metade A apresenta, **cada equipe no seu ponto da sala (a estação)**, enquanto a metade B **circula** e preenche a folha de feedback. Na rodada 2, os papéis se invertem. Cada visita dura **6 minutos**: 3 de fala, 2 de feedback oral e 1 para trocar de estação. Cada equipe visitante faz **2 visitas** por rodada, então cada equipe é vista por **2 equipes** em cada rodada, e **não pela turma toda**.
+
+### Preparação (antes da aula)
+
+1. Marque as **estações** com um cartaz numerado, espalhadas pela sala, com distância para o som de uma não cobrir o da outra.
+2. Divida as equipes em duas metades por sorteio. Com número ímpar de equipes, a metade maior apresenta primeiro; na segunda rodada, uma equipe visitante a mais acompanha outra em dupla.
+3. Cada equipe visitante leva **uma folha de feedback** (folha 10) e uma caneta.
+
+### Plano de tempo (50 minutos)
+
+| Minutos | Momento | O que acontece |
+|---:|---|---|
+| 5 | Conferência | a folha de preço e custo (a tarefa): cada equipe confere a conta com a de outra equipe |
+| 10 | Revisão e correção | cada equipe revisa o modelo de negócios com a lista de conferência e corrige o que não combina |
+| 3 | Orientação | o professor lembra o formato, as estações e a folha de feedback; sorteia as metades |
+| 14 | Rodada 1 | a metade A apresenta, cada equipe na sua estação; a metade B visita as estações e escreve a folha de feedback |
+| 2 | Troca de papéis | as equipes trocam de lugar: quem apresentou passa a visitar, e quem visitou vai para uma estação |
+| 14 | Rodada 2 | a metade B apresenta e a metade A visita |
+| 2 | Fechamento | a plateia entrega as folhas de feedback ao professor; tarefa |
+| **50** | **Total** | |
+
+### Roteiro
+
+1. **Orientação:** o professor mostra as estações, a metade de cada equipe e o rodízio. O sinal de troca toca a cada 6 minutos.
+2. **Cada visita:** a Voz da equipe da estação fala o modelo de negócios inteiro e o ponto de equilíbrio, em 3 minutos, sem ler. A equipe visitante comenta e pergunta por 2 minutos. No último minuto, a visitante **escreve uma linha na folha** e vai para a estação seguinte do rodízio.
+3. **Na estação:** as outras pessoas da equipe **anotam o que ouviram** (perguntas e sugestões), para ninguém ficar só olhando.
+4. **Troca de papéis** e rodada 2, igual à primeira.
+5. **Fechamento:** as folhas vão ao professor, e cada equipe diz, em uma frase, o que vai mudar. As folhas de feedback são **retorno para a equipe**: o professor repassa a cada uma o que foi escrito sobre ela.
+
+### Rodízio (exemplo com 4 estações e 4 equipes visitantes)
+
+A equipe A começa na estação 1, a B na 2, e assim por diante. A cada visita, cada equipe vai para a **estação seguinte** (depois da última, volta à 1). Assim duas equipes nunca chegam juntas à mesma estação.
+
+| Equipe visitante | Visita 1 | Visita 2 |
+|---|---|---|
+| A | estação 1 | estação 2 |
+| B | estação 2 | estação 3 |
+| C | estação 3 | estação 4 |
+| D | estação 4 | estação 1 |
+
+**Se atrasar:** o sinal de troca vale; a visita que passar do tempo perde o minuto da folha escrita, nunca o da fala.
+
 
 ## O que será observado
 
@@ -73,5 +122,5 @@ As **mesmas três coisas** em todo modelo de negócios:
 2. **Ficou claro quem paga:** o bloco 1 e o bloco 8 dizem quem e quanto.
 3. **A receita cobre o custo:** o ponto de equilíbrio está calculado, e os números estão marcados como hipótese enquanto não forem validados.
 
-Estes itens também estão na folha de feedback. A avaliação, os pesos e as datas são decididos pelo professor.
+Estes itens também estão na folha de feedback. O feedback entre equipes é um **retorno para a equipe**.
 
