@@ -99,6 +99,16 @@ Cada item do texto oficial das duas ementas está na tabela abaixo, com a aula q
 | 2 | Demo Day de ideias | Montando o Demo Day | 19 | plena |  |
 | 2 | Demo Day de ideias | Demo Day | 20 | plena | quadro de tempo para 4 a 10 equipes |
 
+## Não coberto nesta versão
+
+Estes temas aparecem em cursos de empreendedorismo, mas **não têm aula nesta versão** das 20 aulas:
+
+- **Dimensionamento de mercado** (estimar quanto vale o mercado de cada equipe).
+- **Questões legais e propriedade intelectual** (registro de marca, contratos, regras de proteção de dados além da regra de dados pessoais da disciplina).
+- **Entrevista aprofundada** com clientes (a aula 14 trata do questionário e de três conversas curtas).
+- **Métricas** de startup (receita recorrente, retenção, custo de aquisição).
+- **Técnicas de criatividade além do brainstorming** e as **fases formais do design thinking** (a aula 16 traz só um mapa curto).
+
 ## Equipes e portfólio
 
 - Equipes de **4 ou 5 alunos**, formadas na aula 02 por escolha livre, com ajuste do professor, e com papéis simples (Coordenação, Relatoria, Pesquisa, Voz da equipe e Clientes). **Os papéis giram a cada bloco**: a troca acontece na primeira aula de cada bloco (aulas 04, 09, 14 e 18), e a ficha da equipe registra quem ocupou cada papel em cada bloco.

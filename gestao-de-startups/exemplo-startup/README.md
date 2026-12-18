@@ -32,7 +32,7 @@ Antes de preencher a sua folha, abra a mesma folha da «Retalho Bom». Cada peç
 | 19 | [Ficha de treino de pitch (a equipe da horta ouvindo a «Retalho Bom»)](./19-ficha-de-treino-de-pitch.html) |
 | 20 | [Preparação do Demo Day (papéis e portfólio)](./20-preparacao-do-demo-day.html) |
 
-As aulas seguintes vão acrescentando as peças que faltam (validação, MVP e pitch).
+O exemplo vai da aula 01 ao pitch: depois do modelo de negócios, mostra o cartão de teste, as respostas inventadas, o cartão de aprendizagem (em que o resultado **contraria** a suposição e a equipe muda de ideia), o plano do MVP e o roteiro do pitch.
 
 ## Combinado
 
