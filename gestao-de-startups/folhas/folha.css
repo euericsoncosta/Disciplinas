@@ -1,0 +1,375 @@
+/*
+  Folhas de trabalho da disciplina Gestão de Startups.
+
+  FONTE ÚNICA: este arquivo (_modelo/folha.css) é o original.
+  Cada pasta de folhas (folhas/, portfolio/, exemplo-startup/) tem uma cópia idêntica, ao lado dos arquivos .html.
+  Para mudar o visual, edite AQUI e rode o gerador. Nunca edite uma cópia só.
+
+  Regras de desenho:
+  - A4 em pé, uma página só na impressão (o teste mede).
+  - Só preto, cinza e branco: nada depende de cor para ser entendido.
+  - Caixas de escrever com altura de verdade para letra de mão (cerca de 8 mm por linha).
+  - Na tela, as caixas aceitam digitação (clique e escreva). Na impressão, saem em branco.
+*/
+
+@page {
+  size: A4 portrait;
+  margin: 9mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.folha {
+  width: 192mm;
+  margin: 0 auto;
+}
+
+@media screen {
+  html,
+  body {
+    background: #d9d9d9;
+  }
+
+  .folha {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 6mm auto;
+    padding: 9mm;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #888888;
+  }
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2.5pt solid #111111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+
+.cabecalho .disciplina {
+  margin: 0;
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 17pt;
+  line-height: 1.1;
+}
+
+.cabecalho .aula {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: bold;
+  border: 1.5pt solid #111111;
+  padding: 1mm 3mm;
+  white-space: nowrap;
+}
+
+.identifica {
+  display: flex;
+  gap: 4mm;
+  margin-bottom: 3mm;
+}
+
+.identifica .par {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  flex: 1;
+  font-size: 9pt;
+  font-weight: bold;
+}
+
+.identifica .par.curto {
+  flex: 0 0 34mm;
+}
+
+.identifica .par span.campo-linha {
+  flex: 1;
+  min-height: 7mm;
+  border-bottom: 1pt solid #111111;
+  font-weight: normal;
+  font-size: 10.5pt;
+}
+
+/* ---------- texto ---------- */
+
+.instrucao {
+  margin: 0 0 3mm;
+  font-size: 9.5pt;
+}
+
+.instrucao strong {
+  font-weight: bold;
+}
+
+h2 {
+  margin: 3mm 0 1.5mm;
+  font-size: 11.5pt;
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+
+h2 .num {
+  display: inline-block;
+  min-width: 6mm;
+  text-align: center;
+  background: #111111;
+  color: #ffffff;
+  font-size: 10pt;
+  padding: 0 1.5mm;
+}
+
+h2 .tempo {
+  margin-left: auto;
+  font-size: 8.5pt;
+  font-weight: normal;
+}
+
+.dica {
+  margin: 0 0 1.5mm;
+  font-size: 8.5pt;
+  color: #222222;
+}
+
+/* ---------- caixas de escrever ---------- */
+
+.campo {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--linhas, 3) * 8mm);
+  margin: 0 0 2mm;
+  padding: 1mm 2mm;
+  border: 1.25pt solid #111111;
+  background-color: #ffffff;
+  /* pauta fina de 8 mm: ajuda a escrever reto; some na impressão em preto e branco sem perder o contraste do texto */
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - 0.4pt), #8a8a8a calc(8mm - 0.4pt), #8a8a8a 8mm);
+  background-position: 0 1mm;
+  font-size: 10.5pt;
+  line-height: 8mm;
+  white-space: pre-wrap;
+  outline: none;
+}
+
+.campo:focus {
+  box-shadow: 0 0 0 2pt #111111;
+}
+
+.campo.sem-pauta {
+  background-image: none;
+  line-height: 1.3;
+}
+
+.campo.pequeno {
+  min-height: 11mm;
+}
+
+.campo-linha {
+  display: inline-block;
+  outline: none;
+}
+
+.dica .campo-linha {
+  min-width: 55mm;
+  border-bottom: 1pt solid #111111;
+  font-size: 10.5pt;
+}
+
+.campo-linha:focus {
+  background: #eeeeee;
+}
+
+/* grade de caixas */
+.grade {
+  display: grid;
+  gap: 2mm;
+  margin-bottom: 2mm;
+}
+
+.grade.c2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grade.c3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.grade.c4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grade .campo {
+  margin: 0;
+}
+
+.grade .rotulo {
+  margin: 0 0 0.5mm;
+  font-size: 9pt;
+  font-weight: bold;
+}
+
+/* lista numerada de escrever (uma ideia por linha) */
+.lista-escrita {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4mm;
+  margin: 0 0 2mm;
+}
+
+.lista-escrita .item {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  min-height: 8mm;
+  border-bottom: 0.75pt solid #555555;
+  font-size: 9pt;
+  font-weight: bold;
+}
+
+.lista-escrita .item .campo-linha {
+  flex: 1;
+  font-size: 10.5pt;
+  font-weight: normal;
+  min-height: 7.5mm;
+}
+
+/* tabela de escrever */
+table.escrita {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-bottom: 2mm;
+}
+
+table.escrita th,
+table.escrita td {
+  border: 1pt solid #111111;
+  padding: 0.5mm 1.5mm;
+  font-size: 9.5pt;
+  vertical-align: top;
+  text-align: left;
+}
+
+table.escrita th {
+  background: #e4e4e4;
+  font-weight: bold;
+}
+
+table.escrita td {
+  height: var(--alt, 8mm);
+}
+
+table.escrita td.fixo {
+  background: #f2f2f2;
+  font-weight: bold;
+}
+
+table.escrita td.fixo + td.fixo {
+  font-weight: normal;
+}
+
+table.escrita td .campo-linha {
+  display: block;
+  min-height: calc(var(--alt, 8mm) - 2mm);
+}
+
+/* cartões para recortar */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-bottom: 2mm;
+}
+
+.cartao {
+  height: 25mm;
+  border: 1pt dashed #111111;
+  padding: 1mm 2mm;
+  font-size: 9pt;
+}
+
+.cartao .campo-linha {
+  display: block;
+  min-height: 19mm;
+  font-size: 10.5pt;
+}
+
+/* avisos */
+.aviso-dados {
+  margin: 2mm 0 3mm;
+  padding: 1.5mm 3mm;
+  border: 2.5pt solid #111111;
+  font-size: 9.5pt;
+}
+
+.aviso-dados strong {
+  text-transform: uppercase;
+}
+
+.faixa-exemplo {
+  margin: 0 0 3mm;
+  padding: 1.5mm 3mm;
+  border: 1.5pt dashed #111111;
+  font-size: 9pt;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* rodapé: origem da ferramenta */
+.origem {
+  margin: 3mm 0 0;
+  padding-top: 1.5mm;
+  border-top: 0.75pt solid #555555;
+  font-size: 7.5pt;
+  color: #222222;
+}
+
+/* só na tela */
+.so-tela {
+  max-width: 210mm;
+  margin: 3mm auto 0;
+  padding: 0 9mm;
+  font-size: 10pt;
+  color: #111111;
+}
+
+.so-tela button {
+  font: inherit;
+  padding: 1.5mm 4mm;
+  border: 1.5pt solid #111111;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+@media print {
+  .so-tela {
+    display: none;
+  }
+
+  .folha {
+    break-inside: avoid;
+  }
+}

@@ -8,6 +8,7 @@ Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lis
 |---|---|:---:|---|
 | Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | **Concluída:** as 80 aulas (módulos 01 a 17) estão entregues |
 | Laboratório de Software | [`laboratorio-de-software`](laboratorio-de-software/) | 60 | **Em andamento:** módulo 01 (aulas 01 a 09) e API da Biblioteca entregues |
+| Gestão de Startups | [`gestao-de-startups`](gestao-de-startups/) | 20 | **Em andamento:** bloco 01 (aulas 01 a 03) entregue; sem código, com folhas para imprimir |
 
 Outras disciplinas serão adicionadas a este repositório.
 
