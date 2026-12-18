@@ -28,10 +28,10 @@ Disciplina do **2º ano do curso técnico em Informática**: **20 aulas de 50 mi
 | 11 | 3 · Valor e modelo de negócio | Modelagem de negócios e o Business Model Canvas (BMC) | Rascunho do modelo de negócios (blocos 1 a 4) | [plano da aula](./bloco-03-valor-e-modelo/aula-11-modelo-de-negocios/README.md) |
 | 12 | 3 · Valor e modelo de negócio | Preenchimento do modelo de negócios (BMC) | Modelo de negócios preenchido | [plano da aula](./bloco-03-valor-e-modelo/aula-12-preenchendo-o-modelo/README.md) |
 | 13 | 3 · Valor e modelo de negócio | Revisão e apresentação do modelo de negócios (BMC) | Modelo de negócios revisado e folha de preço e custo | [plano da aula](./bloco-03-valor-e-modelo/aula-13-revisando-o-modelo/README.md) |
-| 14 | 4 · Validar e prototipar | Validação de hipóteses: cartões de teste, questionário ou conversas curtas | Cartão de teste e instrumento de validação | em preparação |
-| 15 | 4 · Validar e prototipar | Resultados da validação e cartões de aprendizagem | Cartão de aprendizagem | em preparação |
-| 16 | 4 · Validar e prototipar | Design thinking e MVP: concierge, mágico de Oz e fumaça | Planejamento do MVP | em preparação |
-| 17 | 4 · Validar e prototipar | Construindo o MVP | MVP da equipe | em preparação |
+| 14 | 4 · Validar e prototipar | Validação de hipóteses: cartões de teste, questionário ou conversas curtas | Cartão de teste e instrumento de validação | [plano da aula](./bloco-04-validar-e-prototipar/aula-14-validacao-de-hipoteses/README.md) |
+| 15 | 4 · Validar e prototipar | Resultados da validação e cartões de aprendizagem | Cartão de aprendizagem | [plano da aula](./bloco-04-validar-e-prototipar/aula-15-resultados-e-aprendizados/README.md) |
+| 16 | 4 · Validar e prototipar | Design thinking e MVP: concierge, mágico de Oz e fumaça | Planejamento do MVP | [plano da aula](./bloco-04-validar-e-prototipar/aula-16-design-thinking-e-mvp/README.md) |
+| 17 | 4 · Validar e prototipar | Construindo o MVP | MVP da equipe | [plano da aula](./bloco-04-validar-e-prototipar/aula-17-construindo-o-mvp/README.md) |
 | 18 | 5 · Pitch e Demo Day | Apresentações de impacto, o que é pitch e como montar | Roteiro do pitch | em preparação |
 | 19 | 5 · Pitch e Demo Day | Treino de pitch | Pitch ensaiado | em preparação |
 | 20 | 5 · Pitch e Demo Day | Demo Day | Pitch no Demo Day | em preparação |
@@ -132,5 +132,5 @@ gestao-de-startups/
 
 ## Situação
 
-- **Prontos:** blocos 01, 02, 03 (aulas 01 a 13).
-- **Em preparação:** blocos 04, 05 (aulas 14 a 20).
+- **Prontos:** blocos 01, 02, 03, 04 (aulas 01 a 17).
+- **Em preparação:** blocos 05 (aulas 18 a 20).

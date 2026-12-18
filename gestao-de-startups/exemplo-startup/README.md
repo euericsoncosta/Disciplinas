@@ -24,6 +24,10 @@ Antes de preencher a sua folha, abra a mesma folha da «Retalho Bom». Cada peç
 | 10 | [Feedback entre equipes (a «Retalho Bom» como plateia de equipes inventadas; a folha serve também às aulas 13 e 20)](./10-feedback-entre-equipes.html) |
 | 11 | [Modelo de negócios (a mesma folha serve às aulas 11, 12 e 13; aqui já revisada)](./11-modelo-de-negocios.html) |
 | 12 | [Preço, custo e ponto de equilíbrio (tarefa entre as aulas 12 e 13)](./12-preco-custo-equilibrio.html) |
+| 14 | [Cartão de teste](./14a-cartao-de-teste.html), [Roteiro de aplicação](./14b-roteiro-de-aplicacao.html) e [Registro das respostas (resultados FICTÍCIOS)](./14c-registro-das-respostas.html) |
+| 15 | [Cartão de aprendizagem (o resultado contraria a suposição e a equipe muda a proposta de valor)](./15-cartao-de-aprendizagem.html) |
+| 16 | [Planejamento do MVP](./16-planejamento-do-mvp.html) |
+| 17 | [MVP da equipe (teste fictício)](./17-mvp-da-equipe.html) |
 
 As aulas seguintes vão acrescentando as peças que faltam (validação, MVP e pitch).
 
