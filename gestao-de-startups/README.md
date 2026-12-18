@@ -18,16 +18,16 @@ Disciplina do **2º ano do curso técnico em Informática**: **20 aulas de 50 mi
 | 01 | 1 · Inovar e empreender | Apresentação, criatividade e inovação, ecossistema de inovação no Ceará | Folha de criatividade e inovação | [plano da aula](./bloco-01-inovar-e-empreender/aula-01-criatividade-e-inovacao/README.md) |
 | 02 | 1 · Inovar e empreender | Empreendedorismo: por que empreender, crise e empreendedorismo social; formação das equipes | Ficha da equipe | [plano da aula](./bloco-01-inovar-e-empreender/aula-02-empreender-e-equipes/README.md) |
 | 03 | 1 · Inovar e empreender | Geração de ideias: brainstorming, associação de ideias e card sorting; tema da equipe | Folha de ideias e tema da equipe | [plano da aula](./bloco-01-inovar-e-empreender/aula-03-geracao-de-ideias/README.md) |
-| 04 | 2 · Problema e mercado | Necessidade, desejo e demanda; dores do consumidor; matriz necessidade x importância | Matriz necessidade x importância | em preparação |
-| 05 | 2 · Problema e mercado | Das dores à ideia de negócio; o problema que a equipe vai resolver | Declaração do problema | em preparação |
-| 06 | 2 · Problema e mercado | Análise de macroambiente e da concorrência | Quadro de macroambiente e de concorrentes | em preparação |
-| 07 | 2 · Problema e mercado | Análise SWOT, matriz CSD e insights | SWOT e matriz CSD | em preparação |
-| 08 | 2 · Problema e mercado | Público-alvo e persona | Persona | em preparação |
-| 09 | 3 · Valor e modelo de negócio | Proposta de valor e canvas da proposta de valor | Canvas da proposta de valor | em preparação |
+| 04 | 2 · Problema e mercado | Necessidade, desejo e demanda; dores do consumidor; matriz necessidade x importância | Matriz necessidade x importância | [plano da aula](./bloco-02-problema-e-mercado/aula-04-necessidade-desejo-demanda/README.md) |
+| 05 | 2 · Problema e mercado | Das dores à ideia de negócio; o problema que a equipe vai resolver | Declaração do problema | [plano da aula](./bloco-02-problema-e-mercado/aula-05-das-dores-ao-problema/README.md) |
+| 06 | 2 · Problema e mercado | Análise de macroambiente e da concorrência | Quadro de macroambiente e de concorrentes | [plano da aula](./bloco-02-problema-e-mercado/aula-06-macroambiente-e-concorrencia/README.md) |
+| 07 | 2 · Problema e mercado | Análise SWOT, matriz CSD e geração de insights | SWOT, matriz CSD e insights | [plano da aula](./bloco-02-problema-e-mercado/aula-07-swot-csd-insights/README.md) |
+| 08 | 2 · Problema e mercado | Público-alvo e persona | Persona | [plano da aula](./bloco-02-problema-e-mercado/aula-08-publico-alvo-e-persona/README.md) |
+| 09 | 3 · Valor e modelo de negócio | Proposta de valor e o canvas da proposta de valor | Canvas da proposta de valor | em preparação |
 | 10 | 3 · Valor e modelo de negócio | Apresentação das propostas de valor, com avaliação pela turma | Proposta de valor apresentada | em preparação |
-| 11 | 3 · Valor e modelo de negócio | Modelagem de negócios e o quadro do modelo de negócios | Rascunho do modelo de negócios | em preparação |
-| 12 | 3 · Valor e modelo de negócio | Preenchimento do modelo de negócios, com preço, custo e ponto de equilíbrio | Modelo de negócios e folha de preço e custo | em preparação |
-| 13 | 3 · Valor e modelo de negócio | Revisão e apresentação do modelo de negócios | Modelo de negócios revisado | em preparação |
+| 11 | 3 · Valor e modelo de negócio | Modelagem de negócios e o Business Model Canvas (BMC) | Rascunho do modelo de negócios (blocos 1 a 4) | em preparação |
+| 12 | 3 · Valor e modelo de negócio | Preenchimento do modelo de negócios (BMC) | Modelo de negócios preenchido | em preparação |
+| 13 | 3 · Valor e modelo de negócio | Revisão e apresentação do modelo de negócios (BMC) | Modelo de negócios revisado e folha de preço e custo | em preparação |
 | 14 | 4 · Validar e prototipar | Validação de hipóteses: cartões de teste, questionário ou conversas curtas | Cartão de teste e instrumento de validação | em preparação |
 | 15 | 4 · Validar e prototipar | Resultados da validação e cartões de aprendizagem | Cartão de aprendizagem | em preparação |
 | 16 | 4 · Validar e prototipar | Design thinking e MVP: concierge, mágico de Oz e fumaça | Planejamento do MVP | em preparação |
@@ -36,27 +36,72 @@ Disciplina do **2º ano do curso técnico em Informática**: **20 aulas de 50 mi
 | 19 | 5 · Pitch e Demo Day | Treino de pitch | Pitch ensaiado | em preparação |
 | 20 | 5 · Pitch e Demo Day | Demo Day | Pitch no Demo Day | em preparação |
 
-## Correspondência com a ementa oficial (por tema)
+## Correspondência com a ementa oficial, linha a linha
 
-| Tema da ementa | Módulo | Aulas |
-|---|---|---|
-| Criatividade e inovação | 1 | 01, 03 |
-| Empreendedorismo | 1 | 02 |
-| Ideação | 1 | 03, 05 |
-| Dores do cliente | 1 | 04, 05 |
-| Análise de ambiente | 1 | 06, 07 |
-| Personas | 1 | 08 |
-| Proposta de valor | 2 | 09, 10 |
-| Modelo de negócios (com preço, custo e ponto de equilíbrio) | 2 | 11, 12, 13 |
-| Validação | 2 | 14, 15 |
-| Design thinking e MVP | 2 | 16, 17 |
-| Pitch e Demo Day | 2 | 18, 19, 20 |
+Cada item do texto oficial das duas ementas está na tabela abaixo, com a aula que o cobre. A coluna **Cobertura** diz a verdade sobre o tempo: **plena** (a aula trata o item com tempo próprio), **reduzida** (entra, mas com menos tempo que o item pede) e **absorvida** (não há aula própria: o conteúdo vem dentro de outras aulas). São 56 itens: 39 com cobertura plena, 12 reduzida e 5 absorvida. O núcleo de revisão do módulo 2 aparece como **absorvido pelas aulas 04 a 08**.
 
-A correspondência acima é **por tema**. A tabela linha a linha, com cada tópico do texto oficial da ementa, ainda não existe, porque o texto oficial ainda não foi enviado (conferir).
+| Módulo | Tema da ementa | Item da ementa | Aula(s) | Cobertura | Observação |
+|---:|---|---|---|---|---|
+| 1 | Criatividade e inovação | Introdução à disciplina | 01 | plena | abertura da aula 01 |
+| 1 | Criatividade e inovação | O que é criatividade | 01 | plena |  |
+| 1 | Criatividade e inovação | Estimulando a criatividade no dia a dia | 01 | reduzida | só o exercício dos vinte usos; sem aula própria |
+| 1 | Criatividade e inovação | O que é inovação | 01 | plena |  |
+| 1 | Criatividade e inovação | Exercitando a inovação | 01 | plena | parte B da folha |
+| 1 | Criatividade e inovação | Ecossistemas de inovação no Ceará | 01 | reduzida | cerca de 7 minutos, só com os atores que têm fonte |
+| 1 | Empreendedorismo | O que é empreendedorismo | 02 | plena |  |
+| 1 | Empreendedorismo | Por que empreender | 02 | plena |  |
+| 1 | Empreendedorismo | Empreendedorismo e crise econômica | 02 | reduzida | poucos minutos de exposição, sem estudo de caso real |
+| 1 | Empreendedorismo | Empreendedorismo social | 02 | reduzida | poucos minutos de exposição e o caso fictício |
+| 1 | Geração de ideias | De onde surgem as ideias | 03 | plena |  |
+| 1 | Geração de ideias | Destravando a criatividade | 03 | reduzida | por meio das três técnicas da aula |
+| 1 | Geração de ideias | Técnicas criativas | 03 | reduzida | três técnicas: brainstorming, associação de ideias e card sorting |
+| 1 | Análise de problemas, necessidades e dores | Necessidade, desejos e demanda | 04 | plena |  |
+| 1 | Análise de problemas, necessidades e dores | Identificando dores do consumidor | 04 | plena |  |
+| 1 | Análise de problemas, necessidades e dores | Matriz necessidade versus importância | 04 | plena |  |
+| 1 | Análise de problemas, necessidades e dores | Transformando dores em ideias de negócio | 05 | plena | a equipe fecha o problema |
+| 1 | Análise de ambiente | Análise de macroambiente | 06 | reduzida | cinco fatores, sem dados numéricos; o aprofundamento vira tarefa |
+| 1 | Análise de ambiente | Análise da concorrência | 06 | reduzida | quatro concorrentes por equipe; o aprofundamento vira tarefa |
+| 1 | Análise de ambiente | Análise SWOT | 07 | reduzida | sem priorização formal dos itens |
+| 1 | Análise de ambiente | Matriz CSD | 07 | reduzida | marca-se a suposição mais arriscada; sem classificação de risco |
+| 1 | Análise de ambiente | Gerando insights (ambiental, concorrência, SWOT e CSD) | 07 | reduzida | três insights em frase pronta |
+| 1 | Construção de personas | Conhecendo o público-alvo | 08 | plena |  |
+| 1 | Construção de personas | O que é persona | 08 | plena |  |
+| 1 | Construção de personas | Construindo a persona do seu negócio | 08 | plena | separando o que se observou do que se supõe |
+| 1 | Construção de personas | Revisão e contextualização de todos os conceitos e ferramentas vistos | 08 | reduzida | cinco minutos, com a lista de conferência do portfólio |
+| 2 | Revisão | Plano de curso e apresentação | 01 | absorvida | a aula 01 apresenta o plano da disciplina |
+| 2 | Revisão | Organização das equipes e definição dos temas | 02 e 03 | absorvida | equipes na aula 02, tema na aula 03 |
+| 2 | Revisão | Revisão de necessidade, desejos, demanda e dores | 04 a 08 | absorvida | o conteúdo é dado logo antes: não há revisão separada |
+| 2 | Revisão | Revisão de análise de ambiente e SWOT | 04 a 08 | absorvida | idem |
+| 2 | Revisão | Revisão de persona | 04 a 08 | absorvida | idem |
+| 2 | Proposta de valor | O que é proposta de valor | 09 | plena |  |
+| 2 | Proposta de valor | Como identificar a proposta de valor | 09 | plena |  |
+| 2 | Proposta de valor | Canvas da proposta de valor | 09 | plena | folha de desenho próprio |
+| 2 | Proposta de valor | Apresentação das propostas de valor e avaliação pela turma | 10 | plena | quadro de tempo por número de equipes |
+| 2 | Modelo de negócios | O que é modelagem de negócios | 11 | plena |  |
+| 2 | Modelo de negócios | Modelos de canvas e o Business Model Canvas | 11 | plena |  |
+| 2 | Modelo de negócios | Business Model Canvas (BMC) | 12 | plena | inclui a tarefa de preço e custo entre as aulas 12 e 13 |
+| 2 | Modelo de negócios | Revisão e correção do BMC | 13 | plena |  |
+| 2 | Modelo de negócios | Apresentação do BMC | 13 | plena | quadro de tempo por número de equipes |
+| 2 | Validação | O que é validação | 14 | plena |  |
+| 2 | Validação | Preenchimento dos cartões de teste | 14 | plena |  |
+| 2 | Validação | Criação dos questionários de validação | 14 | plena |  |
+| 2 | Validação | Aplicação dos questionários | 14 e 15 | plena | a aplicação é a tarefa entre as duas aulas |
+| 2 | Validação | Preenchimento dos cartões de aprendizagem | 15 | plena |  |
+| 2 | Design thinking e MVP | O que é design thinking | 16 | plena |  |
+| 2 | Design thinking e MVP | O que é MVP | 16 | plena |  |
+| 2 | Design thinking e MVP | Tipos de MVP (concierge, mágico de Oz e fumaça) | 16 | plena |  |
+| 2 | Design thinking e MVP | Construindo o MVP do negócio | 17 | plena |  |
+| 2 | Apresentações de impacto | Apresentações de impacto | 18 | plena |  |
+| 2 | Apresentações de impacto | O que é pitch | 18 | plena |  |
+| 2 | Apresentações de impacto | Montando o seu pitch | 18 | plena |  |
+| 2 | Apresentações de impacto | Pitch training | 19 | plena |  |
+| 2 | Demo Day de ideias | O que é o Demo Day | 18 | plena |  |
+| 2 | Demo Day de ideias | Montando o Demo Day | 19 | plena |  |
+| 2 | Demo Day de ideias | Demo Day | 20 | plena | quadro de tempo para 4 a 10 equipes |
 
 ## Equipes e portfólio
 
-- Equipes de **4 ou 5 alunos**, formadas na aula 02, com papéis simples (Coordenação, Relatoria, Pesquisa, Voz da equipe e Clientes).
+- Equipes de **4 ou 5 alunos**, formadas na aula 02 por escolha livre, com ajuste do professor, e com papéis simples (Coordenação, Relatoria, Pesquisa, Voz da equipe e Clientes). **Os papéis giram a cada bloco**: a troca acontece na primeira aula de cada bloco (aulas 04, 09, 14 e 18), e a ficha da equipe registra quem ocupou cada papel em cada bloco.
 - Cada equipe mantém um **portfólio**: a capa e o índice, mais as folhas de cada aula. A **Relatoria** registra **quem fez o quê** (só iniciais). Veja a pasta [`portfolio/`](./portfolio/README.md).
 - Um exemplo completo e inventado, a **«Retalho Bom»**, mostra como cada peça fica preenchida. Veja [`exemplo-startup/`](./exemplo-startup/README.md).
 
@@ -76,6 +121,7 @@ gestao-de-startups/
 ├── _modelo/            visual das folhas (folha.css) e dos slides
 ├── fontes/FONTES.md    fontes dos fatos reais
 ├── portfolio/          capa, índice, ficha da equipe e registro de contribuição
+├── folhas/             as folhas de cada aula, em branco
 ├── exemplo-startup/    a «Retalho Bom», inventada, com as peças preenchidas
 ├── bloco-01-inovar-e-empreender/        aulas 01 a 03 e slides
 ├── bloco-02-problema-e-mercado/         aulas 04 a 08
@@ -84,9 +130,7 @@ gestao-de-startups/
 └── bloco-05-pitch-e-demo-day/           aulas 18 a 20
 ```
 
-As folhas de cada aula ficam em [`folhas/`](./folhas/folha-01-criatividade-e-inovacao.html) conforme os blocos forem entregues.
-
 ## Situação
 
-- **Bloco 01 (aulas 01 a 03):** pronto.
-- **Blocos 02 a 05 (aulas 04 a 20):** em preparação.
+- **Prontos:** blocos 01, 02 (aulas 01 a 08).
+- **Em preparação:** blocos 03, 04, 05 (aulas 09 a 20).

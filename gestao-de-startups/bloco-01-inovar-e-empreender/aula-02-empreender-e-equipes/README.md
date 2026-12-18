@@ -33,9 +33,9 @@
 ## Atividade da equipe
 
 1. **Caso (5 min):** leiam o caso da «Retalho Bom» (startup inventada) e respondam em voz alta: qual é o problema? quem ganha? é empreendedorismo social?
-2. **Equipes (17 min):** formem equipes de 4 ou 5. Forma de formar: o professor decide entre escolha livre com ajuste ou sorteio (veja as notas do professor). Cada equipe escolhe um nome provisório.
-3. **Papéis:** Coordenação, Relatoria, Pesquisa, Voz da equipe e Clientes. Equipe de 4 junta Relatoria e Pesquisa.
-4. **Ficha (7 min):** preencham a ficha da equipe, os combinados e como vão decidir quando discordarem. Leiam em voz alta o quadro de **dados pessoais**.
+2. **Equipes (17 min):** formem equipes de 4 ou 5 por **escolha livre**; o professor ajusta se uma equipe ficar desequilibrada ou se sobrar aluno sem equipe. Cada equipe escolhe um nome provisório.
+3. **Papéis:** Coordenação, Relatoria, Pesquisa, Voz da equipe e Clientes. Equipe de 4 junta Relatoria e Pesquisa. **Os papéis giram a cada bloco**: a troca é na primeira aula de cada bloco (aulas 04, 09, 14 e 18), e a ficha registra quem ocupou cada papel em cada bloco.
+4. **Ficha (7 min):** preencham a ficha da equipe (papéis do bloco 1), os combinados e como vão decidir quando discordarem. Leiam em voz alta o quadro de **dados pessoais**.
 
 ## Fechamento
 

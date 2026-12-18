@@ -7,7 +7,7 @@ O portfólio é a **pasta da equipe** com todas as peças da disciplina, na orde
 | Peça | Folha | Quando |
 |---|---|---|
 | Capa e índice | [`capa-e-indice.html`](./capa-e-indice.html) | aula 02, atualizada a cada aula |
-| Ficha da equipe | [`ficha-da-equipe.html`](./ficha-da-equipe.html) | aula 02 |
+| Ficha da equipe | [`ficha-da-equipe.html`](./ficha-da-equipe.html) | aula 02, com o rodízio de papéis atualizado a cada bloco |
 | Registro de contribuição | [`registro-de-contribuicao.html`](./registro-de-contribuicao.html) | aula 02 em diante, preenchido pela Relatoria |
 | Peças de cada aula | pasta [`../folhas/`](../folhas/folha-01-criatividade-e-inovacao.html) | uma por aula |
 
