@@ -28,6 +28,9 @@ Antes de preencher a sua folha, abra a mesma folha da «Retalho Bom». Cada peç
 | 15 | [Cartão de aprendizagem (o resultado contraria a suposição e a equipe muda a proposta de valor)](./15-cartao-de-aprendizagem.html) |
 | 16 | [Planejamento do MVP](./16-planejamento-do-mvp.html) |
 | 17 | [MVP da equipe (teste fictício)](./17-mvp-da-equipe.html) |
+| 18 | [Roteiro do pitch](./18-roteiro-do-pitch.html) |
+| 19 | [Ficha de treino de pitch (a equipe da horta ouvindo a «Retalho Bom»)](./19-ficha-de-treino-de-pitch.html) |
+| 20 | [Preparação do Demo Day (papéis e portfólio)](./20-preparacao-do-demo-day.html) |
 
 As aulas seguintes vão acrescentando as peças que faltam (validação, MVP e pitch).
 

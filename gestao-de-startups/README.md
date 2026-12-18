@@ -32,9 +32,9 @@ Disciplina do **2º ano do curso técnico em Informática**: **20 aulas de 50 mi
 | 15 | 4 · Validar e prototipar | Resultados da validação e cartões de aprendizagem | Cartão de aprendizagem | [plano da aula](./bloco-04-validar-e-prototipar/aula-15-resultados-e-aprendizados/README.md) |
 | 16 | 4 · Validar e prototipar | Design thinking e MVP: concierge, mágico de Oz e fumaça | Planejamento do MVP | [plano da aula](./bloco-04-validar-e-prototipar/aula-16-design-thinking-e-mvp/README.md) |
 | 17 | 4 · Validar e prototipar | Construindo o MVP | MVP da equipe | [plano da aula](./bloco-04-validar-e-prototipar/aula-17-construindo-o-mvp/README.md) |
-| 18 | 5 · Pitch e Demo Day | Apresentações de impacto, o que é pitch e como montar | Roteiro do pitch | em preparação |
-| 19 | 5 · Pitch e Demo Day | Treino de pitch | Pitch ensaiado | em preparação |
-| 20 | 5 · Pitch e Demo Day | Demo Day | Pitch no Demo Day | em preparação |
+| 18 | 5 · Pitch e Demo Day | Apresentações de impacto, o que é pitch e como montar | Roteiro do pitch | [plano da aula](./bloco-05-pitch-e-demo-day/aula-18-o-que-e-pitch/README.md) |
+| 19 | 5 · Pitch e Demo Day | Treino de pitch | Pitch ensaiado | [plano da aula](./bloco-05-pitch-e-demo-day/aula-19-treino-de-pitch/README.md) |
+| 20 | 5 · Pitch e Demo Day | Demo Day | Pitch no Demo Day | [plano da aula](./bloco-05-pitch-e-demo-day/aula-20-demo-day/README.md) |
 
 ## Correspondência com a ementa oficial, linha a linha
 
@@ -132,5 +132,4 @@ gestao-de-startups/
 
 ## Situação
 
-- **Prontos:** blocos 01, 02, 03, 04 (aulas 01 a 17).
-- **Em preparação:** blocos 05 (aulas 18 a 20).
+- **Prontos:** blocos 01, 02, 03, 04, 05 (aulas 01 a 20).
