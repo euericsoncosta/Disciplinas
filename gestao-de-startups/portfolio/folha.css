@@ -231,6 +231,16 @@ h2 .tempo {
   font-weight: bold;
 }
 
+/* título de coluna (canvas da proposta de valor) */
+.grade .titulo-coluna {
+  margin: 0;
+  padding: 1mm 2mm;
+  background: #111111;
+  color: #ffffff;
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
 /* lista numerada de escrever (uma ideia por linha) */
 .lista-escrita {
   display: grid;

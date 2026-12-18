@@ -20,6 +20,10 @@ Antes de preencher a sua folha, abra a mesma folha da «Retalho Bom». Cada peç
 | 06 | [Macroambiente](./06a-macroambiente.html) e [Concorrentes](./06b-concorrentes.html) |
 | 07 | [Análise SWOT](./07a-swot.html) e [Matriz CSD e insights](./07b-csd-e-insights.html) |
 | 08 | [Persona](./08-persona.html) |
+| 09 | [Canvas da proposta de valor](./09-canvas-da-proposta-de-valor.html) |
+| 10 | [Feedback entre equipes (a «Retalho Bom» como plateia de equipes inventadas; a folha serve também às aulas 13 e 20)](./10-feedback-entre-equipes.html) |
+| 11 | [Modelo de negócios (a mesma folha serve às aulas 11, 12 e 13; aqui já revisada)](./11-modelo-de-negocios.html) |
+| 12 | [Preço, custo e ponto de equilíbrio (tarefa entre as aulas 12 e 13)](./12-preco-custo-equilibrio.html) |
 
 As aulas seguintes vão acrescentando as peças que faltam (validação, MVP e pitch).
 

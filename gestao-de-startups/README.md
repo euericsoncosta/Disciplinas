@@ -23,11 +23,11 @@ Disciplina do **2º ano do curso técnico em Informática**: **20 aulas de 50 mi
 | 06 | 2 · Problema e mercado | Análise de macroambiente e da concorrência | Quadro de macroambiente e de concorrentes | [plano da aula](./bloco-02-problema-e-mercado/aula-06-macroambiente-e-concorrencia/README.md) |
 | 07 | 2 · Problema e mercado | Análise SWOT, matriz CSD e geração de insights | SWOT, matriz CSD e insights | [plano da aula](./bloco-02-problema-e-mercado/aula-07-swot-csd-insights/README.md) |
 | 08 | 2 · Problema e mercado | Público-alvo e persona | Persona | [plano da aula](./bloco-02-problema-e-mercado/aula-08-publico-alvo-e-persona/README.md) |
-| 09 | 3 · Valor e modelo de negócio | Proposta de valor e o canvas da proposta de valor | Canvas da proposta de valor | em preparação |
-| 10 | 3 · Valor e modelo de negócio | Apresentação das propostas de valor, com avaliação pela turma | Proposta de valor apresentada | em preparação |
-| 11 | 3 · Valor e modelo de negócio | Modelagem de negócios e o Business Model Canvas (BMC) | Rascunho do modelo de negócios (blocos 1 a 4) | em preparação |
-| 12 | 3 · Valor e modelo de negócio | Preenchimento do modelo de negócios (BMC) | Modelo de negócios preenchido | em preparação |
-| 13 | 3 · Valor e modelo de negócio | Revisão e apresentação do modelo de negócios (BMC) | Modelo de negócios revisado e folha de preço e custo | em preparação |
+| 09 | 3 · Valor e modelo de negócio | Proposta de valor e o canvas da proposta de valor | Canvas da proposta de valor | [plano da aula](./bloco-03-valor-e-modelo/aula-09-proposta-de-valor/README.md) |
+| 10 | 3 · Valor e modelo de negócio | Apresentação das propostas de valor, com avaliação pela turma | Proposta de valor apresentada | [plano da aula](./bloco-03-valor-e-modelo/aula-10-apresentando-propostas-valor/README.md) |
+| 11 | 3 · Valor e modelo de negócio | Modelagem de negócios e o Business Model Canvas (BMC) | Rascunho do modelo de negócios (blocos 1 a 4) | [plano da aula](./bloco-03-valor-e-modelo/aula-11-modelo-de-negocios/README.md) |
+| 12 | 3 · Valor e modelo de negócio | Preenchimento do modelo de negócios (BMC) | Modelo de negócios preenchido | [plano da aula](./bloco-03-valor-e-modelo/aula-12-preenchendo-o-modelo/README.md) |
+| 13 | 3 · Valor e modelo de negócio | Revisão e apresentação do modelo de negócios (BMC) | Modelo de negócios revisado e folha de preço e custo | [plano da aula](./bloco-03-valor-e-modelo/aula-13-revisando-o-modelo/README.md) |
 | 14 | 4 · Validar e prototipar | Validação de hipóteses: cartões de teste, questionário ou conversas curtas | Cartão de teste e instrumento de validação | em preparação |
 | 15 | 4 · Validar e prototipar | Resultados da validação e cartões de aprendizagem | Cartão de aprendizagem | em preparação |
 | 16 | 4 · Validar e prototipar | Design thinking e MVP: concierge, mágico de Oz e fumaça | Planejamento do MVP | em preparação |
@@ -132,5 +132,5 @@ gestao-de-startups/
 
 ## Situação
 
-- **Prontos:** blocos 01, 02 (aulas 01 a 08).
-- **Em preparação:** blocos 03, 04, 05 (aulas 09 a 20).
+- **Prontos:** blocos 01, 02, 03 (aulas 01 a 13).
+- **Em preparação:** blocos 04, 05 (aulas 14 a 20).
