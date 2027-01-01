@@ -8,7 +8,7 @@ Conhecer as partes de um formulário e ler, com JavaScript, o que a pessoa digit
 
 ## Conceito
 
-O formulário já vem **pronto** no `index.html`: você **não escreve HTML** da aula 01 em diante. Na aula de preparação 00.2 você montou um formulário igual a este; agora o JavaScript passa a **ler** os campos pelo `id`. Os trechos abaixo são só para leitura, para entender o que cada parte faz.
+Na aula 00.2 você montou um formulário parecido com este. Aqui você **não escreve HTML**: o JavaScript passa a **ler** os campos pelo `id`. Os trechos abaixo são só para leitura, para entender o que cada parte faz.
 
 ### Antes e agora: `prompt` e formulário
 

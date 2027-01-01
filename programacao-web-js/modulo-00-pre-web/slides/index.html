@@ -48,7 +48,7 @@
         <div class="caixa"><h3>Elemento</h3>tudo junto: abertura, conteúdo e fechamento</div>
         <div class="caixa"><h3>Atributo</h3>informação extra na abertura: <code>nome="valor"</code></div>
       </div>
-      <p class="suave">As aspas do valor são obrigatórias.</p>
+      <p class="suave">Use sempre aspas no valor.</p>
     </div>
   </section>
 
@@ -234,7 +234,7 @@
     <div class="slide-corpo">
       <pre data-aula="00" data-lingua="html"><code>&lt;form method="get" autocomplete="off"&gt;
   &lt;fieldset&gt;
-    &lt;legend&gt;Seus dados&lt;/legend&gt;
+    &lt;legend&gt;Dados do jogador&lt;/legend&gt;
     ...campos...
   &lt;/fieldset&gt;
 &lt;/form&gt;</code></pre>
@@ -252,8 +252,8 @@
       <h2><code>label</code> e <code>input</code></h2>
     </header>
     <div class="slide-corpo">
-      <pre data-aula="00" data-lingua="html"><code>&lt;label for="nome"&gt;Nome&lt;/label&gt;
-&lt;input type="text" id="nome" name="nome"&gt;</code></pre>
+      <pre data-aula="00" data-lingua="html"><code>&lt;label for="apelido"&gt;Apelido&lt;/label&gt;
+&lt;input type="text" id="apelido" name="apelido"&gt;</code></pre>
       <table class="tabela">
         <tr><th>Atributo</th><th>O que é</th></tr>
         <tr><td><code>id</code></td><td>nome <strong>único</strong> do campo na página</td></tr>
@@ -273,12 +273,12 @@
     <div class="slide-corpo">
       <table class="tabela">
         <tr><th><code>type</code></th><th>Para quê</th><th>Quando usar</th></tr>
-        <tr><td><code>text</code></td><td>texto curto</td><td>nome, cidade</td></tr>
+        <tr><td><code>text</code></td><td>texto curto</td><td>apelido, cidade</td></tr>
         <tr><td><code>email</code></td><td>confere o <code>@</code></td><td>e-mail</td></tr>
-        <tr><td><code>number</code></td><td>só número (<code>min</code> e <code>max</code>)</td><td>idade, quantidade</td></tr>
-        <tr><td><code>date</code></td><td>calendário</td><td>data da visita</td></tr>
-        <tr><td><code>radio</code></td><td>escolher <strong>uma</strong> opção</td><td>turno</td></tr>
-        <tr><td><code>checkbox</code></td><td>marcar <strong>várias</strong></td><td>áreas de interesse</td></tr>
+        <tr><td><code>number</code></td><td>só número (<code>min</code> e <code>max</code>)</td><td>pontos, rodada</td></tr>
+        <tr><td><code>date</code></td><td>calendário</td><td>data do torneio</td></tr>
+        <tr><td><code>radio</code></td><td>escolher <strong>uma</strong> opção</td><td>nível de jogo</td></tr>
+        <tr><td><code>checkbox</code></td><td>marcar <strong>várias</strong></td><td>o que leva para o clube</td></tr>
       </table>
     </div>
   </section>
@@ -291,17 +291,17 @@
     <div class="slide-corpo">
       <div class="colunas">
   <div>
-      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;input type="radio" id="manha"
-  name="turno" value="manha"&gt;
-&lt;label for="manha"&gt;Manhã&lt;/label&gt;
-&lt;input type="radio" id="tarde"
-  name="turno" value="tarde"&gt;</code></pre>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;input type="radio" id="iniciante"
+  name="nivel" value="iniciante"&gt;
+&lt;label for="iniciante"&gt;Iniciante&lt;/label&gt;
+&lt;input type="radio" id="avancado"
+  name="nivel" value="avancado"&gt;</code></pre>
   </div>
   <div>
       <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;input type="checkbox"
-  id="robotica" name="area"
-  value="robotica"&gt;
-&lt;label for="robotica"&gt;Robótica&lt;/label&gt;</code></pre>
+  id="tabuleiro" name="leva"
+  value="tabuleiro"&gt;
+&lt;label for="tabuleiro"&gt;Tabuleiro&lt;/label&gt;</code></pre>
   </div>
       </div>
       <ul>
@@ -317,12 +317,12 @@
       <h2><code>select</code>, <code>textarea</code> e <code>button</code></h2>
     </header>
     <div class="slide-corpo">
-      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;select id="serie" name="serie"&gt;
-  &lt;option value="1"&gt;1º ano&lt;/option&gt;
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;select id="dia" name="dia"&gt;
+  &lt;option value="quarta"&gt;Quarta&lt;/option&gt;
 &lt;/select&gt;
-&lt;textarea id="obs" name="obs"&gt;&lt;/textarea&gt;
-&lt;button type="submit"&gt;Enviar&lt;/button&gt;
-&lt;button type="reset"&gt;Limpar&lt;/button&gt;</code></pre>
+&lt;textarea id="motivo" name="motivo"&gt;&lt;/textarea&gt;
+&lt;button type="submit"&gt;Entrar no clube&lt;/button&gt;
+&lt;button type="reset"&gt;Apagar tudo&lt;/button&gt;</code></pre>
       <ul>
         <li><code>select</code>: vai no envio o <code>value</code> da <code>option</code>, não o texto.</li>
         <li><code>textarea</code>: texto de várias linhas.</li>
@@ -339,7 +339,7 @@
     </header>
     <div class="slide-corpo">
       <p>Com <code>get</code>, os dados vão <strong>no endereço</strong>, no formato <code>name=valor</code>:</p>
-      <pre data-aula="00" data-lingua="html"><code>index.html?nome=Ana+Souza&amp;email=ana%40exemplo.com&amp;turno=manha</code></pre>
+      <pre data-aula="00" data-lingua="html"><code>index.html?apelido=Rei+Branco&amp;nivel=iniciante&amp;dia=quarta</code></pre>
       <ul>
         <li>Endereço fica no histórico, pode ser copiado e aparece na tela.</li>
         <li>Por isso <strong>senha nunca é enviada por <code>get</code></strong>.</li>
@@ -357,8 +357,8 @@
       <div class="pasta">modulo-00-pre-web/aula-00-2-formularios</div>
       <ol>
         <li>Abra o <code>index.html</code>: a página da 00.1 já está pronta. Vá até o fim.</li>
-        <li>Etapas 1 a 6 e o botão de enviar são o essencial: nome, e-mail e idade, data, turno, áreas e série.</li>
-        <li>Extras: observações, botão de limpar, <code>required</code> e <code>placeholder</code>.</li>
+        <li>Etapas 1 a 6 e o botão de enviar são o essencial (com <code>required</code> no nome, no e-mail e no turno).</li>
+        <li>Extras: observações, botão de limpar e <code>placeholder</code>.</li>
         <li>Use só dados fictícios (e-mail com <code>@exemplo.com</code>).</li>
       </ol>
     </div>
@@ -371,12 +371,13 @@
     </header>
     <div class="slide-corpo">
       <table class="tabela">
-        <tr><th>Faça</th><th>Observe</th></tr>
-        <tr><td>Clique no texto de um <code>label</code>, com e sem o <code>for</code></td><td>com o <code>for</code>, o campo é focado ou marcado</td></tr>
-        <tr><td>Use <code>name</code> diferente nos dois rádios</td><td>dá para marcar os dois</td></tr>
-        <tr><td>Envie com campo obrigatório vazio e com e-mail sem <code>@</code></td><td>o Firefox recusa e explica</td></tr>
-        <tr><td>Envie com <code>method="get"</code></td><td>olhe o endereço: <code>name=valor</code></td></tr>
-        <tr><td>Tire o <code>name</code> de um campo e envie</td><td>o campo some do endereço</td></tr>
+        <tr><th>Faça</th><th>Observe</th><th></th></tr>
+        <tr><td>Use <code>name</code> diferente nos dois rádios</td><td>dá para marcar os dois</td><td class="sim">essencial</td></tr>
+        <tr><td>Envie com campo obrigatório vazio</td><td>o Firefox recusa e explica</td><td class="sim">essencial</td></tr>
+        <tr><td>Envie com <code>method="get"</code></td><td>olhe o endereço: <code>name=valor</code></td><td class="sim">essencial</td></tr>
+        <tr><td>Clique no texto de um <code>label</code>, com e sem o <code>for</code></td><td>com o <code>for</code>, o campo é focado ou marcado</td><td>extra</td></tr>
+        <tr><td>Envie com e-mail sem <code>@</code></td><td>o Firefox recusa</td><td>extra</td></tr>
+        <tr><td>Tire o <code>name</code> de um campo e envie</td><td>o campo some do endereço</td><td>extra</td></tr>
       </table>
       <p class="suave">Depois de cada experimento, <strong>desfaça</strong> a mudança.</p>
     </div>

@@ -1,4 +1,4 @@
-# Aula 00.1 · Revisão de HTML
+# Aula 00.1 – Revisão de HTML
 
 **Módulo 00 · Preparação (antes da aula 01)** · Tipo: prática guiada · 50 minutos
 
@@ -31,7 +31,7 @@ Montar uma página simples e explicar o que são **tag**, **atributo** e **aninh
 
 - **Tag**: a marca entre `< >`. Quase sempre vem em par: a de **abertura** (`<a>`) e a de **fechamento** (`</a>`).
 - **Elemento**: tudo junto, da abertura ao fechamento, com o conteúdo no meio.
-- **Atributo**: uma informação extra na tag de abertura, no formato `nome="valor"` (aqui, `href` e `class`). As aspas são obrigatórias.
+- **Atributo**: uma informação extra na tag de abertura, no formato `nome="valor"` (aqui, `href` e `class`). Use sempre aspas no valor.
 
 ### Aninhamento
 
@@ -98,8 +98,8 @@ Abra o `index.html` no VS Code. Ele já tem a estrutura da página, o `head` com
 
 1. **Títulos.** No `head`, o texto da aba com `title`: `Mostra Científica 2027`. Dentro do `header`, o título principal com `h1`.
 2. **Parágrafo de apresentação**, com `p`, dentro do `main`.
-3. **Lista de projetos**: um `h2` "Projetos" e uma lista `ul` com pelo menos 4 `li`. Crie os nomes dos projetos.
-4. **Imagem e link.** A imagem `mostra.svg` está na pasta: use `img` com `src` e um `alt` que descreva o cartaz. Depois, um link `a` para um site externo (por exemplo, `https://developer.mozilla.org/pt-BR/docs/Learn/HTML`), com um texto que diga aonde ele leva (nada de "clique aqui").
+3. **Lista de projetos**: uma `section` com `id="projetos"` (o extra usa esse destino), um `h2` "Projetos" e uma lista `ul` com pelo menos 4 `li`. Crie os nomes dos projetos.
+4. **Imagem e link.** A imagem `mostra.svg` está na pasta: use `img` com `src` e um `alt` que descreva o cartaz. Depois, um link `a` para um site externo (por exemplo, `https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Structuring_content`), com um texto que diga aonde ele leva (nada de "clique aqui").
 5. **Seção com `id` e link interno.** Crie uma `section` com `id="como-participar"`, um `h2` e um `p`. **Antes** dela, escreva um link interno `<a href="#como-participar">`.
 6. **Classes.** Aplique as classes que **já existem** no `style.css`, com o atributo `class` (tabela abaixo). Atualize com `F5` e compare: a página muda sem você escrever nenhum CSS.
 7. **Extra:** encontre e corrija **4 erros** no trecho mais abaixo.
@@ -133,7 +133,7 @@ Abra o `index.html` no VS Code. Ele já tem a estrutura da página, o `head` com
 | Clicar no link interno | A página rola até a seção "Como participar". |
 | Clicar no link externo | O Firefox abre a página do MDN. |
 | Trocar o nome do arquivo no `src` (por exemplo, `mostra2.svg`) e atualizar | A imagem some e aparece o texto do `alt`. Volte para `mostra.svg` depois. |
-| Tirar as aspas de um atributo e atualizar | Parte da página desaparece ou sai errada. Coloque as aspas de volta. |
+| Apagar só a aspa de fechamento de um atributo (por exemplo, em `class="destaque"`) e atualizar | Parte do conteúdo some da página: o navegador continua lendo o valor do atributo até achar a próxima aspa. Coloque a aspa de volta. |
 
 ## Extra: corrigir 4 erros
 
@@ -167,7 +167,7 @@ Pista: um erro é de tag **não fechada**, um é de **aninhamento**, um é de **
 | A imagem não aparece e surge o texto do `alt` | Nome do arquivo no `src` diferente do nome real (maiúsculas contam). |
 | O conteúdo aparece sem cores nem cartões | Faltou a classe, ou o nome dela está com erro de digitação. |
 | Acentos com símbolos estranhos | Falta `<meta charset="UTF-8">` no `head` ou o arquivo não foi salvo em UTF-8. |
-| Meu texto sumiu do `head` | Só o `title` aparece na aba; o resto do `head` não aparece na página. |
+| A página ficou toda em branco | O `title` ficou **sem fechamento** (falta o `</title>`): o navegador trata tudo o que vem depois como texto do título, e a aba fica com um título enorme. |
 
 ## Ligação com as próximas aulas
 

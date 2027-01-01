@@ -1,4 +1,4 @@
-# Aula 00.2 · Formulários
+# Aula 00.2 – Formulários
 
 **Módulo 00 · Preparação (antes da aula 01)** · Tipo: prática guiada · 50 minutos
 
@@ -70,14 +70,14 @@ Abra o `index.html` e vá até o fim da página. Os comentários numerados dizem
 | Etapa | O que montar | Prioridade |
 |---|---|---|
 | 0 | Abrir e fechar o `form`, com `method="get"` e `autocomplete="off"` | essencial |
-| 1 | **Nome**: `input` de texto, com `label` ligado pelo `for`, `id` e `name` | essencial |
-| 2 | **E-mail** (`type="email"`) e **idade** (`type="number"`, com `min` e `max`) | essencial |
+| 1 | **Nome**: `input` de texto, com `label` ligado pelo `for`, `id` e `name`, e `required` | essencial |
+| 2 | **E-mail** (`type="email"`, com `required`) e **idade** (`type="number"`, com `min` e `max`) | essencial |
 | 3 | **Data da visita** (`type="date"`) | essencial |
-| 4 | **Turno**: dois `radio` com o **mesmo `name`** e `value` diferentes, dentro de `fieldset` e `legend` | essencial |
+| 4 | **Turno**: dois `radio` com o **mesmo `name`** e `value` diferentes, dentro de `fieldset` e `legend`, com `required` no primeiro | essencial |
 | 5 | **Áreas de interesse**: três `checkbox` | essencial |
 | 6 | **Série**: `select` com `option` | essencial |
 | 7 | **Observações**: `textarea` | extra |
-| 8 | Botão **enviar** (essencial) e botão **limpar** (extra); `required` em nome e e-mail e `placeholder` | extra |
+| 8 | Botão **enviar** (essencial) e botão **limpar** (extra); `placeholder` em nome, e-mail e observações | extra |
 
 Dica: para cada campo, repita o mesmo trio: `label for="x"`, `input id="x"` e `name="x"`.
 
@@ -85,17 +85,17 @@ Dica: para cada campo, repita o mesmo trio: `label for="x"`, `input id="x"` e `n
 
 ## Experimentos
 
-Faça durante a prática, um de cada vez, e **desfaça** o que mudou depois.
+Faça durante a prática, um de cada vez, e **desfaça** o que mudou depois. Os experimentos **2, 3 e 4 são essenciais**; os demais são **extras** (faça se sobrar tempo).
 
-| # | O que fazer | O que deve acontecer | O que você aprende |
-|---|---|---|---|
-| 1 | Clique no texto de um `label` que tem o `for` | O cursor vai para o campo (no rádio e na caixa, a opção é marcada). | O `for` liga o texto ao campo pelo `id`. |
-| 1b | Tire o `for` de um `label` e clique no texto | Nada acontece no campo. | Sem `for`, o texto e o campo não estão ligados. |
-| 2 | Troque o `name` de um dos `radio` do turno por outro nome | Agora dá para marcar **os dois** turnos ao mesmo tempo. | O mesmo `name` é o que faz as opções serem um grupo. |
-| 3 | Clique em **Enviar** com nome ou e-mail obrigatório vazio | O Firefox mostra uma mensagem ("Preencha este campo") e **não envia**. | `required` impede o envio vazio. |
-| 3b | Digite `ana` (sem `@`) no e-mail e envie | O Firefox recusa e diz que falta o `@`. | `type="email"` confere o formato. |
-| 4 | Preencha tudo e envie com `method="get"` | O endereço, na barra do Firefox, passa a terminar com `?nome=...&email=...&turno=...`. | Com `get`, os dados vão **no endereço**, no formato `name=valor`. |
-| 5 | Tire o `name` de um campo, preencha e envie | Aquele campo **não aparece** no endereço. | Sem `name`, o campo não é enviado. |
+| # | Prioridade | O que fazer | O que deve acontecer | O que você aprende |
+|---|---|---|---|---|
+| 1 | extra | Clique no texto de um `label` que tem o `for` | O cursor vai para o campo (no rádio e na caixa, a opção é marcada). | O `for` liga o texto ao campo pelo `id`. |
+| 1b | extra | Tire o `for` de um `label` e clique no texto | Nada acontece no campo. | Sem `for`, o texto e o campo não estão ligados. |
+| 2 | **essencial** | Troque o `name` de um dos `radio` do turno por outro nome | Agora dá para marcar **os dois** turnos ao mesmo tempo. | O mesmo `name` é o que faz as opções serem um grupo. |
+| 3 | **essencial** | Clique em **Enviar** com nome ou e-mail obrigatório vazio | O Firefox mostra uma mensagem ("Preencha este campo") e **não envia**. | `required` impede o envio vazio. |
+| 3b | extra | Digite `ana` (sem `@`) no e-mail e envie | O Firefox recusa e diz que falta o `@`. | `type="email"` confere o formato. |
+| 4 | **essencial** | Preencha tudo e envie com `method="get"` | O endereço, na barra do Firefox, passa a terminar com `?nome=...&email=...&turno=...`. | Com `get`, os dados vão **no endereço**, no formato `name=valor`. |
+| 5 | extra | Tire o `name` de um campo, preencha e envie | Aquele campo **não aparece** no endereço. | Sem `name`, o campo não é enviado. |
 
 ### Por que senha nunca vai por `get`
 

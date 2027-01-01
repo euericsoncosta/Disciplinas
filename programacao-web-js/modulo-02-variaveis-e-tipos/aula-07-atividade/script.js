@@ -39,7 +39,7 @@
 // let 1nota = 8;
 //
 // 7b.
-// const anoLetivo = 2026; anoLetivo = 2027;
+// const anoLetivo = 2027; anoLetivo = 2028;
 
 
 // 8. Soma que não soma: o código abaixo deveria mostrar 15, mas mostra 78.
