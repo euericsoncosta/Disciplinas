@@ -26,7 +26,7 @@
 
 ## Exposição (no máximo 15 minutos)
 
-- Três motivos para empreender: **necessidade**, **oportunidade** e **propósito**. Pesquisas costumam separar empreender por necessidade de empreender por oportunidade [F05] (conferir).
+- Três motivos para empreender: **necessidade**, **oportunidade** e **propósito**. Pesquisas costumam separar empreender por necessidade de empreender por oportunidade [F05].
 - Em **crise**, algumas coisas deixam de vender, outras passam a ser procuradas, e o jeito de comprar muda: quem observa isso enxerga negócio.
 - **Empreendedorismo social**: negócio que busca resolver um problema da sociedade e também se sustentar [F01] (conferir).
 
