@@ -29,7 +29,7 @@
 - **Proposta de valor** é a promessa clara do que o cliente ganha: qual dor some, qual ganho aparece e por que escolher esta oferta e não outra.
 - **Como identificar:** parta da persona. À esquerda, o **perfil do cliente**: as tarefas que ele tenta fazer, as **dores** (use os números D da matriz) e os ganhos que gostaria de ter.
 - À direita, o **mapa de valor**: a oferta, um **alívio para cada dor** e os criadores de ganho. Dor sem alívio não é escondida: vai para a lista das dores que ficam sem resposta.
-- O canvas da proposta de valor vem do trabalho de Osterwalder e colegas [F09] (conferir); a folha desta disciplina é uma recriação própria, com desenho e textos nossos.
+- O canvas da proposta de valor vem do trabalho de Osterwalder e colegas [F09]; a folha desta disciplina é uma recriação própria, com desenho e textos nossos.
 
 ## Atividade da equipe
 

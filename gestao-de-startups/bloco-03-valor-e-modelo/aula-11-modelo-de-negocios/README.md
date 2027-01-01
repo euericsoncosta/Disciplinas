@@ -27,7 +27,7 @@
 ## Exposição (no máximo 15 minutos)
 
 - **Modelar um negócio** é descrever, em um quadro só, **como ele cria, entrega e cobra por valor**. Serve para a equipe enxergar o todo antes de gastar tempo em uma parte.
-- O modelo da disciplina tem **nove blocos**, em três faixas: **quem e o quê** (clientes, proposta de valor, canais, relacionamento), **como fazemos** (atividades, recursos, parcerias) e **dinheiro** (receitas, custos). A ideia vem do Business Model Canvas de Osterwalder e Pigneur [F08] (conferir); o desenho e os textos da folha são próprios.
+- O modelo da disciplina tem **nove blocos**, em três faixas: **quem e o quê** (clientes, proposta de valor, canais, relacionamento), **como fazemos** (atividades, recursos, parcerias) e **dinheiro** (receitas, custos). A ideia vem do Business Model Canvas de Osterwalder e Pigneur [F08]; o desenho e os textos da folha são próprios.
 - **Os blocos se ligam:** os clientes são a persona; a proposta de valor é a frase do canvas; os canais precisam alcançar a persona; o relacionamento combina com o jeito dela.
 - Cada bloco que ninguém confirmou com gente de verdade é **hipótese**: escreva «hipótese» ao lado.
 
