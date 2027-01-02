@@ -18,7 +18,7 @@ Entender como um projeto web é organizado, conhecer as duas formas de colocar J
 ```js
 // isto é um comentário: o JavaScript ignora esta linha
 console.log("Olá, mundo!");
-console.log("Ano:", 2026);
+console.log("Ano:", 2027);
 ```
 
 ## Passo a passo
@@ -40,7 +40,7 @@ Maria Eduarda da Silva
 2º ano de Informática
 Técnico em Informática
 Idade: 16
-Horizonte 2026
+Horizonte 2027
 ```
 
 - A mensagem do **interno** aparece primeiro, porque ele vem antes no HTML.

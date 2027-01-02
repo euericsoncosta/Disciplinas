@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostra Científica 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Mostra Científica 2027</h1>
+  </header>
+
+  <main class="conteudo">
+    <p class="destaque">A Mostra Científica reúne os projetos criados pelos alunos do 2º ano. Venha conhecer, perguntar e experimentar.</p>
+
+    <section class="cartao" id="projetos">
+      <h2>Projetos</h2>
+      <ul>
+        <li>Horta automática com sensor de umidade</li>
+        <li>Robô seguidor de linha</li>
+        <li>Aplicativo de troca de livros</li>
+        <li>Energia solar em miniatura</li>
+      </ul>
+    </section>
+
+    <section class="cartao">
+      <h2>Cartaz</h2>
+      <img src="mostra.svg" alt="Cartaz da Mostra Científica 2027, com um frasco de laboratório e uma lâmpada" width="320">
+      <p>Quer aprender mais sobre páginas web? <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Structuring_content">Leia o guia de HTML do MDN</a>.</p>
+      <p><a href="#como-participar">Ir para &quot;Como participar&quot;</a></p>
+    </section>
+
+    <section class="cartao" id="como-participar">
+      <span class="etiqueta">Aviso</span>
+      <h2>Como participar</h2>
+      <p>A visita é gratuita. Faça a sua inscrição no formulário e escolha o turno.</p>
+    </section>
+
+    <!-- Aula 00.2 – Inscrição na Mostra Científica.
+         Abaixo da seção "Como participar", monte o formulário dentro de uma seção nova com id "inscricao" e classe "cartao".
+         Tudo o que está acima já é a página da aula 00.1, pronta. Etapas 1 a 6 e o botão de enviar são o essencial; o resto é extra.
+         Dados fictícios: e-mails só com @exemplo.com. -->
+
+    <!-- 0. Abra o formulário. Ele envia os dados pelo método get (atributo method) e tem o atributo autocomplete com o valor off (sem ele, o Firefox guarda o que você digitou quando você atualiza com F5). Feche a tag no fim. -->
+
+    <!-- 1. ESSENCIAL. Nome: campo de texto com label ligado pelo atributo for. Dê ao campo id e name e torne-o obrigatório (required). -->
+
+    <!-- 2. ESSENCIAL. E-mail (campo de e-mail, obrigatório) e idade (campo de número, com mínimo 10 e máximo 120). Cada um com label, id e name. -->
+
+    <!-- 3. ESSENCIAL. Data da visita (campo de data), com label, id e name. -->
+
+    <!-- 4. ESSENCIAL. Turno: duas opções (manhã e tarde) em que só uma pode ser marcada. Todas com o MESMO name e um value diferente. Use fieldset e legend. Coloque required na primeira opção: isso torna o grupo obrigatório. -->
+
+    <!-- 5. ESSENCIAL. Áreas de interesse: três caixas de marcação (robótica, biologia, energia), com o mesmo name e um value diferente. -->
+
+    <!-- 6. ESSENCIAL. Série: lista de escolha (select) com a opção "Escolha a série" e mais três (1º, 2º e 3º ano), cada uma com value. -->
+
+    <!-- 7. EXTRA. Observações: campo de texto de várias linhas (textarea), com label, id e name. -->
+
+    <!-- Botão de enviar: ESSENCIAL. Botão de limpar: EXTRA. Os dois são botões (button) com o atributo type. -->
+
+    <!-- 8. EXTRA. Coloque um exemplo (placeholder) em nome, e-mail e observações. -->
+  </main>
+
+  <footer class="rodape">
+    <p>Página de exemplo da aula de HTML. Todos os dados são <strong>fictícios</strong>.</p>
+  </footer>
+</body>
+</html>

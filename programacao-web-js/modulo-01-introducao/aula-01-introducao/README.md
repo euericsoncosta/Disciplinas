@@ -38,9 +38,9 @@ Maria Eduarda da Silva
 EEEP Nome da Sua Escola
 15
 10 + 5
-31
+32
 ```
 
-No passo 4 aparece o **resultado** (`15`). No passo 5 aparece o **texto** `10 + 5`, porque está entre aspas. No passo 6 aparece a idade do JavaScript; em 2026 ele faz 31 anos.
+No passo 4 aparece o **resultado** (`15`). No passo 5 aparece o **texto** `10 + 5`, porque está entre aspas. No passo 6 aparece a idade do JavaScript; em 2027 ele faz 32 anos.
 
 > Apareceu uma mensagem vermelha no console? Confira se você fechou as aspas e os parênteses e se escreveu `console.log` com letras minúsculas.

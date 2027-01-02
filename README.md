@@ -6,7 +6,7 @@ Cada disciplina tem a sua pasta, com um `README.md` explicando como usar e a lis
 
 | Disciplina | Pasta | Aulas | Situação |
 |---|---|:---:|---|
-| Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 | **Concluída:** as 80 aulas (módulos 01 a 17) estão entregues |
+| Programação Web com JavaScript | [`programacao-web-js`](programacao-web-js/) | 80 + 2 de preparação | **Concluída:** as 80 aulas (módulos 01 a 17) estão entregues, mais as aulas de preparação 00.1 e 00.2 (HTML, antes da aula 01) |
 | Laboratório de Software | [`laboratorio-de-software`](laboratorio-de-software/) | 60 | **Concluída:** 60 aulas em 8 módulos, do ambiente de trabalho ao projeto das equipes e à defesa oral |
 | Gestão de Startups | [`gestao-de-startups`](gestao-de-startups/) | 20 | **Concluída: 20 aulas em 5 blocos**; sem código, com folhas para imprimir |
 

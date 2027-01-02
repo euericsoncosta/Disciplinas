@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides – Módulo 00 · Preparação</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="palco">
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Programação Web com JavaScript</p>
+      <h2>Módulo 00 · Preparação</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="capa-etiquetas"><span class="capa-aulas">Aulas 00.1 e 00.2</span></div>
+      <p>Antes da aula 01, duas aulas de HTML. Ao final, você vai saber:</p>
+      <ul>
+        <li>montar uma página simples e explicar <strong>tag</strong>, <strong>atributo</strong> e <strong>aninhamento</strong>;</li>
+        <li>usar título, parágrafo, lista, link, imagem com <code>alt</code>, <code>section</code>, <code>id</code> e <code>class</code>;</li>
+        <li>montar um <strong>formulário</strong> e explicar <code>id</code>, <code>name</code>, <code>for</code>, <code>type</code> e <code>value</code>.</li>
+      </ul>
+      <p class="suave">Nestas duas aulas <strong>você escreve HTML</strong> e não há JavaScript. Da aula 01 em diante, o HTML vem pronto.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Revisão de HTML</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar uma página simples e explicar o que são tag, atributo e aninhamento.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Tag, elemento e atributo</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="00" data-lingua="html"><code>&lt;a href="https://exemplo.com" class="menu"&gt;Início&lt;/a&gt;</code></pre>
+      <div class="caixas">
+        <div class="caixa"><h3>Tag</h3>a marca entre <code>&lt; &gt;</code>: abertura <code>&lt;a&gt;</code> e fechamento <code>&lt;/a&gt;</code></div>
+        <div class="caixa"><h3>Elemento</h3>tudo junto: abertura, conteúdo e fechamento</div>
+        <div class="caixa"><h3>Atributo</h3>informação extra na abertura: <code>nome="valor"</code></div>
+      </div>
+      <p class="suave">Use sempre aspas no valor.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Aninhamento: quem abre por último fecha primeiro</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;!-- certo --&gt;
+&lt;p&gt;Aula &lt;strong&gt;HTML&lt;/strong&gt;&lt;/p&gt;</code></pre>
+  </div>
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;!-- errado: cruzou --&gt;
+&lt;p&gt;Aula &lt;strong&gt;HTML&lt;/p&gt;&lt;/strong&gt;</code></pre>
+  </div>
+      </div>
+      <ul>
+        <li>Um elemento pode conter outros: o <code>body</code> contém o <code>p</code>, que contém o <code>strong</code>.</li>
+        <li>Se uma tag não fecha, o navegador tenta adivinhar e a página sai errada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Estrutura da página</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="00" data-lingua="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Título da aba&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;...o que aparece na página...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2><code>head</code> e <code>body</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="caixas">
+        <div class="caixa forte"><h3>head</h3>informações <strong>sobre</strong> a página: <code>meta charset</code> (acentos), <code>title</code> (texto da aba) e <code>link</code> (liga o CSS). Não aparece na página.</div>
+        <div class="caixa forte"><h3>body</h3>tudo o que a pessoa <strong>vê</strong>: títulos, textos, listas, imagens, links.</div>
+      </div>
+      <p class="suave">Dentro do <code>body</code>: <code>header</code> (topo), <code>main</code> (conteúdo) e <code>footer</code> (rodapé).</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Títulos, parágrafo e listas</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;h1&gt;Clube de Xadrez&lt;/h1&gt;
+&lt;h2&gt;Horários&lt;/h2&gt;
+&lt;p&gt;Encontros às quartas.&lt;/p&gt;</code></pre>
+  </div>
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;ul&gt;
+  &lt;li&gt;Tabuleiro&lt;/li&gt;
+  &lt;li&gt;Relógio&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+      </div>
+      <ul>
+        <li>um só <code>h1</code> por página; <code>h2</code> para as seções;</li>
+        <li><code>p</code>: cada parágrafo;</li>
+        <li><code>ul</code> (marcadores) ou <code>ol</code> (numerada), com <code>li</code> dentro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Link e imagem</h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;a href="https://exemplo.com"&gt;Regras do xadrez&lt;/a&gt;
+&lt;a href="#horarios"&gt;Ir para os horários&lt;/a&gt;
+&lt;img src="tabuleiro.png" alt="Tabuleiro inicial"&gt;</code></pre>
+      <ul>
+        <li><code>href</code> é o destino; o texto diz <strong>aonde</strong> o link leva (nada de "clique aqui").</li>
+        <li><code>#nome</code> leva ao elemento da <strong>mesma página</strong> com esse <code>id</code>.</li>
+        <li><code>img</code>: <code>src</code> é o arquivo; <code>alt</code> descreve a imagem. Sem fechamento.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2><code>section</code>, <code>id</code> e <code>class</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;section id="horarios" class="cartao"&gt;
+  &lt;h2&gt;Horários&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+      <table class="tabela">
+        <tr><th></th><th>O que é</th></tr>
+        <tr><td><code>section</code></td><td>uma parte do conteúdo, com título (<code>div</code> é só uma caixa para agrupar)</td></tr>
+        <tr><td><code>id</code></td><td>nome <strong>único</strong> na página: destino de um link interno</td></tr>
+        <tr><td><code>class</code></td><td>nome que <strong>pode repetir</strong>: liga ao <code>style.css</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-00-pre-web/aula-00-1-revisao-html</div>
+      <ol>
+        <li>Abra a pasta no VS Code e o <code>index.html</code> no Firefox (direto da pasta).</li>
+        <li>Siga os comentários numerados de 1 a 6: título, apresentação, lista, imagem e link, seção com <code>id</code>, classes.</li>
+        <li>Salve (<code>Ctrl</code> + <code>S</code>) e atualize o Firefox (<code>F5</code>) a cada etapa.</li>
+        <li>Extra (7): encontre e corrija 4 erros em um trecho de HTML.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide erros">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Erros comuns</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="erros">
+        <div class="erro-item">A página inteira ficou em negrito ou itálico: uma tag <strong>sem fechamento</strong></div>
+        <div class="erro-item">O link interno não faz nada: o <code>id</code> e o texto depois do <code>#</code> estão diferentes</div>
+        <div class="erro-item">Apareceu o texto do <code>alt</code> no lugar da imagem: o nome do arquivo no <code>src</code> está errado</div>
+        <div class="erro-item">Sumiu parte da página: faltou uma <strong>aspa</strong> em um atributo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.1</p>
+      <h2>Conferência</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Aponte, na sua página, uma <strong>tag</strong>, um <strong>atributo</strong> e um exemplo de <strong>aninhamento</strong>.</li>
+        <li>A imagem tem <code>alt</code> e o link tem um texto que explica o destino?</li>
+        <li>O link interno leva até a seção? Qual é a relação entre o <code>href</code> e o <code>id</code>?</li>
+        <li>Qual é a diferença entre <code>id</code> e <code>class</code>?</li>
+      </ul>
+      <p class="suave"><strong>Próxima aula (00.2):</strong> você continua esta página e monta um formulário.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Formulários</h2>
+    </header>
+    <div class="slide-corpo">
+      <p class="frase"><strong>Objetivo:</strong> montar um formulário e explicar cada campo e os atributos <code>id</code>, <code>name</code>, <code>for</code>, <code>type</code> e <code>value</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2><code>form</code>, <code>fieldset</code> e <code>legend</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="00" data-lingua="html"><code>&lt;form method="get" autocomplete="off"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Dados do jogador&lt;/legend&gt;
+    ...campos...
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+      <ul>
+        <li><code>form</code> guarda todos os campos. <code>method</code> diz como os dados são enviados.</li>
+        <li><code>autocomplete="off"</code>: o Firefox não guarda o que foi digitado quando você atualiza com <code>F5</code>.</li>
+        <li><code>fieldset</code> agrupa campos parecidos; <code>legend</code> é o título do grupo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2><code>label</code> e <code>input</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <pre data-aula="00" data-lingua="html"><code>&lt;label for="apelido"&gt;Apelido&lt;/label&gt;
+&lt;input type="text" id="apelido" name="apelido"&gt;</code></pre>
+      <table class="tabela">
+        <tr><th>Atributo</th><th>O que é</th></tr>
+        <tr><td><code>id</code></td><td>nome <strong>único</strong> do campo na página</td></tr>
+        <tr><td><code>for</code></td><td>no <code>label</code>: repete o <code>id</code> do campo. Clicar no texto leva ao campo</td></tr>
+        <tr><td><code>name</code></td><td>nome do campo <strong>no envio</strong>. Sem <code>name</code>, o campo não é enviado</td></tr>
+        <tr><td><code>type</code></td><td>qual campo é: texto, e-mail, número, data, rádio, caixa...</td></tr>
+        <tr><td><code>value</code></td><td>o valor que vai no envio</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Tipos de <code>input</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th><code>type</code></th><th>Para quê</th><th>Quando usar</th></tr>
+        <tr><td><code>text</code></td><td>texto curto</td><td>apelido, cidade</td></tr>
+        <tr><td><code>email</code></td><td>confere o <code>@</code></td><td>e-mail</td></tr>
+        <tr><td><code>number</code></td><td>só número (<code>min</code> e <code>max</code>)</td><td>pontos, rodada</td></tr>
+        <tr><td><code>date</code></td><td>calendário</td><td>data do torneio</td></tr>
+        <tr><td><code>radio</code></td><td>escolher <strong>uma</strong> opção</td><td>nível de jogo</td></tr>
+        <tr><td><code>checkbox</code></td><td>marcar <strong>várias</strong></td><td>o que leva para o clube</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Rádio e caixa de marcação</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="colunas">
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;input type="radio" id="iniciante"
+  name="nivel" value="iniciante"&gt;
+&lt;label for="iniciante"&gt;Iniciante&lt;/label&gt;
+&lt;input type="radio" id="avancado"
+  name="nivel" value="avancado"&gt;</code></pre>
+  </div>
+  <div>
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;input type="checkbox"
+  id="tabuleiro" name="leva"
+  value="tabuleiro"&gt;
+&lt;label for="tabuleiro"&gt;Tabuleiro&lt;/label&gt;</code></pre>
+  </div>
+      </div>
+      <ul>
+        <li>Rádio: o <strong>mesmo <code>name</code></strong> forma o grupo; cada opção tem um <code>value</code> diferente.</li>
+        <li>Caixa: marca ou desmarca sozinha; as marcadas vão no envio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2><code>select</code>, <code>textarea</code> e <code>button</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <pre class="miudo" data-aula="00" data-lingua="html"><code>&lt;select id="dia" name="dia"&gt;
+  &lt;option value="quarta"&gt;Quarta&lt;/option&gt;
+&lt;/select&gt;
+&lt;textarea id="motivo" name="motivo"&gt;&lt;/textarea&gt;
+&lt;button type="submit"&gt;Entrar no clube&lt;/button&gt;
+&lt;button type="reset"&gt;Apagar tudo&lt;/button&gt;</code></pre>
+      <ul>
+        <li><code>select</code>: vai no envio o <code>value</code> da <code>option</code>, não o texto.</li>
+        <li><code>textarea</code>: texto de várias linhas.</li>
+        <li><code>submit</code> envia; <code>reset</code> limpa. Sem <code>type</code>, o botão envia.</li>
+        <li><code>required</code> (obrigatório) e <code>placeholder</code> (exemplo que some ao digitar).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>O que o envio faz: <code>method="get"</code></h2>
+    </header>
+    <div class="slide-corpo">
+      <p>Com <code>get</code>, os dados vão <strong>no endereço</strong>, no formato <code>name=valor</code>:</p>
+      <pre data-aula="00" data-lingua="html"><code>index.html?apelido=Rei+Branco&amp;nivel=iniciante&amp;dia=quarta</code></pre>
+      <ul>
+        <li>Endereço fica no histórico, pode ser copiado e aparece na tela.</li>
+        <li>Por isso <strong>senha nunca é enviada por <code>get</code></strong>.</li>
+        <li>Campo <strong>sem <code>name</code></strong> não aparece no endereço.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide vez">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Agora é com você</h2>
+    </header>
+    <div class="slide-corpo">
+      <div class="pasta">modulo-00-pre-web/aula-00-2-formularios</div>
+      <ol>
+        <li>Abra o <code>index.html</code>: a página da 00.1 já está pronta. Vá até o fim.</li>
+        <li>Etapas 1 a 6 e o botão de enviar são o essencial (com <code>required</code> no nome, no e-mail e no turno).</li>
+        <li>Extras: observações, botão de limpar e <code>placeholder</code>.</li>
+        <li>Use só dados fictícios (e-mail com <code>@exemplo.com</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Experimentos durante a prática</h2>
+    </header>
+    <div class="slide-corpo">
+      <table class="tabela">
+        <tr><th>Faça</th><th>Observe</th><th></th></tr>
+        <tr><td>Use <code>name</code> diferente nos dois rádios</td><td>dá para marcar os dois</td><td class="sim">essencial</td></tr>
+        <tr><td>Envie com campo obrigatório vazio</td><td>o Firefox recusa e explica</td><td class="sim">essencial</td></tr>
+        <tr><td>Envie com <code>method="get"</code></td><td>olhe o endereço: <code>name=valor</code></td><td class="sim">essencial</td></tr>
+        <tr><td>Clique no texto de um <code>label</code>, com e sem o <code>for</code></td><td>com o <code>for</code>, o campo é focado ou marcado</td><td>extra</td></tr>
+        <tr><td>Envie com e-mail sem <code>@</code></td><td>o Firefox recusa</td><td>extra</td></tr>
+        <tr><td>Tire o <code>name</code> de um campo e envie</td><td>o campo some do endereço</td><td>extra</td></tr>
+      </table>
+      <p class="suave">Depois de cada experimento, <strong>desfaça</strong> a mudança.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Aula 00.2</p>
+      <h2>Conferência e a aula 37</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Todo <code>label</code> tem <code>for</code> igual ao <code>id</code> do campo?</li>
+        <li>Os dois turnos têm o <strong>mesmo</strong> <code>name</code> e <code>value</code> diferentes?</li>
+        <li>Todo campo que deve ser enviado tem <code>name</code>?</li>
+        <li>Diferença entre <code>id</code>, <code>name</code> e <code>for</code>?</li>
+      </ul>
+      <p class="suave"><strong>Aula 37:</strong> o formulário já vem pronto e o JavaScript <strong>lê</strong> o que foi digitado, achando cada campo pelo <code>id</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide capa">
+    <header class="slide-topo">
+      <p class="rotulo">Módulo 00 · Resumo</p>
+      <h2>O que vimos neste módulo</h2>
+    </header>
+    <div class="slide-corpo">
+      <ul>
+        <li>Tag abre e fecha; atributo é <code>nome="valor"</code>; quem abre por último fecha primeiro.</li>
+        <li><code>head</code> descreve a página; <code>body</code> é o que aparece.</li>
+        <li><code>id</code> é único e leva links internos; <code>class</code> liga ao <code>style.css</code>.</li>
+        <li>Imagem sempre com <code>alt</code>; link com texto que diz o destino.</li>
+        <li>Formulário: <code>label for</code> = <code>id</code> do campo; <code>name</code> define o que é enviado; radios do mesmo grupo têm o mesmo <code>name</code>.</li>
+      </ul>
+      <p class="suave"><strong>Próximo módulo:</strong> Introdução ao JavaScript. O HTML passa a vir pronto.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="navegacao">
+  <button type="button" class="anterior">‹ Anterior</button>
+  <span class="contador"></span>
+  <button type="button" class="proximo">Próximo ›</button>
+  <span class="dica">setas, espaço ou clique · F: tela cheia</span>
+</nav>
+
+<script src="slides.js"></script>
+</body>
+</html>

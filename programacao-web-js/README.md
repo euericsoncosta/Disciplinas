@@ -1,14 +1,27 @@
 # Programação Web com JavaScript
 
-Curso Técnico em Informática · EEEP · 80 aulas · **disciplina concluída: as 80 aulas estão entregues**
+Curso Técnico em Informática · EEEP · 80 aulas + 2 de preparação · **disciplina concluída: as 80 aulas estão entregues**
 
 ## Visão geral
 
 Nesta disciplina o aluno aprende JavaScript **manipulando uma página que já existe**.
 
-> **Princípio da disciplina:** o aluno nunca escreve HTML nem CSS. Cada aula entrega o `index.html` e o `style.css` prontos, e o aluno trabalha **apenas no `script.js`**.
+> **Princípio da disciplina:** da aula 01 à 80, o aluno não escreve HTML nem CSS. Cada aula entrega o `index.html` e o `style.css` prontos, e o aluno trabalha **apenas no `script.js`**.
+>
+> **Exceção registrada:** nas duas aulas de preparação (00.1 e 00.2), antes da aula 01, o aluno **escreve HTML** (sem JavaScript). Veja [Preparação](#preparação-antes-da-aula-01).
 
 Tudo é JavaScript puro: sem framework, sem instalação, sem build. Basta abrir o `index.html` no navegador.
+
+## Preparação (antes da aula 01)
+
+Duas aulas de HTML, de 50 minutos cada, para quem vai escrever a primeira linha de JavaScript já sabendo montar uma página e um formulário. **Não têm JavaScript** e usam dados fictícios. Não mudam a numeração das 80 aulas.
+
+| Aula | Tema | Slides |
+|:---:|---|---|
+| [00.1](modulo-00-pre-web/aula-00-1-revisao-html/) | Revisão de HTML: página da Mostra Científica (tag, atributo, aninhamento, `id`, `class`) | [abrir](modulo-00-pre-web/slides/index.html) |
+| [00.2](modulo-00-pre-web/aula-00-2-formularios/) | Formulários: inscrição na Mostra Científica (`label for`, `id`, `name`, `type`, `value`) | [abrir](modulo-00-pre-web/slides/index.html) |
+
+A 00.2 começa com a página da 00.1 pronta, para quem faltou ou não terminou. A aula 37 retoma o formulário, agora lido pelo JavaScript.
 
 ## Como usar
 
